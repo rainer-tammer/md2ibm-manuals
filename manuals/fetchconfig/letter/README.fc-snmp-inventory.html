@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fetchconfig -- SNMP Inventory Probe (fc-snmp-inventory.pl): fetchconfig Version 9.80</title>
+<meta name="author" content="Everton da Silva Marques, Rainer Tammer and others">
+<meta name="generator" content="md2ibm.py">
+<style>
+:root {
+  --ibm-blue: #0056b3;
+  --ibm-ink: #000000;
+  --ibm-bg: #ffffff;
+  --ibm-screen-bg: #f4f4f4;
+  --ibm-border: #888888;
+  --font-sans: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Times New Roman", Times, Georgia, serif;
+  --font-mono: "Courier New", Courier, monospace;
+  --margin-left-col: 13rem;
+}
+
+@page {
+  size: letter;
+  margin: 0.9in 0.8in 0.9in 1.75in;
+  @top-left {
+    content: string(chapter-title);
+    font-family: var(--font-sans);
+    font-size: 8.5pt;
+    border-bottom: 0.5pt solid #000;
+    width: 100%;
+  }
+  @bottom-left {
+    content: "© Copyright 2006, 2026 Everton da Silva Marques, Rainer Tammer and others";
+    font-family: var(--font-sans);
+    font-size: 8pt;
+  }
+  @bottom-right {
+    content: counter(page);
+    font-family: var(--font-sans);
+    font-weight: bold;
+    font-size: 9pt;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--ibm-bg);
+  color: var(--ibm-ink);
+  font-family: var(--font-serif);
+  font-size: 10.5pt;
+  line-height: 1.45;
+  margin: 0 auto;
+  max-width: 56rem;
+  padding: 2rem 2rem 4rem calc(var(--margin-left-col) + 2rem);
+}
+
+/* Cover Header */
+.ibm-cover {
+  margin-left: calc(-1 * var(--margin-left-col));
+  border-top: 6pt solid var(--ibm-blue);
+  border-bottom: 2pt solid var(--ibm-ink);
+  padding: 1.5rem 0 1.25rem 0;
+  margin-bottom: 2.5rem;
+}
+
+.ibm-brand {
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-size: 20pt;
+  letter-spacing: 0.12em;
+  color: var(--ibm-blue);
+  margin-bottom: 0.25rem;
+}
+
+.ibm-doc-type {
+  font-family: var(--font-sans);
+  font-size: 9pt;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1.5rem;
+}
+
+.ibm-title {
+  font-family: var(--font-sans);
+  font-size: 22pt;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 0.5rem 0;
+}
+
+.ibm-subtitle {
+  font-family: var(--font-sans);
+  font-size: 12pt;
+  font-weight: 400;
+  margin: 0 0 1.5rem 0;
+}
+
+.ibm-pub-number {
+  font-family: var(--font-mono);
+  font-size: 9.5pt;
+  font-weight: bold;
+}
+
+/* Outdented Headings & Rules */
+h2 {
+  string-set: chapter-title content();
+  font-family: var(--font-sans);
+  font-size: 14pt;
+  font-weight: 700;
+  margin: 2.25rem 0 0.75rem calc(-1 * var(--margin-left-col));
+  padding-top: 0.4rem;
+  border-top: 1.25pt solid var(--ibm-ink);
+  page-break-after: avoid;
+}
+
+h3 {
+  font-family: var(--font-sans);
+  font-size: 11.5pt;
+  font-weight: 700;
+  margin: 1.5rem 0 0.5rem calc(-1 * var(--margin-left-col));
+  page-break-after: avoid;
+}
+
+h4 {
+  font-family: var(--font-sans);
+  font-size: 10.5pt;
+  font-weight: 700;
+  margin: 1.1rem 0 0.35rem 0;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 0.75rem 0;
+}
+
+/* Inline Code & UI Elements */
+code, .ibm-cmd {
+  font-family: var(--font-mono);
+  font-size: 9.5pt;
+}
+
+.ibm-ui {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 9.5pt;
+}
+
+/* Screen & Railroad Syntax Blocks */
+.ibm-screen {
+  background: var(--ibm-screen-bg);
+  border: 0.75pt solid var(--ibm-border);
+  font-family: var(--font-mono);
+  font-size: 9pt;
+  line-height: 1.35;
+  padding: 0.65rem 0.85rem;
+  margin: 0.9rem 0;
+  overflow-x: auto;
+  page-break-inside: avoid;
+}
+
+.ibm-syntax {
+  background: transparent;
+  border-left: 2pt solid var(--ibm-ink);
+  font-family: var(--font-mono);
+  font-size: 9pt;
+  line-height: 1.25;
+  padding: 0.4rem 0 0.4rem 0.75rem;
+  margin: 0.9rem 0;
+  overflow-x: auto;
+  page-break-inside: avoid;
+}
+
+/* Admonitions (Note, Attention, Caution, Danger) */
+.ibm-note {
+  border-top: 1pt solid var(--ibm-ink);
+  border-bottom: 1pt solid var(--ibm-ink);
+  padding: 0.55rem 0;
+  margin: 1rem 0;
+  page-break-inside: avoid;
+}
+
+.ibm-note--danger,
+.ibm-note--caution {
+  border: 1.5pt solid var(--ibm-ink);
+  padding: 0.65rem 0.8rem;
+}
+
+.ibm-note-label {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 9.5pt;
+  margin-right: 0.4rem;
+}
+
+/* Parameter Lists */
+.ibm-parml {
+  margin: 0.75rem 0;
+}
+
+.ibm-pt {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 9.5pt;
+  margin-top: 0.5rem;
+}
+
+.ibm-pd {
+  margin: 0.15rem 0 0.5rem 1.5rem;
+}
+
+/* Tables */
+.ibm-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 9.5pt;
+  page-break-inside: avoid;
+}
+
+.ibm-table th {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  text-align: left;
+  border-top: 1.5pt solid var(--ibm-ink);
+  border-bottom: 1pt solid var(--ibm-ink);
+  padding: 0.4rem 0.5rem;
+}
+
+.ibm-table td {
+  vertical-align: top;
+  border-bottom: 0.5pt solid #cccccc;
+  padding: 0.4rem 0.5rem;
+}
+
+.ibm-table tbody tr:last-child td {
+  border-bottom: 1.5pt solid var(--ibm-ink);
+}
+
+/* Responsive fallback for narrow screens */
+@media screen and (max-width: 768px) {
+  body {
+    padding: 1.25rem;
+  }
+  .ibm-cover, h2, h3 {
+    margin-left: 0;
+  }
+}
+
+@media print {
+  body {
+    max-width: none;
+    padding: 0;
+  }
+  .ibm-cover, h2, h3 {
+    margin-left: -1.15in;
+  }
+}
+
+/* ==========================================================================
+   Extensions (not part of the reference sheet): contents, figures, lists,
+   long-block pagination, screen sizes from the type rules, link colours.
+   ========================================================================== */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+h1, h2, h3, h4, .ibm-table th, .ibm-note-label { letter-spacing: -0.01em; }
+h1 code, h2 code, h3 code, h4 code { font-size: 0.92em; font-weight: 700; }
+
+a { color: var(--ibm-blue); }
+hr { border: 0; border-top: 0.5pt solid var(--ibm-ink); margin: 1.5rem 0; }
+ul, ol { margin: 0 0 0.75rem 0; padding-left: 1.35rem; }
+li { margin: 0 0 0.3rem 0; }
+li > ul, li > ol { margin: 0.3rem 0 0.3rem 0; }
+ul ul { list-style: "\2013\00a0\00a0"; }
+li > p { margin-bottom: 0.35rem; }
+blockquote { margin: 0.9rem 0 0.9rem 1.5rem; }
+img { max-width: 100%; height: auto; }
+p, li, dd { orphans: 2; widows: 2; }
+.ibm-lead { page-break-after: avoid; }
+
+/* Cover extras */
+.ibm-logo-bar { line-height: 1.1; }
+.ibm-logo { float: right; margin: 0 0 0.5rem 1.5rem; }
+.ibm-title { color: var(--ibm-blue); }
+
+/* Open title page (default): label and logo on top, large title, no frame */
+.ibm-cover.ibm-cover--open {
+  border-top: 0; border-bottom: 0.5pt solid var(--ibm-ink); padding: 0.5rem 0 1.25rem 0;
+}
+.ibm-cover--open .ibm-logo-bar { min-height: 0.8in; margin-bottom: 2.25rem; }
+.ibm-cover--open .ibm-doc-type { margin: 0; padding-top: 0.24in; }
+.ibm-cover--open .ibm-brand { font-size: 12pt; margin: 0; padding-top: 0.1in; }
+.ibm-cover--open .ibm-brand + .ibm-doc-type { padding-top: 0.05in; }
+.ibm-cover--open .ibm-title { font-size: 30pt; margin-bottom: 0.9rem; }
+.ibm-cover--open .ibm-subtitle { font-size: 13pt; max-width: 34rem; margin-bottom: 2.5rem; }
+.ibm-cover-foot { display: flex; justify-content: space-between; align-items: flex-end; }
+.ibm-cover-foot .ibm-edition { margin: 0 2rem 0 0; }
+.ibm-cover-foot .ibm-pub-number { font-size: 8.5pt; font-weight: normal; white-space: nowrap; margin-left: auto; }
+.ibm-edition {
+  font-family: var(--font-sans);
+  font-size: 8.5pt;
+  margin: 0.9rem 0 0 0;
+  max-width: 34rem;
+}
+
+/* Contents */
+.ibm-toc ol { list-style: none; margin: 0 0 2rem 0; padding: 0; }
+.ibm-toc li { margin: 0; font-family: var(--font-sans); font-size: 9.5pt; line-height: 1.5; }
+.ibm-toc li.ibm-toc-l1 { font-weight: 700; margin-top: 0.3rem; }
+.ibm-toc li.ibm-toc-l2 { padding-left: 1.25rem; }
+.ibm-toc li.ibm-toc-part {
+  font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+  border-bottom: 0.5pt solid var(--ibm-ink); margin: 0.9rem 0 0.2rem 0; page-break-after: avoid;
+}
+.ibm-toc li.ibm-toc-part:first-child { margin-top: 0; }
+.ibm-toc a { color: inherit; text-decoration: none; }
+.ibm-toc a:hover { text-decoration: underline; }
+
+/* Notices: block variant, and the remaining notice types */
+.ibm-note-text > p:first-child { display: inline; }
+div.ibm-note-text { display: contents; }
+div.ibm-note-text > :last-child { margin-bottom: 0; }
+div.ibm-note-text > p:first-child + * { margin-top: 0.5rem; }
+.ibm-note--danger .ibm-note-label,
+.ibm-note--caution .ibm-note-label { text-transform: uppercase; }
+
+/* Parameter lists: glossary-style (non-code) terms are set in sans */
+.ibm-pt code { font-weight: 700; }
+.ibm-pt--term { font-family: var(--font-sans); }
+.ibm-pt { page-break-after: avoid; }
+.ibm-pq { font-family: var(--font-sans); font-weight: 400; font-size: 8.5pt; margin-left: 0.6em; }
+.ibm-pq code { font-size: 8.5pt; font-weight: 400; }
+.ibm-flags > .ibm-pt { margin-top: 0.9rem; }
+
+/* Numbered notes ("[^N]: text" definitions) and their references */
+.ibm-fnref { font-family: var(--font-sans); font-size: 0.7em; line-height: 0; }
+.ibm-fnref a { text-decoration: none; }
+.ibm-fn { margin: 0.75rem 0 1rem 0; font-size: 9.5pt; }
+.ibm-fn-label { font-family: var(--font-sans); font-weight: 700; font-size: 9.5pt; margin: 0 0 0.3rem 0; }
+.ibm-fn ol { margin: 0; padding-left: 1.6rem; }
+.ibm-fn li { margin-bottom: 0.3rem; }
+.ibm-fn code { font-size: 8.5pt; }
+
+/* Check-box lists */
+ul.ibm-tasks { list-style: none; padding-left: 0.2rem; }
+li.ibm-task { list-style: none; }
+.ibm-box {
+  display: inline-block; width: 8pt; height: 8pt; border: 0.75pt solid var(--ibm-ink);
+  margin-right: 5pt; vertical-align: -1pt; text-align: center;
+  font: 700 7pt/7pt Helvetica, Arial, sans-serif;
+}
+
+/* Exit / return code lists */
+.ibm-exit { border-collapse: collapse; margin: 0.35rem 0 0.75rem 0; }
+.ibm-exit th {
+  font-family: var(--font-mono); font-weight: 700; font-size: 9.5pt;
+  text-align: right; vertical-align: top; white-space: nowrap; padding: 0.1rem 0.8rem 0.1rem 0;
+}
+.ibm-exit td { vertical-align: top; padding: 0.1rem 0; }
+.ibm-exit tr { page-break-inside: avoid; }
+.ibm-pd > :last-child { margin-bottom: 0; }
+
+/* Tables */
+.ibm-table-wrap { overflow-x: auto; margin: 1rem 0; }
+.ibm-table-wrap > .ibm-table { margin: 0; }
+.ibm-table td code, .ibm-table th code { font-size: 8.5pt; }
+.ibm-table code.ibm-brk { overflow-wrap: anywhere; }
+.ibm-table code.ibm-nb { white-space: nowrap; }
+.ibm-table tr { page-break-inside: avoid; }
+.ibm-table--long { page-break-inside: auto; }
+.ibm-table--dense th, .ibm-table--dense td { padding-left: 0.3rem; padding-right: 0.3rem; }
+.ibm-table--dense th code { font-size: 8pt; }
+.ibm-table--facts { width: auto; min-width: 60%; }
+.ibm-table--facts th {
+  border-top: 0; border-bottom: 0.5pt solid #cccccc; white-space: nowrap; padding-right: 1.5rem;
+}
+.ibm-table--facts tr:first-child > * { border-top: 1.5pt solid var(--ibm-ink); }
+.ibm-table--facts tbody tr:last-child > th { border-bottom: 1.5pt solid var(--ibm-ink); }
+
+/* Screen blocks */
+.ibm-screen code, .ibm-syntax code { font-size: inherit; }
+.ibm-screen--long { page-break-inside: auto; }
+.ibm-wrap { display: none; }                 /* print-only line break inside an overlong line */
+
+/* Figures (line art rendered from diagram source) */
+.ibm-figure { margin: 1.1rem 0 1.25rem 0; page-break-inside: avoid; }
+.ibm-figure-art { overflow-x: auto; }
+.ibm-figure svg { display: block; height: auto; }
+.ibm-figure figcaption {
+  font-family: var(--font-sans);
+  font-size: 9pt;
+  margin-top: 0.5rem;
+}
+.ibm-figure-label { font-weight: 700; }
+figure.ibm-syntax { margin-left: 0; margin-right: 0; }
+figure.ibm-syntax figcaption code { font-size: 8.5pt; }
+.ibm-print-only { display: none; }
+
+@media screen {
+  body { font-size: 15px; }
+  code, .ibm-cmd, .ibm-pt, .ibm-ui { font-size: 13.5px; }
+  .ibm-screen, .ibm-syntax { font-size: 13px; }
+  .ibm-table { font-size: 13.5px; }
+  .ibm-table td code, .ibm-table th code { font-size: 12.5px; }
+  p code, li code, dd code, .ibm-note code { overflow-wrap: anywhere; }
+  .ibm-figure svg { width: var(--sw); min-width: min(var(--smin), var(--sw)); max-width: 100%; }
+}
+@media screen and (min-width: 769px) {
+  .ibm-section > p, .ibm-section > ul, .ibm-section > ol,
+  .ibm-section > dl, .ibm-section > blockquote, .ibm-section > .ibm-note { max-width: 65ch; }
+  .ibm-toc { margin-bottom: 3rem; }
+}
+@media screen and (max-width: 768px) {
+  .ibm-pd { margin-left: 1rem; }
+  .ibm-brand { font-size: 15pt; }
+  .ibm-cover--open .ibm-title { font-size: 22pt; }
+  .ibm-cover-foot { display: block; }
+  .ibm-cover-foot .ibm-pub-number { margin-top: 0.6rem; }
+  .ibm-title { font-size: 19pt; }
+}
+
+@page :first {
+  @top-left { content: none; border-bottom: none; }
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+@page {
+  @top-left { vertical-align: bottom; padding-bottom: 3pt; margin-bottom: 0.3in;
+              margin-left: -1.15in; width: 7.10in; }
+  @bottom-left { vertical-align: top; padding-top: 0.25in; }
+  @bottom-right { vertical-align: top; padding-top: 0.25in; }
+}
+@page ibm-landscape {
+  size: letter landscape;
+  margin: 0.9in 0.8in 0.9in 0.8in;
+  @top-left { margin-left: 0; width: 100%; }
+}
+
+@media print {
+  a { color: inherit; text-decoration: none; }
+  .ibm-screen-only { display: none; }
+  .ibm-print-only { display: block; }
+
+  /* Cover on a page of its own, contents on the next */
+  .ibm-cover { margin-top: 1.6in; page-break-after: always; }
+  .ibm-cover.ibm-cover--open {
+    border-bottom: 0; margin-top: 0.35in; padding: 0; position: relative; height: 8.70in;
+  }
+  .ibm-cover--open .ibm-logo-bar { margin-bottom: 1.05in; }
+  .ibm-cover--open .ibm-title { font-size: 32pt; }
+  .ibm-cover--open .ibm-cover-foot { position: absolute; left: 0; right: 0; bottom: 0; }
+  .ibm-toc { page-break-after: always; }
+  .ibm-toc--short { page-break-after: auto; margin-bottom: 0.4in; }
+  .ibm-toc h2 { margin-top: 0; }
+  .ibm-toc li { font-size: 9pt; line-height: 1.38; }
+  .ibm-toc li.ibm-toc-l1 { margin-top: 0.12rem; }
+  .ibm-toc a { display: block; }
+  .ibm-toc a::after { content: leader(dotted) target-counter(attr(href url), page); font-weight: 400; }
+  .ibm-section:first-child > :first-child { margin-top: 0; }
+
+  /* Long lines wrap instead of running off the sheet */
+  .ibm-screen { white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; }
+  .ibm-screen--fit { font-size: var(--fs, 8pt); padding-left: 0.5rem; padding-right: 0.5rem; }
+  .ibm-wrap { display: inline; }
+  .ibm-table-wrap, .ibm-figure-art { overflow: visible; }
+  .ibm-table thead { display: table-header-group; }
+
+  .ibm-figure svg { width: var(--pw); height: var(--ph); }
+  .ibm-figure--wide { margin-left: -1.15in; }
+  /* Wide figure on a portrait page: art and caption turned 90 degrees counter-clockwise
+     (top of the figure at the left edge). Header and footer are page margin boxes and stay. */
+  .ibm-figure--rotated { position: relative; height: var(--rs); }
+  .ibm-figure--rotated.ibm-figure--alone { page-break-before: always; }
+  .ibm-figure--rotated .ibm-figure-turn {
+    position: absolute; left: 0; top: 0; width: var(--rl);
+    transform-origin: 0 0; transform: translate(0, var(--rl)) rotate(-90deg);
+  }
+  .ibm-figure--landscape, .ibm-lead--landscape { page: ibm-landscape; }
+  .ibm-figure--landscape svg { margin-left: var(--pml); }
+}
+</style>
+</head>
+<body>
+<header class="ibm-cover ibm-cover--open">
+  <div class="ibm-logo-bar"><svg xmlns="http://www.w3.org/2000/svg" class="ibm-logo" role="img" aria-label="Logo" viewBox="3.40 3.40 83.20 58.20" style="width:1.072in;height:0.750in">
+    
+    <rect width="90" height="65" fill="white" />
+    
+    
+    <g transform="translate(45, 30)" fill="#0056b3">
+        
+        <circle cx="0" cy="0" r="8" />
+        
+        <line x1="0" y1="0" x2="-25" y2="-20" stroke="#0056b3" stroke-width="2" />
+        <circle cx="-25" cy="-20" r="5" />
+        
+        <line x1="0" y1="0" x2="25" y2="-20" stroke="#0056b3" stroke-width="2" />
+        <circle cx="25" cy="-20" r="5" />
+        
+        <line x1="0" y1="0" x2="-35" y2="10" stroke="#0056b3" stroke-width="2" />
+        <circle cx="-35" cy="10" r="5" />
+        
+        <line x1="0" y1="0" x2="35" y2="10" stroke="#0056b3" stroke-width="2" />
+        <circle cx="35" cy="10" r="5" />
+        
+        <line x1="0" y1="0" x2="0" y2="25" stroke="#0056b3" stroke-width="2" />
+        <circle cx="0" cy="25" r="5" />
+    </g>
+
+</svg><div class="ibm-doc-type">Documentation</div></div>
+  <h1 class="ibm-title">fetchconfig -- SNMP Inventory Probe (<code>fc-snmp-inventory.pl</code>)</h1>
+  <p class="ibm-subtitle">fetchconfig Version 9.80</p>
+  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 9.80 of fetchconfig. Generated from README.fc-snmp-inventory.md, branch fetchconfig-ng, commit c3c9976 (2026-12-13).</p><div class="ibm-pub-number">FCFG-0980-08</div></div>
+</header>
+<nav class="ibm-toc" aria-label="Contents">
+<h2 id="ibm-contents">Contents</h2>
+<ol>
+<li class="ibm-toc-part">Overview</li>
+<li class="ibm-toc-l1"><a href="#what-it-is-for">What it is for</a></li>
+<li class="ibm-toc-l1"><a href="#requirements">Requirements</a></li>
+<li class="ibm-toc-part">Usage</li>
+<li class="ibm-toc-l1"><a href="#usage">Usage</a></li>
+<li class="ibm-toc-l2"><a href="#examples">Examples</a></li>
+<li class="ibm-toc-part">Output</li>
+<li class="ibm-toc-l1"><a href="#output-sections">Output sections</a></li>
+<li class="ibm-toc-l2"><a href="#worked-example--an-aruba-virtual-controller">Worked example — an Aruba virtual controller</a></li>
+<li class="ibm-toc-part">Onboarding</li>
+<li class="ibm-toc-l1"><a href="#onboarding-a-device-the-inventory-does-not-recognise-yet">Onboarding a device the inventory does not recognise yet</a></li>
+<li class="ibm-toc-part">Syntax</li>
+<li class="ibm-toc-l1"><a href="#directive-syntax">Directive syntax</a></li>
+<li class="ibm-toc-l2"><a href="#how-a-field-is-resolved">How a field is resolved</a></li>
+</ol>
+</nav>
+<main class="ibm-manual-body">
+<section class="ibm-section">
+<p><code>tools/fc-snmp-inventory.pl</code> is a read-only command-line probe for a device's SNMP
+inventory data. It drives fetchconfig's <strong>own</strong> collector
+(<code>fetchconfig::SNMPInventory</code>), so the result it prints is exactly what the SNMP
+inventory feature would store for the device — the same vendor registry, the same
+model/serial/OS derivation, the same <code>snmp-profiles.conf</code> directives, stack-entity
+promotion and <code>sysName</code>/<code>sysLocation</code>/<code>sysContact</code>. It also prints the raw system
+group and ENTITY-MIB table it reads, so you can compare <em>what is on the wire</em>
+against <em>what the engine makes of it</em>.</p>
+<p>Use it when onboarding a device or a new vendor: run it once, read the <code>profile</code>
+section to see which (if any) <code>snmp-profiles.conf</code> directive is driving each value,
+and add a directive if something comes back blank.</p>
+</section>
+<section class="ibm-section">
+<h2 id="what-it-is-for">What it is for</h2>
+<p>The SNMP inventory feature (see the inventory section of the main <code>README</code>) runs
+during a backup and records make / model / serial / OS version, the device's own
+<code>sysName</code>/<code>sysLocation</code>/<code>sysContact</code>, and the physical component (stack member /
+FRU) list into the fetchconfig-web dashboard. Most devices are covered out of the
+box by the ENTITY-MIB; some need a one-line <code>snmp-profiles.conf</code> directive to fill
+or correct a value.</p>
+<p>This probe is the tool for working that out. Because it calls the real collector
+rather than re-implementing the logic, its <code>derived</code> output can never drift from
+what fetchconfig actually stores.</p>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <span class="ibm-note-text"><strong>Read-only.</strong> The probe only issues SNMP GET / GET-NEXT / GET-BULK requests. It never writes to
+the device, and — unlike a backup run — it never spools to the dashboard database.
+Secrets (the community string, SNMPv3 passphrases) are never printed.</span>
+</aside>
+</section>
+<section class="ibm-section">
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li><code>Net::SNMP</code> (the same module fetchconfig's <code>procurve-snmp</code> model uses).</li>
+<li>The fetchconfig tree: the probe lives in <code>tools/</code> and loads the engine modules
+from the parent directory, so run it from an unpacked fetchconfig distribution.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="usage">Usage</h2>
+<pre class="ibm-screen"><code>tools/fc-snmp-inventory.pl [options] HOST</code></pre>
+<div class="ibm-table-wrap"><table class="ibm-table">
+<thead>
+<tr><th>Option</th><th>Default</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td><code class="ibm-nb">-c, --community STR</code></td><td><code class="ibm-nb">public</code></td><td>SNMPv1/v2c community</td></tr>
+<tr><td><code class="ibm-nb">-v, --version VER</code></td><td><code class="ibm-nb">2c</code></td><td>SNMP version: <code class="ibm-nb">1</code>, <code class="ibm-nb">2c</code> or <code class="ibm-nb">3</code></td></tr>
+<tr><td><code class="ibm-nb">-p, --port N</code></td><td><code class="ibm-nb">161</code></td><td>UDP port</td></tr>
+<tr><td><code class="ibm-nb">-t, --timeout SEC</code></td><td><code class="ibm-nb">5</code></td><td>per-request timeout</td></tr>
+<tr><td><code class="ibm-nb">-r, --retries N</code></td><td><code class="ibm-nb">1</code></td><td>retries</td></tr>
+<tr><td><code class="ibm-nb">-i, --inventory</code></td><td>off</td><td>also list every physical component from the ENTITY-MIB (can be long)</td></tr>
+<tr><td><code class="ibm-nb">-b, --brief</code></td><td>off</td><td>with <code class="ibm-nb">-i</code>: only components that carry a model or serial (drops containers / sensors / fans / bare ports)</td></tr>
+<tr><td><code class="ibm-nb">-P, --profile FILE</code></td><td>shipped</td><td>path to the <code class="ibm-nb">snmp-profiles.conf</code> to use (default: the one beside <code class="ibm-nb">fetchconfig.pl</code>)</td></tr>
+<tr><td><code class="ibm-nb">-V, --script-version</code></td><td></td><td>print the probe and engine versions and exit</td></tr>
+<tr><td><code class="ibm-nb">-h, --help</code></td><td></td><td>usage</td></tr>
+</tbody>
+</table></div>
+<p class="ibm-lead">For SNMPv3 (<code>-v 3</code>):</p>
+<div class="ibm-table-wrap"><table class="ibm-table">
+<thead>
+<tr><th>Option</th><th>Default</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td><code class="ibm-nb">-u, --user NAME</code></td><td></td><td>security name (required)</td></tr>
+<tr><td><code class="ibm-nb">-l, --level LEVEL</code></td><td><code class="ibm-nb">authNoPriv</code></td><td><code class="ibm-nb">noAuthNoPriv</code> / <code class="ibm-nb">authNoPriv</code> / <code class="ibm-nb">authPriv</code></td></tr>
+<tr><td><code class="ibm-nb">-a, --authproto P</code></td><td><code class="ibm-nb">sha</code></td><td><code class="ibm-nb">md5</code> / <code class="ibm-nb">sha</code></td></tr>
+<tr><td><code class="ibm-nb">-A, --authpass STR</code></td><td></td><td>auth passphrase</td></tr>
+<tr><td><code class="ibm-nb">-x, --privproto P</code></td><td><code class="ibm-nb">aes</code></td><td><code class="ibm-nb">des</code> / <code class="ibm-nb">aes</code></td></tr>
+<tr><td><code class="ibm-nb">-X, --privpass STR</code></td><td></td><td>privacy passphrase</td></tr>
+</tbody>
+</table></div>
+<p>Exit status: <code>0</code> ok, <code>2</code> usage error, <code>1</code> SNMP session error.</p>
+<h3 id="examples">Examples</h3>
+<pre class="ibm-screen"><code># v2c, default community
+tools/fc-snmp-inventory.pl -v 2c -c public 10.0.0.1
+
+# v2c with the full ENTITY component listing
+tools/fc-snmp-inventory.pl -v 2c -c public -i switch01.example.net
+
+# SNMPv3 authPriv
+tools/fc-snmp-inventory.pl -v 3 -u monitor -l authPriv -a sha -A s3cret \
+                           -x aes -X s3cret2 rtr01.example.net</code></pre>
+</section>
+<section class="ibm-section">
+<h2 id="output-sections">Output sections</h2>
+<p>Output is <code>key = value</code> lines, grouped. The first three sections are the <strong>raw</strong>
+device view; the last two are the <strong>engine</strong> view.</p>
+<dl class="ibm-parml">
+<dt class="ibm-pt">system</dt>
+<dd class="ibm-pd">the SNMPv2-MIB system group as read (<code>sysDescr</code>, <code>sysObjectID</code>
+with its decoded enterprise number and the vendor name <em>from the engine
+registry</em>, <code>sysUpTime</code>, <code>sysName</code>, <code>sysContact</code>, <code>sysLocation</code>).</dd>
+<dt class="ibm-pt">entity</dt>
+<dd class="ibm-pd">the ENTITY-MIB <code>entPhysicalTable</code>: whether it is implemented, the
+row count, and a summary of each chassis. With <code>-i</code> (optionally <code>-b</code>) a full
+per-component listing follows in its own section.</dd>
+<dt class="ibm-pt">profile</dt>
+<dd class="ibm-pd">which <code>snmp-profiles.conf</code> directives match this device's
+<code>sysObjectID</code> / enterprise: the resolved <code>vendor</code>, any <code>model</code> map, and for each
+of <code>model</code> / <code>serial</code> / <code>os_version</code> any <code>override</code> or <code>oid</code> directive (noting a
+<code>.*</code> column walk), plus any <code>members</code> directive and its columns. This is the
+onboarding view — it tells you what config is producing the result, and where a
+blank means "no directive matched".</dd>
+<dt class="ibm-pt">derived</dt>
+<dd class="ibm-pd">the engine's result: <code>status</code>, <code>manufacturer</code>, <code>model</code>, <code>serial</code>,
+<code>os_version</code>, <code>sysname</code> / <code>syslocation</code> / <code>syscontact</code>, <code>member_count</code>,
+<code>member_serials</code> and <code>hw_set</code>. This is exactly what the inventory feature stores.</dd>
+<dt class="ibm-pt">components</dt>
+<dd class="ibm-pd">the per-member / per-part list the engine builds (member index,
+class, position/name, model, serial, software / firmware / hardware revision, and
+which one is primary) — the same rows the dashboard's <em>Components</em> table shows.</dd>
+</dl>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <span class="ibm-note-text"><strong>Provenance.</strong> The <code>derived</code> values are authoritative (straight from the collector); read the
+<code>profile</code>, <code>entity</code> and (with <code>-i</code>) the component listing above them to see where
+each value came from.</span>
+</aside>
+<h3 id="worked-example--an-aruba-virtual-controller">Worked example — an Aruba virtual controller</h3>
+<p class="ibm-lead">An Aruba Instant AP acting as the virtual controller implements no ENTITY-MIB, so
+the raw <code>entity</code> section reports it absent — yet the engine still resolves a full
+inventory from the system group and the vendor profile:</p>
+<pre class="ibm-screen ibm-screen--fit" style="--fs:8.5pt"><code># --- system ---
+system.sysDescr = AOS-8 (MODEL: 515), Version 8.13.3.1-8.13.3.1 LSR
+system.sysObjectID = 1.3.6.1.4.1.14823.1.2.71
+system.sysObjectID.enterprise = 14823
+system.sysObjectID.vendor = Aruba Networks
+system.sysName = apgmg10 E3 Stern GF
+system.sysLocation = Waghaeusel
+
+# --- entity (ENTITY-MIB entPhysicalTable) ---
+entity.available = no (ENTITY-MIB not implemented or not permitted: empty)
+
+# --- profile (snmp-profiles.conf directives matching this device) ---
+profile.vendor = Aruba Networks
+profile.override.model = source=sysdescr  regex=MODEL:\s*([^)]+)
+profile.members = serial=...2.1.1.4  model=...2.1.1.6  name=...2.1.1.2  os=-
+
+# --- derived (fetchconfig engine result; ...) ---
+derived.status = successful
+derived.manufacturer = Aruba Networks
+derived.model = 515
+derived.serial = CNT0KD504G
+derived.os_version = 8.13.3.1-8.13.3.1
+derived.member_count = 3
+
+# --- components (3 stored by fetchconfig) ---
+component.3.comp_position = apgmg10 E3 Stern GF
+component.3.model = AP-515
+component.3.serial = CNT0KD504G
+component.3.primary = yes</code></pre>
+<p>The model came from the <code>override model 14823 sysdescr</code> rule, the OS from the
+built-in <code>sysDescr</code> "Version ..." heuristic, and each member AP from the
+<code>members 14823 ...</code> rule that walks the <code>AI-AP-MIB</code> table — one chassis member per
+AP, with the controller's own entry (its name matches <code>sysName</code>) marked primary.</p>
+</section>
+<section class="ibm-section">
+<h2 id="onboarding-a-device-the-inventory-does-not-recognise-yet">Onboarding a device the inventory does not recognise yet</h2>
+<p class="ibm-lead">When a value comes back <code>(unavailable)</code> or <code>unknown</code>, the <code>profile</code> section shows
+whether a directive matched. Add the matching directive to <code>snmp-profiles.conf</code>
+(see its header comments for the full grammar), then re-run the probe to confirm.
+The common cases:</p>
+<ul>
+<li><strong>Vendor is <code>unknown</code></strong> — add <code>vendor &lt;enterprise&gt; &lt;name&gt;</code> (the probe prints the
+enterprise number in the <code>system</code> section).</li>
+<li><strong>Model / serial / OS is wrong</strong> (a device has an ENTITY-MIB but reports a
+placeholder, e.g. a chipset codename) — add
+<code>override &lt;field&gt; &lt;enterprise&gt; &lt;source&gt; [&lt;regex&gt;]</code> to replace it from <code>sysDescr</code>,
+another ENTITY field, or a numeric OID.</li>
+<li><strong>Model / serial / OS is blank on an ENTITY-less device</strong> — add
+<code>override &lt;field&gt; &lt;enterprise&gt; sysdescr [&lt;regex&gt;]</code> (value is in <code>sysDescr</code>) or
+<code>oid &lt;field&gt; &lt;enterprise&gt; &lt;OID&gt; [&lt;regex&gt;]</code> (value is in a vendor private MIB).
+If the value lives in a table column whose index is per-device (e.g. a
+MAC-indexed serial), end the OID with <code>.*</code> and the engine walks the column to its
+first row.</li>
+<li><strong>The device aggregates others</strong> (a controller listing member units, like an
+Aruba virtual controller or a stack that does not expose ENTITY) — add
+<code>members &lt;enterprise&gt; serial=&lt;col&gt; [model=&lt;col&gt;] [name=&lt;col&gt;] [os=&lt;col&gt;]</code> and each
+table row becomes a chassis member.</li>
+</ul>
+<p>All of these are keyed by enterprise number or <code>sysObjectID</code>, so a directive only
+affects the devices it matches; no other model is touched.</p>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <span class="ibm-note-text"><strong>Not everything is exposed.</strong> Some devices simply do not publish a value over SNMP. For example, Aruba Instant
+APs expose no per-AP software, firmware or hardware-revision object (only a single
+cluster-wide <code>aiVirtualControllerVersion</code>), so those columns stay blank for the
+member APs however the profile is written.</span>
+</aside>
+</section>
+<section class="ibm-section">
+<h2 id="directive-syntax">Directive syntax</h2>
+<p>The five <code>snmp-profiles.conf</code> directives as syntax (railroad) diagrams: follow each path left→right; a branch is an alternative, and an item a line can skip past is optional. See the file's own header for the matching tiers and the lexical rules (comments, whitespace, and the silent-skip of a malformed line).</p>
+<figure class="ibm-figure ibm-syntax" aria-label="Syntax diagram" style="--sw:543px;--smin:391px;--pw:5.656in;--ph:1.271in;">
+<div class="ibm-figure-art"><svg class="railroad-diagram" height="122" viewBox="0 0 543.0 122" width="543.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><style>svg.railroad-diagram{background-color:#ffffff;}svg.railroad-diagram path{stroke-width:1.25;stroke:#000000;fill:none;}svg.railroad-diagram text{font-family:'Courier New',Courier,'Liberation Mono',monospace;font-size:14px;font-weight:bold;text-anchor:middle;fill:#000000;stroke:none;}svg.railroad-diagram text.label{text-anchor:start;}svg.railroad-diagram text.comment{font-size:12px;font-weight:normal;font-style:italic;}svg.railroad-diagram g.non-terminal text{font-weight:normal;font-style:italic;}svg.railroad-diagram rect{stroke-width:1.25;stroke:#000000;fill:#ffffff;}svg.railroad-diagram rect.group-box{stroke-dasharray:6 4;fill:none;}</style>
+<g transform="translate(.5 .5)">
+<g>
+<path d="M20 21v20m10 -20v20m-10 -10h20" /></g><path d="M40 31h10" /><g class="terminal ">
+<path d="M50 31h0.0" /><path d="M121.0 31h0.0" /><rect height="22" rx="10" ry="10" width="71" x="50" y="20"></rect><text x="85.5" y="35">vendor</text></g><path d="M121.0 31h10" /><g>
+<path d="M131.0 31h0.0" /><path d="M344.0 31h0.0" /><path d="M131.0 31h20" /><g class="non-terminal ">
+<path d="M151.0 31h4.25" /><path d="M319.75 31h4.25" /><rect height="22" width="164.5" x="155.25" y="20"></rect><text x="237.5" y="35">enterprise number</text></g><path d="M324.0 31h20" /><path d="M131.0 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" /><g class="non-terminal ">
+<path d="M151.0 61h29.75" /><path d="M294.25 61h29.75" /><rect height="22" width="113.5" x="180.75" y="50"></rect><text x="237.5" y="65">sysObjectID</text></g><path d="M324.0 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" /><path d="M131.0 31a10 10 0 0 1 10 10v40a10 10 0 0 0 10 10" /><g class="non-terminal ">
+<path d="M151.0 91h0.0" /><path d="M324.0 91h0.0" /><rect height="22" width="173" x="151" y="80"></rect><text x="237.5" y="95">sysObjectID prefix</text></g><path d="M324.0 91a10 10 0 0 0 10 -10v-40a10 10 0 0 1 10 -10" /></g><path d="M344.0 31h10" /><g class="non-terminal ">
+<path d="M354.0 31h0.0" /><path d="M493.0 31h0.0" /><rect height="22" width="139" x="354" y="20"></rect><text x="423.5" y="35">canonical name</text></g><path d="M493.0 31h10" /><path d="M 503.0 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path></g></svg></div>
+<figcaption><code>vendor</code> — the canonical vendor name for an enterprise number or <code>sysObjectID</code>; used when ENTITY <code>entPhysicalMfgName</code> is empty.</figcaption>
+</figure>
+<figure class="ibm-figure ibm-syntax" aria-label="Syntax diagram" style="--sw:500px;--smin:360px;--pw:5.214in;--ph:0.958in;">
+<div class="ibm-figure-art"><svg class="railroad-diagram" height="92" viewBox="0 0 500.5 92" width="500.5" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><style>svg.railroad-diagram{background-color:#ffffff;}svg.railroad-diagram path{stroke-width:1.25;stroke:#000000;fill:none;}svg.railroad-diagram text{font-family:'Courier New',Courier,'Liberation Mono',monospace;font-size:14px;font-weight:bold;text-anchor:middle;fill:#000000;stroke:none;}svg.railroad-diagram text.label{text-anchor:start;}svg.railroad-diagram text.comment{font-size:12px;font-weight:normal;font-style:italic;}svg.railroad-diagram g.non-terminal text{font-weight:normal;font-style:italic;}svg.railroad-diagram rect{stroke-width:1.25;stroke:#000000;fill:#ffffff;}svg.railroad-diagram rect.group-box{stroke-dasharray:6 4;fill:none;}</style>
+<g transform="translate(.5 .5)">
+<g>
+<path d="M20 21v20m10 -20v20m-10 -10h20" /></g><path d="M40 31h10" /><g class="terminal ">
+<path d="M50 31h0.0" /><path d="M112.5 31h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="50" y="20"></rect><text x="81.25" y="35">model</text></g><path d="M112.5 31h10" /><g>
+<path d="M122.5 31h0.0" /><path d="M335.5 31h0.0" /><path d="M122.5 31h20" /><g class="non-terminal ">
+<path d="M142.5 31h29.75" /><path d="M285.75 31h29.75" /><rect height="22" width="113.5" x="172.25" y="20"></rect><text x="229" y="35">sysObjectID</text></g><path d="M315.5 31h20" /><path d="M122.5 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" /><g class="non-terminal ">
+<path d="M142.5 61h0.0" /><path d="M315.5 61h0.0" /><rect height="22" width="173" x="142.5" y="50"></rect><text x="229" y="65">sysObjectID prefix</text></g><path d="M315.5 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" /></g><path d="M335.5 31h10" /><g class="non-terminal ">
+<path d="M345.5 31h0.0" /><path d="M450.5 31h0.0" /><rect height="22" width="105" x="345.5" y="20"></rect><text x="398" y="35">model name</text></g><path d="M450.5 31h10" /><path d="M 460.5 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path></g></svg></div>
+<figcaption><code>model</code> — a last-resort model name by <code>sysObjectID</code>, used only when ENTITY carries neither a model nor a descr.</figcaption>
+</figure>
+<figure class="ibm-figure ibm-syntax ibm-figure--wide" aria-label="Syntax diagram" style="--sw:894px;--smin:644px;--pw:7.100in;--ph:0.968in;">
+<div class="ibm-figure-art"><svg class="railroad-diagram" height="122" viewBox="0 0 894.5 122" width="894.5" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><style>svg.railroad-diagram{background-color:#ffffff;}svg.railroad-diagram path{stroke-width:1.25;stroke:#000000;fill:none;}svg.railroad-diagram text{font-family:'Courier New',Courier,'Liberation Mono',monospace;font-size:14px;font-weight:bold;text-anchor:middle;fill:#000000;stroke:none;}svg.railroad-diagram text.label{text-anchor:start;}svg.railroad-diagram text.comment{font-size:12px;font-weight:normal;font-style:italic;}svg.railroad-diagram g.non-terminal text{font-weight:normal;font-style:italic;}svg.railroad-diagram rect{stroke-width:1.25;stroke:#000000;fill:#ffffff;}svg.railroad-diagram rect.group-box{stroke-dasharray:6 4;fill:none;}</style>
+<g transform="translate(.5 .5)">
+<g>
+<path d="M20 21v20m10 -20v20m-10 -10h20" /></g><path d="M40 31h10" /><g class="terminal ">
+<path d="M50 31h0.0" /><path d="M95.5 31h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="50" y="20"></rect><text x="72.75" y="35">oid</text></g><path d="M95.5 31h10" /><g>
+<path d="M105.5 31h0.0" /><path d="M250.5 31h0.0" /><path d="M105.5 31h20" /><g class="terminal ">
+<path d="M125.5 31h21.25" /><path d="M209.25 31h21.25" /><rect height="22" rx="10" ry="10" width="62.5" x="146.75" y="20"></rect><text x="178" y="35">model</text></g><path d="M230.5 31h20" /><path d="M105.5 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" /><g class="terminal ">
+<path d="M125.5 61h17.0" /><path d="M213.5 61h17.0" /><rect height="22" rx="10" ry="10" width="71" x="142.5" y="50"></rect><text x="178" y="65">serial</text></g><path d="M230.5 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" /><path d="M105.5 31a10 10 0 0 1 10 10v40a10 10 0 0 0 10 10" /><g class="terminal ">
+<path d="M125.5 91h0.0" /><path d="M230.5 91h0.0" /><rect height="22" rx="10" ry="10" width="105" x="125.5" y="80"></rect><text x="178" y="95">os_version</text></g><path d="M230.5 91a10 10 0 0 0 10 -10v-40a10 10 0 0 1 10 -10" /></g><g>
+<path d="M250.5 31h0.0" /><path d="M463.5 31h0.0" /><path d="M250.5 31h20" /><g class="non-terminal ">
+<path d="M270.5 31h4.25" /><path d="M439.25 31h4.25" /><rect height="22" width="164.5" x="274.75" y="20"></rect><text x="357" y="35">enterprise number</text></g><path d="M443.5 31h20" /><path d="M250.5 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" /><g class="non-terminal ">
+<path d="M270.5 61h29.75" /><path d="M413.75 61h29.75" /><rect height="22" width="113.5" x="300.25" y="50"></rect><text x="357" y="65">sysObjectID</text></g><path d="M443.5 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" /><path d="M250.5 31a10 10 0 0 1 10 10v40a10 10 0 0 0 10 10" /><g class="non-terminal ">
+<path d="M270.5 91h0.0" /><path d="M443.5 91h0.0" /><rect height="22" width="173" x="270.5" y="80"></rect><text x="357" y="95">sysObjectID prefix</text></g><path d="M443.5 91a10 10 0 0 0 10 -10v-40a10 10 0 0 1 10 -10" /></g><path d="M463.5 31h10" /><g>
+<path d="M473.5 31h0.0" /><path d="M674.0 31h0.0" /><g class="non-terminal ">
+<path d="M473.5 31h0.0" /><path d="M587.0 31h0.0" /><rect height="22" width="113.5" x="473.5" y="20"></rect><text x="530.25" y="35">numeric OID</text></g><path d="M587.0 31h10" /><g>
+<path d="M597.0 31h0.0" /><path d="M674.0 31h0.0" /><path d="M597.0 31h20" /><g>
+<path d="M617.0 31h37.0" /></g><path d="M654.0 31h20" /><path d="M597.0 31a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" /><g class="terminal ">
+<path d="M617.0 51h0.0" /><path d="M654.0 51h0.0" /><rect height="22" rx="10" ry="10" width="37" x="617" y="40"></rect><text x="635.5" y="55">.*</text></g><path d="M654.0 51a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" /></g></g><path d="M674.0 31h10" /><g>
+<path d="M684.0 31h0.0" /><path d="M854.5 31h0.0" /><path d="M684.0 31h20" /><g>
+<path d="M704.0 31h130.5" /></g><path d="M834.5 31h20" /><path d="M684.0 31a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" /><g class="non-terminal ">
+<path d="M704.0 51h0.0" /><path d="M834.5 51h0.0" /><rect height="22" width="130.5" x="704" y="40"></rect><text x="769.25" y="55">extract regex</text></g><path d="M834.5 51a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" /></g><path d="M 854.5 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path></g></svg></div>
+<figcaption><code>oid</code> — fill an <em>empty</em> headline field from a vendor private-MIB OID on an ENTITY-less device. A trailing <code>.*</code> marks a table-column base, walked (GETNEXT) to its first row.</figcaption>
+</figure>
+<figure class="ibm-figure ibm-syntax ibm-figure--wide" aria-label="Syntax diagram" style="--sw:957px;--smin:689px;--pw:7.100in;--ph:1.499in;">
+<div class="ibm-figure-art"><svg class="railroad-diagram" height="202" viewBox="0 0 957.0 202" width="957.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><style>svg.railroad-diagram{background-color:#ffffff;}svg.railroad-diagram path{stroke-width:1.25;stroke:#000000;fill:none;}svg.railroad-diagram text{font-family:'Courier New',Courier,'Liberation Mono',monospace;font-size:14px;font-weight:bold;text-anchor:middle;fill:#000000;stroke:none;}svg.railroad-diagram text.label{text-anchor:start;}svg.railroad-diagram text.comment{font-size:12px;font-weight:normal;font-style:italic;}svg.railroad-diagram g.non-terminal text{font-weight:normal;font-style:italic;}svg.railroad-diagram rect{stroke-width:1.25;stroke:#000000;fill:#ffffff;}svg.railroad-diagram rect.group-box{stroke-dasharray:6 4;fill:none;}</style>
+<g transform="translate(.5 .5)">
+<g>
+<path d="M20 21v20m10 -20v20m-10 -10h20" /></g><path d="M40 31h10" /><g class="terminal ">
+<path d="M50 31h0.0" /><path d="M138.0 31h0.0" /><rect height="22" rx="10" ry="10" width="88" x="50" y="20"></rect><text x="94" y="35">override</text></g><path d="M138.0 31h10" /><g>
+<path d="M148.0 31h0.0" /><path d="M293.0 31h0.0" /><path d="M148.0 31h20" /><g class="terminal ">
+<path d="M168.0 31h21.25" /><path d="M251.75 31h21.25" /><rect height="22" rx="10" ry="10" width="62.5" x="189.25" y="20"></rect><text x="220.5" y="35">model</text></g><path d="M273.0 31h20" /><path d="M148.0 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" /><g class="terminal ">
+<path d="M168.0 61h17.0" /><path d="M256.0 61h17.0" /><rect height="22" rx="10" ry="10" width="71" x="185" y="50"></rect><text x="220.5" y="65">serial</text></g><path d="M273.0 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" /><path d="M148.0 31a10 10 0 0 1 10 10v40a10 10 0 0 0 10 10" /><g class="terminal ">
+<path d="M168.0 91h0.0" /><path d="M273.0 91h0.0" /><rect height="22" rx="10" ry="10" width="105" x="168" y="80"></rect><text x="220.5" y="95">os_version</text></g><path d="M273.0 91a10 10 0 0 0 10 -10v-40a10 10 0 0 1 10 -10" /></g><g>
+<path d="M293.0 31h0.0" /><path d="M506.0 31h0.0" /><path d="M293.0 31h20" /><g class="non-terminal ">
+<path d="M313.0 31h4.25" /><path d="M481.75 31h4.25" /><rect height="22" width="164.5" x="317.25" y="20"></rect><text x="399.5" y="35">enterprise number</text></g><path d="M486.0 31h20" /><path d="M293.0 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" /><g class="non-terminal ">
+<path d="M313.0 61h29.75" /><path d="M456.25 61h29.75" /><rect height="22" width="113.5" x="342.75" y="50"></rect><text x="399.5" y="65">sysObjectID</text></g><path d="M486.0 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" /><path d="M293.0 31a10 10 0 0 1 10 10v40a10 10 0 0 0 10 10" /><g class="non-terminal ">
+<path d="M313.0 91h0.0" /><path d="M486.0 91h0.0" /><rect height="22" width="173" x="313" y="80"></rect><text x="399.5" y="95">sysObjectID prefix</text></g><path d="M486.0 91a10 10 0 0 0 10 -10v-40a10 10 0 0 1 10 -10" /></g><g>
+<path d="M506.0 31h0.0" /><path d="M746.5 31h0.0" /><path d="M506.0 31h20" /><g class="terminal ">
+<path d="M526.0 31h56.25" /><path d="M670.25 31h56.25" /><rect height="22" rx="10" ry="10" width="88" x="582.25" y="20"></rect><text x="626.25" y="35">sysdescr</text></g><path d="M726.5 31h20" /><path d="M506.0 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" /><g class="terminal ">
+<path d="M526.0 61h56.25" /><path d="M670.25 61h56.25" /><rect height="22" rx="10" ry="10" width="88" x="582.25" y="50"></rect><text x="626.25" y="65">entdescr</text></g><path d="M726.5 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" /><path d="M506.0 31a10 10 0 0 1 10 10v40a10 10 0 0 0 10 10" /><g class="terminal ">
+<path d="M526.0 91h56.25" /><path d="M670.25 91h56.25" /><rect height="22" rx="10" ry="10" width="88" x="582.25" y="80"></rect><text x="626.25" y="95">entmodel</text></g><path d="M726.5 91a10 10 0 0 0 10 -10v-40a10 10 0 0 1 10 -10" /><path d="M506.0 31a10 10 0 0 1 10 10v70a10 10 0 0 0 10 10" /><g class="terminal ">
+<path d="M526.0 121h52.0" /><path d="M674.5 121h52.0" /><rect height="22" rx="10" ry="10" width="96.5" x="578" y="110"></rect><text x="626.25" y="125">entserial</text></g><path d="M726.5 121a10 10 0 0 0 10 -10v-70a10 10 0 0 1 10 -10" /><path d="M506.0 31a10 10 0 0 1 10 10v100a10 10 0 0 0 10 10" /><g>
+<path d="M526.0 151h0.0" /><path d="M726.5 151h0.0" /><g class="non-terminal ">
+<path d="M526.0 151h0.0" /><path d="M639.5 151h0.0" /><rect height="22" width="113.5" x="526" y="140"></rect><text x="582.75" y="155">numeric OID</text></g><path d="M639.5 151h10" /><g>
+<path d="M649.5 151h0.0" /><path d="M726.5 151h0.0" /><path d="M649.5 151h20" /><g>
+<path d="M669.5 151h37.0" /></g><path d="M706.5 151h20" /><path d="M649.5 151a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" /><g class="terminal ">
+<path d="M669.5 171h0.0" /><path d="M706.5 171h0.0" /><rect height="22" rx="10" ry="10" width="37" x="669.5" y="160"></rect><text x="688" y="175">.*</text></g><path d="M706.5 171a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" /></g></g><path d="M726.5 151a10 10 0 0 0 10 -10v-100a10 10 0 0 1 10 -10" /></g><g>
+<path d="M746.5 31h0.0" /><path d="M917.0 31h0.0" /><path d="M746.5 31h20" /><g>
+<path d="M766.5 31h130.5" /></g><path d="M897.0 31h20" /><path d="M746.5 31a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" /><g class="non-terminal ">
+<path d="M766.5 51h0.0" /><path d="M897.0 51h0.0" /><rect height="22" width="130.5" x="766.5" y="40"></rect><text x="831.75" y="55">extract regex</text></g><path d="M897.0 51a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" /></g><path d="M 917.0 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path></g></svg></div>
+<figcaption><code>override</code> — <em>replace</em> a present-but-wrong (or missing) headline field, from <code>sysDescr</code>, an ENTITY field, or a numeric OID (a <code>.*</code> suffix walks a column). Consulted before the ENTITY value.</figcaption>
+</figure>
+<figure class="ibm-figure ibm-syntax ibm-figure--wide" aria-label="Syntax diagram" style="--sw:1291px;--smin:930px;--pw:7.100in;--ph:0.671in;">
+<div class="ibm-figure-art"><svg class="railroad-diagram" height="122" viewBox="0 0 1291.0 122" width="1291.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><style>svg.railroad-diagram{background-color:#ffffff;}svg.railroad-diagram path{stroke-width:1.25;stroke:#000000;fill:none;}svg.railroad-diagram text{font-family:'Courier New',Courier,'Liberation Mono',monospace;font-size:14px;font-weight:bold;text-anchor:middle;fill:#000000;stroke:none;}svg.railroad-diagram text.label{text-anchor:start;}svg.railroad-diagram text.comment{font-size:12px;font-weight:normal;font-style:italic;}svg.railroad-diagram g.non-terminal text{font-weight:normal;font-style:italic;}svg.railroad-diagram rect{stroke-width:1.25;stroke:#000000;fill:#ffffff;}svg.railroad-diagram rect.group-box{stroke-dasharray:6 4;fill:none;}</style>
+<g transform="translate(.5 .5)">
+<g>
+<path d="M20 21v20m10 -20v20m-10 -10h20" /></g><path d="M40 31h10" /><g class="terminal ">
+<path d="M50 31h0.0" /><path d="M129.5 31h0.0" /><rect height="22" rx="10" ry="10" width="79.5" x="50" y="20"></rect><text x="89.75" y="35">members</text></g><path d="M129.5 31h10" /><g>
+<path d="M139.5 31h0.0" /><path d="M352.5 31h0.0" /><path d="M139.5 31h20" /><g class="non-terminal ">
+<path d="M159.5 31h4.25" /><path d="M328.25 31h4.25" /><rect height="22" width="164.5" x="163.75" y="20"></rect><text x="246" y="35">enterprise number</text></g><path d="M332.5 31h20" /><path d="M139.5 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" /><g class="non-terminal ">
+<path d="M159.5 61h29.75" /><path d="M302.75 61h29.75" /><rect height="22" width="113.5" x="189.25" y="50"></rect><text x="246" y="65">sysObjectID</text></g><path d="M332.5 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" /><path d="M139.5 31a10 10 0 0 1 10 10v40a10 10 0 0 0 10 10" /><g class="non-terminal ">
+<path d="M159.5 91h0.0" /><path d="M332.5 91h0.0" /><rect height="22" width="173" x="159.5" y="80"></rect><text x="246" y="95">sysObjectID prefix</text></g><path d="M332.5 91a10 10 0 0 0 10 -10v-40a10 10 0 0 1 10 -10" /></g><path d="M352.5 31h10" /><g>
+<path d="M362.5 31h0.0" /><path d="M567.0 31h0.0" /><g class="terminal ">
+<path d="M362.5 31h0.0" /><path d="M442.0 31h0.0" /><rect height="22" rx="10" ry="10" width="79.5" x="362.5" y="20"></rect><text x="402.25" y="35">serial=</text></g><path d="M442.0 31h10" /><path d="M452.0 31h10" /><g class="non-terminal ">
+<path d="M462.0 31h0.0" /><path d="M567.0 31h0.0" /><rect height="22" width="105" x="462" y="20"></rect><text x="514.5" y="35">column OID</text></g></g><path d="M567.0 31h10" /><g>
+<path d="M577.0 31h0.0" /><path d="M813.0 31h0.0" /><path d="M577.0 31h20" /><g>
+<path d="M597.0 31h196.0" /></g><path d="M793.0 31h20" /><path d="M577.0 31a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" /><g>
+<path d="M597.0 51h0.0" /><path d="M793.0 51h0.0" /><g class="terminal ">
+<path d="M597.0 51h0.0" /><path d="M668.0 51h0.0" /><rect height="22" rx="10" ry="10" width="71" x="597" y="40"></rect><text x="632.5" y="55">model=</text></g><path d="M668.0 51h10" /><path d="M678.0 51h10" /><g class="non-terminal ">
+<path d="M688.0 51h0.0" /><path d="M793.0 51h0.0" /><rect height="22" width="105" x="688" y="40"></rect><text x="740.5" y="55">column OID</text></g></g><path d="M793.0 51a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" /></g><g>
+<path d="M813.0 31h0.0" /><path d="M1040.5 31h0.0" /><path d="M813.0 31h20" /><g>
+<path d="M833.0 31h187.5" /></g><path d="M1020.5 31h20" /><path d="M813.0 31a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" /><g>
+<path d="M833.0 51h0.0" /><path d="M1020.5 51h0.0" /><g class="terminal ">
+<path d="M833.0 51h0.0" /><path d="M895.5 51h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="833" y="40"></rect><text x="864.25" y="55">name=</text></g><path d="M895.5 51h10" /><path d="M905.5 51h10" /><g class="non-terminal ">
+<path d="M915.5 51h0.0" /><path d="M1020.5 51h0.0" /><rect height="22" width="105" x="915.5" y="40"></rect><text x="968" y="55">column OID</text></g></g><path d="M1020.5 51a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" /></g><g>
+<path d="M1040.5 31h0.0" /><path d="M1251.0 31h0.0" /><path d="M1040.5 31h20" /><g>
+<path d="M1060.5 31h170.5" /></g><path d="M1231.0 31h20" /><path d="M1040.5 31a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" /><g>
+<path d="M1060.5 51h0.0" /><path d="M1231.0 51h0.0" /><g class="terminal ">
+<path d="M1060.5 51h0.0" /><path d="M1106.0 51h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="1060.5" y="40"></rect><text x="1083.25" y="55">os=</text></g><path d="M1106.0 51h10" /><path d="M1116.0 51h10" /><g class="non-terminal ">
+<path d="M1126.0 51h0.0" /><path d="M1231.0 51h0.0" /><rect height="22" width="105" x="1126" y="40"></rect><text x="1178.5" y="55">column OID</text></g></g><path d="M1231.0 51a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" /></g><path d="M 1251.0 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path></g></svg></div>
+<figcaption><code>members</code> — record one chassis member per row of a vendor member table (e.g. an Aruba virtual controller's AP list); the <code>serial=</code> column enumerates the members, the others join by the per-row index.</figcaption>
+</figure>
+<h3 id="how-a-field-is-resolved">How a field is resolved</h3>
+<p>Where each headline field (<code>model</code> / <code>serial</code> / <code>os_version</code>) comes from, and when the profile directives are consulted:</p>
+<figure class="ibm-figure" id="figure-1" style="--sw:621px;--smin:447px;--pw:5.950in;--ph:5.342in;">
+<div class="ibm-figure-art"><svg id="ibm-fig-1" width="621.1240234375" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="flowchart" height="557.6968994140625" viewBox="0 0 621.1240234375 557.6968994140625" role="graphics-document document" aria-roledescription="flowchart-v2" style="background-color: white;"><style>#ibm-fig-1{font-family:Helvetica,Arial,sans-serif;font-size:13px;fill:#000000;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#ibm-fig-1 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#ibm-fig-1 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#ibm-fig-1 .error-icon{fill:#ffffff;}#ibm-fig-1 .error-text{fill:#000000;stroke:#000000;}#ibm-fig-1 .edge-thickness-normal{stroke-width:1px;}#ibm-fig-1 .edge-thickness-thick{stroke-width:3.5px;}#ibm-fig-1 .edge-pattern-solid{stroke-dasharray:0;}#ibm-fig-1 .edge-thickness-invisible{stroke-width:0;fill:none;}#ibm-fig-1 .edge-pattern-dashed{stroke-dasharray:3;}#ibm-fig-1 .edge-pattern-dotted{stroke-dasharray:2;}#ibm-fig-1 .marker{fill:#000000;stroke:#000000;}#ibm-fig-1 .marker.cross{stroke:#000000;}#ibm-fig-1 svg{font-family:Helvetica,Arial,sans-serif;font-size:13px;}#ibm-fig-1 p{margin:0;}#ibm-fig-1 .label{font-family:Helvetica,Arial,sans-serif;color:#000000;}#ibm-fig-1 .cluster-label text{fill:#000000;}#ibm-fig-1 .cluster-label span{color:#000000;}#ibm-fig-1 .cluster-label span p{background-color:transparent;}#ibm-fig-1 .label text,#ibm-fig-1 span{fill:#000000;color:#000000;}#ibm-fig-1 .node rect,#ibm-fig-1 .node circle,#ibm-fig-1 .node ellipse,#ibm-fig-1 .node polygon,#ibm-fig-1 .node path{fill:#ffffff;stroke:#000000;stroke-width:1px;}#ibm-fig-1 .rough-node .label text,#ibm-fig-1 .node .label text,#ibm-fig-1 .image-shape .label,#ibm-fig-1 .icon-shape .label{text-anchor:middle;}#ibm-fig-1 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#ibm-fig-1 .rough-node .label,#ibm-fig-1 .node .label,#ibm-fig-1 .image-shape .label,#ibm-fig-1 .icon-shape .label{text-align:center;}#ibm-fig-1 .node.clickable{cursor:pointer;}#ibm-fig-1 .root .anchor path{fill:#000000!important;stroke-width:0;stroke:#000000;}#ibm-fig-1 .arrowheadPath{fill:#000000;}#ibm-fig-1 .edgePath .path{stroke:#000000;stroke-width:1px;}#ibm-fig-1 .flowchart-link{stroke:#000000;fill:none;}#ibm-fig-1 .edgeLabel{background-color:#ffffff;text-align:center;}#ibm-fig-1 .edgeLabel p{background-color:#ffffff;}#ibm-fig-1 .edgeLabel rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#ibm-fig-1 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#ibm-fig-1 .cluster rect{fill:#ffffff;stroke:#000000;stroke-width:1px;}#ibm-fig-1 .cluster text{fill:#000000;}#ibm-fig-1 .cluster span{color:#000000;}#ibm-fig-1 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Helvetica,Arial,sans-serif;font-size:12px;background:#ffffff;border:1px solid #000000;border-radius:2px;pointer-events:none;z-index:100;}#ibm-fig-1 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#000000;}#ibm-fig-1 rect.text{fill:none;stroke-width:0;}#ibm-fig-1 .icon-shape,#ibm-fig-1 .image-shape{background-color:#ffffff;text-align:center;}#ibm-fig-1 .icon-shape p,#ibm-fig-1 .image-shape p{background-color:#ffffff;padding:2px;}#ibm-fig-1 .icon-shape .label rect,#ibm-fig-1 .image-shape .label rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#ibm-fig-1 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#ibm-fig-1 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#ibm-fig-1 .node .neo-node{stroke:#000000;}#ibm-fig-1 [data-look="neo"].node rect,#ibm-fig-1 [data-look="neo"].cluster rect,#ibm-fig-1 [data-look="neo"].node polygon{stroke:url(#ibm-fig-1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#ibm-fig-1 [data-look="neo"].swimlane.cluster rect{filter:none;}#ibm-fig-1 [data-look="neo"].node path{stroke:url(#ibm-fig-1-gradient);stroke-width:1px;}#ibm-fig-1 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#ibm-fig-1 [data-look="neo"].node .neo-line path{stroke:#000000;filter:none;}#ibm-fig-1 [data-look="neo"].node circle{stroke:url(#ibm-fig-1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#ibm-fig-1 [data-look="neo"].node circle .state-start{fill:#000000;}#ibm-fig-1 [data-look="neo"].icon-shape .icon{fill:url(#ibm-fig-1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#ibm-fig-1 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#ibm-fig-1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#ibm-fig-1 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}#ibm-fig-1 .edgeLabel rect{opacity:1;fill:#ffffff;}#ibm-fig-1 .node rect,#ibm-fig-1 .node polygon,#ibm-fig-1 .node path,#ibm-fig-1 .node circle,#ibm-fig-1 .cluster rect{stroke-width:1px;}#ibm-fig-1 .flowchart-link{stroke-width:1px;}</style><g><marker id="ibm-fig-1_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"/></marker><marker class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"/></marker><g class="root"><g class="clusters"/><g class="edgePaths"><path d="M160.677,39L160.677,43.417C160.677,47.833,160.677,56.667,160.677,74.758C160.677,92.849,160.677,120.199,160.677,133.874L160.677,147.548" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" marker-end="url(#ibm-fig-1_flowchart-v2-pointEnd)"/><path d="M222.819,39L240.526,43.417C258.233,47.833,293.647,56.667,311.354,64.833C329.061,73,329.061,80.5,329.061,84.25L329.061,88" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" marker-end="url(#ibm-fig-1_flowchart-v2-pointEnd)"/><path d="M275.214,188.249L241.201,201.64C207.189,215.032,139.164,241.814,105.151,262.206C71.139,282.597,71.139,296.597,71.139,309.014C71.139,321.43,71.139,332.264,77.506,340.263C83.873,348.262,96.606,353.428,102.973,356.011L109.34,358.593" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" marker-end="url(#ibm-fig-1_flowchart-v2-pointEnd)"/><path d="M295.044,208.079L286.681,218.165C278.319,228.252,261.594,248.424,253.232,262.261C244.869,276.097,244.869,283.597,244.869,287.347L244.869,291.097" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" marker-end="url(#ibm-fig-1_flowchart-v2-pointEnd)"/><path d="M244.869,326.097L244.869,328.93C244.869,331.764,244.869,337.43,237.338,342.878C229.807,348.326,214.744,353.556,207.213,356.17L199.682,358.785" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" marker-end="url(#ibm-fig-1_flowchart-v2-pointEnd)"/><path d="M372.396,198.762L388.3,210.401C404.204,222.04,436.012,245.319,451.916,263.958C467.82,282.597,467.82,296.597,467.82,309.014C467.82,321.43,467.82,332.264,467.82,339.847C467.82,347.43,467.82,351.764,467.82,353.93L467.82,356.097" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" marker-end="url(#ibm-fig-1_flowchart-v2-pointEnd)"/><path d="M151.258,391.097L151.258,393.93C151.258,396.764,151.258,402.43,151.258,409.814C151.258,417.197,151.258,426.297,151.258,430.847L151.258,435.397" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" marker-end="url(#ibm-fig-1_flowchart-v2-pointEnd)"/><path d="M467.82,391.097L467.82,393.93C467.82,396.764,467.82,402.43,467.82,407.43C467.82,412.43,467.82,416.764,467.82,418.93L467.82,421.097" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" marker-end="url(#ibm-fig-1_flowchart-v2-pointEnd)"/><path d="M151.258,470.397L151.258,475.614C151.258,480.83,151.258,491.264,174.356,499.576C197.454,507.889,243.651,514.081,266.749,517.177L289.847,520.273" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" marker-end="url(#ibm-fig-1_flowchart-v2-pointEnd)"/><path d="M467.82,484.697L467.82,487.53C467.82,490.364,467.82,496.03,461.971,501.429C456.123,506.828,444.426,511.959,438.577,514.525L432.729,517.09" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" marker-end="url(#ibm-fig-1_flowchart-v2-pointEnd)"/></g><g class="edgeLabels"><g class="edgeLabel" transform="translate(160.67695236206055, 65.5)"><g class="label" transform="translate(0, -8.5)"><g><rect class="background" style="" x="-9.234375" y="-1" width="18.46875" height="19"/><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">no</tspan></tspan></text></g></g></g><g class="edgeLabel" transform="translate(329.06132888793945, 65.5)"><g class="label" transform="translate(-0.247802734375, -8.5)"><g><rect class="background" style="" x="-12.1171875" y="-1" width="24.72998046875" height="19"/><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">yes</tspan></tspan></text></g></g></g><g class="edgeLabel" transform="translate(71.1385498046875, 310.5968780517578)"><g class="label" transform="translate(-0.188232421875, -8.5)"><g><rect class="background" style="" x="-47.171875" y="-1" width="94.72021484375" height="19"/><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">chassis</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> present</tspan></tspan></text></g></g></g><g class="edgeLabel" transform="translate(244.869140625, 268.5968780517578)"><g class="label" transform="translate(-0.2451171875, -8.5)"><g><rect class="background" style="" x="-63.3046875" y="-1" width="127.099609375" height="19"/><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">only</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> stack(11)</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> entries</tspan></tspan></text></g></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel" transform="translate(467.81982421875, 310.5968780517578)"><g class="label" transform="translate(0, -8.5)"><g><rect class="background" style="" x="-16.4609375" y="-1" width="32.921875" height="19"/><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">none</tspan></tspan></text></g></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g></g><g class="nodes"><g class="node default" transform="translate(160.67695236206055, 23.5)"><rect class="basic label-container" style="" x="-105.125" y="-15.5" width="210.25" height="31"/><g class="label" style="" transform="translate(0, -7.5)"><rect/><g><rect class="background" style="stroke: none"/><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">SNMP</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> system</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> group</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> answers?</tspan></tspan></text></g></g></g><g class="node default" transform="translate(160.67695236206055, 167.0484390258789)"><rect class="basic label-container" style="" x="-65.3359375" y="-15.5" width="130.671875" height="31"/><g class="label" style="" transform="translate(0, -7.5)"><rect/><g><rect class="background" style="stroke: none"/><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">inventory</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> =</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> failed</tspan></tspan></text></g></g></g><g class="node default" transform="translate(329.06132888793945, 167.0484390258789)"><polygon points="75.04843711853027,0 150.09687423706055,-75.04843711853027 75.04843711853027,-150.09687423706055 0,-75.04843711853027" class="label-container" transform="translate(-74.54843711853027, 75.04843711853027)"/><g class="label" style="" transform="translate(0, -14.649999618530273)"><rect/><g><rect class="background" style="stroke: none"/><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">ENTITY-MIB</tspan></tspan><tspan class="text-outer-tspan row" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">entPhysicalTable?</tspan></tspan></text></g></g></g><g class="node default" transform="translate(151.2578125, 375.5968780517578)"><rect class="basic label-container" style="" x="-54.3046875" y="-15.5" width="108.609375" height="31"/><g class="label" style="" transform="translate(0, -7.5)"><rect/><g><rect class="background" style="stroke: none"/><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">full</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> derivation</tspan></tspan></text></g></g></g><g class="node default" transform="translate(244.869140625, 310.5968780517578)"><rect class="basic label-container" style="" x="-88.87841796875" y="-15.5" width="177.7568359375" height="31"/><g class="label" style="" transform="translate(0, -7.5)"><rect/><g><rect class="background" style="stroke: none"/><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">promote</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> stack</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> →</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> chassis</tspan></tspan></text></g></g></g><g class="node default" transform="translate(467.81982421875, 375.5968780517578)"><rect class="basic label-container" style="" x="-78.6328125" y="-15.5" width="157.265625" height="31"/><g class="label" style="" transform="translate(0, -7.5)"><rect/><g><rect class="background" style="stroke: none"/><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">ENTITY-less</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> headline</tspan></tspan></text></g></g></g><g class="node default" transform="translate(151.2578125, 454.89687728881836)"><rect class="basic label-container" style="" x="-143.2578125" y="-15.5" width="286.515625" height="31"/><g class="label" style="" transform="translate(0, -7.5)"><rect/><g><rect class="background" style="stroke: none"/><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">field</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> =</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> override</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> ·</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> ENTITY</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> value</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> ·</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> model-map</tspan></tspan></text></g></g></g><g class="node default" transform="translate(467.81982421875, 454.89687728881836)"><rect class="basic label-container" style="" x="-145.30419921875" y="-29.799999237060547" width="290.6083984375" height="59.599998474121094"/><g class="label" style="" transform="translate(0, -21.799999237060547)"><rect/><g><rect class="background" style="stroke: none"/><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">field</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> =</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> override</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> ·</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> oid</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> ·</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> model-map</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> ·</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> sysDescr</tspan></tspan><tspan class="text-outer-tspan row" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">heuristic</tspan></tspan><tspan class="text-outer-tspan row" x="0" y="2.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">members</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> →</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> one</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> chassis</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> component</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> per</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> row</tspan></tspan></text></g></g></g><g class="node default" transform="translate(393.73100662231445, 534.1968765258789)"><rect class="basic label-container" style="" x="-99.91943359375" y="-15.5" width="199.8388671875" height="31"/><g class="label" style="" transform="translate(0, -7.5)"><rect/><g><rect class="background" style="stroke: none"/><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">store</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> headline</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> +</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> components</tspan></tspan></text></g></g></g></g></g></g><defs><filter height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><defs><filter height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><linearGradient id="ibm-fig-1-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#000000" stop-opacity="1"/><stop offset="100%" stop-color="#000000" stop-opacity="1"/></linearGradient></svg></div>
+<figcaption><span class="ibm-figure-label">Figure 1</span>. How a field is resolved</figcaption>
+</figure>
+<p>(<code>·</code> = first match wins, left to right. <code>override</code> is always consulted first; a <code>.*</code> OID or a <code>members</code> table is walked only on the ENTITY-less path.)</p>
+</section>
+</main>
+</body>
+</html>

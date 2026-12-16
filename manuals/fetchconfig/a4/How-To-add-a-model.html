@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fetchconfig -- How to Add a Device Model: fetchconfig Version 9.80</title>
+<meta name="author" content="Everton da Silva Marques, Rainer Tammer and others">
+<meta name="generator" content="md2ibm.py">
+<style>
+:root {
+  --ibm-blue: #0056b3;
+  --ibm-ink: #000000;
+  --ibm-bg: #ffffff;
+  --ibm-screen-bg: #f4f4f4;
+  --ibm-border: #888888;
+  --font-sans: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Times New Roman", Times, Georgia, serif;
+  --font-mono: "Courier New", Courier, monospace;
+  --margin-left-col: 13rem;
+}
+
+@page {
+  size: A4;
+  margin: 0.9in 0.8in 0.9in 1.75in;
+  @top-left {
+    content: string(chapter-title);
+    font-family: var(--font-sans);
+    font-size: 8.5pt;
+    border-bottom: 0.5pt solid #000;
+    width: 100%;
+  }
+  @bottom-left {
+    content: "© Copyright 2006, 2026 Everton da Silva Marques, Rainer Tammer and others";
+    font-family: var(--font-sans);
+    font-size: 8pt;
+  }
+  @bottom-right {
+    content: counter(page);
+    font-family: var(--font-sans);
+    font-weight: bold;
+    font-size: 9pt;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--ibm-bg);
+  color: var(--ibm-ink);
+  font-family: var(--font-serif);
+  font-size: 10.5pt;
+  line-height: 1.45;
+  margin: 0 auto;
+  max-width: 56rem;
+  padding: 2rem 2rem 4rem calc(var(--margin-left-col) + 2rem);
+}
+
+/* Cover Header */
+.ibm-cover {
+  margin-left: calc(-1 * var(--margin-left-col));
+  border-top: 6pt solid var(--ibm-blue);
+  border-bottom: 2pt solid var(--ibm-ink);
+  padding: 1.5rem 0 1.25rem 0;
+  margin-bottom: 2.5rem;
+}
+
+.ibm-brand {
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-size: 20pt;
+  letter-spacing: 0.12em;
+  color: var(--ibm-blue);
+  margin-bottom: 0.25rem;
+}
+
+.ibm-doc-type {
+  font-family: var(--font-sans);
+  font-size: 9pt;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1.5rem;
+}
+
+.ibm-title {
+  font-family: var(--font-sans);
+  font-size: 22pt;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 0.5rem 0;
+}
+
+.ibm-subtitle {
+  font-family: var(--font-sans);
+  font-size: 12pt;
+  font-weight: 400;
+  margin: 0 0 1.5rem 0;
+}
+
+.ibm-pub-number {
+  font-family: var(--font-mono);
+  font-size: 9.5pt;
+  font-weight: bold;
+}
+
+/* Outdented Headings & Rules */
+h2 {
+  string-set: chapter-title content();
+  font-family: var(--font-sans);
+  font-size: 14pt;
+  font-weight: 700;
+  margin: 2.25rem 0 0.75rem calc(-1 * var(--margin-left-col));
+  padding-top: 0.4rem;
+  border-top: 1.25pt solid var(--ibm-ink);
+  page-break-after: avoid;
+}
+
+h3 {
+  font-family: var(--font-sans);
+  font-size: 11.5pt;
+  font-weight: 700;
+  margin: 1.5rem 0 0.5rem calc(-1 * var(--margin-left-col));
+  page-break-after: avoid;
+}
+
+h4 {
+  font-family: var(--font-sans);
+  font-size: 10.5pt;
+  font-weight: 700;
+  margin: 1.1rem 0 0.35rem 0;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 0.75rem 0;
+}
+
+/* Inline Code & UI Elements */
+code, .ibm-cmd {
+  font-family: var(--font-mono);
+  font-size: 9.5pt;
+}
+
+.ibm-ui {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 9.5pt;
+}
+
+/* Screen & Railroad Syntax Blocks */
+.ibm-screen {
+  background: var(--ibm-screen-bg);
+  border: 0.75pt solid var(--ibm-border);
+  font-family: var(--font-mono);
+  font-size: 9pt;
+  line-height: 1.35;
+  padding: 0.65rem 0.85rem;
+  margin: 0.9rem 0;
+  overflow-x: auto;
+  page-break-inside: avoid;
+}
+
+.ibm-syntax {
+  background: transparent;
+  border-left: 2pt solid var(--ibm-ink);
+  font-family: var(--font-mono);
+  font-size: 9pt;
+  line-height: 1.25;
+  padding: 0.4rem 0 0.4rem 0.75rem;
+  margin: 0.9rem 0;
+  overflow-x: auto;
+  page-break-inside: avoid;
+}
+
+/* Admonitions (Note, Attention, Caution, Danger) */
+.ibm-note {
+  border-top: 1pt solid var(--ibm-ink);
+  border-bottom: 1pt solid var(--ibm-ink);
+  padding: 0.55rem 0;
+  margin: 1rem 0;
+  page-break-inside: avoid;
+}
+
+.ibm-note--danger,
+.ibm-note--caution {
+  border: 1.5pt solid var(--ibm-ink);
+  padding: 0.65rem 0.8rem;
+}
+
+.ibm-note-label {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 9.5pt;
+  margin-right: 0.4rem;
+}
+
+/* Parameter Lists */
+.ibm-parml {
+  margin: 0.75rem 0;
+}
+
+.ibm-pt {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 9.5pt;
+  margin-top: 0.5rem;
+}
+
+.ibm-pd {
+  margin: 0.15rem 0 0.5rem 1.5rem;
+}
+
+/* Tables */
+.ibm-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 9.5pt;
+  page-break-inside: avoid;
+}
+
+.ibm-table th {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  text-align: left;
+  border-top: 1.5pt solid var(--ibm-ink);
+  border-bottom: 1pt solid var(--ibm-ink);
+  padding: 0.4rem 0.5rem;
+}
+
+.ibm-table td {
+  vertical-align: top;
+  border-bottom: 0.5pt solid #cccccc;
+  padding: 0.4rem 0.5rem;
+}
+
+.ibm-table tbody tr:last-child td {
+  border-bottom: 1.5pt solid var(--ibm-ink);
+}
+
+/* Responsive fallback for narrow screens */
+@media screen and (max-width: 768px) {
+  body {
+    padding: 1.25rem;
+  }
+  .ibm-cover, h2, h3 {
+    margin-left: 0;
+  }
+}
+
+@media print {
+  body {
+    max-width: none;
+    padding: 0;
+  }
+  .ibm-cover, h2, h3 {
+    margin-left: -1.15in;
+  }
+}
+
+/* ==========================================================================
+   Extensions (not part of the reference sheet): contents, figures, lists,
+   long-block pagination, screen sizes from the type rules, link colours.
+   ========================================================================== */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+h1, h2, h3, h4, .ibm-table th, .ibm-note-label { letter-spacing: -0.01em; }
+h1 code, h2 code, h3 code, h4 code { font-size: 0.92em; font-weight: 700; }
+
+a { color: var(--ibm-blue); }
+hr { border: 0; border-top: 0.5pt solid var(--ibm-ink); margin: 1.5rem 0; }
+ul, ol { margin: 0 0 0.75rem 0; padding-left: 1.35rem; }
+li { margin: 0 0 0.3rem 0; }
+li > ul, li > ol { margin: 0.3rem 0 0.3rem 0; }
+ul ul { list-style: "\2013\00a0\00a0"; }
+li > p { margin-bottom: 0.35rem; }
+blockquote { margin: 0.9rem 0 0.9rem 1.5rem; }
+img { max-width: 100%; height: auto; }
+p, li, dd { orphans: 2; widows: 2; }
+.ibm-lead { page-break-after: avoid; }
+
+/* Cover extras */
+.ibm-logo-bar { line-height: 1.1; }
+.ibm-logo { float: right; margin: 0 0 0.5rem 1.5rem; }
+.ibm-title { color: var(--ibm-blue); }
+
+/* Open title page (default): label and logo on top, large title, no frame */
+.ibm-cover.ibm-cover--open {
+  border-top: 0; border-bottom: 0.5pt solid var(--ibm-ink); padding: 0.5rem 0 1.25rem 0;
+}
+.ibm-cover--open .ibm-logo-bar { min-height: 0.8in; margin-bottom: 2.25rem; }
+.ibm-cover--open .ibm-doc-type { margin: 0; padding-top: 0.24in; }
+.ibm-cover--open .ibm-brand { font-size: 12pt; margin: 0; padding-top: 0.1in; }
+.ibm-cover--open .ibm-brand + .ibm-doc-type { padding-top: 0.05in; }
+.ibm-cover--open .ibm-title { font-size: 30pt; margin-bottom: 0.9rem; }
+.ibm-cover--open .ibm-subtitle { font-size: 13pt; max-width: 34rem; margin-bottom: 2.5rem; }
+.ibm-cover-foot { display: flex; justify-content: space-between; align-items: flex-end; }
+.ibm-cover-foot .ibm-edition { margin: 0 2rem 0 0; }
+.ibm-cover-foot .ibm-pub-number { font-size: 8.5pt; font-weight: normal; white-space: nowrap; margin-left: auto; }
+.ibm-edition {
+  font-family: var(--font-sans);
+  font-size: 8.5pt;
+  margin: 0.9rem 0 0 0;
+  max-width: 34rem;
+}
+
+/* Contents */
+.ibm-toc ol { list-style: none; margin: 0 0 2rem 0; padding: 0; }
+.ibm-toc li { margin: 0; font-family: var(--font-sans); font-size: 9.5pt; line-height: 1.5; }
+.ibm-toc li.ibm-toc-l1 { font-weight: 700; margin-top: 0.3rem; }
+.ibm-toc li.ibm-toc-l2 { padding-left: 1.25rem; }
+.ibm-toc li.ibm-toc-part {
+  font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+  border-bottom: 0.5pt solid var(--ibm-ink); margin: 0.9rem 0 0.2rem 0; page-break-after: avoid;
+}
+.ibm-toc li.ibm-toc-part:first-child { margin-top: 0; }
+.ibm-toc a { color: inherit; text-decoration: none; }
+.ibm-toc a:hover { text-decoration: underline; }
+
+/* Notices: block variant, and the remaining notice types */
+.ibm-note-text > p:first-child { display: inline; }
+div.ibm-note-text { display: contents; }
+div.ibm-note-text > :last-child { margin-bottom: 0; }
+div.ibm-note-text > p:first-child + * { margin-top: 0.5rem; }
+.ibm-note--danger .ibm-note-label,
+.ibm-note--caution .ibm-note-label { text-transform: uppercase; }
+
+/* Parameter lists: glossary-style (non-code) terms are set in sans */
+.ibm-pt code { font-weight: 700; }
+.ibm-pt--term { font-family: var(--font-sans); }
+.ibm-pt { page-break-after: avoid; }
+.ibm-pq { font-family: var(--font-sans); font-weight: 400; font-size: 8.5pt; margin-left: 0.6em; }
+.ibm-pq code { font-size: 8.5pt; font-weight: 400; }
+.ibm-flags > .ibm-pt { margin-top: 0.9rem; }
+
+/* Numbered notes ("[^N]: text" definitions) and their references */
+.ibm-fnref { font-family: var(--font-sans); font-size: 0.7em; line-height: 0; }
+.ibm-fnref a { text-decoration: none; }
+.ibm-fn { margin: 0.75rem 0 1rem 0; font-size: 9.5pt; }
+.ibm-fn-label { font-family: var(--font-sans); font-weight: 700; font-size: 9.5pt; margin: 0 0 0.3rem 0; }
+.ibm-fn ol { margin: 0; padding-left: 1.6rem; }
+.ibm-fn li { margin-bottom: 0.3rem; }
+.ibm-fn code { font-size: 8.5pt; }
+
+/* Check-box lists */
+ul.ibm-tasks { list-style: none; padding-left: 0.2rem; }
+li.ibm-task { list-style: none; }
+.ibm-box {
+  display: inline-block; width: 8pt; height: 8pt; border: 0.75pt solid var(--ibm-ink);
+  margin-right: 5pt; vertical-align: -1pt; text-align: center;
+  font: 700 7pt/7pt Helvetica, Arial, sans-serif;
+}
+
+/* Exit / return code lists */
+.ibm-exit { border-collapse: collapse; margin: 0.35rem 0 0.75rem 0; }
+.ibm-exit th {
+  font-family: var(--font-mono); font-weight: 700; font-size: 9.5pt;
+  text-align: right; vertical-align: top; white-space: nowrap; padding: 0.1rem 0.8rem 0.1rem 0;
+}
+.ibm-exit td { vertical-align: top; padding: 0.1rem 0; }
+.ibm-exit tr { page-break-inside: avoid; }
+.ibm-pd > :last-child { margin-bottom: 0; }
+
+/* Tables */
+.ibm-table-wrap { overflow-x: auto; margin: 1rem 0; }
+.ibm-table-wrap > .ibm-table { margin: 0; }
+.ibm-table td code, .ibm-table th code { font-size: 8.5pt; }
+.ibm-table code.ibm-brk { overflow-wrap: anywhere; }
+.ibm-table code.ibm-nb { white-space: nowrap; }
+.ibm-table tr { page-break-inside: avoid; }
+.ibm-table--long { page-break-inside: auto; }
+.ibm-table--dense th, .ibm-table--dense td { padding-left: 0.3rem; padding-right: 0.3rem; }
+.ibm-table--dense th code { font-size: 8pt; }
+.ibm-table--facts { width: auto; min-width: 60%; }
+.ibm-table--facts th {
+  border-top: 0; border-bottom: 0.5pt solid #cccccc; white-space: nowrap; padding-right: 1.5rem;
+}
+.ibm-table--facts tr:first-child > * { border-top: 1.5pt solid var(--ibm-ink); }
+.ibm-table--facts tbody tr:last-child > th { border-bottom: 1.5pt solid var(--ibm-ink); }
+
+/* Screen blocks */
+.ibm-screen code, .ibm-syntax code { font-size: inherit; }
+.ibm-screen--long { page-break-inside: auto; }
+.ibm-wrap { display: none; }                 /* print-only line break inside an overlong line */
+
+/* Figures (line art rendered from diagram source) */
+.ibm-figure { margin: 1.1rem 0 1.25rem 0; page-break-inside: avoid; }
+.ibm-figure-art { overflow-x: auto; }
+.ibm-figure svg { display: block; height: auto; }
+.ibm-figure figcaption {
+  font-family: var(--font-sans);
+  font-size: 9pt;
+  margin-top: 0.5rem;
+}
+.ibm-figure-label { font-weight: 700; }
+figure.ibm-syntax { margin-left: 0; margin-right: 0; }
+figure.ibm-syntax figcaption code { font-size: 8.5pt; }
+.ibm-print-only { display: none; }
+
+@media screen {
+  body { font-size: 15px; }
+  code, .ibm-cmd, .ibm-pt, .ibm-ui { font-size: 13.5px; }
+  .ibm-screen, .ibm-syntax { font-size: 13px; }
+  .ibm-table { font-size: 13.5px; }
+  .ibm-table td code, .ibm-table th code { font-size: 12.5px; }
+  p code, li code, dd code, .ibm-note code { overflow-wrap: anywhere; }
+  .ibm-figure svg { width: var(--sw); min-width: min(var(--smin), var(--sw)); max-width: 100%; }
+}
+@media screen and (min-width: 769px) {
+  .ibm-section > p, .ibm-section > ul, .ibm-section > ol,
+  .ibm-section > dl, .ibm-section > blockquote, .ibm-section > .ibm-note { max-width: 65ch; }
+  .ibm-toc { margin-bottom: 3rem; }
+}
+@media screen and (max-width: 768px) {
+  .ibm-pd { margin-left: 1rem; }
+  .ibm-brand { font-size: 15pt; }
+  .ibm-cover--open .ibm-title { font-size: 22pt; }
+  .ibm-cover-foot { display: block; }
+  .ibm-cover-foot .ibm-pub-number { margin-top: 0.6rem; }
+  .ibm-title { font-size: 19pt; }
+}
+
+@page :first {
+  @top-left { content: none; border-bottom: none; }
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+@page {
+  @top-left { vertical-align: bottom; padding-bottom: 3pt; margin-bottom: 0.3in;
+              margin-left: -1.15in; width: 6.87in; }
+  @bottom-left { vertical-align: top; padding-top: 0.25in; }
+  @bottom-right { vertical-align: top; padding-top: 0.25in; }
+}
+@page ibm-landscape {
+  size: A4 landscape;
+  margin: 0.9in 0.8in 0.9in 0.8in;
+  @top-left { margin-left: 0; width: 100%; }
+}
+
+@media print {
+  a { color: inherit; text-decoration: none; }
+  .ibm-screen-only { display: none; }
+  .ibm-print-only { display: block; }
+
+  /* Cover on a page of its own, contents on the next */
+  .ibm-cover { margin-top: 1.6in; page-break-after: always; }
+  .ibm-cover.ibm-cover--open {
+    border-bottom: 0; margin-top: 0.35in; padding: 0; position: relative; height: 9.39in;
+  }
+  .ibm-cover--open .ibm-logo-bar { margin-bottom: 1.05in; }
+  .ibm-cover--open .ibm-title { font-size: 32pt; }
+  .ibm-cover--open .ibm-cover-foot { position: absolute; left: 0; right: 0; bottom: 0; }
+  .ibm-toc { page-break-after: always; }
+  .ibm-toc--short { page-break-after: auto; margin-bottom: 0.4in; }
+  .ibm-toc h2 { margin-top: 0; }
+  .ibm-toc li { font-size: 9pt; line-height: 1.38; }
+  .ibm-toc li.ibm-toc-l1 { margin-top: 0.12rem; }
+  .ibm-toc a { display: block; }
+  .ibm-toc a::after { content: leader(dotted) target-counter(attr(href url), page); font-weight: 400; }
+  .ibm-section:first-child > :first-child { margin-top: 0; }
+
+  /* Long lines wrap instead of running off the sheet */
+  .ibm-screen { white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; }
+  .ibm-screen--fit { font-size: var(--fs, 8pt); padding-left: 0.5rem; padding-right: 0.5rem; }
+  .ibm-wrap { display: inline; }
+  .ibm-table-wrap, .ibm-figure-art { overflow: visible; }
+  .ibm-table thead { display: table-header-group; }
+
+  .ibm-figure svg { width: var(--pw); height: var(--ph); }
+  .ibm-figure--wide { margin-left: -1.15in; }
+  /* Wide figure on a portrait page: art and caption turned 90 degrees counter-clockwise
+     (top of the figure at the left edge). Header and footer are page margin boxes and stay. */
+  .ibm-figure--rotated { position: relative; height: var(--rs); }
+  .ibm-figure--rotated.ibm-figure--alone { page-break-before: always; }
+  .ibm-figure--rotated .ibm-figure-turn {
+    position: absolute; left: 0; top: 0; width: var(--rl);
+    transform-origin: 0 0; transform: translate(0, var(--rl)) rotate(-90deg);
+  }
+  .ibm-figure--landscape, .ibm-lead--landscape { page: ibm-landscape; }
+  .ibm-figure--landscape svg { margin-left: var(--pml); }
+}
+</style>
+</head>
+<body>
+<header class="ibm-cover ibm-cover--open">
+  <div class="ibm-logo-bar"><svg xmlns="http://www.w3.org/2000/svg" class="ibm-logo" role="img" aria-label="Logo" viewBox="3.40 3.40 83.20 58.20" style="width:1.072in;height:0.750in">
+    
+    <rect width="90" height="65" fill="white" />
+    
+    
+    <g transform="translate(45, 30)" fill="#0056b3">
+        
+        <circle cx="0" cy="0" r="8" />
+        
+        <line x1="0" y1="0" x2="-25" y2="-20" stroke="#0056b3" stroke-width="2" />
+        <circle cx="-25" cy="-20" r="5" />
+        
+        <line x1="0" y1="0" x2="25" y2="-20" stroke="#0056b3" stroke-width="2" />
+        <circle cx="25" cy="-20" r="5" />
+        
+        <line x1="0" y1="0" x2="-35" y2="10" stroke="#0056b3" stroke-width="2" />
+        <circle cx="-35" cy="10" r="5" />
+        
+        <line x1="0" y1="0" x2="35" y2="10" stroke="#0056b3" stroke-width="2" />
+        <circle cx="35" cy="10" r="5" />
+        
+        <line x1="0" y1="0" x2="0" y2="25" stroke="#0056b3" stroke-width="2" />
+        <circle cx="0" cy="25" r="5" />
+    </g>
+
+</svg><div class="ibm-doc-type">Documentation</div></div>
+  <h1 class="ibm-title">fetchconfig -- How to Add a Device Model</h1>
+  <p class="ibm-subtitle">fetchconfig Version 9.80</p>
+  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 9.80 of fetchconfig. Generated from How-To-add-a-model.md, branch fetchconfig-ng, commit c3c9976 (2026-12-13).</p><div class="ibm-pub-number">FCFG-0980-04</div></div>
+</header>
+<nav class="ibm-toc" aria-label="Contents">
+<h2 id="ibm-contents">Contents</h2>
+<ol>
+<li class="ibm-toc-part">Overview</li>
+<li class="ibm-toc-l1"><a href="#1-scope-and-audience">1. Scope and Audience</a></li>
+<li class="ibm-toc-l1"><a href="#2-concepts">2. Concepts</a></li>
+<li class="ibm-toc-l1"><a href="#3-the-model-contract">3. The Model Contract</a></li>
+<li class="ibm-toc-part">Procedure</li>
+<li class="ibm-toc-l1"><a href="#4-procedure">4. Procedure</a></li>
+<li class="ibm-toc-l1"><a href="#5-skeletons">5. Skeletons</a></li>
+<li class="ibm-toc-l2"><a href="#51-telnet-model">5.1 Telnet model</a></li>
+<li class="ibm-toc-l2"><a href="#52-ssh-model">5.2 SSH model</a></li>
+<li class="ibm-toc-l2"><a href="#53-where-to-look-for-worked-examples">5.3 Where to look for worked examples</a></li>
+<li class="ibm-toc-l1"><a href="#6-verification">6. Verification</a></li>
+<li class="ibm-toc-l2"><a href="#61-without-the-device-replay-mock">6.1 Without the device: replay mock</a></li>
+<li class="ibm-toc-l2"><a href="#62-with-the-device">6.2 With the device</a></li>
+<li class="ibm-toc-l1"><a href="#7-integration-checklist">7. Integration Checklist</a></li>
+<li class="ibm-toc-part">Reference</li>
+<li class="ibm-toc-l1"><a href="#8-shared-api-reference">8. Shared API Reference</a></li>
+<li class="ibm-toc-l2"><a href="#81-options">8.1 Options</a></li>
+<li class="ibm-toc-l2"><a href="#82-logging">8.2 Logging</a></li>
+<li class="ibm-toc-l2"><a href="#83-transport">8.3 Transport</a></li>
+<li class="ibm-toc-l2"><a href="#84-prompt-matching-and-chat">8.4 Prompt matching and chat</a></li>
+<li class="ibm-toc-l2"><a href="#85-configuration-storage-and-comparison">8.5 Configuration storage and comparison</a></li>
+<li class="ibm-toc-l2"><a href="#86-http-models-abstracthttp">8.6 HTTP models (<code>AbstractHTTP</code>)</a></li>
+<li class="ibm-toc-l1"><a href="#9-conventions-that-matter">9. Conventions That Matter</a></li>
+<li class="ibm-toc-l2"><a href="#91-return-values">9.1 Return values</a></li>
+<li class="ibm-toc-l2"><a href="#92-never-modify-the-device">9.2 Never modify the device</a></li>
+<li class="ibm-toc-l2"><a href="#93-credentials">9.3 Credentials</a></li>
+<li class="ibm-toc-l2"><a href="#94-volatile-lines-and-changes_only">9.4 Volatile lines and <code>changes_only</code></a></li>
+<li class="ibm-toc-l2"><a href="#95-bytes-not-characters">9.5 Bytes, not characters</a></li>
+<li class="ibm-toc-l2"><a href="#96-timeouts">9.6 Timeouts</a></li>
+<li class="ibm-toc-l2"><a href="#97-debug-file">9.7 Debug file</a></li>
+</ol>
+</nav>
+<main class="ibm-manual-body">
+<section class="ibm-section">
+<p><em>Programming manual for writing a new configuration extractor. Applies to fetchconfig 9.74.</em></p>
+<hr>
+</section>
+<section class="ibm-section">
+<h2 id="1-scope-and-audience">1. Scope and Audience</h2>
+<p>This manual is for a software engineer who has to make fetchconfig back up a device family it does not yet support. It assumes working Perl, familiarity with <code>Net::Telnet</code>-style expect programming, and access to at least one device of the new family (or a byte-accurate capture of a session with it).</p>
+<p>It covers: what a model is and what the core expects from it (section 2-section 3), the step-by-step procedure (section 4), two annotated skeletons you can copy (section 5), how to verify a model without hardware and then with it (section 6), the integration checklist (section 7), and a complete reference of the shared functions available to a model (section 8). Conventions that experience has shown to matter are collected in section 9.</p>
+<p>For the surrounding architecture -- the fetch pipeline, the data structures, the security model, parallel fetch, and how a model fits into the whole -- see <code>DEVELOPER-GUIDE.md</code>.</p>
+</section>
+<section class="ibm-section">
+<h2 id="2-concepts">2. Concepts</h2>
+<p><strong>Model.</strong> One Perl class per device family, in <code>fetchconfig/model/&lt;Name&gt;.pm</code>, inheriting <code>fetchconfig::model::Abstract</code> (or <code>fetchconfig::model::AbstractHTTP</code> for web-UI devices). A model knows how to talk to one CLI dialect; it knows nothing about repositories, comparison, expiry, e-mail, or parallelism -- the core does all of that, identically for every model.</p>
+<p><strong>Label.</strong> The short string that names the model in the device table (<code>cisco-ios</code>, <code>procurve-ssh</code>, <code>mediant-sbc</code>). Lower-case, hyphenated; use a <code>-ssh</code> suffix only if a telnet model of the same family exists, otherwise select the transport with an option (see <code>mediant-sbc</code>).</p>
+<p class="ibm-lead"><strong>Device table.</strong> The operator's configuration. Three line kinds:</p>
+<pre class="ibm-screen ibm-screen--fit" style="--fs:6.5pt"><code>default: &lt;label&gt;  key=value,key=value,...     model-wide defaults (repeatable; later wins)
+email:   from=...,to=...,smtp=...
+&lt;label&gt;  &lt;dev_id&gt;  &lt;host[:port]&gt;  [key=value,...]  a device; per-device options override defaults</code></pre>
+<p>Values containing commas or spaces are double-quoted. Your model reads options with <code>dev_option()</code>; you decide which are mandatory and reject a device that lacks them.</p>
+<p><strong>Fetch pipeline (owned by the core, <code>Detector::fetch_device</code>).</strong> For each device: call <code>$model-&gt;fetch(...)</code> -&gt; if it returned a saved file, compare with the previous backup (<code>config_equal</code>, which your model may override) -&gt; discard if unchanged and <code>changes_only</code> -&gt; expire beyond <code>keep=N</code> -&gt; record the result for the status file and the summary mail. A model that fails returns an empty list; the core logs the failure, records it, and moves to the next device. <strong>A model never terminates the run.</strong></p>
+<p><strong>Repository.</strong> <code>&lt;repository&gt;/YYYYMM/YYYYMMDD/&lt;dev_id&gt;/&lt;dev_id&gt;.run.&lt;timestamp&gt;&lt;tz&gt;&lt;suffix&gt;</code>. Your model never builds this path; <code>dump_config()</code> does.</p>
+<p><strong>Optional DB history (nothing to do if you use <code>dump_config()</code>).</strong> When a <code>db:</code> line is configured, the core records per-run health and per-backup change history to PostgreSQL. The per-backup change fields (<code>path</code>, <code>file_timestamp</code>, <code>sha1</code>) are computed by <code>Abstract::dump_config()</code> and stashed on the model instance as <code>$self-&gt;{saved}</code>, which <code>fetch_device</code> reads; <code>size_bytes</code> is the saved file's size, which <code>fetch_device</code> takes with <code>stat</code>. Inherit <code>dump_config()</code> (the normal case) and this is automatic. Only a model that writes the backup file by some other means would need to set <code>$self-&gt;{saved}</code> itself to appear in the change timeline; the run/health history is recorded regardless.</p>
+</section>
+<section class="ibm-section">
+<h2 id="3-the-model-contract">3. The Model Contract</h2>
+<p class="ibm-lead">A model must provide:</p>
+<div class="ibm-table-wrap"><table class="ibm-table">
+<thead>
+<tr><th>Method</th><th>Provided by</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td><code class="ibm-nb">label()</code></td><td>you</td><td>Returns the label string.</td></tr>
+<tr><td><code class="ibm-nb">new($log)</code></td><td><code class="ibm-nb">Abstract</code></td><td>Inherit it. It sets up <code class="ibm-nb">default_options</code>, which the <code class="ibm-nb">default:</code> lines fill. Do <strong>not</strong> override unless you add state -- and then call the parent.</td></tr>
+<tr><td><code>fetch($file, $line_<wbr>num, $line, $dev_<wbr>id, $dev_<wbr>host, $dev_<wbr>opt_<wbr>tab)</code></td><td>you</td><td>Connect, log in, retrieve, log out, save. Returns <code>($config_<wbr>dir, $config_<wbr>file)</code> from <code class="ibm-nb">dump_config()</code>, or an <strong>empty list</strong> on failure (already logged).</td></tr>
+</tbody>
+</table></div>
+<p class="ibm-lead">A model may override:</p>
+<div class="ibm-table-wrap"><table class="ibm-table">
+<thead>
+<tr><th>Hook</th><th>Default</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td><code class="ibm-nb">prompt_tail()</code></td><td><code class="ibm-nb">'#$'</code></td><td>Regex after the quoted hostname in the enable prompt. <code class="ibm-nb">'# ?$'</code>, <code class="ibm-nb">' &gt; $'</code>, <code class="ibm-nb">'&gt; \(enable\) $'</code>, <code class="ibm-nb">'# '</code> (unanchored)...</td></tr>
+<tr><td><code class="ibm-nb">prompt_head()</code></td><td><code class="ibm-nb">''</code></td><td>Regex before the hostname: <code class="ibm-nb">'\('</code> for <code class="ibm-nb">(host) #</code>, <code class="ibm-nb">'\['</code> for <code class="ibm-nb">[host-view]</code>, the VT100 escape prefix for switches that emit cursor codes before the prompt.</td></tr>
+<tr><td><code class="ibm-nb">config_equal(...)</code></td><td>byte compare</td><td>Ignore volatile lines; see section 9.4.</td></tr>
+<tr><td><code class="ibm-nb">ssh_extra_opts()</code></td><td><code class="ibm-nb">()</code></td><td>Legacy crypto an old switch needs (<code class="ibm-brk">-<wbr>o =&gt; "KexAlgorithms=+..."</code>).</td></tr>
+<tr><td><code class="ibm-nb">interrupt_screens()</code></td><td><code class="ibm-nb">()</code></td><td>Screens that interpose before the prompt (banner, menu, save question) and the keystroke that dismisses each.</td></tr>
+</tbody>
+</table></div>
+<p>Everything else -- options, repository I/O, comparison, expiry, logging, SSH transport, escape stripping, prompt matching, pager driving -- is in <code>Abstract</code> and documented in section 8. <strong>Use it. Do not copy code from another model into yours;</strong> every copy that ever existed diverged and each divergence became a bug report.</p>
+</section>
+<section class="ibm-section">
+<h2 id="4-procedure">4. Procedure</h2>
+<ol>
+<li><strong>Capture a real session</strong> before writing a line of Perl. Over telnet, a raw capture (PuTTY <em>Logging -&gt; All session output</em>, not "Printable output" -- that drops the control bytes you need). Over SSH, run an existing SSH model with <code>debug=on</code> against the device; the <code>.debug</code> file is a raw dump. You need: the login prompts, the exact prompt strings (trailing space or not!), the enable dialogue, the pager marker and -- critically -- the bytes the device sends <em>after</em> you dismiss the pager, the show command's first and last lines, the logout.</li>
+<li><strong>Create <code>fetchconfig/model/&lt;Name&gt;.pm</code></strong> from the matching skeleton in section 5. Fill in: label, prompt hooks, login/enable/fetch/logout steps.</li>
+<li><strong>Register it</strong> in <code>fetchconfig/model/Detector.pm</code>: one <code>use fetchconfig::model::&lt;Name&gt;;</code> and one <code>$class-&gt;register(fetchconfig::model::&lt;Name&gt;-&gt;new($log));</code>. Order in the register list is the order models are listed at startup; append at the end.</li>
+<li><strong>Build a replay mock</strong> from the capture and run the model against it until the saved file is byte-identical to the config in the capture (section 6.1).</li>
+<li><strong>Document</strong> (section 7): README device list and options block, <code>device_table.example</code>, the HTML documentation's model table, CHANGES.</li>
+<li><strong>Bump the version</strong> in <code>fetchconfig/Constants.pm</code> (a new model is a minor release).</li>
+<li><strong>Live-verify</strong> on the device with <code>debug=on</code>, twice: the second run must log "discarding config unchanged since last run" (section 6.2).</li>
+</ol>
+</section>
+<section class="ibm-section">
+<h2 id="5-skeletons">5. Skeletons</h2>
+<p>Both skeletons are complete, compile cleanly against the current release, and follow the conventions of section 9. Replace the parts marked <code>&lt;&lt;...&gt;&gt;</code>.</p>
+<h3 id="51-telnet-model">5.1 Telnet model</h3>
+<pre class="ibm-screen ibm-screen--fit ibm-screen--long" data-lang="perl" style="--fs:6.5pt"><code>package fetchconfig::model::Acme;   # fetchconfig/model/Acme.pm
+
+use strict;
+use warnings;
+use Net::Telnet;
+use fetchconfig::model::Abstract;
+
+@fetchconfig::model::Acme::ISA = qw(fetchconfig::model::Abstract);
+
+sub label { 'acme-os' }
+
+# Prompt "hostname# " with a trailing space; "hostname&gt; " is unprivileged.
+sub prompt_tail { '# $' }
+
+# "sub new" inherited from Abstract.
+
+sub fetch {
+    my ($self, $file, $line_num, $line, $dev_id, $dev_host, $dev_opt_tab) = @_;
+
+    my $saved_prefix = $self-&gt;{log}-&gt;prefix;
+    $self-&gt;{log}-&gt;prefix("$saved_prefix: dev=$dev_id host=$dev_host");
+    my @conf = $self-&gt;do_fetch($file, $line_num, $line, $dev_id, $dev_host, $dev_opt_tab);
+    $self-&gt;{log}-&gt;prefix($saved_prefix);
+    return @conf;
+}
+
+sub chat_login {
+    my ($self, $t, $dev_user, $dev_pass, $dev_opt_tab) = @_;
+
+    # chat_banner honours banner_timeout for the first prompt only.
+    my ($prematch, $match) = $self-&gt;chat_banner($t, $dev_opt_tab, '/&lt;&lt;Username: &gt;&gt;$/');
+    if (!defined($prematch)) {
+        $self-&gt;log_error("could not find login prompt");
+        return undef;
+    }
+    $self-&gt;log_debug("found login prompt: [$match]");
+    return undef unless $t-&gt;print($dev_user);
+
+    ($prematch, $match) = $t-&gt;waitfor(Match =&gt; '/&lt;&lt;Password: &gt;&gt;$/');
+    if (!defined($prematch)) {
+        $self-&gt;log_error("could not find password prompt");
+        return undef;
+    }
+    # Send the password with print_secret, NOT $t-&gt;print: print_secret
+    # suspends the debug log around the send so the password never reaches
+    # the .debug file. Use it for every credential (password, enable secret).
+    return undef unless $self-&gt;print_secret($t, $dev_pass);
+
+    # Learn the hostname from the first prompt. Quote it later with
+    # regexp_quote_keep_bytes (the shared expect_enable_prompt does).
+    ($prematch, $match) = $t-&gt;waitfor(Match =&gt; '/([\w.-]+)# $/');
+    if (!defined($prematch)) {
+        $self-&gt;log_error("could not find command prompt");
+        return undef;
+    }
+    my $prompt = fetchconfig::model::Abstract::stripansi($match);
+    $prompt =~ s/# $//;
+    $self-&gt;log_debug("logged in prompt=[$prompt]");
+    $prompt;                                   # prompt string, or undef on failure
+}
+
+sub chat_fetch {
+    my ($self, $t, $dev_id, $dev_host, $prompt, $fetch_timeout, $show_cmd, $conf_ref) = @_;
+
+    # Pager off if the device has a SESSION-ONLY command for it. Never a
+    # command that changes the device's configuration (see section 9.2).
+    # Otherwise drive the pager as MediantSBC.pm does.
+    $t-&gt;print('&lt;&lt;terminal length 0&gt;&gt;') or return 1;
+    my ($prematch, $match) = $self-&gt;expect_enable_prompt($t, $prompt, undef, 'pager-off');
+    return 1 unless defined($prematch);
+
+    return 1 if $self-&gt;chat_show_conf($t, '&lt;&lt;show running-config&gt;&gt;', $show_cmd);
+
+    my $save_timeout;
+    if (defined($fetch_timeout)) { $save_timeout = $t-&gt;timeout; $t-&gt;timeout($fetch_timeout); }
+    ($prematch, $match) = $self-&gt;expect_enable_prompt($t, $prompt, undef, 'fetching-config');
+    $t-&gt;timeout($save_timeout) if defined($fetch_timeout);
+    return 1 unless defined($prematch);
+    $self-&gt;log_debug("found end of configuration: [" . <span class="ibm-wrap">
+        </span>fetchconfig::model::Abstract::stripansi($match) . "]");
+
+    # Lines: strip CR (and escapes), split, drop the echo of the show
+    # command and anything before the first real configuration line.
+    $prematch = fetchconfig::model::Abstract::stripansi($prematch);
+    @$conf_ref = split /\n/, $prematch;
+    while (@$conf_ref &amp;&amp; $conf_ref-&gt;[0] !~ /^&lt;&lt;version |^!&gt;&gt;/) { shift @$conf_ref; }
+    if (!@$conf_ref) {
+        $self-&gt;log_error("could not find start of configuration");
+        return 1;
+    }
+    while (@$conf_ref &amp;&amp; $conf_ref-&gt;[-1] =~ /^\s*$/) { pop @$conf_ref; }
+
+    $self-&gt;log_debug("fetched: " . scalar @$conf_ref . " lines");
+    undef;                                     # undef = success, 1 = failure
+}
+
+sub chat_logout {
+    my ($self, $t) = @_;
+    $t-&gt;print('&lt;&lt;exit&gt;&gt;');
+    $self-&gt;log_debug("logged out");
+}
+
+sub do_fetch {
+    my ($self, $file, $line_num, $line, $dev_id, $dev_host, $dev_opt_tab) = @_;
+
+    $self-&gt;log_debug("trying");
+
+    my $dev_repository = $self-&gt;dev_option($dev_opt_tab, "repository");
+    my $dev_user       = $self-&gt;dev_option($dev_opt_tab, "user");
+    my $dev_pass       = $self-&gt;dev_option($dev_opt_tab, "pass");
+    foreach my $need ([repository =&gt; $dev_repository], [user =&gt; $dev_user], [pass =&gt; $dev_pass]) {
+        if (!defined($need-&gt;[1])) {
+            $self-&gt;log_error("$need-&gt;[0] needed but not provided");
+            return;
+        }
+    }
+    my $dev_timeout   = $self-&gt;dev_option($dev_opt_tab, "timeout");   # 30 s default, logged
+    my $fetch_timeout = $self-&gt;dev_option($dev_opt_tab, "fetch_timeout");
+    my $show_cmd      = $self-&gt;dev_option($dev_opt_tab, "show_cmd");
+
+    my $t = Net::Telnet-&gt;new(Errmode =&gt; 'return', Timeout =&gt; $dev_timeout);
+
+    my ($host, $port) = ($dev_host, 23);
+    ($host, $port) = ($1, $2) if $dev_host =~ /^(.+):(\d+)$/;
+    if (!$t-&gt;open(Host =&gt; $host, Port =&gt; $port)) {
+        $self-&gt;log_error("could not connect: " . $t-&gt;errmsg);
+        return;
+    }
+    $self-&gt;log_debug("connected");
+
+    # debug=on: capture the whole telnet session to &lt;repository&gt;/&lt;dev_id&gt;.debug.
+    # The shared helper attaches dump_log to the live connection and chmods the
+    # file 0600; print_secret() keeps the passwords out of it. debug= is a
+    # GLOBAL option -- wire it this way in every telnet model (like
+    # repository=), never as a model-specific switch.
+    my $debug_fh = $self-&gt;open_telnet_debug_file($t, $dev_opt_tab, $dev_repository, $dev_id, <span class="ibm-wrap">
+        </span>$dev_host);
+
+    my $prompt = $self-&gt;chat_login($t, $dev_user, $dev_pass, $dev_opt_tab);
+    return unless defined($prompt);
+
+    my @config;
+    my $failed = $self-&gt;chat_fetch($t, $dev_id, $dev_host, $prompt, $fetch_timeout, $show_cmd, <span class="ibm-wrap">
+        </span>\@config);
+    $self-&gt;chat_logout($t);
+    $t-&gt;close;
+    close($debug_fh) if defined $debug_fh;
+    return if $failed;
+    $self-&gt;log_debug("disconnected");
+
+    $self-&gt;dump_config($dev_id, $dev_opt_tab, \@config);   # ($dir, $file) or undef
+}
+
+1;</code></pre>
+<h3 id="52-ssh-model">5.2 SSH model</h3>
+<p class="ibm-lead">Identical to 5.1 except for the connection. Replace <code>do_fetch</code>'s connection block with the shared transport; there is no login chat -- SSH authenticated the user, and the session lands on the prompt:</p>
+<pre class="ibm-screen ibm-screen--fit" data-lang="perl" style="--fs:6.5pt"><code>sub do_fetch {
+    my ($self, $file, $line_num, $line, $dev_id, $dev_host, $dev_opt_tab) = @_;
+    $self-&gt;log_debug("trying");
+    # ... option reads and mandatory checks as in 5.1 ...
+
+    my $debug_fh = $self-&gt;open_ssh_debug_file($dev_opt_tab, $dev_repository, $dev_id, $dev_host);
+    my ($t, $ssh, $pid, $warn_guard) = $self-&gt;ssh_open($dev_host, $dev_user, $dev_pass, $dev_timeout, <span class="ibm-wrap">
+        </span>$debug_fh);
+    return unless defined($t);            # error already logged
+    # $ssh and $warn_guard MUST stay in scope for the whole session.
+
+    # First prompt: settle, then match. prompt_settle_ms (default 150) lets
+    # a slow banner finish before the broad token below is applied.
+    $self-&gt;drain_until_idle($t, $self-&gt;dev_option($dev_opt_tab, "prompt_settle_ms") // 150);
+    my ($prematch, $match) = $self-&gt;chat_banner($t, $dev_opt_tab, '/([^\r\n]*[^\r\n\s&gt;#])# ?$/');
+    return unless defined($prematch);
+    my $prompt = fetchconfig::model::Abstract::stripansi($match); $prompt =~ s/# ?$//;
+    $self-&gt;log_debug("logged in prompt=[$prompt]");
+
+    my @config;
+    my $failed = $self-&gt;chat_fetch($t, $dev_id, $dev_host, $prompt, $fetch_timeout, $show_cmd, <span class="ibm-wrap">
+        </span>\@config);
+    $self-&gt;chat_logout($t);
+    $t-&gt;close;
+    waitpid($pid, 0) if defined($pid);      # reap the ssh shell
+    return if $failed;
+    $self-&gt;log_debug("disconnected");
+    $self-&gt;dump_config($dev_id, $dev_opt_tab, \@config);
+}
+
+# An old switch that needs SHA1 kex / ssh-rsa / CBC re-enabled:
+sub ssh_extra_opts {
+    (-o =&gt; "KexAlgorithms=+diffie-hellman-group14-sha1,diffie-hellman-group1-sha1",
+     -o =&gt; "HostKeyAlgorithms=+ssh-rsa",
+     -o =&gt; "Ciphers=+aes128-cbc,3des-cbc");
+}</code></pre>
+<p><code>ssh_open</code> loads <code>Net::OpenSSH</code> on first use, so a telnet-only installation is not forced to install it.</p>
+<h3 id="53-where-to-look-for-worked-examples">5.3 Where to look for worked examples</h3>
+<div class="ibm-table-wrap"><table class="ibm-table">
+<thead>
+<tr><th>Need</th><th>Read</th></tr>
+</thead>
+<tbody>
+<tr><td>Plainest telnet model</td><td><code class="ibm-nb">CiscoIOS.pm</code></td></tr>
+<tr><td>Plainest SSH model</td><td><code class="ibm-nb">CiscoIOSSSH.pm</code></td></tr>
+<tr><td>Unprivileged -&gt; <code class="ibm-nb">enable</code> -&gt; privileged, with rejection text</td><td><code>MediantSBC.<wbr>pm::<wbr>chat_<wbr>enable</code></td></tr>
+<tr><td>Driving a <code class="ibm-nb">--MORE--</code> pager and stripping its erase bytes</td><td><code>MediantSBC.<wbr>pm::<wbr>chat_<wbr>fetch</code></td></tr>
+<tr><td>Transport selectable by option, with a safe SSH-&gt;telnet fallback</td><td><code>MediantSBC.<wbr>pm::<wbr>do_<wbr>fetch</code></td></tr>
+<tr><td>Full-screen TUI with menus/banners before the prompt</td><td><code class="ibm-nb">ProCurve.pm</code> (<code class="ibm-nb">interrupt_screens</code>)</td></tr>
+<tr><td>Non-ASCII hostnames, prompt settle</td><td><code class="ibm-nb">ArubaCXSSH.pm</code></td></tr>
+<tr><td>Volatile line ignored in comparison</td><td><code class="ibm-nb">CiscoASA.pm</code>, <code class="ibm-nb">NexusSSH.pm</code>, <code class="ibm-nb">PLANET.pm</code></td></tr>
+<tr><td>Web UI (HTTP) model, binary config stored uuencoded</td><td><code class="ibm-nb">TPLinkWebSG105E.pm</code>, <code class="ibm-nb">AbstractHTTP.pm</code></td></tr>
+<tr><td>SNMP + TFTP, no CLI at all</td><td><code class="ibm-nb">ProCurveSNMP.pm</code></td></tr>
+</tbody>
+</table></div>
+</section>
+<section class="ibm-section">
+<h2 id="6-verification">6. Verification</h2>
+<h3 id="61-without-the-device-replay-mock">6.1 Without the device: replay mock</h3>
+<p class="ibm-lead">Write a small server that replays the captured bytes and reacts to the model's commands. The pattern that has worked (see the SBC10, 2610 and Comware mocks in the CHANGES history):</p>
+<ul>
+<li>Split the capture into the server's chunks, keyed by the client command that preceded each.</li>
+<li>Serve login prompts and the config body <strong>byte-exact</strong>, including line endings (<code>\r\n</code> vs <code>\r\r\n</code>), NULs, escape sequences, pager markers and their erase bytes.</li>
+<li>Have the mock <strong>react</strong>: advance only on the correct keystroke, so a wrong key shows up as a hang, not a pass.</li>
+<li>Run fetchconfig against it with a device table (<code>-devices=</code>), not <code>-line=</code> -- a shell may mangle <code>!</code> and quotes in <code>-line=</code> values.</li>
+<li>Compare the saved file with the configuration in the capture <strong>byte for byte</strong>. "Looks right" is not a result; identical or a diff is.</li>
+</ul>
+<p>Test the failure paths too: wrong login password, wrong enable password, a rejected pager command, a connection refused. Each must produce one clear <code>error:</code> line and an empty return, never a hang or a die.</p>
+<p>Sandbox note: the <code>Net::Telnet</code> module is pure Perl; if it is missing, <code>perl -I&lt;dir-with-Net/Telnet.pm&gt;</code> against a copy of the module is enough to run the mock tests.</p>
+<h3 id="62-with-the-device">6.2 With the device</h3>
+<p class="ibm-lead">Run twice with <code>debug=on</code>:</p>
+<ol>
+<li>First run: expect <code>connected</code>, the learned prompt in brackets, <code>found end of configuration</code>, <code>fetched: N lines</code>, a saved file. Inspect the file: first line is real configuration, last line is real configuration, no prompt text, no pager fragments, no <code>\r</code> or escape bytes (<code>grep -c -P '[\x08\x1b\r]' file</code> -&gt; 0), indentation intact.</li>
+<li>Second run with <code>changes_only=1</code>: expect <strong>"discarding config unchanged since last run"</strong>. If it reports a change instead, <code>fetchconfig.pl -g &lt;dev&gt; -n 1 -m 2</code> shows the diff: either the device embeds a volatile line (section 9.4) or your extraction is not deterministic.</li>
+</ol>
+<p>Keep the <code>.debug</code> file of a successful run with the model's source: it is the only precise record of what the device sends, and the seed of the next mock.</p>
+</section>
+<section class="ibm-section">
+<h2 id="7-integration-checklist">7. Integration Checklist</h2>
+<ul class="ibm-tasks">
+<li class="ibm-task"><span class="ibm-box"></span><code>fetchconfig/model/&lt;Name&gt;.pm</code> -- header comment states the device family, firmware observed, transport, the session dialogue, and every option (mandatory/optional).</li>
+<li class="ibm-task"><span class="ibm-box"></span><code>fetchconfig/model/Detector.pm</code> -- <code>use</code> line and <code>register</code> line.</li>
+<li class="ibm-task"><span class="ibm-box"></span><code>README</code> -- device list entry (transport, what was observed), options block ("The <code>&lt;label&gt;</code> module recognizes the following options:"), intro sentence if it lists device families.</li>
+<li class="ibm-task"><span class="ibm-box"></span><code>device_table.example</code> -- a <code>default:</code> block with every option and a sample device line.</li>
+<li class="ibm-task"><span class="ibm-box"></span><code>README</code> -- device-support and DEVICE OPTIONS coverage is complete. (<code>debug=</code> support is global and documented once, so do not add a per-model "supports debug" entry; add a note only to describe transport-specific <code>.debug</code> content, as the SSH/SNMP/web models do.)</li>
+<li class="ibm-task"><span class="ibm-box"></span>SNMP inventory needs <strong>nothing</strong> in a new model: the <code>snmp_*</code> inventory options and the collector are model-independent (<code>SNMPInventory::collect</code> runs from <code>Detector::fetch_device</code> for every model, gated only by the <code>snmp_*</code> options), so a new model gets inventory for free. Do not re-document the <code>snmp_*</code> options per model -- they are documented once under README's SNMP device inventory section. (Only <code>procurve-snmp</code>, whose <em>transport</em> is SNMP, lists <code>snmp_community</code>/<code>snmp_timeout</code>/... in its own table.)</li>
+<li class="ibm-task"><span class="ibm-box"></span><code>CHANGES</code> -- what, why, how verified (mock, live), and any one-time effect on existing backups.</li>
+<li class="ibm-task"><span class="ibm-box"></span><code>fetchconfig/Constants.pm</code> -- version bump.</li>
+<li class="ibm-task"><span class="ibm-box"></span><code>perl -I. -c</code> on every changed file; the whole tree compiles.</li>
+<li class="ibm-task"><span class="ibm-box"></span>The mock replay and both live runs of section 6 pass.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="8-shared-api-reference">8. Shared API Reference</h2>
+<p>All of these live in <code>fetchconfig::model::Abstract</code> unless noted. "Method" means <code>$self-&gt;name(...)</code>; "function" means a plain call <code>fetchconfig::model::Abstract::name(...)</code>. Return conventions vary -- they are stated per entry; new code should follow section 9.1.</p>
+<h3 id="81-options">8.1 Options</h3>
+<p><strong><code>dev_option($dev_opt_tab, $opt_name)</code></strong> -- method. The option's value: device line, else the model's <code>default:</code> value, else <code>undef</code>. Exception: <code>timeout</code> returns <strong>30</strong> when unset and logs <code>Using 30s fetch timeout because the timeout was not set for this model</code>. Values are returned as written (quotes already removed).</p>
+<p><strong><code>dev_option_flag($dev_opt_tab, $opt_name, $default)</code></strong> -- method. Boolean option: <code>1</code> if the value is <code>on</code> (case-insensitive), <code>0</code> otherwise; <code>$default</code> (truthy -&gt; 1) when unset. Use for <code>debug</code>, <code>changes_only</code>-style switches.</p>
+<p><strong><code>opt_trim($opt)</code></strong> -- function. Trims surrounding whitespace.</p>
+<p><strong><code>dequote_value($val)</code></strong> -- function. Removes one pair of surrounding double quotes.</p>
+<p><strong><code>mask_secrets($line)</code></strong> -- function. Returns the device-table line with <code>pass=</code>, <code>enable=</code>, <code>community=</code>, <code>password=</code>, <code>secret=</code>, <code>key=</code>, <code>token=</code> and the SNMP secrets <code>snmp_community=</code>/<code>snmp_write_community=</code>/<code>snmp_authpass=</code>/<code>snmp_privpass=</code> values replaced by <code>***</code>. Use it before logging any table line.</p>
+<h3 id="82-logging">8.2 Logging</h3>
+<p><strong><code>log_debug($msg)</code>, <code>log_info($msg)</code>, <code>log_error($msg)</code></strong> -- methods. Emit <code>&lt;label&gt;: &lt;msg&gt;</code> at the given level through the run's logger, with the per-device prefix that <code>fetch()</code> installed. Conventions: <code>debug</code> for every chat step (<code>trying</code>, <code>connected</code>, <code>found command prompt: [...]</code>, <code>cmd: [...]</code>, <code>found end of configuration: [...]</code>, <code>fetched: N lines</code>, <code>logged out</code>, <code>disconnected</code>); <code>info</code> for operator-relevant decisions (a transport fallback); <code>error</code> once per failure, with the device's own text where available (<code>enable rejected by the device: [Access denied]</code>). There is no warning level; use <code>info</code> with a <code>warning:</code> prefix.</p>
+<p>The logger itself (<code>$self-&gt;{log}</code>) has <code>prefix([$new])</code>, <code>info</code>, <code>debug</code>, <code>error</code>.</p>
+<h3 id="83-transport">8.3 Transport</h3>
+<p><strong><code>ssh_open($dev_host, $dev_user, $dev_pass, $dev_timeout, $debug_fh)</code></strong> -- method. Opens the SSH connection (<code>Net::OpenSSH</code>, password authentication, <code>StrictHostKeyChecking=no</code>, <code>UserKnownHostsFile=/dev/null</code>, <code>LogLevel=DEBUG</code> into <code>$debug_fh</code> when given, else <code>ERROR</code>), allocates a pty (<code>open2pty</code>) and wraps it in <code>Net::Telnet</code> (<code>Errmode 'return'</code>, <code>Timeout $dev_timeout</code>, <code>Telnetmode 0</code>, <code>Cmd_remove_mode 1</code>, <code>Output_record_separator "\r"</code>, <code>dump_log =&gt; $debug_fh</code> when given). Installs the <code>setsid</code> warning filter. Returns <code>($t, $ssh, $pid, $guard)</code> or an <strong>empty list</strong> (error logged; the error text is in <code>$self-&gt;{last_ssh_error}</code>). Keep <code>$ssh</code> and <code>$guard</code> in scope for the session; <code>waitpid($pid, 0)</code> when done. Adds <code>$self-&gt;ssh_extra_opts</code> to the master options. Loads <code>Net::OpenSSH</code> lazily.</p>
+<p><strong><code>ssh_extra_opts()</code></strong> -- hook, default <code>()</code>. Return a list of <code>-o =&gt; "Option=value"</code> pairs.</p>
+<p><strong><code>open_ssh_debug_file($dev_opt_tab, $dev_repository, $dev_id, $dev_host)</code></strong> -- method. If <code>debug=on</code>: opens <code>&lt;repository&gt;/&lt;dev_id&gt;.debug</code>, <code>chmod 0600</code>, autoflush, writes the header line, returns the handle. Else (or on open failure, logged) <code>undef</code>.</p>
+<p><strong><code>open_telnet_debug_file($t, $dev_opt_tab, $dev_repository, $dev_id, $dev_host)</code></strong> -- method. The telnet counterpart of <code>open_ssh_debug_file</code>. If <code>debug=on</code>: opens <code>&lt;repository&gt;/&lt;dev_id&gt;.debug</code> (<code>chmod 0600</code>, autoflush, header line) and attaches it to the already-connected <code>Net::Telnet</code> object <code>$t</code> with <code>$t-&gt;dump_log</code>, returning the handle; else (or on open failure, logged) <code>undef</code>. Call it right after <code>connected</code>, and <code>close()</code> the returned handle after <code>$t-&gt;close</code>. <code>debug=</code> is a global option, so every telnet model wires it this way (like <code>repository=</code>).</p>
+<p><strong><code>secure_debug_file($target)</code></strong> -- method. <code>chmod 0600</code> on a path or an open handle. Call it on every file that records a session -- they contain passwords as typed.</p>
+<h3 id="84-prompt-matching-and-chat">8.4 Prompt matching and chat</h3>
+<p><strong><code>chat_banner($t, $dev_opt_tab, $login_pattern)</code></strong> -- method. <code>waitfor(Match =&gt; $login_pattern)</code> with the timeout temporarily set to <code>banner_timeout</code> if that option is set. Returns <code>($prematch, $match)</code>; <code>$prematch</code> undefined on timeout. Use it for the <strong>first</strong> prompt of a session (login banners can be slow); plain <code>$t-&gt;waitfor</code> afterwards.</p>
+<p><strong><code>drain_until_idle($t, $settle_ms)</code></strong> -- method. Reads until no byte has arrived for <code>$settle_ms</code> milliseconds, then pushes everything back into <code>Net::Telnet</code>'s buffer so a following <code>waitfor</code> sees it all. Non-consuming. Use before matching a prompt whose token is broad (spaces, non-ASCII) so a banner line ending in the prompt sign is not mistaken for the prompt. <code>$settle_ms &lt;= 0</code> does nothing.</p>
+<p><strong><code>prompt_head()</code>, <code>prompt_tail()</code></strong> -- hooks, defaults <code>''</code> and <code>'#$'</code>. Regex fragments placed before/after the byte-safely quoted hostname by <code>expect_enable_prompt</code>.</p>
+<p><strong><code>expect_enable_prompt($t, $prompt, $tail_override, $label)</code></strong> -- method. Waits for <code>prompt_head . quote($prompt) . (tail_override // prompt_tail)</code>. Returns <code>($prematch, $match)</code>; <code>$prematch</code> undefined on timeout, with <code>[&lt;label&gt;: ]could not match enable command prompt: /regex/</code> logged. Use for every wait for the enable prompt after the first. Callers must not pre-escape <code>$prompt</code>.</p>
+<p><strong><code>wait_for_command_prompt($t, $prompt_regex, $label)</code></strong> -- method. Waits for <code>$prompt_regex</code> (preceded by any VT100 escapes) <strong>or</strong> one of the model's <code>interrupt_screens</code>; on a screen, sends its keystroke and waits again; then a 1-second settle check for a screen trailing in behind an apparent prompt; bounded retries. Returns <code>($prematch, $match)</code> or <code>undef</code>. Run <code>$match</code> through <code>stripansi</code> before reading the hostname.</p>
+<p><strong><code>interrupt_screens()</code></strong> -- hook, default <code>()</code>. List of <code>[regex_text, keystroke, debug_note_or_undef]</code>, e.g. <code>['Press any key to continue', ' ', undef]</code>, <code>['Main Menu', '5', undef]</code>, <code>['Do you want to save current configuration', 'y', 'saved running config']</code>. Keystrokes are sent raw with <code>put()</code> -- no newline.</p>
+<p><strong><code>expect_enable_prompt_paging_auto($t, $prompt, $paging_prompt)</code></strong> -- method. Waits for the enable prompt or <code>$paging_prompt</code> (a <code>--More--</code>-style marker); on the marker sends a space and continues; strips the marker with <code>escape_brackets</code>-quoted matching. Returns the accumulated <code>($prematch, $match)</code> or <code>undef</code>. Suitable when the device's erase sequence is simple; for a device that erases with backspaces adjacent to the next line's indentation, follow <code>MediantSBC.pm::chat_fetch</code> (sentinel at each page boundary, targeted strip) instead.</p>
+<p><strong><code>chat_show_conf($t, $show_cmd_default, $show_cmd_custom)</code></strong> -- method. Sends <code>$show_cmd_custom // $show_cmd_default</code>, logs <code>cmd: [...]</code>. Returns <code>undef</code> on success, <strong><code>1</code></strong> on failure (logged).</p>
+<p><strong><code>regexp_quote_keep_bytes($str)</code></strong> -- function. Escapes regex metacharacters (ASCII only) and leaves every other byte, including UTF-8 sequences, untouched. <strong>Always</strong> quote a learned prompt with this, never <code>quotemeta</code> (which mangles non-ASCII) and never raw interpolation (a <code>.</code> in a hostname then matches anything).</p>
+<p><strong><code>stripansi($str)</code></strong> -- function. Removes CSI escape sequences (any parameter count, <code>?</code> private forms), two-byte escapes (<code>ESC E/M/D/7/8/=/&gt;</code>), NUL and CR. Apply to prompts before reading the hostname and to captured configuration text before splitting into lines.</p>
+<p><strong><code>escape_brackets($str)</code></strong> -- function. Legacy: escapes <code>@</code>, <code>[</code>, <code>]</code> only. Prefer <code>regexp_quote_keep_bytes</code>.</p>
+<h3 id="85-configuration-storage-and-comparison">8.5 Configuration storage and comparison</h3>
+<p><strong><code>dump_config($dev_id, $dev_opt_tab, $conf_ref)</code></strong> -- method. Writes <code>@$conf_ref</code> (one line per element, newline-terminated) to the repository path for today, creating directories. Validates <code>filename_append_suffix</code> (must start with <code>.</code>, no <code>/</code> or whitespace). Honours <code>timezone=hide</code>. Returns <code>($config_dir, $config_file)</code>, or <code>undef</code> on failure (logged). This return value is what <code>fetch()</code> returns.</p>
+<p><strong><code>find_latest($dev_id, $dev_opt_tab)</code></strong> -- method. <code>($dir, $file)</code> of the most recent backup by <strong>parsed timestamp</strong> (never string order -- the timezone token varies by platform), or <code>undef</code> if none.</p>
+<p><strong><code>config_equal($prev_dir, $prev_file, $curr_dir, $curr_file)</code></strong> -- method, overridable. Default: <code>File::Compare</code> byte equality. Returns true if equal.</p>
+<p><strong><code>config_equal_ignoring_lines($prev_dir, $prev_file, $curr_dir, $curr_file, $ignore_re)</code></strong> -- method. Compares after removing every line matching <code>$ignore_re</code> from both files. Returns false if either file cannot be read (keeps the newer version).</p>
+<p><strong><code>config_ignore_re</code></strong> / <strong><code>config_canon</code></strong> -- methods, overridable (default: none). Expose your model's volatile-line regex (and any canonicalisation pairs) here, then wire <code>config_equal</code> to them. Prefer this over an inline regex: the SAME normalized view is reused by the per-version line-delta counter (<code>lines_added</code>/<code>lines_removed</code>), so a volatile line is excluded from <em>both</em> change detection and the counts. An inline regex that bypasses <code>config_ignore_re</code> would leave the deltas counting raw lines for that model.</p>
+<pre class="ibm-screen" data-lang="perl"><code>sub config_ignore_re { qr/^!Time: / }    # NX-OS example
+sub config_equal {
+    my ($self, @a) = @_;
+    $self-&gt;config_equal_ignoring_lines(@a, $self-&gt;config_ignore_re);
+}</code></pre>
+<p><strong><code>parse_backup_filename($dev_id, $file)</code></strong> -- function. <code>($timestamp, $tz, $suffix)</code> from a backup file name; recognises <code>+0200</code>, <code>CEST</code>/<code>CET</code>, <code>-CEST</code>, multi-word Windows zones, and none.</p>
+<p><strong><code>sort_backups_desc($dev_id, $files_ref, $unparsed_ref)</code></strong> -- function. Sorts file names newest first by parsed timestamp; unparsable names go to <code>@$unparsed_ref</code>.</p>
+<p>The core calls <code>purge_ancient</code>, <code>config_discard</code>, <code>prune_dir_tree</code>, <code>scan_dir</code> itself; a model does not.</p>
+<h3 id="86-http-models-abstracthttp">8.6 HTTP models (<code>AbstractHTTP</code>)</h3>
+<p>Inherit <code>fetchconfig::model::AbstractHTTP</code> and implement <code>http_login($ua, $base, $user, $pass, $dev_opt_tab)</code>, <code>http_backup(...)</code> and <code>http_logout(...)</code>; <code>AbstractHTTP::do_fetch</code> runs them with an <code>LWP::UserAgent</code> and cookie jar. Helpers: <code>http_request($ua, $req, $what, $timeout)</code> (one request with logging), <code>response_body($res)</code>, <code>accept_binary_response($res, $default_name)</code>, <code>uuencode_lines($filename, $binary)</code> (store a binary config as text; restore with <code>-g ... | uudecode</code>), <code>open_debug</code>/<code>close_debug</code> (0600 trace of every request and response).</p>
+</section>
+<section class="ibm-section">
+<h2 id="9-conventions-that-matter">9. Conventions That Matter</h2>
+<h3 id="91-return-values">9.1 Return values</h3>
+<p>The shared helpers carry two historical conventions: chat helpers return <code>($prematch, $match)</code> with <code>$prematch</code> undefined on failure; <code>chat_fetch</code>/<code>chat_show_conf</code> return <code>undef</code> on success and <code>1</code> on failure; <code>fetch</code>/<code>dump_config</code> return a value or nothing. <strong>New code: return the useful value, <code>undef</code>/empty on failure, and log the error exactly once at the point of failure.</strong> Never <code>die</code> inside a model -- a failure of one device must not end the run.</p>
+<h3 id="92-never-modify-the-device">9.2 Never modify the device</h3>
+<p>A backup tool reads. It must not enter configuration mode, change a setting, or save anything on the device -- not even to make its own job easier (the AudioCodes pager could have been disabled with a configuration change; the model drives the pager instead). If a device offers a <strong>session-only</strong> command for a terminal setting at the exec level (<code>terminal length 0</code>), that is acceptable; anything under a <code>configure</code> mode is not.</p>
+<h3 id="93-credentials">9.3 Credentials</h3>
+<p>Never log a password or community string; log the device-table line only through <code>mask_secrets</code>. Any file that records a session (<code>dump_log</code>, HTTP trace, SSH debug) gets <code>secure_debug_file</code> (0600) at creation. Never retry a password over a second, weaker channel after an authentication failure (see <code>MediantSBC.pm</code>'s <code>transport=auto</code> rule: fall back to telnet only when no SSH service answered).</p>
+<p>Credential options you read with <code>dev_option</code> (<code>pass</code>, <code>enable</code>, <code>user</code>, the <code>snmp_*</code> secrets) come back <strong>fully resolved</strong>: any <code>pw:</code> <code>$alias</code> is already expanded and any leading <code>\$</code>/<code>\\</code> escape or <code>"…"</code> quoting already applied. Use the returned value as-is with <code>print_secret</code> — never interpret <code>$</code> or <code>\</code> yourself.</p>
+<h3 id="94-volatile-lines-and-changes_only">9.4 Volatile lines and <code>changes_only</code></h3>
+<p>If the device rewrites a line on every read -- a save timestamp (<code>!!: Written by ...</code>), an uptime, <code>!Time:</code>, a re-salted password hash -- <code>changes_only</code> will never discard a backup for that model. Expose a tight regex for exactly that line as <code>config_ignore_re</code> and have <code>config_equal</code> use it (see 9.4 above); defining it there (rather than an inline regex in <code>config_equal</code>) also keeps the per-version line-delta counts (<code>lines_added</code>/<code>lines_removed</code>) ignore-aware for that model. The line is still <strong>stored</strong>; it is only ignored for the comparison and the counts. Weigh what you ignore: the maintainer chose <em>not</em> to ignore Hirschmann's re-rendered password hashes because that would also hide a real password change.</p>
+<h3 id="95-bytes-not-characters">9.5 Bytes, not characters</h3>
+<p>Devices send bytes: UTF-8 hostnames, <code>\r\r\n</code>, NULs, cursor escapes, backspaces. Match and quote at the byte level (<code>regexp_quote_keep_bytes</code>, <code>stripansi</code>), and verify with a raw capture, never with a terminal window or a printable log -- both hide the very bytes that break extraction.</p>
+<h3 id="96-timeouts">9.6 Timeouts</h3>
+<p><code>timeout</code> (default 30 s) governs every <code>waitfor</code>; a long configuration needs <code>fetch_timeout</code> applied only around the show command (see the skeletons). A pager that is driven page by page is bounded by <code>timeout</code> per page, not by the total.</p>
+<h3 id="97-debug-file">9.7 Debug file</h3>
+<p><code>debug=on</code> must produce <code>&lt;repository&gt;/&lt;dev_id&gt;.debug</code>, mode 0600, and it should be the complete raw session: for SSH models the shared <code>open_ssh_debug_file</code> + <code>ssh_open</code> give the ssh client's <code>-v</code> trace followed by the session dump; for telnet, the shared <code>open_telnet_debug_file</code> attaches <code>dump_log</code> to the live connection. <code>debug=</code> is a global option that works in every model: its on/off/0600/password semantics are documented once (the README's "available for all models" block and the HTML's <code>debug</code> heading), and <code>device_table.example</code> carries <code>debug=off</code> on every <code>default:</code> block -- so do not re-document whether your model supports debug. Add a short per-model note only on what the <code>.debug</code> file <em>contains</em> when the transport makes it non-obvious (the ssh auth trace, SNMP sets plus a TFTP transfer, or raw HTTP request/response), the way the SSH, SNMP and web models do.</p>
+<hr>
+<p><em>Generated documentation: <code>How-To-add-a-model.html</code> is produced from this file by <code>tools/md2html.py</code> (Python 2.7 / 3.x, no dependencies): <code>sh tools/pyrun tools/md2html.py How-To-add-a-model.md How-To-add-a-model.html</code>. <code>tools/pyrun</code> picks the host's interpreter (python3 on Linux, python on AIX).</em></p>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fetchconfig -- Dependencies: fetchconfig Version 9.80</title>
+<meta name="author" content="Everton da Silva Marques, Rainer Tammer and others">
+<meta name="generator" content="md2ibm.py">
+<style>
+:root {
+  --ibm-blue: #0056b3;
+  --ibm-ink: #000000;
+  --ibm-bg: #ffffff;
+  --ibm-screen-bg: #f4f4f4;
+  --ibm-border: #888888;
+  --font-sans: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Times New Roman", Times, Georgia, serif;
+  --font-mono: "Courier New", Courier, monospace;
+  --margin-left-col: 13rem;
+}
+
+@page {
+  size: letter;
+  margin: 0.9in 0.8in 0.9in 1.75in;
+  @top-left {
+    content: string(chapter-title);
+    font-family: var(--font-sans);
+    font-size: 8.5pt;
+    border-bottom: 0.5pt solid #000;
+    width: 100%;
+  }
+  @bottom-left {
+    content: "© Copyright 2006, 2026 Everton da Silva Marques, Rainer Tammer and others";
+    font-family: var(--font-sans);
+    font-size: 8pt;
+  }
+  @bottom-right {
+    content: counter(page);
+    font-family: var(--font-sans);
+    font-weight: bold;
+    font-size: 9pt;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--ibm-bg);
+  color: var(--ibm-ink);
+  font-family: var(--font-serif);
+  font-size: 10.5pt;
+  line-height: 1.45;
+  margin: 0 auto;
+  max-width: 56rem;
+  padding: 2rem 2rem 4rem calc(var(--margin-left-col) + 2rem);
+}
+
+/* Cover Header */
+.ibm-cover {
+  margin-left: calc(-1 * var(--margin-left-col));
+  border-top: 6pt solid var(--ibm-blue);
+  border-bottom: 2pt solid var(--ibm-ink);
+  padding: 1.5rem 0 1.25rem 0;
+  margin-bottom: 2.5rem;
+}
+
+.ibm-brand {
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-size: 20pt;
+  letter-spacing: 0.12em;
+  color: var(--ibm-blue);
+  margin-bottom: 0.25rem;
+}
+
+.ibm-doc-type {
+  font-family: var(--font-sans);
+  font-size: 9pt;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1.5rem;
+}
+
+.ibm-title {
+  font-family: var(--font-sans);
+  font-size: 22pt;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 0.5rem 0;
+}
+
+.ibm-subtitle {
+  font-family: var(--font-sans);
+  font-size: 12pt;
+  font-weight: 400;
+  margin: 0 0 1.5rem 0;
+}
+
+.ibm-pub-number {
+  font-family: var(--font-mono);
+  font-size: 9.5pt;
+  font-weight: bold;
+}
+
+/* Outdented Headings & Rules */
+h2 {
+  string-set: chapter-title content();
+  font-family: var(--font-sans);
+  font-size: 14pt;
+  font-weight: 700;
+  margin: 2.25rem 0 0.75rem calc(-1 * var(--margin-left-col));
+  padding-top: 0.4rem;
+  border-top: 1.25pt solid var(--ibm-ink);
+  page-break-after: avoid;
+}
+
+h3 {
+  font-family: var(--font-sans);
+  font-size: 11.5pt;
+  font-weight: 700;
+  margin: 1.5rem 0 0.5rem calc(-1 * var(--margin-left-col));
+  page-break-after: avoid;
+}
+
+h4 {
+  font-family: var(--font-sans);
+  font-size: 10.5pt;
+  font-weight: 700;
+  margin: 1.1rem 0 0.35rem 0;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 0.75rem 0;
+}
+
+/* Inline Code & UI Elements */
+code, .ibm-cmd {
+  font-family: var(--font-mono);
+  font-size: 9.5pt;
+}
+
+.ibm-ui {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 9.5pt;
+}
+
+/* Screen & Railroad Syntax Blocks */
+.ibm-screen {
+  background: var(--ibm-screen-bg);
+  border: 0.75pt solid var(--ibm-border);
+  font-family: var(--font-mono);
+  font-size: 9pt;
+  line-height: 1.35;
+  padding: 0.65rem 0.85rem;
+  margin: 0.9rem 0;
+  overflow-x: auto;
+  page-break-inside: avoid;
+}
+
+.ibm-syntax {
+  background: transparent;
+  border-left: 2pt solid var(--ibm-ink);
+  font-family: var(--font-mono);
+  font-size: 9pt;
+  line-height: 1.25;
+  padding: 0.4rem 0 0.4rem 0.75rem;
+  margin: 0.9rem 0;
+  overflow-x: auto;
+  page-break-inside: avoid;
+}
+
+/* Admonitions (Note, Attention, Caution, Danger) */
+.ibm-note {
+  border-top: 1pt solid var(--ibm-ink);
+  border-bottom: 1pt solid var(--ibm-ink);
+  padding: 0.55rem 0;
+  margin: 1rem 0;
+  page-break-inside: avoid;
+}
+
+.ibm-note--danger,
+.ibm-note--caution {
+  border: 1.5pt solid var(--ibm-ink);
+  padding: 0.65rem 0.8rem;
+}
+
+.ibm-note-label {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 9.5pt;
+  margin-right: 0.4rem;
+}
+
+/* Parameter Lists */
+.ibm-parml {
+  margin: 0.75rem 0;
+}
+
+.ibm-pt {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 9.5pt;
+  margin-top: 0.5rem;
+}
+
+.ibm-pd {
+  margin: 0.15rem 0 0.5rem 1.5rem;
+}
+
+/* Tables */
+.ibm-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 9.5pt;
+  page-break-inside: avoid;
+}
+
+.ibm-table th {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  text-align: left;
+  border-top: 1.5pt solid var(--ibm-ink);
+  border-bottom: 1pt solid var(--ibm-ink);
+  padding: 0.4rem 0.5rem;
+}
+
+.ibm-table td {
+  vertical-align: top;
+  border-bottom: 0.5pt solid #cccccc;
+  padding: 0.4rem 0.5rem;
+}
+
+.ibm-table tbody tr:last-child td {
+  border-bottom: 1.5pt solid var(--ibm-ink);
+}
+
+/* Responsive fallback for narrow screens */
+@media screen and (max-width: 768px) {
+  body {
+    padding: 1.25rem;
+  }
+  .ibm-cover, h2, h3 {
+    margin-left: 0;
+  }
+}
+
+@media print {
+  body {
+    max-width: none;
+    padding: 0;
+  }
+  .ibm-cover, h2, h3 {
+    margin-left: -1.15in;
+  }
+}
+
+/* ==========================================================================
+   Extensions (not part of the reference sheet): contents, figures, lists,
+   long-block pagination, screen sizes from the type rules, link colours.
+   ========================================================================== */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+h1, h2, h3, h4, .ibm-table th, .ibm-note-label { letter-spacing: -0.01em; }
+h1 code, h2 code, h3 code, h4 code { font-size: 0.92em; font-weight: 700; }
+
+a { color: var(--ibm-blue); }
+hr { border: 0; border-top: 0.5pt solid var(--ibm-ink); margin: 1.5rem 0; }
+ul, ol { margin: 0 0 0.75rem 0; padding-left: 1.35rem; }
+li { margin: 0 0 0.3rem 0; }
+li > ul, li > ol { margin: 0.3rem 0 0.3rem 0; }
+ul ul { list-style: "\2013\00a0\00a0"; }
+li > p { margin-bottom: 0.35rem; }
+blockquote { margin: 0.9rem 0 0.9rem 1.5rem; }
+img { max-width: 100%; height: auto; }
+p, li, dd { orphans: 2; widows: 2; }
+.ibm-lead { page-break-after: avoid; }
+
+/* Cover extras */
+.ibm-logo-bar { line-height: 1.1; }
+.ibm-logo { float: right; margin: 0 0 0.5rem 1.5rem; }
+.ibm-title { color: var(--ibm-blue); }
+
+/* Open title page (default): label and logo on top, large title, no frame */
+.ibm-cover.ibm-cover--open {
+  border-top: 0; border-bottom: 0.5pt solid var(--ibm-ink); padding: 0.5rem 0 1.25rem 0;
+}
+.ibm-cover--open .ibm-logo-bar { min-height: 0.8in; margin-bottom: 2.25rem; }
+.ibm-cover--open .ibm-doc-type { margin: 0; padding-top: 0.24in; }
+.ibm-cover--open .ibm-brand { font-size: 12pt; margin: 0; padding-top: 0.1in; }
+.ibm-cover--open .ibm-brand + .ibm-doc-type { padding-top: 0.05in; }
+.ibm-cover--open .ibm-title { font-size: 30pt; margin-bottom: 0.9rem; }
+.ibm-cover--open .ibm-subtitle { font-size: 13pt; max-width: 34rem; margin-bottom: 2.5rem; }
+.ibm-cover-foot { display: flex; justify-content: space-between; align-items: flex-end; }
+.ibm-cover-foot .ibm-edition { margin: 0 2rem 0 0; }
+.ibm-cover-foot .ibm-pub-number { font-size: 8.5pt; font-weight: normal; white-space: nowrap; margin-left: auto; }
+.ibm-edition {
+  font-family: var(--font-sans);
+  font-size: 8.5pt;
+  margin: 0.9rem 0 0 0;
+  max-width: 34rem;
+}
+
+/* Contents */
+.ibm-toc ol { list-style: none; margin: 0 0 2rem 0; padding: 0; }
+.ibm-toc li { margin: 0; font-family: var(--font-sans); font-size: 9.5pt; line-height: 1.5; }
+.ibm-toc li.ibm-toc-l1 { font-weight: 700; margin-top: 0.3rem; }
+.ibm-toc li.ibm-toc-l2 { padding-left: 1.25rem; }
+.ibm-toc li.ibm-toc-part {
+  font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+  border-bottom: 0.5pt solid var(--ibm-ink); margin: 0.9rem 0 0.2rem 0; page-break-after: avoid;
+}
+.ibm-toc li.ibm-toc-part:first-child { margin-top: 0; }
+.ibm-toc a { color: inherit; text-decoration: none; }
+.ibm-toc a:hover { text-decoration: underline; }
+
+/* Notices: block variant, and the remaining notice types */
+.ibm-note-text > p:first-child { display: inline; }
+div.ibm-note-text { display: contents; }
+div.ibm-note-text > :last-child { margin-bottom: 0; }
+div.ibm-note-text > p:first-child + * { margin-top: 0.5rem; }
+.ibm-note--danger .ibm-note-label,
+.ibm-note--caution .ibm-note-label { text-transform: uppercase; }
+
+/* Parameter lists: glossary-style (non-code) terms are set in sans */
+.ibm-pt code { font-weight: 700; }
+.ibm-pt--term { font-family: var(--font-sans); }
+.ibm-pt { page-break-after: avoid; }
+.ibm-pq { font-family: var(--font-sans); font-weight: 400; font-size: 8.5pt; margin-left: 0.6em; }
+.ibm-pq code { font-size: 8.5pt; font-weight: 400; }
+.ibm-flags > .ibm-pt { margin-top: 0.9rem; }
+
+/* Numbered notes ("[^N]: text" definitions) and their references */
+.ibm-fnref { font-family: var(--font-sans); font-size: 0.7em; line-height: 0; }
+.ibm-fnref a { text-decoration: none; }
+.ibm-fn { margin: 0.75rem 0 1rem 0; font-size: 9.5pt; }
+.ibm-fn-label { font-family: var(--font-sans); font-weight: 700; font-size: 9.5pt; margin: 0 0 0.3rem 0; }
+.ibm-fn ol { margin: 0; padding-left: 1.6rem; }
+.ibm-fn li { margin-bottom: 0.3rem; }
+.ibm-fn code { font-size: 8.5pt; }
+
+/* Check-box lists */
+ul.ibm-tasks { list-style: none; padding-left: 0.2rem; }
+li.ibm-task { list-style: none; }
+.ibm-box {
+  display: inline-block; width: 8pt; height: 8pt; border: 0.75pt solid var(--ibm-ink);
+  margin-right: 5pt; vertical-align: -1pt; text-align: center;
+  font: 700 7pt/7pt Helvetica, Arial, sans-serif;
+}
+
+/* Exit / return code lists */
+.ibm-exit { border-collapse: collapse; margin: 0.35rem 0 0.75rem 0; }
+.ibm-exit th {
+  font-family: var(--font-mono); font-weight: 700; font-size: 9.5pt;
+  text-align: right; vertical-align: top; white-space: nowrap; padding: 0.1rem 0.8rem 0.1rem 0;
+}
+.ibm-exit td { vertical-align: top; padding: 0.1rem 0; }
+.ibm-exit tr { page-break-inside: avoid; }
+.ibm-pd > :last-child { margin-bottom: 0; }
+
+/* Tables */
+.ibm-table-wrap { overflow-x: auto; margin: 1rem 0; }
+.ibm-table-wrap > .ibm-table { margin: 0; }
+.ibm-table td code, .ibm-table th code { font-size: 8.5pt; }
+.ibm-table code.ibm-brk { overflow-wrap: anywhere; }
+.ibm-table code.ibm-nb { white-space: nowrap; }
+.ibm-table tr { page-break-inside: avoid; }
+.ibm-table--long { page-break-inside: auto; }
+.ibm-table--dense th, .ibm-table--dense td { padding-left: 0.3rem; padding-right: 0.3rem; }
+.ibm-table--dense th code { font-size: 8pt; }
+.ibm-table--facts { width: auto; min-width: 60%; }
+.ibm-table--facts th {
+  border-top: 0; border-bottom: 0.5pt solid #cccccc; white-space: nowrap; padding-right: 1.5rem;
+}
+.ibm-table--facts tr:first-child > * { border-top: 1.5pt solid var(--ibm-ink); }
+.ibm-table--facts tbody tr:last-child > th { border-bottom: 1.5pt solid var(--ibm-ink); }
+
+/* Screen blocks */
+.ibm-screen code, .ibm-syntax code { font-size: inherit; }
+.ibm-screen--long { page-break-inside: auto; }
+.ibm-wrap { display: none; }                 /* print-only line break inside an overlong line */
+
+/* Figures (line art rendered from diagram source) */
+.ibm-figure { margin: 1.1rem 0 1.25rem 0; page-break-inside: avoid; }
+.ibm-figure-art { overflow-x: auto; }
+.ibm-figure svg { display: block; height: auto; }
+.ibm-figure figcaption {
+  font-family: var(--font-sans);
+  font-size: 9pt;
+  margin-top: 0.5rem;
+}
+.ibm-figure-label { font-weight: 700; }
+figure.ibm-syntax { margin-left: 0; margin-right: 0; }
+figure.ibm-syntax figcaption code { font-size: 8.5pt; }
+.ibm-print-only { display: none; }
+
+@media screen {
+  body { font-size: 15px; }
+  code, .ibm-cmd, .ibm-pt, .ibm-ui { font-size: 13.5px; }
+  .ibm-screen, .ibm-syntax { font-size: 13px; }
+  .ibm-table { font-size: 13.5px; }
+  .ibm-table td code, .ibm-table th code { font-size: 12.5px; }
+  p code, li code, dd code, .ibm-note code { overflow-wrap: anywhere; }
+  .ibm-figure svg { width: var(--sw); min-width: min(var(--smin), var(--sw)); max-width: 100%; }
+}
+@media screen and (min-width: 769px) {
+  .ibm-section > p, .ibm-section > ul, .ibm-section > ol,
+  .ibm-section > dl, .ibm-section > blockquote, .ibm-section > .ibm-note { max-width: 65ch; }
+  .ibm-toc { margin-bottom: 3rem; }
+}
+@media screen and (max-width: 768px) {
+  .ibm-pd { margin-left: 1rem; }
+  .ibm-brand { font-size: 15pt; }
+  .ibm-cover--open .ibm-title { font-size: 22pt; }
+  .ibm-cover-foot { display: block; }
+  .ibm-cover-foot .ibm-pub-number { margin-top: 0.6rem; }
+  .ibm-title { font-size: 19pt; }
+}
+
+@page :first {
+  @top-left { content: none; border-bottom: none; }
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+@page {
+  @top-left { vertical-align: bottom; padding-bottom: 3pt; margin-bottom: 0.3in;
+              margin-left: -1.15in; width: 7.10in; }
+  @bottom-left { vertical-align: top; padding-top: 0.25in; }
+  @bottom-right { vertical-align: top; padding-top: 0.25in; }
+}
+@page ibm-landscape {
+  size: letter landscape;
+  margin: 0.9in 0.8in 0.9in 0.8in;
+  @top-left { margin-left: 0; width: 100%; }
+}
+
+@media print {
+  a { color: inherit; text-decoration: none; }
+  .ibm-screen-only { display: none; }
+  .ibm-print-only { display: block; }
+
+  /* Cover on a page of its own, contents on the next */
+  .ibm-cover { margin-top: 1.6in; page-break-after: always; }
+  .ibm-cover.ibm-cover--open {
+    border-bottom: 0; margin-top: 0.35in; padding: 0; position: relative; height: 8.70in;
+  }
+  .ibm-cover--open .ibm-logo-bar { margin-bottom: 1.05in; }
+  .ibm-cover--open .ibm-title { font-size: 32pt; }
+  .ibm-cover--open .ibm-cover-foot { position: absolute; left: 0; right: 0; bottom: 0; }
+  .ibm-toc { page-break-after: always; }
+  .ibm-toc--short { page-break-after: auto; margin-bottom: 0.4in; }
+  .ibm-toc h2 { margin-top: 0; }
+  .ibm-toc li { font-size: 9pt; line-height: 1.38; }
+  .ibm-toc li.ibm-toc-l1 { margin-top: 0.12rem; }
+  .ibm-toc a { display: block; }
+  .ibm-toc a::after { content: leader(dotted) target-counter(attr(href url), page); font-weight: 400; }
+  .ibm-section:first-child > :first-child { margin-top: 0; }
+
+  /* Long lines wrap instead of running off the sheet */
+  .ibm-screen { white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; }
+  .ibm-screen--fit { font-size: var(--fs, 8pt); padding-left: 0.5rem; padding-right: 0.5rem; }
+  .ibm-wrap { display: inline; }
+  .ibm-table-wrap, .ibm-figure-art { overflow: visible; }
+  .ibm-table thead { display: table-header-group; }
+
+  .ibm-figure svg { width: var(--pw); height: var(--ph); }
+  .ibm-figure--wide { margin-left: -1.15in; }
+  /* Wide figure on a portrait page: art and caption turned 90 degrees counter-clockwise
+     (top of the figure at the left edge). Header and footer are page margin boxes and stay. */
+  .ibm-figure--rotated { position: relative; height: var(--rs); }
+  .ibm-figure--rotated.ibm-figure--alone { page-break-before: always; }
+  .ibm-figure--rotated .ibm-figure-turn {
+    position: absolute; left: 0; top: 0; width: var(--rl);
+    transform-origin: 0 0; transform: translate(0, var(--rl)) rotate(-90deg);
+  }
+  .ibm-figure--landscape, .ibm-lead--landscape { page: ibm-landscape; }
+  .ibm-figure--landscape svg { margin-left: var(--pml); }
+}
+</style>
+</head>
+<body>
+<header class="ibm-cover ibm-cover--open">
+  <div class="ibm-logo-bar"><svg xmlns="http://www.w3.org/2000/svg" class="ibm-logo" role="img" aria-label="Logo" viewBox="3.40 3.40 83.20 58.20" style="width:1.072in;height:0.750in">
+    
+    <rect width="90" height="65" fill="white" />
+    
+    
+    <g transform="translate(45, 30)" fill="#0056b3">
+        
+        <circle cx="0" cy="0" r="8" />
+        
+        <line x1="0" y1="0" x2="-25" y2="-20" stroke="#0056b3" stroke-width="2" />
+        <circle cx="-25" cy="-20" r="5" />
+        
+        <line x1="0" y1="0" x2="25" y2="-20" stroke="#0056b3" stroke-width="2" />
+        <circle cx="25" cy="-20" r="5" />
+        
+        <line x1="0" y1="0" x2="-35" y2="10" stroke="#0056b3" stroke-width="2" />
+        <circle cx="-35" cy="10" r="5" />
+        
+        <line x1="0" y1="0" x2="35" y2="10" stroke="#0056b3" stroke-width="2" />
+        <circle cx="35" cy="10" r="5" />
+        
+        <line x1="0" y1="0" x2="0" y2="25" stroke="#0056b3" stroke-width="2" />
+        <circle cx="0" cy="25" r="5" />
+    </g>
+
+</svg><div class="ibm-doc-type">Documentation</div></div>
+  <h1 class="ibm-title">fetchconfig -- Dependencies</h1>
+  <p class="ibm-subtitle">fetchconfig Version 9.80</p>
+  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 9.80 of fetchconfig. Generated from DEPENDENCIES.md, branch fetchconfig-ng, commit c3c9976 (2026-12-13).</p><div class="ibm-pub-number">FCFG-0980-02</div></div>
+</header>
+<nav class="ibm-toc" aria-label="Contents">
+<h2 id="ibm-contents">Contents</h2>
+<ol>
+<li class="ibm-toc-l1"><a href="#runtime-dependencies-by-feature-perl-core-vs-cpan">Runtime dependencies by feature (Perl core vs CPAN)</a></li>
+<li class="ibm-toc-l2"><a href="#base-always----core-except-nettelnet">Base (always) -- core except Net::Telnet</a></li>
+<li class="ibm-toc-l2"><a href="#e-mail-summary-mailer----all-core">E-mail summary (Mailer) -- all core</a></li>
+<li class="ibm-toc-l2"><a href="#ssh-models-cisco-ios-ssh-cisco-asa-ssh-comware-ssh-procurve-ssh-planet-ssh-aruba-cx-ssh-nexus-ssh-mediant-sbc">SSH models (cisco-ios-ssh, cisco-asa-ssh, comware-ssh, procurve-ssh, planet-ssh, aruba-cx-ssh, nexus-ssh, mediant-sbc)</a></li>
+<li class="ibm-toc-l2"><a href="#web-ui-models-tplink-web-sg105e-procurve-web-1700">Web-UI models (tplink-web-sg105e, procurve-web-1700)</a></li>
+<li class="ibm-toc-l2"><a href="#backup-history-db-writer-optional-db">Backup-history DB writer (optional, "db:")</a></li>
+<li class="ibm-toc-l2"><a href="#snmp-procurve-snmp-model--snmp-device-inventory">SNMP (procurve-snmp model + SNMP device inventory)</a></li>
+<li class="ibm-toc-l1"><a href="#os-packages-by-feature-rhel-9--sles-15--ubuntu-2404-lts">OS packages by feature (RHEL 9 / SLES 15 / Ubuntu 24.04 LTS)</a></li>
+<li class="ibm-toc-l2"><a href="#base-perl-package-per-distro">Base perl package per distro</a></li>
+<li class="ibm-toc-l1"><a href="#aix-72">AIX 7.2</a></li>
+<li class="ibm-toc-l2"><a href="#option-a----system-perl-usrbinperl-perlrte-528">Option A -- system Perl (/usr/bin/perl, perl.rte 5.28)</a></li>
+<li class="ibm-toc-l2"><a href="#option-b----aix-toolbox-perl-dnf-perl-530">Option B -- AIX Toolbox Perl (dnf perl, 5.30+)</a></li>
+<li class="ibm-toc-l1"><a href="#install-commands-layered">Install commands (layered)</a></li>
+<li class="ibm-toc-l1"><a href="#development-only-not-needed-to-run-fetchconfig">Development only (not needed to run fetchconfig)</a></li>
+<li class="ibm-toc-l1"><a href="#summary-minimum-cpan-modules-to-install">Summary: minimum CPAN modules to install</a></li>
+</ol>
+</nav>
+<main class="ibm-manual-body">
+<section class="ibm-section">
+<p>Two views are given: Perl core-vs-CPAN status per Perl release, and the
+distribution package to install on RHEL 9, SLES 15 and Ubuntu 24.04 LTS.</p>
+<p class="ibm-lead">Perl releases used as reference points:</p>
+<div class="ibm-table-wrap"><table class="ibm-table">
+<thead>
+<tr><th>Perl</th><th>Platform</th></tr>
+</thead>
+<tbody>
+<tr><td>5.26</td><td>SLES 15 SP7</td></tr>
+<tr><td>5.28</td><td>AIX 7.2 TL5</td></tr>
+<tr><td>5.40</td><td>current</td></tr>
+</tbody>
+</table></div>
+<p>"core" = ships with that Perl; "CPAN" = install separately. None of the CPAN
+modules below has ever been core, and none becomes core in 5.40 -- the
+network/web/SNMP transport libraries are CPAN in every release. Everything
+fetchconfig needs that is NOT a transport is core in all three releases,
+unchanged between 5.26 and 5.40.</p>
+<p>fetchconfig loads a model's transport module only when that model is used
+(one "use" per model file), so a site installs only what its device types
+require. The base install (telnet models) needs exactly one CPAN module,
+Net::Telnet.</p>
+</section>
+<section class="ibm-section">
+<h2 id="runtime-dependencies-by-feature-perl-core-vs-cpan">Runtime dependencies by feature (Perl core vs CPAN)</h2>
+<h3 id="base-always----core-except-nettelnet">Base (always) -- core except Net::Telnet</h3>
+<div class="ibm-table-wrap"><table class="ibm-table ibm-table--long">
+<thead>
+<tr><th>Module</th><th>5.26</th><th>5.28</th><th>5.40</th><th>Used for</th></tr>
+</thead>
+<tbody>
+<tr><td><code class="ibm-nb">Net::Telnet</code></td><td>CPAN</td><td>CPAN</td><td>CPAN</td><td>every telnet model, and the pty for every SSH model (31 models)</td></tr>
+<tr><td><code class="ibm-nb">POSIX</code></td><td>core</td><td>core</td><td>core</td><td>strftime (timestamps)</td></tr>
+<tr><td><code class="ibm-nb">Text::ParseWords</code></td><td>core</td><td>core</td><td>core</td><td>quoted device-table values</td></tr>
+<tr><td><code class="ibm-nb">File::Path</code></td><td>core</td><td>core</td><td>core</td><td>make_path (repository dirs)</td></tr>
+<tr><td><code class="ibm-nb">File::Compare</code></td><td>core</td><td>core</td><td>core</td><td>default config comparison</td></tr>
+<tr><td><code class="ibm-nb">File::Basename</code></td><td>core</td><td>core</td><td>core</td><td>path handling</td></tr>
+<tr><td><code class="ibm-nb">File::Temp</code></td><td>core</td><td>core</td><td>core</td><td>parallel-fetch temp files</td></tr>
+<tr><td><code class="ibm-nb">FindBin</code></td><td>core</td><td>core</td><td>core</td><td>locate the library tree</td></tr>
+<tr><td><code class="ibm-nb">IO::Handle</code></td><td>core</td><td>core</td><td>core</td><td>autoflush</td></tr>
+<tr><td><code class="ibm-nb">Time::HiRes</code></td><td>core</td><td>core</td><td>core</td><td>prompt_settle_ms (sub-second)</td></tr>
+<tr><td><code class="ibm-nb">Getopt::Long</code></td><td>core</td><td>core</td><td>core</td><td>command-line option parsing</td></tr>
+<tr><td><code class="ibm-nb">Digest::SHA</code></td><td>core</td><td>core</td><td>core</td><td>sha256_hex (change detection / lock keys)</td></tr>
+</tbody>
+</table></div>
+<p>Net::Telnet in turn uses only core modules (Socket, IO::Socket::INET,
+Errno, Fcntl).</p>
+<h3 id="e-mail-summary-mailer----all-core">E-mail summary (Mailer) -- all core</h3>
+<p>The reporting code is loaded on every run (it writes the per-device status
+file even when no e-mail is configured), so Net::SMTP must be present
+regardless of whether <code>email:</code> is set. No SMTP connection is made unless an
+<code>email:</code> line is configured.</p>
+<div class="ibm-table-wrap"><table class="ibm-table">
+<thead>
+<tr><th>Module</th><th>5.26</th><th>5.28</th><th>5.40</th><th>Used for</th></tr>
+</thead>
+<tbody>
+<tr><td><code class="ibm-nb">Net::SMTP</code></td><td>core</td><td>core</td><td>core</td><td>sending the summary mail (libnet)</td></tr>
+<tr><td><code class="ibm-nb">MIME::Base64</code></td><td>core</td><td>core</td><td>core</td><td>mail encoding</td></tr>
+</tbody>
+</table></div>
+<p>STARTTLS/SSL additionally needs <code>IO::Socket::SSL</code> + <code>Net::SSLeay</code> (CPAN),
+only when <code>email: tls=starttls</code> or <code>tls=ssl</code> is configured.</p>
+<h3 id="ssh-models-cisco-ios-ssh-cisco-asa-ssh-comware-ssh-procurve-ssh-planet-ssh-aruba-cx-ssh-nexus-ssh-mediant-sbc">SSH models (cisco-ios-ssh, cisco-asa-ssh, comware-ssh, procurve-ssh, planet-ssh, aruba-cx-ssh, nexus-ssh, mediant-sbc)</h3>
+<div class="ibm-table-wrap"><table class="ibm-table">
+<thead>
+<tr><th>Module</th><th>5.26</th><th>5.28</th><th>5.40</th><th>Used for</th></tr>
+</thead>
+<tbody>
+<tr><td><code class="ibm-nb">Net::OpenSSH</code></td><td>CPAN</td><td>CPAN</td><td>CPAN</td><td>SSH transport</td></tr>
+<tr><td><code class="ibm-nb">IO::Pty</code></td><td>CPAN</td><td>CPAN</td><td>CPAN</td><td>pseudo-terminal (Net::OpenSSH dependency)</td></tr>
+</tbody>
+</table></div>
+<p>Also the <code>ssh</code> client binary at runtime; core File::Spec/POSIX/Fcntl.</p>
+<p>On native Windows the SSH models are unavailable: <code>Net::OpenSSH</code> and <code>IO::Pty</code>
+do not run there, so Windows supports the telnet, web-UI and <code>procurve-snmp</code>
+models only. Under Cygwin/WSL the SSH models work as on Linux.</p>
+<h3 id="web-ui-models-tplink-web-sg105e-procurve-web-1700">Web-UI models (tplink-web-sg105e, procurve-web-1700)</h3>
+<div class="ibm-table-wrap"><table class="ibm-table">
+<thead>
+<tr><th>Module</th><th>5.26</th><th>5.28</th><th>5.40</th><th>Used for</th></tr>
+</thead>
+<tbody>
+<tr><td><code class="ibm-nb">LWP::UserAgent</code></td><td>CPAN</td><td>CPAN</td><td>CPAN</td><td>HTTP client</td></tr>
+<tr><td><code>HTTP::<wbr>Request::<wbr>Common</code></td><td>CPAN</td><td>CPAN</td><td>CPAN</td><td>request construction</td></tr>
+</tbody>
+</table></div>
+<p>Pulls in (all CPAN): HTTP::Request, HTTP::Response, HTTP::Headers,
+HTTP::Message, HTTP::Date, HTTP::Cookies, URI, LWP::Protocol, Try::Tiny
+(HTTP::Tiny is core). HTTPS additionally needs <code>LWP::Protocol::https</code>,
+<code>IO::Socket::SSL</code>, <code>Net::SSLeay</code> (all CPAN).</p>
+<h3 id="backup-history-db-writer-optional-db">Backup-history DB writer (optional, "db:")</h3>
+<p>Loaded only when a "db:" line is set in the device table (default: level). With no
+"db:" the modules are never required and fetchconfig stays file-based.</p>
+<div class="ibm-table-wrap"><table class="ibm-table">
+<thead>
+<tr><th>Module</th><th>5.26</th><th>5.28</th><th>5.40</th><th>Used for</th></tr>
+</thead>
+<tbody>
+<tr><td><code class="ibm-nb">DBI</code></td><td>CPAN</td><td>CPAN</td><td>CPAN</td><td>database access layer</td></tr>
+<tr><td><code class="ibm-nb">DBD::Pg</code></td><td>CPAN</td><td>CPAN</td><td>CPAN</td><td>PostgreSQL driver</td></tr>
+</tbody>
+</table></div>
+<p>An old <code>DBD::Pg</code> talks to an old server fine; the writer targets PostgreSQL 8.2+.
+The schema and the writer role are created by fetchconfig-web, not the engine.</p>
+<h3 id="snmp-procurve-snmp-model--snmp-device-inventory">SNMP (procurve-snmp model + SNMP device inventory)</h3>
+<div class="ibm-table-wrap"><table class="ibm-table">
+<thead>
+<tr><th>Module</th><th>5.26</th><th>5.28</th><th>5.40</th><th>Used for</th></tr>
+</thead>
+<tbody>
+<tr><td><code class="ibm-nb">Net::SNMP</code></td><td>CPAN</td><td>CPAN</td><td>CPAN</td><td>SNMP: the <code class="ibm-nb">procurve-snmp</code> TFTP trigger <strong>and</strong> the SNMP device inventory (9.80), which any model can use</td></tr>
+<tr><td><code class="ibm-nb">Net::TFTP</code></td><td>CPAN</td><td>CPAN</td><td>CPAN</td><td>fetch the exported file (<code class="ibm-nb">procurve-snmp</code> only)</td></tr>
+</tbody>
+</table></div>
+<p>As of 9.80 <code>Net::SNMP</code> is needed whenever SNMP device inventory is enabled on
+<strong>any</strong> model (not just <code>procurve-snmp</code>); <code>Net::TFTP</code> remains <code>procurve-snmp</code>-only.
+Net::SNMP's own prerequisites: Carp, Errno, Exporter, IO::Socket,
+Math::BigInt, Digest::MD5 are core. SNMPv3 is loaded at runtime only:
+<code>Crypt::DES</code> (DES privacy) and <code>Digest::HMAC</code> (HMAC auth) are CPAN; AES
+privacy additionally needs <code>Crypt::Rijndael</code> (CPAN). These are required for a
+SNMPv3 device -- whether that is a <code>procurve-snmp</code> device or any model doing
+SNMPv3 inventory. SNMP v1/v2c load none of them. Net::SNMP 6.x uses core
+<code>Digest::SHA</code> for SNMPv3 SHA auth, so the old <code>Digest::SHA1</code> module is not
+required (and is no longer packaged on Debian/Ubuntu). <code>Crypt::DES</code>/<code>Crypt::Rijndael</code>
+are loaded by name -- CryptX does not provide those namespaces and cannot
+substitute for them.</p>
+</section>
+<section class="ibm-section">
+<h2 id="os-packages-by-feature-rhel-9--sles-15--ubuntu-2404-lts">OS packages by feature (RHEL 9 / SLES 15 / Ubuntu 24.04 LTS)</h2>
+<p class="ibm-lead">Core modules (everything marked "core" above) are pulled in by the default
+meta <code>perl</code> package on all three distros -- see the base-package note below.
+Only the CPAN modules need their own package:</p>
+<div class="ibm-table-wrap"><table class="ibm-table ibm-table--long">
+<thead>
+<tr><th>Module</th><th>RHEL 9 (repo)</th><th>SLES 15 (repo)</th><th>Ubuntu 24.04 (component)</th></tr>
+</thead>
+<tbody>
+<tr><td><code class="ibm-nb">Net::Telnet</code></td><td>perl-Net-Telnet (EPEL)</td><td>perl-Net-Telnet (PackageHub)</td><td>libnet-telnet-perl (universe)</td></tr>
+<tr><td><code class="ibm-nb">Net::OpenSSH</code></td><td>perl-Net-OpenSSH (EPEL)</td><td>perl-Net-OpenSSH (PackageHub)</td><td>libnet-openssh-perl (universe)</td></tr>
+<tr><td><code class="ibm-nb">IO::Pty</code></td><td>perl-IO-Tty (CRB)</td><td>perl-IO-Tty (PackageHub)</td><td>libio-pty-perl (main)</td></tr>
+<tr><td><code class="ibm-nb">LWP::UserAgent</code></td><td>perl-libwww-perl (AppStream)</td><td>perl-libwww-perl (Basesystem)</td><td>libwww-perl (main)</td></tr>
+<tr><td><code>HTTP::<wbr>Request::<wbr>Common</code></td><td>perl-HTTP-Message (AppStream)</td><td>perl-HTTP-Message (Basesystem)</td><td>libhttp-message-perl (main)</td></tr>
+<tr><td><code class="ibm-nb">LWP::Protocol::https</code></td><td>perl-LWP-Protocol-https (AppStream)</td><td>perl-LWP-Protocol-https (Basesystem)</td><td>liblwp-protocol-https-perl (main)</td></tr>
+<tr><td><code class="ibm-nb">IO::Socket::SSL</code></td><td>perl-IO-Socket-SSL (AppStream)</td><td>perl-IO-Socket-SSL (Basesystem)</td><td>libio-socket-ssl-perl (main)</td></tr>
+<tr><td><code class="ibm-nb">Net::SSLeay</code></td><td>perl-Net-SSLeay (AppStream)</td><td>perl-Net-SSLeay (Basesystem)</td><td>libnet-ssleay-perl (main)</td></tr>
+<tr><td><code class="ibm-nb">Net::SNMP</code></td><td>perl-Net-SNMP (EPEL)</td><td>perl-Net-SNMP (PackageHub)</td><td>libnet-snmp-perl (universe)</td></tr>
+<tr><td><code class="ibm-nb">Net::TFTP</code></td><td>not packaged -- CPAN</td><td>perl-Net-TFTP (PackageHub)</td><td>libnet-tftp-perl (universe)</td></tr>
+<tr><td><code class="ibm-nb">Crypt::DES</code></td><td>perl-Crypt-DES (EPEL)</td><td>perl-Crypt-DES (PackageHub)</td><td>libcrypt-des-perl (universe)</td></tr>
+<tr><td><code class="ibm-nb">Crypt::Rijndael</code></td><td>perl-Crypt-Rijndael (EPEL)</td><td>perl-Crypt-Rijndael (PackageHub)</td><td>libcrypt-rijndael-perl (universe)</td></tr>
+<tr><td><code class="ibm-nb">Digest::HMAC</code></td><td>perl-Digest-HMAC (AppStream)</td><td>perl-Digest-HMAC (PackageHub)</td><td>libdigest-hmac-perl (main)</td></tr>
+</tbody>
+</table></div>
+<p class="ibm-lead">Notes:</p>
+<ul>
+<li>RHEL 9 / Rocky 9 / Alma 9: the CPAN transport modules are split across
+EPEL and CRB (CodeReady Builder). Net::Telnet, Net::OpenSSH, Net::SNMP and
+the SNMPv3 crypto are in EPEL; IO::Pty (perl-IO-Tty) is in CRB, not EPEL.
+Net::TFTP is not packaged for RHEL at all -- install it from CPAN for the
+procurve-snmp model.</li>
+<li>SLES 15: register SUSE Package Hub for the CPAN set. The LWP/TLS stack
+(libwww-perl, HTTP-Message, LWP-Protocol-https, IO-Socket-SSL, Net-SSLeay)
+is in the Basesystem Module and needs no Package Hub.</li>
+<li>Ubuntu 24.04: "universe" is enabled by default. Net::SNMP's SNMPv3 SHA auth
+uses core Digest::SHA; libdigest-sha1-perl does not exist on Ubuntu.</li>
+</ul>
+<h3 id="base-perl-package-per-distro">Base perl package per distro</h3>
+<p class="ibm-lead">Installing the default meta <code>perl</code> package pulls in every "core" module
+above on all three distros:</p>
+<pre class="ibm-screen ibm-screen--fit" style="--fs:8pt"><code>RHEL 9     dnf install perl       (full meta package; perl-interpreter is minimal)
+SLES 15    zypper install perl
+Ubuntu     apt install perl       (perl-base + perl-modules-5.38)</code></pre>
+<p>RHEL caveat: if something pulled the minimal <code>perl-interpreter</code> instead of
+<code>perl</code>, the split core subpackages are missing and must be added
+explicitly: perl-PathTools, perl-libnet, perl-Getopt-Long, perl-Time-HiRes,
+perl-MIME-Base64, perl-Digest-MD5, perl-Digest-SHA, perl-File-Path,
+perl-File-Temp, perl-Text-ParseWords.</p>
+</section>
+<section class="ibm-section">
+<h2 id="aix-72">AIX 7.2</h2>
+<p class="ibm-lead">Two Perls exist on AIX, and the choice decides how modules install:</p>
+<ul>
+<li>System Perl (<code>perl.rte</code>): the default <code>/usr/bin/perl</code>. On AIX 7.2 TL5 this
+is Perl 5.28 -- the interpreter fetchconfig uses out of the box.</li>
+<li>AIX Toolbox Perl (<code>dnf install perl</code>): a separate, newer Perl (5.30+) under
+<code>/opt/freeware</code>, managed by dnf.</li>
+</ul>
+<p>They do NOT share a module path: the Toolbox <code>perl-*</code> RPMs install into the
+Toolbox perl's @INC (<code>/opt/freeware/lib/perl5/...</code>), which <code>perl.rte</code> does
+not search. A Toolbox <code>perl-Net-SSLeay</code> is therefore invisible to
+<code>/usr/bin/perl</code>. Pick one interpreter and install all non-core modules for
+that one (and make fetchconfig's <code>#!</code> line point at it).</p>
+<p class="ibm-lead">All "core" modules above ship with both Perls; only the non-core modules
+below need installing (same set as the Linux matrix):</p>
+<div class="ibm-table-wrap"><table class="ibm-table ibm-table--long">
+<thead>
+<tr><th>Module</th><th>Type</th><th>Feature</th></tr>
+</thead>
+<tbody>
+<tr><td><code class="ibm-nb">Net::Telnet</code></td><td>pure-Perl</td><td>base (telnet + SSH pty)</td></tr>
+<tr><td><code class="ibm-nb">Net::OpenSSH</code></td><td>pure-Perl</td><td>SSH models (+ <code class="ibm-nb">ssh</code> binary)</td></tr>
+<tr><td><code class="ibm-nb">IO::Pty</code> (<code class="ibm-nb">IO::Tty</code>)</td><td>XS</td><td>SSH models</td></tr>
+<tr><td><code class="ibm-nb">LWP::UserAgent</code> + <code>HTTP::<wbr>Request::<wbr>Common</code></td><td>pure-Perl</td><td>web models</td></tr>
+<tr><td><code class="ibm-nb">LWP::Protocol::https</code></td><td>pure-Perl</td><td>web models (HTTPS)</td></tr>
+<tr><td><code class="ibm-nb">IO::Socket::SSL</code></td><td>pure-Perl</td><td>web HTTPS, SMTP TLS</td></tr>
+<tr><td><code class="ibm-nb">Net::SSLeay</code></td><td>XS</td><td>web HTTPS, SMTP TLS</td></tr>
+<tr><td><code class="ibm-nb">Net::SNMP</code></td><td>pure-Perl</td><td>procurve-snmp + SNMP inventory (any model)</td></tr>
+<tr><td><code class="ibm-nb">Net::TFTP</code></td><td>pure-Perl</td><td>procurve-snmp</td></tr>
+<tr><td><code class="ibm-nb">Digest::HMAC</code></td><td>pure-Perl</td><td>SNMPv3 auth (procurve-snmp or SNMP inventory)</td></tr>
+<tr><td><code class="ibm-nb">Crypt::DES</code></td><td>XS</td><td>SNMPv3 DES (procurve-snmp or SNMP inventory)</td></tr>
+<tr><td><code class="ibm-nb">Crypt::Rijndael</code></td><td>XS</td><td>SNMPv3 AES (procurve-snmp or SNMP inventory)</td></tr>
+</tbody>
+</table></div>
+<p>XS modules must be compiled; pure-Perl modules install without a compiler.
+Net::SMTP (libnet) and Digest::SHA are core in both Perls, so the e-mail
+summary needs no extra module -- only TLS adds Net::SSLeay + IO::Socket::SSL.</p>
+<h3 id="option-a----system-perl-usrbinperl-perlrte-528">Option A -- system Perl (/usr/bin/perl, perl.rte 5.28)</h3>
+<p>The Toolbox <code>perl-*</code> RPMs do not apply here; install every non-core module
+from CPAN against the system perl. XS modules need a C compiler (IBM XL C,
+or gcc from the AIX Toolbox) and, for Net::SSLeay, OpenSSL development
+headers (IBM <code>openssl.base</code>, or <code>openssl-devel</code> from the Toolbox).</p>
+<pre class="ibm-screen ibm-screen--fit" style="--fs:8.5pt"><code># one-time: compiler + OpenSSL headers for the XS modules
+dnf install gcc make openssl-devel           # Toolbox; or use IBM XL C
+
+# telnet-only (minimum)
+cpan install Net::Telnet
+# + SSH models                                (IO::Tty provides IO::Pty, XS)
+cpan install Net::OpenSSH IO::Tty
+# + web-UI models (HTTPS)
+cpan install LWP::UserAgent LWP::Protocol::https IO::Socket::SSL Net::SSLeay
+# + procurve-snmp OR SNMP inventory on any model (Net::TFTP is procurve-snmp
+#   only; the SNMPv3 crypto only if a device uses SNMPv3)
+cpan install Net::SNMP Net::TFTP Digest::HMAC Crypt::DES Crypt::Rijndael
+# + SMTP over TLS: IO::Socket::SSL + Net::SSLeay (as above)</code></pre>
+<h3 id="option-b----aix-toolbox-perl-dnf-perl-530">Option B -- AIX Toolbox Perl (dnf perl, 5.30+)</h3>
+<p>Run fetchconfig with the Toolbox perl (point the <code>#!</code> line at
+<code>/opt/freeware/bin/perl</code>, or invoke it explicitly). The Toolbox can supply
+the TLS XS modules precompiled, so the hardest XS build (Net::SSLeay) needs
+no compiler; the transport modules still come from CPAN, built with gcc.</p>
+<pre class="ibm-screen ibm-screen--fit" style="--fs:8.5pt"><code>dnf install perl gcc make
+
+# TLS stack precompiled from the Toolbox (avoids building Net::SSLeay)
+dnf install perl-Net-SSLeay perl-IO-Socket-SSL
+#   perl-libwww-perl / perl-LWP-Protocol-https too if your Toolbox has them,
+#   otherwise add them via cpan below.
+
+# telnet-only (minimum)
+cpan install Net::Telnet
+# + SSH models                                (IO::Tty is XS -&gt; needs gcc)
+cpan install Net::OpenSSH IO::Tty
+# + web-UI models (HTTPS)
+cpan install LWP::UserAgent LWP::Protocol::https
+# + procurve-snmp OR SNMP inventory on any model (Net::TFTP is procurve-snmp
+#   only; the SNMPv3 crypto only if a device uses SNMPv3)
+cpan install Net::SNMP Net::TFTP Digest::HMAC Crypt::DES Crypt::Rijndael</code></pre>
+</section>
+<section class="ibm-section">
+<h2 id="install-commands-layered">Install commands (layered)</h2>
+<p class="ibm-lead">Prerequisites (run once):</p>
+<pre class="ibm-screen"><code># RHEL 9 / Rocky 9 / Alma 9 -- enable EPEL and CRB
+dnf install -y epel-release
+dnf config-manager --set-enabled crb        # Rocky/Alma: 'crb enable'
+
+# SLES 15 -- register Package Hub (use 15.7 on SP7)
+SUSEConnect -p PackageHub/15.6/x86_64
+
+# Ubuntu 24.04 -- 'universe' is default; enable if missing
+add-apt-repository universe &amp;&amp; apt update</code></pre>
+<p class="ibm-lead">RHEL 9 / Rocky 9 / Alma 9:</p>
+<pre class="ibm-screen ibm-screen--fit" style="--fs:6.5pt"><code># (a) telnet-only
+dnf install perl perl-Net-Telnet
+# (b) + SSH models
+dnf install perl-Net-OpenSSH perl-IO-Tty
+# (c) + web-UI models (HTTPS)
+dnf install perl-libwww-perl perl-HTTP-Message perl-LWP-Protocol-https perl-IO-Socket-SSL perl-Net-SSLeay
+# (d) + SNMP model (Net::TFTP from CPAN; SNMPv3 crypto as needed)
+dnf install perl-Net-SNMP perl-Crypt-DES perl-Digest-HMAC perl-Crypt-Rijndael
+cpan install Net::TFTP
+# (e) + SMTP over TLS (Net::SMTP is core; add the TLS stack)
+dnf install perl-IO-Socket-SSL perl-Net-SSLeay</code></pre>
+<p class="ibm-lead">SLES 15 SP6/SP7:</p>
+<pre class="ibm-screen ibm-screen--fit" style="--fs:7pt"><code># (a) telnet-only
+zypper install perl perl-Net-Telnet
+# (b) + SSH models
+zypper install perl-Net-OpenSSH perl-IO-Tty
+# (c) + web-UI models (HTTPS) -- from the Basesystem Module
+zypper install perl-libwww-perl perl-HTTP-Message perl-LWP-Protocol-https perl-IO-Socket-SSL <span class="ibm-wrap">
+    </span>perl-Net-SSLeay
+# (d) + SNMP model (SNMPv3 crypto as needed)
+zypper install perl-Net-SNMP perl-Net-TFTP perl-Crypt-DES perl-Digest-HMAC perl-Crypt-Rijndael
+# (e) + SMTP over TLS
+zypper install perl-IO-Socket-SSL perl-Net-SSLeay</code></pre>
+<p class="ibm-lead">Ubuntu 24.04:</p>
+<pre class="ibm-screen ibm-screen--fit" style="--fs:6.5pt"><code># (a) telnet-only
+apt install perl libnet-telnet-perl
+# (b) + SSH models
+apt install libnet-openssh-perl libio-pty-perl
+# (c) + web-UI models (HTTPS)
+apt install libwww-perl libhttp-message-perl liblwp-protocol-https-perl libio-socket-ssl-perl <span class="ibm-wrap">
+    </span>libnet-ssleay-perl
+# (d) + SNMP model (SNMPv3 crypto as needed)
+apt install libnet-snmp-perl libnet-tftp-perl libcrypt-des-perl libdigest-hmac-perl libcrypt-rijndael-perl
+# (e) + SMTP over TLS
+apt install libio-socket-ssl-perl libnet-ssleay-perl</code></pre>
+<p><code>Crypt::Rijndael</code> is only needed for SNMPv3 AES privacy; drop it for
+DES-only or v1/v2c.</p>
+</section>
+<section class="ibm-section">
+<h2 id="development-only-not-needed-to-run-fetchconfig">Development only (not needed to run fetchconfig)</h2>
+<div class="ibm-table-wrap"><table class="ibm-table">
+<thead>
+<tr><th>Tool</th><th>5.26</th><th>5.28</th><th>5.40</th><th>Used for</th></tr>
+</thead>
+<tbody>
+<tr><td><code class="ibm-nb">Test::More</code> / <code class="ibm-nb">prove</code></td><td>core</td><td>core</td><td>core</td><td>the t/ test suite</td></tr>
+<tr><td><code class="ibm-nb">ExtUtils::MakeMaker</code></td><td>--</td><td>--</td><td>--</td><td>NOT used; Makefile.PL writes the Makefile itself (no dependency)</td></tr>
+</tbody>
+</table></div>
+<p>tools/md2html.py and tools/render-doc.py are Python (2.7/3.x), unrelated to
+the Perl runtime. "make doc" launches them through tools/pyrun, which selects
+the host interpreter (python3 on Linux, python on AIX; override with
+PYTHON=/path/to/python).</p>
+</section>
+<section class="ibm-section">
+<h2 id="summary-minimum-cpan-modules-to-install">Summary: minimum CPAN modules to install</h2>
+<pre class="ibm-screen ibm-screen--fit" style="--fs:8.5pt"><code>telnet-only site     Net::Telnet
++ SSH models         Net::OpenSSH, IO::Pty          (+ ssh binary)
++ web models         LWP::UserAgent stack           (libwww-perl, URI, ...)
++ web models HTTPS   LWP::Protocol::https, IO::Socket::SSL, Net::SSLeay
++ procurve-snmp      Net::SNMP, Net::TFTP           (+ Crypt::DES, Digest::HMAC,
+                                                     Crypt::Rijndael for SNMPv3)
++ SNMP inventory     Net::SNMP                      (any model; + the SNMPv3
+                                                     crypto above if SNMPv3)
++ SMTP over TLS      IO::Socket::SSL, Net::SSLeay
++ DB history (db:)   DBI, DBD::Pg</code></pre>
+</section>
+</main>
+</body>
+</html>

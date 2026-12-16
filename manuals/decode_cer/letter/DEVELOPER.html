@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>decode_cer internals (DEVELOPER.md): decode_cer Version 1.4.3</title>
+<meta name="author" content="Rainer Tammer">
+<meta name="generator" content="md2ibm.py">
+<style>
+:root {
+  --ibm-blue: #0056b3;
+  --ibm-ink: #000000;
+  --ibm-bg: #ffffff;
+  --ibm-screen-bg: #f4f4f4;
+  --ibm-border: #888888;
+  --font-sans: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Times New Roman", Times, Georgia, serif;
+  --font-mono: "Courier New", Courier, monospace;
+  --margin-left-col: 13rem;
+}
+
+@page {
+  size: letter;
+  margin: 0.9in 0.8in 0.9in 1.75in;
+  @top-left {
+    content: string(chapter-title);
+    font-family: var(--font-sans);
+    font-size: 8.5pt;
+    border-bottom: 0.5pt solid #000;
+    width: 100%;
+  }
+  @bottom-left {
+    content: "© Copyright Rainer Tammer 2021, 2026";
+    font-family: var(--font-sans);
+    font-size: 8pt;
+  }
+  @bottom-right {
+    content: counter(page);
+    font-family: var(--font-sans);
+    font-weight: bold;
+    font-size: 9pt;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--ibm-bg);
+  color: var(--ibm-ink);
+  font-family: var(--font-serif);
+  font-size: 10.5pt;
+  line-height: 1.45;
+  margin: 0 auto;
+  max-width: 56rem;
+  padding: 2rem 2rem 4rem calc(var(--margin-left-col) + 2rem);
+}
+
+/* Cover Header */
+.ibm-cover {
+  margin-left: calc(-1 * var(--margin-left-col));
+  border-top: 6pt solid var(--ibm-blue);
+  border-bottom: 2pt solid var(--ibm-ink);
+  padding: 1.5rem 0 1.25rem 0;
+  margin-bottom: 2.5rem;
+}
+
+.ibm-brand {
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-size: 20pt;
+  letter-spacing: 0.12em;
+  color: var(--ibm-blue);
+  margin-bottom: 0.25rem;
+}
+
+.ibm-doc-type {
+  font-family: var(--font-sans);
+  font-size: 9pt;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1.5rem;
+}
+
+.ibm-title {
+  font-family: var(--font-sans);
+  font-size: 22pt;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 0.5rem 0;
+}
+
+.ibm-subtitle {
+  font-family: var(--font-sans);
+  font-size: 12pt;
+  font-weight: 400;
+  margin: 0 0 1.5rem 0;
+}
+
+.ibm-pub-number {
+  font-family: var(--font-mono);
+  font-size: 9.5pt;
+  font-weight: bold;
+}
+
+/* Outdented Headings & Rules */
+h2 {
+  string-set: chapter-title content();
+  font-family: var(--font-sans);
+  font-size: 14pt;
+  font-weight: 700;
+  margin: 2.25rem 0 0.75rem calc(-1 * var(--margin-left-col));
+  padding-top: 0.4rem;
+  border-top: 1.25pt solid var(--ibm-ink);
+  page-break-after: avoid;
+}
+
+h3 {
+  font-family: var(--font-sans);
+  font-size: 11.5pt;
+  font-weight: 700;
+  margin: 1.5rem 0 0.5rem calc(-1 * var(--margin-left-col));
+  page-break-after: avoid;
+}
+
+h4 {
+  font-family: var(--font-sans);
+  font-size: 10.5pt;
+  font-weight: 700;
+  margin: 1.1rem 0 0.35rem 0;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 0.75rem 0;
+}
+
+/* Inline Code & UI Elements */
+code, .ibm-cmd {
+  font-family: var(--font-mono);
+  font-size: 9.5pt;
+}
+
+.ibm-ui {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 9.5pt;
+}
+
+/* Screen & Railroad Syntax Blocks */
+.ibm-screen {
+  background: var(--ibm-screen-bg);
+  border: 0.75pt solid var(--ibm-border);
+  font-family: var(--font-mono);
+  font-size: 9pt;
+  line-height: 1.35;
+  padding: 0.65rem 0.85rem;
+  margin: 0.9rem 0;
+  overflow-x: auto;
+  page-break-inside: avoid;
+}
+
+.ibm-syntax {
+  background: transparent;
+  border-left: 2pt solid var(--ibm-ink);
+  font-family: var(--font-mono);
+  font-size: 9pt;
+  line-height: 1.25;
+  padding: 0.4rem 0 0.4rem 0.75rem;
+  margin: 0.9rem 0;
+  overflow-x: auto;
+  page-break-inside: avoid;
+}
+
+/* Admonitions (Note, Attention, Caution, Danger) */
+.ibm-note {
+  border-top: 1pt solid var(--ibm-ink);
+  border-bottom: 1pt solid var(--ibm-ink);
+  padding: 0.55rem 0;
+  margin: 1rem 0;
+  page-break-inside: avoid;
+}
+
+.ibm-note--danger,
+.ibm-note--caution {
+  border: 1.5pt solid var(--ibm-ink);
+  padding: 0.65rem 0.8rem;
+}
+
+.ibm-note-label {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 9.5pt;
+  margin-right: 0.4rem;
+}
+
+/* Parameter Lists */
+.ibm-parml {
+  margin: 0.75rem 0;
+}
+
+.ibm-pt {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 9.5pt;
+  margin-top: 0.5rem;
+}
+
+.ibm-pd {
+  margin: 0.15rem 0 0.5rem 1.5rem;
+}
+
+/* Tables */
+.ibm-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 9.5pt;
+  page-break-inside: avoid;
+}
+
+.ibm-table th {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  text-align: left;
+  border-top: 1.5pt solid var(--ibm-ink);
+  border-bottom: 1pt solid var(--ibm-ink);
+  padding: 0.4rem 0.5rem;
+}
+
+.ibm-table td {
+  vertical-align: top;
+  border-bottom: 0.5pt solid #cccccc;
+  padding: 0.4rem 0.5rem;
+}
+
+.ibm-table tbody tr:last-child td {
+  border-bottom: 1.5pt solid var(--ibm-ink);
+}
+
+/* Responsive fallback for narrow screens */
+@media screen and (max-width: 768px) {
+  body {
+    padding: 1.25rem;
+  }
+  .ibm-cover, h2, h3 {
+    margin-left: 0;
+  }
+}
+
+@media print {
+  body {
+    max-width: none;
+    padding: 0;
+  }
+  .ibm-cover, h2, h3 {
+    margin-left: -1.15in;
+  }
+}
+
+/* ==========================================================================
+   Extensions (not part of the reference sheet): contents, figures, lists,
+   long-block pagination, screen sizes from the type rules, link colours.
+   ========================================================================== */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+h1, h2, h3, h4, .ibm-table th, .ibm-note-label { letter-spacing: -0.01em; }
+h1 code, h2 code, h3 code, h4 code { font-size: 0.92em; font-weight: 700; }
+
+a { color: var(--ibm-blue); }
+hr { border: 0; border-top: 0.5pt solid var(--ibm-ink); margin: 1.5rem 0; }
+ul, ol { margin: 0 0 0.75rem 0; padding-left: 1.35rem; }
+li { margin: 0 0 0.3rem 0; }
+li > ul, li > ol { margin: 0.3rem 0 0.3rem 0; }
+ul ul { list-style: "\2013\00a0\00a0"; }
+li > p { margin-bottom: 0.35rem; }
+blockquote { margin: 0.9rem 0 0.9rem 1.5rem; }
+img { max-width: 100%; height: auto; }
+p, li, dd { orphans: 2; widows: 2; }
+.ibm-lead { page-break-after: avoid; }
+
+/* Cover extras */
+.ibm-logo-bar { line-height: 1.1; }
+.ibm-logo { float: right; margin: 0 0 0.5rem 1.5rem; }
+.ibm-title { color: var(--ibm-blue); }
+
+/* Open title page (default): label and logo on top, large title, no frame */
+.ibm-cover.ibm-cover--open {
+  border-top: 0; border-bottom: 0.5pt solid var(--ibm-ink); padding: 0.5rem 0 1.25rem 0;
+}
+.ibm-cover--open .ibm-logo-bar { min-height: 0.8in; margin-bottom: 2.25rem; }
+.ibm-cover--open .ibm-doc-type { margin: 0; padding-top: 0.24in; }
+.ibm-cover--open .ibm-brand { font-size: 12pt; margin: 0; padding-top: 0.1in; }
+.ibm-cover--open .ibm-brand + .ibm-doc-type { padding-top: 0.05in; }
+.ibm-cover--open .ibm-title { font-size: 30pt; margin-bottom: 0.9rem; }
+.ibm-cover--open .ibm-subtitle { font-size: 13pt; max-width: 34rem; margin-bottom: 2.5rem; }
+.ibm-cover-foot { display: flex; justify-content: space-between; align-items: flex-end; }
+.ibm-cover-foot .ibm-edition { margin: 0 2rem 0 0; }
+.ibm-cover-foot .ibm-pub-number { font-size: 8.5pt; font-weight: normal; white-space: nowrap; margin-left: auto; }
+.ibm-edition {
+  font-family: var(--font-sans);
+  font-size: 8.5pt;
+  margin: 0.9rem 0 0 0;
+  max-width: 34rem;
+}
+
+/* Contents */
+.ibm-toc ol { list-style: none; margin: 0 0 2rem 0; padding: 0; }
+.ibm-toc li { margin: 0; font-family: var(--font-sans); font-size: 9.5pt; line-height: 1.5; }
+.ibm-toc li.ibm-toc-l1 { font-weight: 700; margin-top: 0.3rem; }
+.ibm-toc li.ibm-toc-l2 { padding-left: 1.25rem; }
+.ibm-toc li.ibm-toc-part {
+  font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+  border-bottom: 0.5pt solid var(--ibm-ink); margin: 0.9rem 0 0.2rem 0; page-break-after: avoid;
+}
+.ibm-toc li.ibm-toc-part:first-child { margin-top: 0; }
+.ibm-toc a { color: inherit; text-decoration: none; }
+.ibm-toc a:hover { text-decoration: underline; }
+
+/* Notices: block variant, and the remaining notice types */
+.ibm-note-text > p:first-child { display: inline; }
+div.ibm-note-text { display: contents; }
+div.ibm-note-text > :last-child { margin-bottom: 0; }
+div.ibm-note-text > p:first-child + * { margin-top: 0.5rem; }
+.ibm-note--danger .ibm-note-label,
+.ibm-note--caution .ibm-note-label { text-transform: uppercase; }
+
+/* Parameter lists: glossary-style (non-code) terms are set in sans */
+.ibm-pt code { font-weight: 700; }
+.ibm-pt--term { font-family: var(--font-sans); }
+.ibm-pt { page-break-after: avoid; }
+.ibm-pq { font-family: var(--font-sans); font-weight: 400; font-size: 8.5pt; margin-left: 0.6em; }
+.ibm-pq code { font-size: 8.5pt; font-weight: 400; }
+.ibm-flags > .ibm-pt { margin-top: 0.9rem; }
+
+/* Numbered notes ("[^N]: text" definitions) and their references */
+.ibm-fnref { font-family: var(--font-sans); font-size: 0.7em; line-height: 0; }
+.ibm-fnref a { text-decoration: none; }
+.ibm-fn { margin: 0.75rem 0 1rem 0; font-size: 9.5pt; }
+.ibm-fn-label { font-family: var(--font-sans); font-weight: 700; font-size: 9.5pt; margin: 0 0 0.3rem 0; }
+.ibm-fn ol { margin: 0; padding-left: 1.6rem; }
+.ibm-fn li { margin-bottom: 0.3rem; }
+.ibm-fn code { font-size: 8.5pt; }
+
+/* Check-box lists */
+ul.ibm-tasks { list-style: none; padding-left: 0.2rem; }
+li.ibm-task { list-style: none; }
+.ibm-box {
+  display: inline-block; width: 8pt; height: 8pt; border: 0.75pt solid var(--ibm-ink);
+  margin-right: 5pt; vertical-align: -1pt; text-align: center;
+  font: 700 7pt/7pt Helvetica, Arial, sans-serif;
+}
+
+/* Exit / return code lists */
+.ibm-exit { border-collapse: collapse; margin: 0.35rem 0 0.75rem 0; }
+.ibm-exit th {
+  font-family: var(--font-mono); font-weight: 700; font-size: 9.5pt;
+  text-align: right; vertical-align: top; white-space: nowrap; padding: 0.1rem 0.8rem 0.1rem 0;
+}
+.ibm-exit td { vertical-align: top; padding: 0.1rem 0; }
+.ibm-exit tr { page-break-inside: avoid; }
+.ibm-pd > :last-child { margin-bottom: 0; }
+
+/* Tables */
+.ibm-table-wrap { overflow-x: auto; margin: 1rem 0; }
+.ibm-table-wrap > .ibm-table { margin: 0; }
+.ibm-table td code, .ibm-table th code { font-size: 8.5pt; }
+.ibm-table code.ibm-brk { overflow-wrap: anywhere; }
+.ibm-table code.ibm-nb { white-space: nowrap; }
+.ibm-table tr { page-break-inside: avoid; }
+.ibm-table--long { page-break-inside: auto; }
+.ibm-table--dense th, .ibm-table--dense td { padding-left: 0.3rem; padding-right: 0.3rem; }
+.ibm-table--dense th code { font-size: 8pt; }
+.ibm-table--facts { width: auto; min-width: 60%; }
+.ibm-table--facts th {
+  border-top: 0; border-bottom: 0.5pt solid #cccccc; white-space: nowrap; padding-right: 1.5rem;
+}
+.ibm-table--facts tr:first-child > * { border-top: 1.5pt solid var(--ibm-ink); }
+.ibm-table--facts tbody tr:last-child > th { border-bottom: 1.5pt solid var(--ibm-ink); }
+
+/* Screen blocks */
+.ibm-screen code, .ibm-syntax code { font-size: inherit; }
+.ibm-screen--long { page-break-inside: auto; }
+.ibm-wrap { display: none; }                 /* print-only line break inside an overlong line */
+
+/* Figures (line art rendered from diagram source) */
+.ibm-figure { margin: 1.1rem 0 1.25rem 0; page-break-inside: avoid; }
+.ibm-figure-art { overflow-x: auto; }
+.ibm-figure svg { display: block; height: auto; }
+.ibm-figure figcaption {
+  font-family: var(--font-sans);
+  font-size: 9pt;
+  margin-top: 0.5rem;
+}
+.ibm-figure-label { font-weight: 700; }
+figure.ibm-syntax { margin-left: 0; margin-right: 0; }
+figure.ibm-syntax figcaption code { font-size: 8.5pt; }
+.ibm-print-only { display: none; }
+
+@media screen {
+  body { font-size: 15px; }
+  code, .ibm-cmd, .ibm-pt, .ibm-ui { font-size: 13.5px; }
+  .ibm-screen, .ibm-syntax { font-size: 13px; }
+  .ibm-table { font-size: 13.5px; }
+  .ibm-table td code, .ibm-table th code { font-size: 12.5px; }
+  p code, li code, dd code, .ibm-note code { overflow-wrap: anywhere; }
+  .ibm-figure svg { width: var(--sw); min-width: min(var(--smin), var(--sw)); max-width: 100%; }
+}
+@media screen and (min-width: 769px) {
+  .ibm-section > p, .ibm-section > ul, .ibm-section > ol,
+  .ibm-section > dl, .ibm-section > blockquote, .ibm-section > .ibm-note { max-width: 65ch; }
+  .ibm-toc { margin-bottom: 3rem; }
+}
+@media screen and (max-width: 768px) {
+  .ibm-pd { margin-left: 1rem; }
+  .ibm-brand { font-size: 15pt; }
+  .ibm-cover--open .ibm-title { font-size: 22pt; }
+  .ibm-cover-foot { display: block; }
+  .ibm-cover-foot .ibm-pub-number { margin-top: 0.6rem; }
+  .ibm-title { font-size: 19pt; }
+}
+
+@page :first {
+  @top-left { content: none; border-bottom: none; }
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+@page {
+  @top-left { vertical-align: bottom; padding-bottom: 3pt; margin-bottom: 0.3in;
+              margin-left: -1.15in; width: 7.10in; }
+  @bottom-left { vertical-align: top; padding-top: 0.25in; }
+  @bottom-right { vertical-align: top; padding-top: 0.25in; }
+}
+@page ibm-landscape {
+  size: letter landscape;
+  margin: 0.9in 0.8in 0.9in 0.8in;
+  @top-left { margin-left: 0; width: 100%; }
+}
+
+@media print {
+  a { color: inherit; text-decoration: none; }
+  .ibm-screen-only { display: none; }
+  .ibm-print-only { display: block; }
+
+  /* Cover on a page of its own, contents on the next */
+  .ibm-cover { margin-top: 1.6in; page-break-after: always; }
+  .ibm-cover.ibm-cover--open {
+    border-bottom: 0; margin-top: 0.35in; padding: 0; position: relative; height: 8.70in;
+  }
+  .ibm-cover--open .ibm-logo-bar { margin-bottom: 1.05in; }
+  .ibm-cover--open .ibm-title { font-size: 32pt; }
+  .ibm-cover--open .ibm-cover-foot { position: absolute; left: 0; right: 0; bottom: 0; }
+  .ibm-toc { page-break-after: always; }
+  .ibm-toc--short { page-break-after: auto; margin-bottom: 0.4in; }
+  .ibm-toc h2 { margin-top: 0; }
+  .ibm-toc li { font-size: 9pt; line-height: 1.38; }
+  .ibm-toc li.ibm-toc-l1 { margin-top: 0.12rem; }
+  .ibm-toc a { display: block; }
+  .ibm-toc a::after { content: leader(dotted) target-counter(attr(href url), page); font-weight: 400; }
+  .ibm-section:first-child > :first-child { margin-top: 0; }
+
+  /* Long lines wrap instead of running off the sheet */
+  .ibm-screen { white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; }
+  .ibm-screen--fit { font-size: var(--fs, 8pt); padding-left: 0.5rem; padding-right: 0.5rem; }
+  .ibm-wrap { display: inline; }
+  .ibm-table-wrap, .ibm-figure-art { overflow: visible; }
+  .ibm-table thead { display: table-header-group; }
+
+  .ibm-figure svg { width: var(--pw); height: var(--ph); }
+  .ibm-figure--wide { margin-left: -1.15in; }
+  /* Wide figure on a portrait page: art and caption turned 90 degrees counter-clockwise
+     (top of the figure at the left edge). Header and footer are page margin boxes and stay. */
+  .ibm-figure--rotated { position: relative; height: var(--rs); }
+  .ibm-figure--rotated.ibm-figure--alone { page-break-before: always; }
+  .ibm-figure--rotated .ibm-figure-turn {
+    position: absolute; left: 0; top: 0; width: var(--rl);
+    transform-origin: 0 0; transform: translate(0, var(--rl)) rotate(-90deg);
+  }
+  .ibm-figure--landscape, .ibm-lead--landscape { page: ibm-landscape; }
+  .ibm-figure--landscape svg { margin-left: var(--pml); }
+}
+</style>
+</head>
+<body>
+<header class="ibm-cover ibm-cover--open">
+  <div class="ibm-logo-bar"><svg xmlns="http://www.w3.org/2000/svg" class="ibm-logo" role="img" aria-label="Logo" viewBox="3.40 3.40 83.20 58.20" style="width:1.072in;height:0.750in">
+    
+    <rect width="90" height="65" fill="white" />
+    
+    
+    <g transform="translate(45, 30)" fill="#0056b3">
+        
+        <circle cx="0" cy="0" r="8" />
+        
+        <line x1="0" y1="0" x2="-25" y2="-20" stroke="#0056b3" stroke-width="2" />
+        <circle cx="-25" cy="-20" r="5" />
+        
+        <line x1="0" y1="0" x2="25" y2="-20" stroke="#0056b3" stroke-width="2" />
+        <circle cx="25" cy="-20" r="5" />
+        
+        <line x1="0" y1="0" x2="-35" y2="10" stroke="#0056b3" stroke-width="2" />
+        <circle cx="-35" cy="10" r="5" />
+        
+        <line x1="0" y1="0" x2="35" y2="10" stroke="#0056b3" stroke-width="2" />
+        <circle cx="35" cy="10" r="5" />
+        
+        <line x1="0" y1="0" x2="0" y2="25" stroke="#0056b3" stroke-width="2" />
+        <circle cx="0" cy="25" r="5" />
+    </g>
+
+</svg><div class="ibm-doc-type">Documentation</div></div>
+  <h1 class="ibm-title">decode_cer internals (DEVELOPER.md)</h1>
+  <p class="ibm-subtitle">decode_cer Version 1.4.3</p>
+  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.3 of decode_cer. Generated from DEVELOPER.md, commit ba02990 (2026-12-16).</p><div class="ibm-pub-number">DCER-0143-03</div></div>
+</header>
+<nav class="ibm-toc" aria-label="Contents">
+<h2 id="ibm-contents">Contents</h2>
+<ol>
+<li class="ibm-toc-l1"><a href="#1-what-the-program-is">1. What the program is</a></li>
+<li class="ibm-toc-l1"><a href="#2-distribution-layout">2. Distribution layout</a></li>
+<li class="ibm-toc-l1"><a href="#3-runtime-and-execution-model">3. Runtime and execution model</a></li>
+<li class="ibm-toc-l1"><a href="#4-naming-conventions">4. Naming conventions</a></li>
+<li class="ibm-toc-l2"><a href="#41-functions">4.1 Functions</a></li>
+<li class="ibm-toc-l2"><a href="#42-variables">4.2 Variables</a></li>
+<li class="ibm-toc-l1"><a href="#5-configuration-system">5. Configuration system</a></li>
+<li class="ibm-toc-l1"><a href="#6-the-data-model">6. The data model</a></li>
+<li class="ibm-toc-l2"><a href="#61-asn1-primitives">6.1 ASN.1 primitives</a></li>
+<li class="ibm-toc-l2"><a href="#62-the-chain">6.2 The chain</a></li>
+<li class="ibm-toc-l2"><a href="#63-the-check-model">6.3 The check model</a></li>
+<li class="ibm-toc-l2"><a href="#64-other-request-state">6.4 Other request state</a></li>
+<li class="ibm-toc-l1"><a href="#7-subsystems-and-their-entry-points">7. Subsystems and their entry points</a></li>
+<li class="ibm-toc-l1"><a href="#8-service-identity-and-purpose-the-two-20242025-additions">8. Service identity and purpose (the two 2024/2025 additions)</a></li>
+<li class="ibm-toc-l1"><a href="#9-certificate-transparency">9. Certificate Transparency</a></li>
+<li class="ibm-toc-l1"><a href="#10-rendering-layer">10. Rendering layer</a></li>
+<li class="ibm-toc-l1"><a href="#11-security-model-where-to-be-careful">11. Security model (where to be careful)</a></li>
+<li class="ibm-toc-l1"><a href="#12-prime_trustpl">12. prime_trust.pl</a></li>
+<li class="ibm-toc-l1"><a href="#13-documentation-build">13. Documentation build</a></li>
+<li class="ibm-toc-l1"><a href="#14-test-suite">14. Test suite</a></li>
+<li class="ibm-toc-l2"><a href="#141-the-harness-testlibpl">14.1 The harness: testlib.pl</a></li>
+<li class="ibm-toc-l2"><a href="#142-unit-vs-end-to-end">14.2 Unit vs end-to-end</a></li>
+<li class="ibm-toc-l1"><a href="#15-how-to-add-things">15. How to add things</a></li>
+<li class="ibm-toc-l2"><a href="#151-a-new-path-validation-check">15.1 A new path-validation check</a></li>
+<li class="ibm-toc-l2"><a href="#152-a-new-field-read-from-a-certificate">15.2 A new field read from a certificate</a></li>
+<li class="ibm-toc-l2"><a href="#153-a-new-tool--tile">15.3 A new tool / tile</a></li>
+<li class="ibm-toc-l2"><a href="#154-a-new-config-setting">15.4 A new config setting</a></li>
+<li class="ibm-toc-l1"><a href="#16-conventions-checklist">16. Conventions checklist</a></li>
+</ol>
+</nav>
+<main class="ibm-manual-body">
+<section class="ibm-section">
+<p>This document describes how <code>decode_cer</code> is built, so an experienced Perl
+programmer can read the source, find their way around it, and add a feature
+without guessing at conventions. It assumes you know X.509, ASN.1 DER, TLS and
+CGI/mod_perl. It does not re-explain PKI; the README and the glossary cover the
+domain. Here the subject is the code.</p>
+<p>If you only want to use or deploy the tool, read <code>README.md</code> instead. This file
+is for people changing <code>decode_cer.mpl</code>.</p>
+</section>
+<section class="ibm-section">
+<h2 id="1-what-the-program-is">1. What the program is</h2>
+<p><code>decode_cer</code> is a self-hosted certificate inspection toolbox. One Perl script,
+<code>decode_cer.mpl</code>, serves every screen: a certificate/CSR/CRL/key decoder, a CMS
+inspector, a CSR generator, PFX and JKS handling, a JWK viewer, a live-server
+TLS check, trust-store and cached-CA browsers, and a glossary. A companion
+script, <code>prime_trust.pl</code>, runs offline (cron) to download and verify the
+reference data the web tool reads (root stores, CT log list, Mozilla TLS
+policy).</p>
+<p class="ibm-lead">Design constraints that shape everything below:</p>
+<ul>
+<li><strong>Runs on old platforms.</strong> The target is IBM AIX 7.2/7.3 (Perl 5.28, system
+OpenSSL 1.0.2) and SLES15, plus a Podman container. The web tool uses only
+modules that are present or buildable there, and degrades when an optional
+module or a modern OpenSSL is missing rather than failing.</li>
+<li><strong>Pure-Perl where it matters.</strong> Chain building, signature verification, ASN.1
+parsing, name-constraint and policy checks, and SCT verification are done in
+Perl so the core works even where <code>openssl</code> is old. <code>openssl</code> is shelled out
+to only for jobs Perl cannot do portably (PKCS#12, CMS normalization, s_client,
+CSR key generation).</li>
+<li><strong>Single file, no framework.</strong> There is no web framework and no router object.
+<code>decode_cer.mpl</code> is the whole application; dispatch is a sequence of <code>if</code>
+guards near the end of the file.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="2-distribution-layout">2. Distribution layout</h2>
+<pre class="ibm-screen ibm-screen--fit" style="--fs:8.5pt"><code>decode_cer.mpl       the entire web application (one file, ~16.8k lines)
+prime_trust.pl       offline primer: fetch + verify reference data (cron)
+render-doc.pl        core-Perl Markdown -&gt; HTML docs builder (make doc)
+imageconvert.pl      logo/base64 helper
+diag_cache.pl        cache diagnostics helper
+Makefile.PL          ExtUtils::MakeMaker; adds doc/, container*/ targets
+decode_cer.css       stylesheet (served, not inlined)
+js/                  bundled mermaid.min.js (docs diagrams; no CDN)
+fonts/               self-hosted web fonts
+help/                pre-rendered A3 PDF diagrams (make help-pdf)
+decode_cer.cfg.sample   annotated config template
+t/                   test suite (prove); testlib.pl is the harness
+tools/               gen-help-pdf.sh, gen-syntax-diagrams.py, build helpers
+tools/syntax-cache/  committed railroad (CLI syntax) diagram SVGs
+container/           container build/run assets
+*.md / *.html / *    docs: Markdown source, rendered HTML, plain-text fallback</code></pre>
+<p>The <code>.md</code> file is the source of truth for each document. <code>make doc</code> renders it
+to <code>&lt;name&gt;.html</code> (for the in-app Help page) and a plain-text <code>&lt;name&gt;</code> fallback.
+<code>README.md</code> is additionally the single source for the flow diagrams; the A3 PDFs
+under <code>help/</code> are generated from its <code>mermaid blocks by `make help-pdf` and committed. The **CLI syntax (railroad) diagrams** come from </code>railroad fences
+(naming a pre-built SVG): <code>tools/gen-syntax-diagrams.py</code> builds them into
+<code>tools/syntax-cache/*.svg</code> (committed, so <code>make doc</code> needs no extra dependency),
+and <code>render-doc.pl</code> inlines the SVG wherever the fence appears.</p>
+</section>
+<section class="ibm-section">
+<h2 id="3-runtime-and-execution-model">3. Runtime and execution model</h2>
+<p class="ibm-lead"><code>decode_cer.mpl</code> is a CGI script that also runs under mod_perl
+(<code>Registry</code>/<code>PerlRun</code>). Two facts about that runtime drive the structure of the
+file:</p>
+<ol>
+<li><p><strong>The main body runs at the top level, not inside a sub.</strong> Everything that
+is not a <code>sub</code>, a <code>my</code>/<code>our</code> declaration or a <code>use</code> runs once per request as
+the script executes top to bottom. There is deliberately no <code>sub main</code>.
+Under mod_perl a named outer sub that closed over file-scoped lexicals would
+trigger the "variable will not stay shared" warning and leak state between
+requests. So the request logic lives at file scope, and the helper functions
+it calls are the <code>sub</code>s.</p></li>
+<li><p><strong>The interpreter persists between requests.</strong> Any state left in a package
+global outlives the request under mod_perl. The code treats that as a hazard:
+request-scoped globals are reset at the start of a request and cleared at the
+end. The clearest example is <code>%CRL_MEM</code>, emptied with <code>%CRL_MEM = ()</code>
+immediately before every <code>exit</code>, so no XS <code>Crypt::X509::CRL</code> object survives
+into the next request. When you add request-scoped state, follow the same
+rule: initialise it per request and clear it before exit.</p></li>
+</ol>
+<p>The request lifecycle:</p>
+<figure class="ibm-figure" id="figure-1" style="--sw:680px;--smin:490px;--pw:5.399in;--ph:8.400in;">
+<div class="ibm-figure-art"><svg id="ibm-fig-1" width="680.08056640625" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="flowchart" height="1058.1844482421875" viewBox="0 0 680.08056640625 1058.1844482421875" role="graphics-document document" aria-roledescription="flowchart-v2" style="background-color: white;"><style>#ibm-fig-1{font-family:Helvetica,Arial,sans-serif;font-size:13px;fill:#000000;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#ibm-fig-1 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#ibm-fig-1 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#ibm-fig-1 .error-icon{fill:#ffffff;}#ibm-fig-1 .error-text{fill:#000000;stroke:#000000;}#ibm-fig-1 .edge-thickness-normal{stroke-width:1px;}#ibm-fig-1 .edge-thickness-thick{stroke-width:3.5px;}#ibm-fig-1 .edge-pattern-solid{stroke-dasharray:0;}#ibm-fig-1 .edge-thickness-invisible{stroke-width:0;fill:none;}#ibm-fig-1 .edge-pattern-dashed{stroke-dasharray:3;}#ibm-fig-1 .edge-pattern-dotted{stroke-dasharray:2;}#ibm-fig-1 .marker{fill:#000000;stroke:#000000;}#ibm-fig-1 .marker.cross{stroke:#000000;}#ibm-fig-1 svg{font-family:Helvetica,Arial,sans-serif;font-size:13px;}#ibm-fig-1 p{margin:0;}#ibm-fig-1 .label{font-family:Helvetica,Arial,sans-serif;color:#000000;}#ibm-fig-1 .cluster-label text{fill:#000000;}#ibm-fig-1 .cluster-label span{color:#000000;}#ibm-fig-1 .cluster-label span p{background-color:transparent;}#ibm-fig-1 .label text,#ibm-fig-1 span{fill:#000000;color:#000000;}#ibm-fig-1 .node rect,#ibm-fig-1 .node circle,#ibm-fig-1 .node ellipse,#ibm-fig-1 .node polygon,#ibm-fig-1 .node path{fill:#ffffff;stroke:#000000;stroke-width:1px;}#ibm-fig-1 .rough-node .label text,#ibm-fig-1 .node .label text,#ibm-fig-1 .image-shape .label,#ibm-fig-1 .icon-shape .label{text-anchor:middle;}#ibm-fig-1 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#ibm-fig-1 .rough-node .label,#ibm-fig-1 .node .label,#ibm-fig-1 .image-shape .label,#ibm-fig-1 .icon-shape .label{text-align:center;}#ibm-fig-1 .node.clickable{cursor:pointer;}#ibm-fig-1 .root .anchor path{fill:#000000!important;stroke-width:0;stroke:#000000;}#ibm-fig-1 .arrowheadPath{fill:#000000;}#ibm-fig-1 .edgePath .path{stroke:#000000;stroke-width:1px;}#ibm-fig-1 .flowchart-link{stroke:#000000;fill:none;}#ibm-fig-1 .edgeLabel{background-color:#ffffff;text-align:center;}#ibm-fig-1 .edgeLabel p{background-color:#ffffff;}#ibm-fig-1 .edgeLabel rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#ibm-fig-1 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#ibm-fig-1 .cluster rect{fill:#ffffff;stroke:#000000;stroke-width:1px;}#ibm-fig-1 .cluster text{fill:#000000;}#ibm-fig-1 .cluster span{color:#000000;}#ibm-fig-1 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Helvetica,Arial,sans-serif;font-size:12px;background:#ffffff;border:1px solid #000000;border-radius:2px;pointer-events:none;z-index:100;}#ibm-fig-1 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#000000;}#ibm-fig-1 rect.text{fill:none;stroke-width:0;}#ibm-fig-1 .icon-shape,#ibm-fig-1 .image-shape{background-color:#ffffff;text-align:center;}#ibm-fig-1 .icon-shape p,#ibm-fig-1 .image-shape p{background-color:#ffffff;padding:2px;}#ibm-fig-1 .icon-shape .label rect,#ibm-fig-1 .image-shape .label rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#ibm-fig-1 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#ibm-fig-1 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#ibm-fig-1 .node .neo-node{stroke:#000000;}#ibm-fig-1 [data-look="neo"].node rect,#ibm-fig-1 [data-look="neo"].cluster rect,#ibm-fig-1 [data-look="neo"].node polygon{stroke:url(#ibm-fig-1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#ibm-fig-1 [data-look="neo"].swimlane.cluster rect{filter:none;}#ibm-fig-1 [data-look="neo"].node path{stroke:url(#ibm-fig-1-gradient);stroke-width:1px;}#ibm-fig-1 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#ibm-fig-1 [data-look="neo"].node .neo-line path{stroke:#000000;filter:none;}#ibm-fig-1 [data-look="neo"].node circle{stroke:url(#ibm-fig-1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#ibm-fig-1 [data-look="neo"].node circle .state-start{fill:#000000;}#ibm-fig-1 [data-look="neo"].icon-shape .icon{fill:url(#ibm-fig-1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#ibm-fig-1 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#ibm-fig-1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#ibm-fig-1 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}#ibm-fig-1 .edgeLabel rect{opacity:1;fill:#ffffff;}#ibm-fig-1 .node rect,#ibm-fig-1 .node polygon,#ibm-fig-1 .node path,#ibm-fig-1 .node circle,#ibm-fig-1 .cluster rect{stroke-width:1px;}#ibm-fig-1 .flowchart-link{stroke-width:1px;}</style><g><marker id="ibm-fig-1_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"/></marker><marker class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"/></marker><g class="root"><g class="clusters"/><g class="edgePaths"><path d="M341.052,39L341.052,41.833C341.052,44.667,341.052,50.333,341.052,55.333C341.052,60.333,341.052,64.667,341.052,66.833L341.052,69" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" marker-end="url(#ibm-fig-1_flowchart-v2-pointEnd)"/><path d="M341.052,118.3L341.052,121.133C341.052,123.967,341.052,129.633,341.052,134.633C341.052,139.633,341.052,143.967,341.052,146.133L341.052,148.3" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" marker-end="url(#ibm-fig-1_flowchart-v2-pointEnd)"/><path d="M341.052,226.2L341.052,229.033C341.052,231.867,341.052,237.533,341.052,242.533C341.052,247.533,341.052,251.867,341.052,254.033L341.052,256.2" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" marker-end="url(#ibm-fig-1_flowchart-v2-pointEnd)"/><path d="M341.052,362.7L341.052,365.533C341.052,368.367,341.052,374.033,341.052,379.033C341.052,384.033,341.052,388.367,341.052,390.533L341.052,392.7" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" marker-end="url(#ibm-fig-1_flowchart-v2-pointEnd)"/><path d="M267.788,553.614L238.662,570.241C209.536,586.869,151.283,620.123,122.157,650.618C93.031,681.113,93.031,708.847,93.031,736.581C93.031,764.316,93.031,792.05,93.031,812.917C93.031,833.784,93.031,847.784,93.031,860.201C93.031,872.618,93.031,883.451,93.031,893.418C93.031,903.384,93.031,912.484,93.031,917.034L93.031,921.584" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" marker-end="url(#ibm-fig-1_flowchart-v2-pointEnd)"/><path d="M394.905,573.026L406.682,586.418C418.459,599.81,442.014,626.594,453.791,643.736C465.568,660.878,465.568,668.378,465.568,672.128L465.568,675.878" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" marker-end="url(#ibm-fig-1_flowchart-v2-pointEnd)"/><path d="M431.689,759.405L416.751,769.468C401.814,779.532,371.939,799.658,357.001,813.471C342.064,827.284,342.064,834.784,342.064,838.534L342.064,842.284" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" marker-end="url(#ibm-fig-1_flowchart-v2-pointEnd)"/><path d="M342.064,877.284L342.064,880.118C342.064,882.951,342.064,888.618,342.064,893.618C342.064,898.618,342.064,902.951,342.064,905.118L342.064,907.284" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" marker-end="url(#ibm-fig-1_flowchart-v2-pointEnd)"/><path d="M499.447,759.405L514.385,769.468C529.323,779.532,559.198,799.658,574.135,816.721C589.073,833.784,589.073,847.784,589.073,860.201C589.073,872.618,589.073,883.451,589.073,893.418C589.073,903.384,589.073,912.484,589.073,917.034L589.073,921.584" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" marker-end="url(#ibm-fig-1_flowchart-v2-pointEnd)"/><path d="M342.064,985.184L342.064,988.018C342.064,990.851,342.064,996.518,342.064,1001.518C342.064,1006.518,342.064,1010.851,342.064,1013.018L342.064,1015.184" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" marker-end="url(#ibm-fig-1_flowchart-v2-pointEnd)"/><path d="M93.031,970.884L93.031,976.101C93.031,981.318,93.031,991.751,114.556,999.777C136.08,1007.802,179.129,1013.421,200.653,1016.23L222.178,1019.039" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" marker-end="url(#ibm-fig-1_flowchart-v2-pointEnd)"/><path d="M589.073,970.884L589.073,976.101C589.073,981.318,589.073,991.751,567.885,999.755C546.698,1007.76,504.324,1013.335,483.136,1016.123L461.949,1018.911" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" marker-end="url(#ibm-fig-1_flowchart-v2-pointEnd)"/></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel" transform="translate(93.03125, 819.7843894958496)"><g class="label" transform="translate(0, -8.5)"><g><rect class="background" style="" x="-26.9375" y="-1" width="53.875" height="19"/><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">matched</tspan></tspan></text></g></g></g><g class="edgeLabel" transform="translate(465.5682373046875, 653.3781394958496)"><g class="label" transform="translate(0, -8.5)"><g><rect class="background" style="" x="-9.234375" y="-1" width="18.46875" height="19"/><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">no</tspan></tspan></text></g></g></g><g class="edgeLabel" transform="translate(342.063720703125, 819.7843894958496)"><g class="label" transform="translate(-0.247802734375, -8.5)"><g><rect class="background" style="" x="-12.1171875" y="-1" width="24.72998046875" height="19"/><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">yes</tspan></tspan></text></g></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel" transform="translate(589.07275390625, 861.7843894958496)"><g class="label" transform="translate(0, -8.5)"><g><rect class="background" style="" x="-9.234375" y="-1" width="18.46875" height="19"/><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">no</tspan></tspan></text></g></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g></g><g class="nodes"><g class="node default" transform="translate(341.052001953125, 23.5)"><rect class="basic label-container" style="" x="-91.875" y="-15.5" width="183.75" height="31"/><g class="label" style="" transform="translate(0, -7.5)"><rect/><g><rect class="background" style="stroke: none"/><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">request</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> (CGI</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> or</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> mod_perl)</tspan></tspan></text></g></g></g><g class="node default" transform="translate(341.052001953125, 95.64999961853027)"><rect class="basic label-container" style="" x="-138.388427734375" y="-22.649999618530273" width="276.77685546875" height="45.29999923706055"/><g class="label" style="" transform="translate(0, -14.649999618530273)"><rect/><g><rect class="background" style="stroke: none"/><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">load_config():</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> read</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> /etc/decode_cer.cfg,</tspan></tspan><tspan class="text-outer-tspan row" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">assign</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> whitelisted</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> keys</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> to</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> package</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> globals</tspan></tspan></text></g></g></g><g class="node default" transform="translate(341.052001953125, 189.25)"><rect class="basic label-container" style="" x="-139.524658203125" y="-36.95000076293945" width="279.04931640625" height="73.9000015258789"/><g class="label" style="" transform="translate(0, -28.950000762939453)"><rect/><g><rect class="background" style="stroke: none"/><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">capability</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> probes:</tspan></tspan><tspan class="text-outer-tspan row" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">HAVE_PK</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> /</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> HAVE_CRL</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> /</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> HAVE_PKCS12</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> /</tspan></tspan><tspan class="text-outer-tspan row" x="0" y="2.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">HAVE_JSON</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> /</tspan></tspan><tspan class="text-outer-tspan row" x="0" y="3.2em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">HAVE_OPENSSL</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> +</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> version,</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> KEYTOOL</tspan></tspan></text></g></g></g><g class="node default" transform="translate(341.052001953125, 311.4500045776367)"><rect class="basic label-container" style="" x="-128.09375" y="-51.250003814697266" width="256.1875" height="102.50000762939453"/><g class="label" style="" transform="translate(0, -43.250003814697266)"><rect/><g><rect class="background" style="stroke: none"/><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">CGI-&gt;new;</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> read</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> params;</tspan></tspan><tspan class="text-outer-tspan row" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">set</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> request-scoped</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> globals</tspan></tspan><tspan class="text-outer-tspan row" x="0" y="2.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">(CHECK_HOST,</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> IDENTITY_STRICT,</tspan></tspan><tspan class="text-outer-tspan row" x="0" y="3.2em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">CHECK_PURPOSE,</tspan></tspan><tspan class="text-outer-tspan row" x="0" y="4.300000000000001em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">VALIDATE_TRUST,</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> REQ_WRITE_OK,</tspan></tspan><tspan class="text-outer-tspan row" x="0" y="5.4em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">REQ_TOOL,</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> ...)</tspan></tspan></text></g></g></g><g class="node default" transform="translate(341.052001953125, 511.7890739440918)"><polygon points="115.08906173706055,0 230.1781234741211,-115.08906173706055 115.08906173706055,-230.1781234741211 0,-115.08906173706055" class="label-container" transform="translate(-114.58906173706055, 115.08906173706055)"/><g class="label" style="" transform="translate(0, -21.799999237060547)"><rect/><g><rect class="background" style="stroke: none"/><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">early-exit</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> dispatch:</tspan></tspan><tspan class="text-outer-tspan row" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">download?</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> viewer</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> download?</tspan></tspan><tspan class="text-outer-tspan row" x="0" y="2.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">tool</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> =</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> csr</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> /</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> cms</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> /</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> jwk</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> /</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> mail?</tspan></tspan></text></g></g></g><g class="node default" transform="translate(93.03125, 948.2343902587891)"><rect class="basic label-container" style="" x="-85.03125" y="-22.649999618530273" width="170.0625" height="45.29999923706055"/><g class="label" style="" transform="translate(0, -14.649999618530273)"><rect/><g><rect class="background" style="stroke: none"/><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">that</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> tool</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> renders</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> its</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> own</tspan></tspan><tspan class="text-outer-tspan row" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">page</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> and</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> exits</tspan></tspan></text></g></g></g><g class="node default" transform="translate(465.5682373046875, 736.5812644958496)"><polygon points="56.703125,0 113.40625,-56.703125 56.703125,-113.40625 0,-56.703125" class="label-container" transform="translate(-56.203125, 56.703125)"/><g class="label" style="" transform="translate(0, -7.5)"><rect/><g><rect class="background" style="stroke: none"/><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">input</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> present?</tspan></tspan></text></g></g></g><g class="node default" transform="translate(342.063720703125, 861.7843894958496)"><rect class="basic label-container" style="" x="-137.7890625" y="-15.5" width="275.578125" height="31"/><g class="label" style="" transform="translate(0, -7.5)"><rect/><g><rect class="background" style="stroke: none"/><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">normalize_blob():</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> paste</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> +</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> uploads</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> -&gt;</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> PEM</tspan></tspan></text></g></g></g><g class="node default" transform="translate(342.063720703125, 948.2343902587891)"><rect class="basic label-container" style="" x="-136.001220703125" y="-36.95000076293945" width="272.00244140625" height="73.9000015258789"/><g class="label" style="" transform="translate(0, -28.950000762939453)"><rect/><g><rect class="background" style="stroke: none"/><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">decode</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> pipeline:</tspan></tspan><tspan class="text-outer-tspan row" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">split</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> blocks</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> -&gt;</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> decode_one</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> /</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> decode_csr</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> /</tspan></tspan><tspan class="text-outer-tspan row" x="0" y="2.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">decode_key</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> /</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> decode_crl;</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> build</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> +</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> validate</tspan></tspan><tspan class="text-outer-tspan row" x="0" y="3.2em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">chain</tspan></tspan></text></g></g></g><g class="node default" transform="translate(589.07275390625, 948.2343902587891)"><rect class="basic label-container" style="" x="-83.0078125" y="-22.649999618530273" width="166.015625" height="45.29999923706055"/><g class="label" style="" transform="translate(0, -14.649999618530273)"><rect/><g><rect class="background" style="stroke: none"/><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">render</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> the</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> tile</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> picker</tspan></tspan><tspan class="text-outer-tspan row" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">or</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> the</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> active</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> tool's</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> form</tspan></tspan></text></g></g></g><g class="node default" transform="translate(342.063720703125, 1034.6843910217285)"><rect class="basic label-container" style="" x="-115.919677734375" y="-15.5" width="231.83935546875" height="31"/><g class="label" style="" transform="translate(0, -7.5)"><rect/><g><rect class="background" style="stroke: none"/><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">page_foot;</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> clear</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> %CRL_MEM;</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> exit</tspan></tspan></text></g></g></g></g></g></g><defs><filter height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><defs><filter height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><linearGradient id="ibm-fig-1-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#000000" stop-opacity="1"/><stop offset="100%" stop-color="#000000" stop-opacity="1"/></linearGradient></svg></div>
+<figcaption><span class="ibm-figure-label">Figure 1</span>. Runtime and execution model</figcaption>
+</figure>
+<p>The early-exit guards are the nearest thing to a router. Each is a small block:
+"if this parameter is set or <code>?tool=</code> names me, render my page, clear the memo,
+exit". They live together at the end of the file, just after <code>trust_section</code>.
+The default path (no early guard matched) is the certificate decode pipeline.</p>
+</section>
+<section class="ibm-section">
+<h2 id="4-naming-conventions">4. Naming conventions</h2>
+<p>The code is consistent about names. Learn these and you can predict where a
+function lives and what it returns.</p>
+<h3 id="41-functions">4.1 Functions</h3>
+<ul>
+<li><strong><code>_leading_underscore</code></strong>: a private helper, not a page or a tool entry point.
+The bulk of the file. Pure where it can be. Examples: <code>_tlv</code>, <code>_ext_by_oid</code>,
+<code>_cert_san</code>, <code>_der_oid</code>.</li>
+<li><strong>No underscore</strong>: a higher-level operation or a renderer that other code or
+the dispatch calls directly: <code>decode_one</code>, <code>decode_csr</code>, <code>decode_crl</code>,
+<code>cms_summary</code>, <code>rfc5280_validate</code>, <code>resolve_chain</code>, <code>render_chain</code>,
+<code>crl_status</code>, <code>ocsp_check</code>.</li>
+<li><strong><code>*_page</code> / <code>*_section</code> / <code>_form_*</code></strong>: output producers.
+<code>cms_decode_page</code>, <code>jwk_decode_page</code>, <code>csr_form_page</code> render a whole page and
+exit. <code>trust_section</code>, <code>ocsp_section</code>, <code>tls_enum_section</code>,
+<code>decode_chain_section</code> render one block within a page. <code>_form_decode</code>,
+<code>_form_cms</code>, <code>_form_online</code>, <code>_form_truststore</code> render the input form for a
+tool.</li>
+<li><strong>Subsystem prefixes</strong> group related helpers:
+<ul>
+<li><code>_cert_*</code> read a field out of a certificate DER (<code>_cert_san</code>,
+<code>_cert_eku_set</code>, <code>_cert_ku_bits</code>, <code>_cert_policies</code>, <code>_cert_self_issued</code>,
+<code>_cert_sig_algid</code>).</li>
+<li><code>_decode_*</code> turn one extension's DER value into a display structure
+(<code>_decode_name_constraints</code>, <code>_decode_policy_constraints</code>,
+<code>_decode_cert_policies</code>, <code>_decode_inhibit_anypolicy</code>,
+<code>_decode_policy_mappings</code>, <code>_decode_aia</code>, <code>_decode_qc_statements</code>).</li>
+<li><code>_sct_*</code> and <code>_ct_*</code> are Certificate Transparency (<code>_sct_entries</code>,
+<code>_sct_verify</code>, <code>_sct_badge</code>, <code>_ct_logs</code>, <code>ct_policy_verdict</code>).</li>
+<li><code>_nc_*</code> are name-constraint matching (<code>_nc_host_match</code>, <code>_nc_ip_match</code>,
+<code>_nc_dn_prefix</code>, <code>_nc_struct</code>).</li>
+<li><code>_cms_*</code> are CMS/PKCS#7 (<code>_cms_enveloped</code>, <code>_cms_signed</code>, <code>_cms_signer</code>,
+<code>_cms_recipient</code>, <code>_cms_signing_time</code>).</li>
+<li><code>_csr_*</code> are CSR build/validate/mail (<code>_csr_write_cnf</code>, <code>_csr_newkey</code>,
+<code>_csr_san_ok</code>, <code>_csr_mail_issue_token</code>).</li>
+<li><code>_jwk_*</code>, <code>_tls_*</code>/<code>tls_*</code>, <code>_cipher_*</code>, <code>_jks_*</code>, <code>_pfx_*</code>/<code>make_pfx</code>,
+<code>_ocsp_*</code>/<code>ocsp_*</code>, <code>_crl_*</code>/<code>crl_*</code> follow the same idea for their areas.</li>
+<li><code>_ip_*</code>, <code>_ln_*</code> (local-network packing), <code>_dn_*</code> (distinguished names),
+<code>_der_*</code> (raw DER primitives) are low-level utilities.</li>
+</ul></li>
+</ul>
+<h3 id="42-variables">4.2 Variables</h3>
+<dl class="ibm-parml">
+<dt class="ibm-pt">our $UPPER_CASE</dt>
+<dd class="ibm-pd">configuration or capability globals, declared near the
+top of the file. Three sub-kinds:
+<ul>
+<li><strong>Deployment config</strong> assigned from the config file through the whitelist
+(<code>$OPENSSL</code>, <code>$CRL_CACHE</code>, <code>$ENABLE_AIA_FETCH</code>, <code>$VERIFY_SCT</code>, <code>$TRUST_CA</code>,
+the <code>$SMTP_*</code> set, and so on).</li>
+<li><strong>Capability flags</strong> probed at startup: <code>$HAVE_PK</code> (CryptX), <code>$HAVE_CRL</code>
+(<code>Crypt::X509::CRL</code>), <code>$HAVE_PKCS12</code>, <code>$HAVE_JSON</code>, <code>$HAVE_OPENSSL</code> and
+<code>$OPENSSL_VER</code>, <code>$HAVE_KEYTOOL</code>, <code>$HAVE_PDF</code> (<code>PDF::API2</code>, for the PDF report
+export). Features gate on these so a missing dependency hides a tool instead
+of crashing it.</li>
+<li><strong>Request-scoped globals</strong>, marked with a comment "request-scoped" at their
+declaration: <code>$CHECK_HOST</code>, <code>$IDENTITY_STRICT</code>, <code>$CHECK_PURPOSE</code>,
+<code>$VALIDATE_TRUST</code>, <code>$REQ_TOOL</code>, <code>$REQ_WRITE_OK</code>, <code>%OCSP_MEM</code>,
+<code>@REQ_CERT_DERS</code>, <code>$AIA_WANTED</code>, <code>$REQ_DEADLINE</code>. These are set from request
+params and reset each request. Treat them as the request context object that
+the single-file design has instead of passing a <code>$ctx</code> everywhere.</li>
+</ul></dd>
+<dt class="ibm-pt">our %UPPER_CASE</dt>
+<dd class="ibm-pd">lookup tables (<code>%EKU_NAME</code>, <code>%KU_BIT</code>, <code>%EC_CURVE</code>,
+<code>%PURPOSE_OID</code>, <code>%PURPOSE_KU</code>, <code>%CFG_TYPE</code>, <code>%CFG_ALIAS</code>, <code>%CFG_VARMAP</code>).</dd>
+<dt class="ibm-pt ibm-pt--term"><code>my</code> lexicals</dt>
+<dd class="ibm-pd">everything local. Function-internal state is always <code>my</code>.</dd>
+</dl>
+<p>The one rule you must not break: a <code>sub</code> may read the <code>our</code> globals, but a
+contributor adding persistent state must decide consciously whether it is
+deployment config (whitelist it), a capability flag (probe it once), or
+request-scoped (reset and clear it).</p>
+</section>
+<section class="ibm-section">
+<h2 id="5-configuration-system">5. Configuration system</h2>
+<p>Config lives in <code>/etc/decode_cer.cfg</code> (<code>$CONFIG_FILE</code>), a simple <code>KEY = value</code>
+file. <code>load_config</code> reads it and assigns values into package globals, but only
+through a whitelist, so a config file can never set an arbitrary variable.</p>
+<p class="ibm-lead">The three tables that govern it:</p>
+<dl class="ibm-parml">
+<dt class="ibm-pt">%CFG_TYPE</dt>
+<dd class="ibm-pd">the whitelist. Maps each settable config KEY to a type:
+<code>s</code> string, <code>i</code> integer, <code>b</code> boolean. A key not in <code>%CFG_TYPE</code> is ignored.
+To expose a new setting you add it here.</dd>
+<dt class="ibm-pt">%CFG_VARMAP</dt>
+<dd class="ibm-pd">canonical config KEY to script variable name, only where the
+two differ. Example: the config key is <code>OPENSSL_BIN</code> (clear), the code uses
+<code>$OPENSSL</code> (short). The list value <code>MENU</code> maps to <code>@menu</code>.</dd>
+<dt class="ibm-pt">%CFG_ALIAS</dt>
+<dd class="ibm-pd">backward-compatible old key to current key
+(<code>CRL_PROXY</code> -&gt; <code>PROXY</code>, <code>proxy_pass</code> -&gt; <code>PROXY_PASSWD</code>, <code>OPENSSL</code> -&gt;
+<code>OPENSSL_BIN</code>), so old config files keep working.</dd>
+</dl>
+<p>Capability probes run after config load. Each is an <code>eval { require ... }</code>
+guarded assignment, so the absence of an optional module is a false flag, not a
+fatal error. <code>_openssl_probe_cached</code> discovers the <code>openssl</code> binary and version
+once and caches the result.</p>
+<p>To add a configurable feature: pick the global, declare it with a sensible
+default, add the KEY to <code>%CFG_TYPE</code> (and <code>%CFG_VARMAP</code> if the names differ),
+document it in <code>decode_cer.cfg.sample</code> (the <code>t/75</code> base-config test fails if a
+<code>%CFG_TYPE</code> key is undocumented), and gate the feature on it.</p>
+<p><code>%CFG_DEFAULT</code> is snapshotted from the config globals <em>before</em> <code>load_config</code> runs
+(so after the <code>our $X = default</code> lines but before any file overrides them), keyed
+by canonical config KEY. The <code>?config</code> viewer (<code>config_page</code>, gated by
+<code>$ALLOW_CONFIG_DISPLAY</code>) uses it to show default-vs-current. <code>config_page</code> redacts
+secrets: <code>_cfg_is_secret</code> flags password/secret keys (not <code>*_FILE</code> paths),
+<code>_cfg_redact</code> shows <code>***</code>, and <code>_cfg_mask_proxy</code> strips <code>user:pass@</code> from a proxy
+URL. Never print a config value in a new surface without routing it through the same
+redaction.</p>
+</section>
+<section class="ibm-section">
+<h2 id="6-the-data-model">6. The data model</h2>
+<p>The program is organised around DER. A certificate is carried as its raw DER
+byte string, and almost every <code>_cert_*</code> and <code>_decode_*</code> helper takes a DER
+scalar and returns a Perl structure. PEM is an input and output encoding only;
+internally the code converts to DER early (<code>pem_body_der</code>, <code>cert_der_from_pem</code>)
+and works on bytes.</p>
+<h3 id="61-asn1-primitives">6.1 ASN.1 primitives</h3>
+<p class="ibm-lead">There is a tiny hand-written ASN.1 reader rather than a dependency:</p>
+<dl class="ibm-parml">
+<dt class="ibm-pt">_tlv($der, $pos)</dt>
+<dd class="ibm-pd">read one tag-length-value triple at <code>$pos</code>. Returns
+the tag, the content, and the offset of the next element. This is the spine of
+every structural walk in the file. It is written to resist malformed input
+(see <code>t/70-dos-tlv.t</code>): indefinite lengths and absurd length headers are
+rejected rather than trusted.</dd>
+<dt class="ibm-pt ibm-pt--term"><code>_der_int</code>, <code>_der_oid</code>, <code>_der_int_hex</code></dt>
+<dd class="ibm-pd">decode an INTEGER, an OBJECT
+IDENTIFIER (to dotted string), and an INTEGER as hex.</dd>
+<dt class="ibm-pt">_ext_by_oid($der, $oid_hex)</dt>
+<dd class="ibm-pd">find one extension in a certificate by its
+OID (passed as the hex of the encoded OID) and return <code>(critical, value_der)</code>.</dd>
+<dt class="ibm-pt">_ext_list($der)</dt>
+<dd class="ibm-pd">enumerate all extensions.</dd>
+<dt class="ibm-pt ibm-pt--term"><code>_extensions_der</code>, <code>_spki_from_cert_der</code>, <code>_tbs_without_sct</code></dt>
+<dd class="ibm-pd">extract the
+extensions block, the SubjectPublicKeyInfo, and a precert TBSCertificate with
+the SCT-list extension stripped (needed to verify embedded SCTs).</dd>
+</dl>
+<p>When you need a certificate field, look for an existing <code>_cert_*</code> or <code>_decode_*</code>
+helper before walking ASN.1 yourself. If you must walk, use <code>_tlv</code>; do not add a
+second ASN.1 parser.</p>
+<h3 id="62-the-chain">6.2 The chain</h3>
+<p class="ibm-lead">Chain building produces an ordered Perl array of DER strings, leaf first, root
+last. The relevant functions:</p>
+<dl class="ibm-parml">
+<dt class="ibm-pt ibm-pt--term"><code>ca_cache_harvest</code> / <code>ca_cache_list</code></dt>
+<dd class="ibm-pd">every CA certificate seen (in input
+or the on-disk cache) is harvested into <code>$CA_CACHE</code> so later requests can
+complete chains. Harvesting is gated on verified signatures.</dd>
+<dt class="ibm-pt ibm-pt--term"><code>find_issuer_candidates</code> / <code>find_issuer_der</code></dt>
+<dd class="ibm-pd">given a certificate, find
+candidate issuers by AKI=SKI or issuer-DN = subject-DN, across the input, the
+CA cache, and the trust and customer stores.</dd>
+<dt class="ibm-pt ibm-pt--term"><code>cert_signed_by</code> / <code>cert_signed_by_openssl</code></dt>
+<dd class="ibm-pd">verify that a candidate
+actually signed the certificate. Pure-Perl via CryptX when present, <code>openssl</code>
+fallback otherwise. A candidate is only added to the chain after this passes.</dd>
+<dt class="ibm-pt">resolve_chain</dt>
+<dd class="ibm-pd">the climb. It prefers an anchor-terminated path, then a
+cross-sign that keeps climbing, over a self-signed dead end, backtracking when
+a path fails validation (see <code>t/52-trust-backtrack.t</code>).</dd>
+<dt class="ibm-pt ibm-pt--term"><code>aia_fetch_chain</code> / <code>aia_complete_into_cache</code></dt>
+<dd class="ibm-pd">optional AIA chasing
+(<code>$ENABLE_AIA_FETCH</code>), fetching a missing issuer from the certificate's
+caIssuers URL and harvesting it so <code>resolve_chain</code> picks it up.</dd>
+<dt class="ibm-pt ibm-pt--term"><code>order_cert_pairs</code> / <code>cache_completion_ders</code></dt>
+<dd class="ibm-pd">order a loose bag of certs
+into leaf -&gt; root and fill gaps from the cache.</dd>
+</dl>
+<h3 id="63-the-check-model">6.3 The check model</h3>
+<p class="ibm-lead">Path validation produces a list of check records, not a boolean.
+<code>rfc5280_validate($chain)</code> walks the built leaf -&gt; anchor chain top down and
+returns an array of <code>@checks</code>, each a hashref shaped like:</p>
+<pre class="ibm-screen"><code>{ name =&gt; 'Name constraints', ok =&gt; 1, warn =&gt; 0, detail =&gt; '...' }</code></pre>
+<p><code>ok =&gt; 0</code> is a failure, <code>warn =&gt; 1</code> is a caution (shown, does not reject). The
+renderer turns each record into a row; the overall verdict folds the <code>ok</code>
+values, with specific checks gated by config (<code>$ENFORCE_EKU</code>,
+<code>$STRICT_CRITICAL_EXT</code>) deciding whether a given failure becomes REJECTED or a
+caution. The checks currently produced: name constraints, path length, CA
+certificate (cA:TRUE + keyCertSign), critical-extension processability, EKU
+nesting, and certificate-policy continuity (informational).</p>
+<p>This is the extension point for new path checks. To add one, append a record to
+<code>@checks</code> inside <code>rfc5280_validate</code> and, if it should ever reject, add a config
+flag following the <code>$ENFORCE_EKU</code> pattern (default to caution so a new check
+cannot silently change existing verdicts).</p>
+<h3 id="64-other-request-state">6.4 Other request state</h3>
+<ul>
+<li><strong><code>@REQ_CERT_DERS</code></strong>: every certificate DER in the current submission, so
+cross-cert lookups (for example, is a leaf's issuer also pasted?) do not
+re-parse input.</li>
+<li><strong><code>%CRL_MEM</code></strong>: per-request CRL object memo, cleared before every exit.</li>
+<li><strong><code>%OCSP_MEM</code></strong>: per-request OCSP result memo keyed by fingerprint.</li>
+<li><strong><code>%AIA_FETCHED</code></strong>, <code>$AIA_FETCH_COUNT</code>, <code>$REQ_DEADLINE</code>, <code>$REQ_BUDGET</code>: the
+network budget. <code>_req_over_budget</code> stops slow network work (cold large-CRL
+fetch, AIA, OCSP) from blowing the request time limit.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="7-subsystems-and-their-entry-points">7. Subsystems and their entry points</h2>
+<div class="ibm-table-wrap"><table class="ibm-table ibm-table--long">
+<thead>
+<tr><th>Area</th><th>Entry point(s)</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td>Input normalization</td><td><code class="ibm-nb">normalize_blob</code>, <code class="ibm-nb">extract_blocks</code>, <code class="ibm-nb">split_pem</code></td><td>paste + uploads -&gt; PEM blocks; binary DER / PKCS#7 go through <code class="ibm-nb">openssl</code></td></tr>
+<tr><td>Tool registry + dispatch</td><td><code class="ibm-nb">_tool_defs</code>, <code class="ibm-nb">_norm_tool</code>, early-exit guards</td><td><code class="ibm-nb">_tool_defs</code> is the single list of tiles/tools</td></tr>
+<tr><td>Certificate decode</td><td><code class="ibm-nb">decode_one</code>, <code class="ibm-nb">cert_fields</code></td><td><code class="ibm-nb">decode_one</code> renders; <code class="ibm-nb">cert_fields</code> is the shared per-certificate model that both the HTML page and the PDF report read; also the x5c target for JWK</td></tr>
+<tr><td>CSR decode</td><td><code class="ibm-nb">decode_csr</code></td><td>PKCS#10</td></tr>
+<tr><td>Key decode</td><td><code class="ibm-nb">decode_key</code></td><td>HTTPS only</td></tr>
+<tr><td>CRL decode</td><td><code class="ibm-nb">decode_crl</code></td><td></td></tr>
+<tr><td>Chain build</td><td><code class="ibm-nb">resolve_chain</code>, <code class="ibm-nb">ca_cache_*</code>, <code class="ibm-nb">find_issuer_*</code>, <code class="ibm-nb">cert_signed_by</code></td><td>section 6.2</td></tr>
+<tr><td>Path validation</td><td><code class="ibm-nb">rfc5280_validate</code></td><td>section 6.3</td></tr>
+<tr><td>Trust stores</td><td><code class="ibm-nb">trust_stores</code>, <code class="ibm-nb">trust_store_ders</code>, <code class="ibm-nb">customer_trust_ders</code>, <code class="ibm-nb">_trust_climb</code>, <code class="ibm-nb">verify_trust_store</code>, <code class="ibm-nb">trust_section</code></td><td>per-store TRUSTED/UNTRUSTED/DISTRUSTED/REJECTED</td></tr>
+<tr><td>Distrust</td><td><code class="ibm-nb">load_chrome_distrust</code>, <code class="ibm-nb">chain_distrust_info</code>, <code class="ibm-nb">_distrust_entry</code></td><td>Chrome SCTNotAfter and full-distrust metadata</td></tr>
+<tr><td>Revocation (CRL)</td><td><code class="ibm-nb">crl_get</code>, <code class="ibm-nb">crl_status</code>, <code class="ibm-nb">_crl_load</code>, <code class="ibm-nb">_crl_verify</code>, <code class="ibm-nb">_crl_to_index</code></td><td>cached serial index; signature-verified</td></tr>
+<tr><td>CRL URL manifest</td><td><code class="ibm-nb">_crl_manifest_add</code>, <code class="ibm-nb">crl_urls_of</code></td><td>appends submitted-cert CDP URLs to <code class="ibm-nb">$CRL_URL_MANIFEST</code> for the primer</td></tr>
+<tr><td>CRL CSV export</td><td><code class="ibm-nb">crl_csv_download</code>, <code class="ibm-nb">_crl_spool_der</code>, <code class="ibm-nb">_csv_field</code></td><td>spools the CRL DER content-addressed; streams the full revoked list as CSV</td></tr>
+<tr><td>Revocation (OCSP)</td><td><code class="ibm-nb">ocsp_check</code>, <code class="ibm-nb">_ocsp_do</code>, <code class="ibm-nb">_ocsp_outcome</code>, <code class="ibm-nb">ocsp_section</code></td><td>RFC 6960 models 1+2; <code class="ibm-nb">openssl</code>-verified</td></tr>
+<tr><td>CT / SCT</td><td><code class="ibm-nb">_sct_entries</code>, <code class="ibm-nb">_sct_verify</code>, <code class="ibm-nb">_sct_badge</code>, <code class="ibm-nb">_ct_logs</code>, <code class="ibm-nb">ct_policy_verdict</code>, <code class="ibm-nb">_ct_policy_badge</code></td><td>display only; section 9</td></tr>
+<tr><td>CMS / PKCS#7</td><td><code class="ibm-nb">cms_summary</code>, <code class="ibm-nb">_cms_*</code>, <code class="ibm-nb">cms_decode_page</code></td><td>BER -&gt; DER fallback via <code class="ibm-nb">openssl cms -cmsout</code></td></tr>
+<tr><td>CSR generate</td><td><code class="ibm-nb">csr_form_page</code>, <code class="ibm-nb">csr_generate_page</code>, <code class="ibm-nb">csr_build</code>, <code class="ibm-nb">_csr_newkey</code></td><td><code class="ibm-nb">openssl</code> for key + request</td></tr>
+<tr><td>CSR mail</td><td><code class="ibm-nb">csr_mail_page</code>, <code class="ibm-nb">_mail_build</code>, <code class="ibm-nb">smtp_send</code>, token helpers</td><td>opt-in <code class="ibm-nb">$ALLOW_CSR_MAIL</code></td></tr>
+<tr><td>PKCS#12</td><td><code class="ibm-nb">decode_pfx</code>, <code class="ibm-nb">pfx_components</code>, <code class="ibm-nb">make_pfx</code></td><td>HTTPS only; <code>Crypt::<wbr>OpenSSL::<wbr>PKCS12</code> + <code class="ibm-nb">openssl</code></td></tr>
+<tr><td>Java KeyStore</td><td><code class="ibm-nb">decode_jks</code>, <code class="ibm-nb">jks_list</code>, <code class="ibm-nb">jks_extract_key</code></td><td>HTTPS only; shells <code class="ibm-nb">keytool</code></td></tr>
+<tr><td>Key conversion</td><td><code class="ibm-nb">conversion_panel</code>, <code class="ibm-nb">key_convert_file</code>, <code class="ibm-nb">key_to_pkcs8</code>, <code class="ibm-nb">chain_to_p7b_der</code></td><td>downloads gated; conv temp dir</td></tr>
+<tr><td>Online check</td><td><code class="ibm-nb">online_fetch_chain</code>, <code class="ibm-nb">openssl_sclient</code>, <code class="ibm-nb">_parse_sclient_*</code></td><td>opt-in <code class="ibm-nb">$ENABLE_ONLINE_CHECK</code></td></tr>
+<tr><td>Cipher rating</td><td><code class="ibm-nb">tls_enumerate</code>, <code class="ibm-nb">tls_enum_section</code>, <code class="ibm-nb">_rate_suite</code>, <code>_<wbr>cipher_<wbr>rating_<wbr>summary</code></td><td>Mozilla policy JSON (parsed once, memoised); the <code class="ibm-nb">_cipher_attrs</code> suite classifier is memoised by name</td></tr>
+<tr><td>Identity / purpose</td><td><code class="ibm-nb">identity_match</code>, <code class="ibm-nb">_ip_eq</code>, <code class="ibm-nb">_ip_ntop</code>, <code class="ibm-nb">_purpose_verdict</code></td><td>section 8</td></tr>
+<tr><td>JWK / JWKS</td><td><code class="ibm-nb">jwk_decode_page</code>, <code class="ibm-nb">_render_jwk_key</code>, <code class="ibm-nb">_jwk_spki</code>, <code class="ibm-nb">_jwk_matches_cert</code></td><td>x5c re-enters <code class="ibm-nb">decode_one</code></td></tr>
+<tr><td>Download</td><td><code class="ibm-nb">handle_download</code>, <code class="ibm-nb">stream_download</code>, <code class="ibm-nb">conv_bundle_*</code></td><td>token-bundled file downloads</td></tr>
+<tr><td>PDF report export</td><td><code class="ibm-nb">report_pdf</code>, <code>emit_<wbr>pdf_<wbr>report_<wbr>button</code>, <code class="ibm-nb">pdf_report_download</code>, <code class="ibm-nb">pdf_report_checkbox</code>, <code class="ibm-nb">server_report_rows</code></td><td>opt-in <code class="ibm-nb">$HAVE_PDF</code>; renders the <code class="ibm-nb">cert_fields</code> model + server/ciphers/trust/key/match context to <code class="ibm-nb">PDF::API2</code>; token-served as <code class="ibm-nb">application/pdf</code>. <code>emit_<wbr>pdf_<wbr>report_<wbr>button</code> is shared by the decode, PFX, JKS and live-server result pages (one report, same shape everywhere), reading the request-scoped <code class="ibm-nb">@PDF_*</code> rows cleared by <code class="ibm-nb">_pdf_rows_reset</code>. <code class="ibm-nb">server_report_rows</code> is the shared model for the online check's <strong>Server</strong> box (HTML box + PDF). The protocols/ciphers section reuses <code class="ibm-nb">_rate_suite</code> / <code class="ibm-nb">_cipher_policy</code> so its ratings match the page</td></tr>
+<tr><td>Rendering</td><td><code class="ibm-nb">page_head</code>, <code class="ibm-nb">page_foot</code>, <code class="ibm-nb">row</code>, <code class="ibm-nb">row_text</code>, <code class="ibm-nb">row_copy</code>, <code class="ibm-nb">esc</code>, <code class="ibm-nb">_render_tiles</code>, topnav helpers</td><td>section 10</td></tr>
+<tr><td>Config viewer</td><td><code class="ibm-nb">config_page</code>, <code class="ibm-nb">_cfg_is_secret</code>, <code class="ibm-nb">_cfg_redact</code>, <code class="ibm-nb">_cfg_mask_proxy</code>, <code class="ibm-nb">%CFG_DEFAULT</code></td><td><code class="ibm-nb">?config</code>, gated by <code>$ALLOW_<wbr>CONFIG_<wbr>DISPLAY</code>; secrets redacted</td></tr>
+</tbody>
+</table></div>
+</section>
+<section class="ibm-section">
+<h2 id="8-service-identity-and-purpose-the-two-20242025-additions">8. Service identity and purpose (the two 2024/2025 additions)</h2>
+<p>Two leaf-level checks live outside the trust verdict on purpose, because they
+answer a different question than "does this chain reach a root".</p>
+<ul>
+<li><strong><code>identity_match($host, $dns_aref, $ip_aref, $cn, $strict)</code></strong> returns
+<code>($matched, $how)</code> with <code>$how</code> one of <code>san-ip</code>, <code>san-dns</code>, <code>cn</code>, <code>none</code>. It
+compares a requested host or IP against the leaf's SANs with RFC 6125 / RFC
+9525 rules: an IP matches only an <code>iPAddress</code> SAN, compared by packed bytes
+(<code>_ip_eq</code> via <code>inet_pton</code>, so <code>::1</code> equals the long form); a DNS name matches
+<code>dNSName</code> SANs then the CN unless <code>$strict</code> forbids the CN fallback. There is
+no DNS resolution. The match is a pure string/byte comparison of what the user
+typed against what the certificate asserts.</li>
+<li><strong><code>_purpose_verdict($leaf_eku, $survive_eku, $ku_bits, $purpose)</code></strong> returns
+<code>($ok, $detail)</code>: whether the leaf is usable for a named purpose
+(serverAuth, clientAuth, codeSigning, emailProtection, timeStamping,
+OCSPSigning). It checks the purpose OID is in the leaf EKU (<code>%PURPOSE_OID</code>),
+survives EKU nesting up the chain, and is compatible with KeyUsage
+(<code>%PURPOSE_KU</code>, <code>_cert_ku_bits</code>).</li>
+</ul>
+<p>Both render as their own rows in <code>decode_one</code>, driven by the request-scoped
+<code>$CHECK_HOST</code>, <code>$IDENTITY_STRICT</code> and <code>$CHECK_PURPOSE</code>. <code>_purpose_verdict</code> is
+deliberately rendered leaf-only in <code>decode_one</code>, not inside <code>rfc5280_validate</code>,
+because the latter is store-gated and would not render without a trust store
+present.</p>
+</section>
+<section class="ibm-section">
+<h2 id="9-certificate-transparency">9. Certificate Transparency</h2>
+<p class="ibm-lead">Two layers, both display only (they never change the trust verdict):</p>
+<ul>
+<li><strong>Per-SCT verification.</strong> <code>_sct_entries</code> parses the embedded
+SignedCertificateTimestampList. For each SCT, <code>_sct_verify</code> rebuilds the RFC
+6962 signed blob (precert TBS via <code>_tbs_without_sct</code>, issuer key hash) and
+verifies the signature against the log's key from <code>_ct_logs</code>. <code>_sct_badge</code>
+renders the result: <code>signature valid</code>, <code>INVALID</code>, or <code>not verified</code> for an
+unknown log or an absent issuer. A stale log list under-claims (<code>not verified</code>) rather than raising a false <code>INVALID</code>.</li>
+<li><strong>Aggregate CT policy.</strong> <code>ct_policy_verdict($results, $lifetime_days)</code>
+classifies the per-SCT results into valid-qualified, invalid, and unverifiable,
+using each log's state (usable/qualified/readonly count as qualified; retired
+and rejected do not). It applies the Chrome-style policy: enough SCTs by
+certificate lifetime (2 if the certificate is 180 days or shorter, else 3) and
+SCTs from at least <code>$CT_POLICY_MIN_OPERATORS</code> distinct qualified log operators.
+It returns a three-way verdict: compliant, not compliant, or indeterminate.
+Indeterminate is the important subtlety: if the leaf would pass only when the
+unverifiable SCTs are credited (issuer absent, so they could not be checked),
+the verdict is indeterminate, not a false "not compliant". It is computed for
+the leaf only.</li>
+</ul>
+<p>The log table <code>ct-logs.tsv</code> is written by <code>prime_trust.pl</code> and read by
+<code>_ct_logs</code>, which splits each row into <code>{key, state, desc, operator}</code>. The
+<code>operator</code> column (the 5th field) feeds operator diversity and is the reason the
+TSV format carries it.</p>
+</section>
+<section class="ibm-section">
+<h2 id="10-rendering-layer">10. Rendering layer</h2>
+<p>Output is assembled as HTML strings, not through a template engine.</p>
+<ul>
+<li><strong><code>page_head</code> / <code>page_foot</code></strong>: the chrome (head, nav, footer, CSP nonce,
+asset versioning via <code>$ASSET_VER</code>).</li>
+<li><strong><code>row</code> / <code>row_text</code> / <code>row_copy</code></strong>: the key/value row primitives used
+throughout the per-certificate and per-message tables. <code>row_copy</code> adds a copy
+button.</li>
+<li><strong><code>esc</code></strong>: HTML-escape. Every value interpolated into output goes through it.
+This matters for the memory of past bugs: a detail string that already
+contains an HTML entity will be double-escaped, so detail strings use plain
+characters (a literal <code>-</code>, not <code>&amp;ndash;</code>) and <code>esc</code> adds the escaping once.
+When you build a detail string that <code>esc</code> will later process, keep it plain
+text.</li>
+<li><strong><code>_render_tiles</code>, <code>_tool_topnav</code>, <code>_result_topnav</code></strong>: the tile picker and the
+per-tool navigation.</li>
+<li><strong>Viewer helpers</strong> (<code>_viewer_*</code>, <code>_vidx*</code>, <code>_trust_row_html</code>): the trust-store
+and cached-CA browsers.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="11-security-model-where-to-be-careful">11. Security model (where to be careful)</h2>
+<ul>
+<li><strong>SSRF.</strong> Any outbound fetch (CRL, OCSP, AIA, online check, prime) goes
+through <code>url_is_safe</code> / <code>_ip_is_blocked</code> / <code>_pin_request</code> and the routing in
+<code>route_for_host</code> / <code>safe_lwp_get_routed</code>. Internal address ranges are blocked
+unless the host is explicitly in <code>$LOCAL_NETWORK</code>. Do not add a raw <code>LWP</code> call;
+route through these.</li>
+<li><strong>Same-origin write gate.</strong> State-changing actions (downloads that write temp
+files, mail) check <code>$REQ_WRITE_OK</code>, set by <code>_same_origin_post</code>, so a
+cross-origin POST cannot trigger them.</li>
+<li><strong>HTTPS-only tools.</strong> Key decode, PFX, JKS and key conversion are gated on
+<code>is_https</code>, because they handle private keys. The tiles for them disappear on
+plain HTTP.</li>
+<li><strong>Constant-time compares.</strong> Token checks use <code>_const_eq</code>.</li>
+<li><strong>Malformed input.</strong> <code>_tlv</code> and the DER helpers are written to reject hostile
+ASN.1 (<code>t/70-dos-tlv.t</code>). Upload size is capped (<code>$MAX_POST</code>, <code>$MAX_BLOCKS</code>).</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="12-prime_trustpl">12. prime_trust.pl</h2>
+<p class="ibm-lead">The offline primer. It downloads the reference data the web tool reads and
+verifies it before writing, so a bad download never replaces a good table:</p>
+<ul>
+<li><strong>CT log list</strong> -&gt; <code>ct-logs.tsv</code>. Fetches the Google list (optionally unions
+Apple's), fetches the detached signature, verifies it fail-closed (an invalid
+signature keeps the previous table), then writes one row per log:
+<code>log_id -&gt; public key, state, description, operator</code>. The signing key is
+resolved through a fixed ladder (explicit config, bundled, pinned,
+one-time bootstrap then pin). <code>_ct_json_to_tsv</code> builds the rows.</li>
+<li><strong>Trust stores</strong>: Mozilla, Chrome, Microsoft, Apple roots, plus the Chrome
+distrust metadata.</li>
+<li><strong>Mozilla TLS policy</strong> -&gt; the JSON the cipher rating reads.</li>
+<li><strong>CRLs</strong> (opt-in, <code>--crl</code> / <code>PRIME_CRL</code>) -&gt; <code>prime_crls()</code>. Harvests CRL URLs
+from the CDPs of the cached CA certs (<code>openssl x509 -ext crlDistributionPoints</code>),
+the <code>CRL_URL_MANIFEST</code>, and <code>PRIME_CRL_URLS</code>; for each it fetches (its own binary,
+proxy-aware fetch, not <code>fetch()</code> which base64-mangles binary), verifies with
+<code>openssl crl -CAfile &lt;CA cache + trust bundles&gt; -noout</code> ("verify OK"), indexes
+with <code>openssl crl -text</code>, and writes the <strong>exact</strong> Storable index <code>_crl_load()</code>
+consumes (<code>$CRL_CACHE/&lt;md5(url)&gt;.idx</code>, <code>{ nu, list, fmt=&gt;'hex', v=&gt;1, exp }</code>),
+clearing any <code>.toobig</code> marker. This is the one primer pass that writes a format
+owned by the web tool, so its index shape, the hex-serial normalisation
+(<code>uc</code>, strip leading zeros) and the <code>exp = min(nextUpdate, now+7d)</code> cap must stay
+in lockstep with <code>decode_cer.mpl</code> (<code>_crl_load</code> / <code>_parse_crl_text</code> / <code>_hexnorm</code>);
+<code>t/92-crl-prime.t</code> pins that contract. The verify/index binary is the configured
+<code>openssl</code> (<code>OPENSSL_BIN</code> / <code>--openssl</code>, else <code>/usr/local/openssl</code>, else <code>PATH</code>).
+Helpers: <code>_ossl</code> (run openssl, capture out/err/rc), <code>_crl_build_cafile</code>,
+<code>_crl_harvest_urls</code>, <code>_crl_fetch_der</code>, <code>_crl_verify_der</code>, <code>_crl_index_der</code>,
+<code>_crl_date_epoch</code>, <code>_crl_store_idx</code>.</li>
+<li><strong>Invocation gate.</strong> The primer does work only with an explicit <code>--run</code> (fetch +
+write) or <code>--dry-run</code> (fetch + verify, no write). A bare call, or <code>--help</code>, prints
+the usage screen, so an accidental run never touches the network or the cache. The
+container entrypoint passes <code>--run</code>.</li>
+<li><strong>Proxy routing</strong> mirrors the web app. <code>_apply_proxy($ua, $url)</code> sends a fetch
+through <code>$proxy</code> unless the target host is in the proxy-exclude set, in which case
+it goes direct; with no proxy configured it falls back to <code>env_proxy</code>. The exclude
+set is the union of <code>LOCAL_NETWORK</code> (from the shared config) and <code>--proxy-exclude</code>,
+parsed by <code>_px_parse</code> into hostname globs (<code>@PX_GLOBS</code>) and IP/CIDR nets
+(<code>@PX_NETS</code>); <code>_px_host_is_local</code> matches the name, a literal-IP host, or a resolved
+address. This is a compact port of <code>decode_cer.mpl</code>'s <code>host_is_local</code> / <code>_ln_parse</code>,
+so the primer reaches the same internal CRL hosts the web app does.
+<code>t/94-proxy-exclude.t</code> pins the parser and the routing.</li>
+</ul>
+<p>The web tool never downloads any of this itself; it only reads what the primer
+has written. Keep that split. A health view of what the primer has produced is
+the <code>refdata</code> tool in the web app.</p>
+<p>One ordering trap worth stating, because it bit this code once: a file-scope
+<code>our %H = (...)</code> is <strong>assigned when execution reaches it</strong>, which for a helper
+hash placed after the main passes is <em>after</em> those passes have already run. A sub
+called during the passes then sees an empty hash. Keep such lookup data inside the
+sub (or in a <code>BEGIN</code>), not as a top-level assignment below the main flow.</p>
+</section>
+<section class="ibm-section">
+<h2 id="13-documentation-build">13. Documentation build</h2>
+<ul>
+<li><strong><code>render-doc.pl</code></strong> converts a Markdown file to <code>&lt;name&gt;.html</code> and a plain-text
+<code>&lt;name&gt;</code> fallback, using core Perl only (it must run on AIX/SLES with nothing
+extra). It embeds ```mermaid blocks for the browser to draw with the bundled
+<code>js/mermaid.min.js</code>; it does not rasterize. <code>make doc</code> runs it for each shipped
+document.</li>
+<li><strong><code>tools/gen-help-pdf.sh</code></strong> (<code>make help-pdf</code>) regenerates the A3 PDFs under
+<code>help/</code> from the README mermaid blocks, using <code>mmdc</code> (mermaid-cli) and a
+headless Chrome. It is guarded: if either tool is missing it prints a notice
+and exits 0, leaving the committed PDFs in place. Run it only after changing a
+README diagram, and update the ordered block list at the top of the script (and
+the links in <code>README.md</code>) when you add, remove or reorder a diagram.</li>
+</ul>
+<p><code>README.md</code> is the single source of truth for the diagrams. The PDFs are a
+pre-generated convenience, committed to the package.</p>
+</section>
+<section class="ibm-section">
+<h2 id="14-test-suite">14. Test suite</h2>
+<p>The suite is plain <code>prove</code>. <code>make test</code> runs <code>t/*.t</code>. There are two kinds of
+test, and one harness that makes unit testing a CGI script possible.</p>
+<h3 id="141-the-harness-testlibpl">14.1 The harness: testlib.pl</h3>
+<p class="ibm-lead"><code>decode_cer.mpl</code> cannot be <code>require</code>d, because that would run its request
+dispatch. So <code>t/testlib.pl</code> reads the source text and evals the specific
+declarations a test needs into the test's own package:</p>
+<ul>
+<li><strong><code>grab('sub name')</code></strong> returns the source of one sub. It relies on a layout
+convention: a multi-line sub closes with a brace in column 0. A one-line sub is
+matched separately. If you write a sub whose closing <code>}</code> is indented, <code>grab</code>
+will swallow the following sub when both are loaded.</li>
+<li><strong><code>grab('%NAME')</code></strong> returns an <code>our %NAME = ( ... );</code> table, multi-line
+(closing <code>);</code> in column 0) or one-line.</li>
+<li><strong><code>load_decls('sub a', '%B', ...)</code></strong> evals the named declarations into the
+caller's package under <code>no strict 'vars'</code>, so a helper can reference tool
+globals it does not itself declare.</li>
+<li><strong><code>find_openssl</code> / <code>find_keytool</code></strong> resolve the external binaries for tests
+that shell out, honouring <code>DECODE_CER_OPENSSL</code> / <code>DECODE_CER_KEYTOOL</code> and
+preferring the private <code>/usr/local/openssl</code> 3.x build ahead of an old system
+<code>openssl</code>.</li>
+</ul>
+<p>The practical consequence: <strong>keep top-level subs and <code>our %TABLE</code> declarations
+in the column-0-closing-brace form</strong>, or you cannot unit-test them and you may
+break a test that grabs a neighbour. This is the single most important
+contributor convention in the file.</p>
+<p class="ibm-lead">A unit test looks like:</p>
+<pre class="ibm-screen" data-lang="perl"><code>use lib 't'; require 'testlib.pl';
+load_decls('sub _ip_eq', 'sub identity_match', '%PURPOSE_OID',
+           'sub _purpose_verdict');
+# ... then call the loaded subs and assert.</code></pre>
+<h3 id="142-unit-vs-end-to-end">14.2 Unit vs end-to-end</h3>
+<p>Most <code>t/*.t</code> files unit-test individual helpers through <code>load_decls</code>. The
+numbering is roughly chronological, grouped by area (for example <code>09-sct.t</code>,
+<code>81-ct-loglist.t</code>, <code>82-sct-issuer-source.t</code>, <code>91-ct-policy.t</code> for CT;
+<code>67-rfc5280-path.t</code>, <code>68-rfc5280-wiring.t</code>, <code>80-eku-critext.t</code>,
+<code>88-leaf-hygiene.t</code>, <code>90-identity-purpose.t</code> for path validation).</p>
+<p><code>t/89-e2e-cgi.t</code> is the end-to-end test: it drives the real script as a CGI
+process with built fixtures (<code>decode_pem</code>, <code>decode_cms</code> helpers), so the dispatch
+and rendering are exercised, not just the helpers.</p>
+<p>Fixtures that need certificates generate them with <code>find_openssl</code>, using a
+portable path (CSR + <code>x509 -req -extfile</code>) rather than <code>-addext</code>, because the AIX
+system <code>openssl</code> 1.0.2 lacks <code>-addext</code>.</p>
+</section>
+<section class="ibm-section">
+<h2 id="15-how-to-add-things">15. How to add things</h2>
+<h3 id="151-a-new-path-validation-check">15.1 A new path-validation check</h3>
+<ol>
+<li>Compute the result inside <code>rfc5280_validate</code> as it walks the chain.</li>
+<li>Push a <code>{ name, ok, warn, detail }</code> record onto <code>@checks</code>. Use <code>warn =&gt; 1</code>
+for an informational finding, <code>ok =&gt; 0</code> for a failure.</li>
+<li>If it should ever reject, add a config flag like <code>$ENFORCE_EKU</code> (default to
+caution) so existing verdicts do not change until an operator opts in. Add the
+key to <code>%CFG_TYPE</code>.</li>
+<li>Add a unit test that loads <code>rfc5280_validate</code> (and its helpers) and asserts
+the record, plus a no-change regression for the default config.</li>
+<li>Note it in <code>README.md</code> (the Path validation list) and <code>CHANGELOG.md</code>.</li>
+</ol>
+<h3 id="152-a-new-field-read-from-a-certificate">15.2 A new field read from a certificate</h3>
+<ol>
+<li>Add a <code>_cert_*</code> helper that takes the DER and returns a structure, using
+<code>_tlv</code> / <code>_ext_by_oid</code> / <code>_der_*</code>. Do not add a second ASN.1 parser.</li>
+<li>Render it in <code>decode_one</code> with <code>row</code> / <code>row_text</code>.</li>
+<li>Unit-test the helper with a fixture DER.</li>
+</ol>
+<h3 id="153-a-new-tool--tile">15.3 A new tool / tile</h3>
+<ol>
+<li>Add an entry to <code>_tool_defs</code> with <code>id</code>, <code>title</code>, <code>icon</code>, <code>desc</code>, an <code>avail</code>
+expression (gate on the right <code>HAVE_*</code> or <code>is_https</code>), and a <code>render</code>
+coderef to your <code>_form_*</code> sub.</li>
+<li>Add the id to the <code>_norm_tool</code> whitelist regex.</li>
+<li>Add an early-exit guard near the end of the file: when your parameter is set
+or <code>?tool=&lt;id&gt;</code>, render your page, clear <code>%CRL_MEM</code>, exit.</li>
+<li>Keep private keys and writes behind <code>is_https</code> / <code>$REQ_WRITE_OK</code> as
+applicable; route any network fetch through <code>safe_lwp_get_routed</code>.</li>
+<li>Add a <code>t/*.t</code> for the new helpers and, if it renders, a case in the e2e test.</li>
+</ol>
+<h3 id="154-a-new-config-setting">15.4 A new config setting</h3>
+<p>Declare the global with a default, add the KEY to <code>%CFG_TYPE</code> (type <code>s</code>/<code>i</code>/<code>b</code>),
+add a <code>%CFG_VARMAP</code> entry if the config key and variable name differ, document it
+in <code>decode_cer.cfg.sample</code>, and gate the feature on it.</p>
+</section>
+<section class="ibm-section">
+<h2 id="16-conventions-checklist">16. Conventions checklist</h2>
+<p class="ibm-lead">Before you commit, confirm:</p>
+<ul>
+<li>Top-level subs and <code>our %TABLE</code> close with a brace/<code>);</code> in column 0 (so
+<code>grab</code> works).</li>
+<li>No named outer sub wraps request logic (mod_perl shared-variable rule).</li>
+<li>New request-scoped state is reset per request and cleared before every <code>exit</code>.</li>
+<li>All output is passed through <code>esc</code>; detail strings handed to <code>esc</code> are plain
+text, not pre-escaped entities.</li>
+<li>Network fetches go through the SSRF-safe routing, not raw <code>LWP</code>.</li>
+<li>Optional dependencies are gated on a <code>HAVE_*</code> probe, not assumed present.</li>
+<li>The code works with an old <code>openssl</code>, or shells out only where a modern one is
+required and degrades otherwise.</li>
+<li>New behaviour has a <code>t/*.t</code>; a new verdict-affecting check has a default-off
+flag and a no-change regression.</li>
+<li>Placeholder identities in code and fixtures use ACME / example domains, not
+real customer names.</li>
+<li><code>$VERSION</code> is bumped only when the maintainer asks for a release.</li>
+</ul>
+</section>
+</main>
+</body>
+</html>

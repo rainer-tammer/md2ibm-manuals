@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog: decode_cer Version 1.4.3</title>
+<meta name="author" content="Rainer Tammer">
+<meta name="generator" content="md2ibm.py">
+<style>
+:root {
+  --ibm-blue: #0056b3;
+  --ibm-ink: #000000;
+  --ibm-bg: #ffffff;
+  --ibm-screen-bg: #f4f4f4;
+  --ibm-border: #888888;
+  --font-sans: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Times New Roman", Times, Georgia, serif;
+  --font-mono: "Courier New", Courier, monospace;
+  --margin-left-col: 13rem;
+}
+
+@page {
+  size: A4;
+  margin: 0.9in 0.8in 0.9in 1.75in;
+  @top-left {
+    content: string(chapter-title);
+    font-family: var(--font-sans);
+    font-size: 8.5pt;
+    border-bottom: 0.5pt solid #000;
+    width: 100%;
+  }
+  @bottom-left {
+    content: "© Copyright Rainer Tammer 2021, 2026";
+    font-family: var(--font-sans);
+    font-size: 8pt;
+  }
+  @bottom-right {
+    content: counter(page);
+    font-family: var(--font-sans);
+    font-weight: bold;
+    font-size: 9pt;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--ibm-bg);
+  color: var(--ibm-ink);
+  font-family: var(--font-serif);
+  font-size: 10.5pt;
+  line-height: 1.45;
+  margin: 0 auto;
+  max-width: 56rem;
+  padding: 2rem 2rem 4rem calc(var(--margin-left-col) + 2rem);
+}
+
+/* Cover Header */
+.ibm-cover {
+  margin-left: calc(-1 * var(--margin-left-col));
+  border-top: 6pt solid var(--ibm-blue);
+  border-bottom: 2pt solid var(--ibm-ink);
+  padding: 1.5rem 0 1.25rem 0;
+  margin-bottom: 2.5rem;
+}
+
+.ibm-brand {
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-size: 20pt;
+  letter-spacing: 0.12em;
+  color: var(--ibm-blue);
+  margin-bottom: 0.25rem;
+}
+
+.ibm-doc-type {
+  font-family: var(--font-sans);
+  font-size: 9pt;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1.5rem;
+}
+
+.ibm-title {
+  font-family: var(--font-sans);
+  font-size: 22pt;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 0.5rem 0;
+}
+
+.ibm-subtitle {
+  font-family: var(--font-sans);
+  font-size: 12pt;
+  font-weight: 400;
+  margin: 0 0 1.5rem 0;
+}
+
+.ibm-pub-number {
+  font-family: var(--font-mono);
+  font-size: 9.5pt;
+  font-weight: bold;
+}
+
+/* Outdented Headings & Rules */
+h2 {
+  string-set: chapter-title content();
+  font-family: var(--font-sans);
+  font-size: 14pt;
+  font-weight: 700;
+  margin: 2.25rem 0 0.75rem calc(-1 * var(--margin-left-col));
+  padding-top: 0.4rem;
+  border-top: 1.25pt solid var(--ibm-ink);
+  page-break-after: avoid;
+}
+
+h3 {
+  font-family: var(--font-sans);
+  font-size: 11.5pt;
+  font-weight: 700;
+  margin: 1.5rem 0 0.5rem calc(-1 * var(--margin-left-col));
+  page-break-after: avoid;
+}
+
+h4 {
+  font-family: var(--font-sans);
+  font-size: 10.5pt;
+  font-weight: 700;
+  margin: 1.1rem 0 0.35rem 0;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 0.75rem 0;
+}
+
+/* Inline Code & UI Elements */
+code, .ibm-cmd {
+  font-family: var(--font-mono);
+  font-size: 9.5pt;
+}
+
+.ibm-ui {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 9.5pt;
+}
+
+/* Screen & Railroad Syntax Blocks */
+.ibm-screen {
+  background: var(--ibm-screen-bg);
+  border: 0.75pt solid var(--ibm-border);
+  font-family: var(--font-mono);
+  font-size: 9pt;
+  line-height: 1.35;
+  padding: 0.65rem 0.85rem;
+  margin: 0.9rem 0;
+  overflow-x: auto;
+  page-break-inside: avoid;
+}
+
+.ibm-syntax {
+  background: transparent;
+  border-left: 2pt solid var(--ibm-ink);
+  font-family: var(--font-mono);
+  font-size: 9pt;
+  line-height: 1.25;
+  padding: 0.4rem 0 0.4rem 0.75rem;
+  margin: 0.9rem 0;
+  overflow-x: auto;
+  page-break-inside: avoid;
+}
+
+/* Admonitions (Note, Attention, Caution, Danger) */
+.ibm-note {
+  border-top: 1pt solid var(--ibm-ink);
+  border-bottom: 1pt solid var(--ibm-ink);
+  padding: 0.55rem 0;
+  margin: 1rem 0;
+  page-break-inside: avoid;
+}
+
+.ibm-note--danger,
+.ibm-note--caution {
+  border: 1.5pt solid var(--ibm-ink);
+  padding: 0.65rem 0.8rem;
+}
+
+.ibm-note-label {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 9.5pt;
+  margin-right: 0.4rem;
+}
+
+/* Parameter Lists */
+.ibm-parml {
+  margin: 0.75rem 0;
+}
+
+.ibm-pt {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 9.5pt;
+  margin-top: 0.5rem;
+}
+
+.ibm-pd {
+  margin: 0.15rem 0 0.5rem 1.5rem;
+}
+
+/* Tables */
+.ibm-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 9.5pt;
+  page-break-inside: avoid;
+}
+
+.ibm-table th {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  text-align: left;
+  border-top: 1.5pt solid var(--ibm-ink);
+  border-bottom: 1pt solid var(--ibm-ink);
+  padding: 0.4rem 0.5rem;
+}
+
+.ibm-table td {
+  vertical-align: top;
+  border-bottom: 0.5pt solid #cccccc;
+  padding: 0.4rem 0.5rem;
+}
+
+.ibm-table tbody tr:last-child td {
+  border-bottom: 1.5pt solid var(--ibm-ink);
+}
+
+/* Responsive fallback for narrow screens */
+@media screen and (max-width: 768px) {
+  body {
+    padding: 1.25rem;
+  }
+  .ibm-cover, h2, h3 {
+    margin-left: 0;
+  }
+}
+
+@media print {
+  body {
+    max-width: none;
+    padding: 0;
+  }
+  .ibm-cover, h2, h3 {
+    margin-left: -1.15in;
+  }
+}
+
+/* ==========================================================================
+   Extensions (not part of the reference sheet): contents, figures, lists,
+   long-block pagination, screen sizes from the type rules, link colours.
+   ========================================================================== */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+h1, h2, h3, h4, .ibm-table th, .ibm-note-label { letter-spacing: -0.01em; }
+h1 code, h2 code, h3 code, h4 code { font-size: 0.92em; font-weight: 700; }
+
+a { color: var(--ibm-blue); }
+hr { border: 0; border-top: 0.5pt solid var(--ibm-ink); margin: 1.5rem 0; }
+ul, ol { margin: 0 0 0.75rem 0; padding-left: 1.35rem; }
+li { margin: 0 0 0.3rem 0; }
+li > ul, li > ol { margin: 0.3rem 0 0.3rem 0; }
+ul ul { list-style: "\2013\00a0\00a0"; }
+li > p { margin-bottom: 0.35rem; }
+blockquote { margin: 0.9rem 0 0.9rem 1.5rem; }
+img { max-width: 100%; height: auto; }
+p, li, dd { orphans: 2; widows: 2; }
+.ibm-lead { page-break-after: avoid; }
+
+/* Cover extras */
+.ibm-logo-bar { line-height: 1.1; }
+.ibm-logo { float: right; margin: 0 0 0.5rem 1.5rem; }
+.ibm-title { color: var(--ibm-blue); }
+
+/* Open title page (default): label and logo on top, large title, no frame */
+.ibm-cover.ibm-cover--open {
+  border-top: 0; border-bottom: 0.5pt solid var(--ibm-ink); padding: 0.5rem 0 1.25rem 0;
+}
+.ibm-cover--open .ibm-logo-bar { min-height: 0.8in; margin-bottom: 2.25rem; }
+.ibm-cover--open .ibm-doc-type { margin: 0; padding-top: 0.24in; }
+.ibm-cover--open .ibm-brand { font-size: 12pt; margin: 0; padding-top: 0.1in; }
+.ibm-cover--open .ibm-brand + .ibm-doc-type { padding-top: 0.05in; }
+.ibm-cover--open .ibm-title { font-size: 30pt; margin-bottom: 0.9rem; }
+.ibm-cover--open .ibm-subtitle { font-size: 13pt; max-width: 34rem; margin-bottom: 2.5rem; }
+.ibm-cover-foot { display: flex; justify-content: space-between; align-items: flex-end; }
+.ibm-cover-foot .ibm-edition { margin: 0 2rem 0 0; }
+.ibm-cover-foot .ibm-pub-number { font-size: 8.5pt; font-weight: normal; white-space: nowrap; margin-left: auto; }
+.ibm-edition {
+  font-family: var(--font-sans);
+  font-size: 8.5pt;
+  margin: 0.9rem 0 0 0;
+  max-width: 34rem;
+}
+
+/* Contents */
+.ibm-toc ol { list-style: none; margin: 0 0 2rem 0; padding: 0; }
+.ibm-toc li { margin: 0; font-family: var(--font-sans); font-size: 9.5pt; line-height: 1.5; }
+.ibm-toc li.ibm-toc-l1 { font-weight: 700; margin-top: 0.3rem; }
+.ibm-toc li.ibm-toc-l2 { padding-left: 1.25rem; }
+.ibm-toc li.ibm-toc-part {
+  font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+  border-bottom: 0.5pt solid var(--ibm-ink); margin: 0.9rem 0 0.2rem 0; page-break-after: avoid;
+}
+.ibm-toc li.ibm-toc-part:first-child { margin-top: 0; }
+.ibm-toc a { color: inherit; text-decoration: none; }
+.ibm-toc a:hover { text-decoration: underline; }
+
+/* Notices: block variant, and the remaining notice types */
+.ibm-note-text > p:first-child { display: inline; }
+div.ibm-note-text { display: contents; }
+div.ibm-note-text > :last-child { margin-bottom: 0; }
+div.ibm-note-text > p:first-child + * { margin-top: 0.5rem; }
+.ibm-note--danger .ibm-note-label,
+.ibm-note--caution .ibm-note-label { text-transform: uppercase; }
+
+/* Parameter lists: glossary-style (non-code) terms are set in sans */
+.ibm-pt code { font-weight: 700; }
+.ibm-pt--term { font-family: var(--font-sans); }
+.ibm-pt { page-break-after: avoid; }
+.ibm-pq { font-family: var(--font-sans); font-weight: 400; font-size: 8.5pt; margin-left: 0.6em; }
+.ibm-pq code { font-size: 8.5pt; font-weight: 400; }
+.ibm-flags > .ibm-pt { margin-top: 0.9rem; }
+
+/* Numbered notes ("[^N]: text" definitions) and their references */
+.ibm-fnref { font-family: var(--font-sans); font-size: 0.7em; line-height: 0; }
+.ibm-fnref a { text-decoration: none; }
+.ibm-fn { margin: 0.75rem 0 1rem 0; font-size: 9.5pt; }
+.ibm-fn-label { font-family: var(--font-sans); font-weight: 700; font-size: 9.5pt; margin: 0 0 0.3rem 0; }
+.ibm-fn ol { margin: 0; padding-left: 1.6rem; }
+.ibm-fn li { margin-bottom: 0.3rem; }
+.ibm-fn code { font-size: 8.5pt; }
+
+/* Check-box lists */
+ul.ibm-tasks { list-style: none; padding-left: 0.2rem; }
+li.ibm-task { list-style: none; }
+.ibm-box {
+  display: inline-block; width: 8pt; height: 8pt; border: 0.75pt solid var(--ibm-ink);
+  margin-right: 5pt; vertical-align: -1pt; text-align: center;
+  font: 700 7pt/7pt Helvetica, Arial, sans-serif;
+}
+
+/* Exit / return code lists */
+.ibm-exit { border-collapse: collapse; margin: 0.35rem 0 0.75rem 0; }
+.ibm-exit th {
+  font-family: var(--font-mono); font-weight: 700; font-size: 9.5pt;
+  text-align: right; vertical-align: top; white-space: nowrap; padding: 0.1rem 0.8rem 0.1rem 0;
+}
+.ibm-exit td { vertical-align: top; padding: 0.1rem 0; }
+.ibm-exit tr { page-break-inside: avoid; }
+.ibm-pd > :last-child { margin-bottom: 0; }
+
+/* Tables */
+.ibm-table-wrap { overflow-x: auto; margin: 1rem 0; }
+.ibm-table-wrap > .ibm-table { margin: 0; }
+.ibm-table td code, .ibm-table th code { font-size: 8.5pt; }
+.ibm-table code.ibm-brk { overflow-wrap: anywhere; }
+.ibm-table code.ibm-nb { white-space: nowrap; }
+.ibm-table tr { page-break-inside: avoid; }
+.ibm-table--long { page-break-inside: auto; }
+.ibm-table--dense th, .ibm-table--dense td { padding-left: 0.3rem; padding-right: 0.3rem; }
+.ibm-table--dense th code { font-size: 8pt; }
+.ibm-table--facts { width: auto; min-width: 60%; }
+.ibm-table--facts th {
+  border-top: 0; border-bottom: 0.5pt solid #cccccc; white-space: nowrap; padding-right: 1.5rem;
+}
+.ibm-table--facts tr:first-child > * { border-top: 1.5pt solid var(--ibm-ink); }
+.ibm-table--facts tbody tr:last-child > th { border-bottom: 1.5pt solid var(--ibm-ink); }
+
+/* Screen blocks */
+.ibm-screen code, .ibm-syntax code { font-size: inherit; }
+.ibm-screen--long { page-break-inside: auto; }
+.ibm-wrap { display: none; }                 /* print-only line break inside an overlong line */
+
+/* Figures (line art rendered from diagram source) */
+.ibm-figure { margin: 1.1rem 0 1.25rem 0; page-break-inside: avoid; }
+.ibm-figure-art { overflow-x: auto; }
+.ibm-figure svg { display: block; height: auto; }
+.ibm-figure figcaption {
+  font-family: var(--font-sans);
+  font-size: 9pt;
+  margin-top: 0.5rem;
+}
+.ibm-figure-label { font-weight: 700; }
+figure.ibm-syntax { margin-left: 0; margin-right: 0; }
+figure.ibm-syntax figcaption code { font-size: 8.5pt; }
+.ibm-print-only { display: none; }
+
+@media screen {
+  body { font-size: 15px; }
+  code, .ibm-cmd, .ibm-pt, .ibm-ui { font-size: 13.5px; }
+  .ibm-screen, .ibm-syntax { font-size: 13px; }
+  .ibm-table { font-size: 13.5px; }
+  .ibm-table td code, .ibm-table th code { font-size: 12.5px; }
+  p code, li code, dd code, .ibm-note code { overflow-wrap: anywhere; }
+  .ibm-figure svg { width: var(--sw); min-width: min(var(--smin), var(--sw)); max-width: 100%; }
+}
+@media screen and (min-width: 769px) {
+  .ibm-section > p, .ibm-section > ul, .ibm-section > ol,
+  .ibm-section > dl, .ibm-section > blockquote, .ibm-section > .ibm-note { max-width: 65ch; }
+  .ibm-toc { margin-bottom: 3rem; }
+}
+@media screen and (max-width: 768px) {
+  .ibm-pd { margin-left: 1rem; }
+  .ibm-brand { font-size: 15pt; }
+  .ibm-cover--open .ibm-title { font-size: 22pt; }
+  .ibm-cover-foot { display: block; }
+  .ibm-cover-foot .ibm-pub-number { margin-top: 0.6rem; }
+  .ibm-title { font-size: 19pt; }
+}
+
+@page :first {
+  @top-left { content: none; border-bottom: none; }
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+@page {
+  @top-left { vertical-align: bottom; padding-bottom: 3pt; margin-bottom: 0.3in;
+              margin-left: -1.15in; width: 6.87in; }
+  @bottom-left { vertical-align: top; padding-top: 0.25in; }
+  @bottom-right { vertical-align: top; padding-top: 0.25in; }
+}
+@page ibm-landscape {
+  size: A4 landscape;
+  margin: 0.9in 0.8in 0.9in 0.8in;
+  @top-left { margin-left: 0; width: 100%; }
+}
+
+@media print {
+  a { color: inherit; text-decoration: none; }
+  .ibm-screen-only { display: none; }
+  .ibm-print-only { display: block; }
+
+  /* Cover on a page of its own, contents on the next */
+  .ibm-cover { margin-top: 1.6in; page-break-after: always; }
+  .ibm-cover.ibm-cover--open {
+    border-bottom: 0; margin-top: 0.35in; padding: 0; position: relative; height: 9.39in;
+  }
+  .ibm-cover--open .ibm-logo-bar { margin-bottom: 1.05in; }
+  .ibm-cover--open .ibm-title { font-size: 32pt; }
+  .ibm-cover--open .ibm-cover-foot { position: absolute; left: 0; right: 0; bottom: 0; }
+  .ibm-toc { page-break-after: always; }
+  .ibm-toc--short { page-break-after: auto; margin-bottom: 0.4in; }
+  .ibm-toc h2 { margin-top: 0; }
+  .ibm-toc li { font-size: 9pt; line-height: 1.38; }
+  .ibm-toc li.ibm-toc-l1 { margin-top: 0.12rem; }
+  .ibm-toc a { display: block; }
+  .ibm-toc a::after { content: leader(dotted) target-counter(attr(href url), page); font-weight: 400; }
+  .ibm-section:first-child > :first-child { margin-top: 0; }
+
+  /* Long lines wrap instead of running off the sheet */
+  .ibm-screen { white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; }
+  .ibm-screen--fit { font-size: var(--fs, 8pt); padding-left: 0.5rem; padding-right: 0.5rem; }
+  .ibm-wrap { display: inline; }
+  .ibm-table-wrap, .ibm-figure-art { overflow: visible; }
+  .ibm-table thead { display: table-header-group; }
+
+  .ibm-figure svg { width: var(--pw); height: var(--ph); }
+  .ibm-figure--wide { margin-left: -1.15in; }
+  /* Wide figure on a portrait page: art and caption turned 90 degrees counter-clockwise
+     (top of the figure at the left edge). Header and footer are page margin boxes and stay. */
+  .ibm-figure--rotated { position: relative; height: var(--rs); }
+  .ibm-figure--rotated.ibm-figure--alone { page-break-before: always; }
+  .ibm-figure--rotated .ibm-figure-turn {
+    position: absolute; left: 0; top: 0; width: var(--rl);
+    transform-origin: 0 0; transform: translate(0, var(--rl)) rotate(-90deg);
+  }
+  .ibm-figure--landscape, .ibm-lead--landscape { page: ibm-landscape; }
+  .ibm-figure--landscape svg { margin-left: var(--pml); }
+}
+</style>
+</head>
+<body>
+<header class="ibm-cover ibm-cover--open">
+  <div class="ibm-logo-bar"><svg xmlns="http://www.w3.org/2000/svg" class="ibm-logo" role="img" aria-label="Logo" viewBox="3.40 3.40 83.20 58.20" style="width:1.072in;height:0.750in">
+    
+    <rect width="90" height="65" fill="white" />
+    
+    
+    <g transform="translate(45, 30)" fill="#0056b3">
+        
+        <circle cx="0" cy="0" r="8" />
+        
+        <line x1="0" y1="0" x2="-25" y2="-20" stroke="#0056b3" stroke-width="2" />
+        <circle cx="-25" cy="-20" r="5" />
+        
+        <line x1="0" y1="0" x2="25" y2="-20" stroke="#0056b3" stroke-width="2" />
+        <circle cx="25" cy="-20" r="5" />
+        
+        <line x1="0" y1="0" x2="-35" y2="10" stroke="#0056b3" stroke-width="2" />
+        <circle cx="-35" cy="10" r="5" />
+        
+        <line x1="0" y1="0" x2="35" y2="10" stroke="#0056b3" stroke-width="2" />
+        <circle cx="35" cy="10" r="5" />
+        
+        <line x1="0" y1="0" x2="0" y2="25" stroke="#0056b3" stroke-width="2" />
+        <circle cx="0" cy="25" r="5" />
+    </g>
+
+</svg><div class="ibm-doc-type">Documentation</div></div>
+  <h1 class="ibm-title">Changelog</h1>
+  <p class="ibm-subtitle">decode_cer Version 1.4.3</p>
+  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.3 of decode_cer. Generated from CHANGELOG.md, commit ba02990 (2026-12-16).</p><div class="ibm-pub-number">DCER-0143-01</div></div>
+</header>
+<nav class="ibm-toc" aria-label="Contents">
+<h2 id="ibm-contents">Contents</h2>
+<ol>
+<li class="ibm-toc-l1"><a href="#143---2026-12-13">[1.4.3] - 2026-12-13</a></li>
+<li class="ibm-toc-l2"><a href="#pdf-report-export">PDF report export</a></li>
+<li class="ibm-toc-l2"><a href="#documentation">Documentation</a></li>
+<li class="ibm-toc-l2"><a href="#performance">Performance</a></li>
+<li class="ibm-toc-l1"><a href="#142---2026-12-10">[1.4.2] - 2026-12-10</a></li>
+<li class="ibm-toc-l2"><a href="#crl-handling">CRL handling</a></li>
+<li class="ibm-toc-l2"><a href="#prime_trustpl">prime_trust.pl</a></li>
+<li class="ibm-toc-l2"><a href="#admin-diagnostics">Admin diagnostics</a></li>
+<li class="ibm-toc-l2"><a href="#validation">Validation</a></li>
+<li class="ibm-toc-l2"><a href="#trust-reporting-cross-signed-root-migration">Trust reporting (cross-signed-root migration)</a></li>
+<li class="ibm-toc-l2"><a href="#leaf-hygiene">Leaf hygiene</a></li>
+<li class="ibm-toc-l2"><a href="#formats--defaults">Formats &amp; defaults</a></li>
+<li class="ibm-toc-l2"><a href="#container--build">Container &amp; build</a></li>
+<li class="ibm-toc-l1"><a href="#140---2026-12-06">[1.4.0] - 2026-12-06</a></li>
+<li class="ibm-toc-l2"><a href="#added">Added</a></li>
+<li class="ibm-toc-l2"><a href="#changed">Changed</a></li>
+<li class="ibm-toc-l2"><a href="#added-1">Added</a></li>
+<li class="ibm-toc-l2"><a href="#fixed">Fixed</a></li>
+<li class="ibm-toc-l2"><a href="#config">Config</a></li>
+<li class="ibm-toc-l2"><a href="#container">Container</a></li>
+<li class="ibm-toc-l1"><a href="#131---2026-12-06">[1.3.1] - 2026-12-06</a></li>
+<li class="ibm-toc-l2"><a href="#added-2">Added</a></li>
+<li class="ibm-toc-l2"><a href="#config-1">Config</a></li>
+<li class="ibm-toc-l2"><a href="#fixed-1">Fixed</a></li>
+<li class="ibm-toc-l2"><a href="#container-1">Container</a></li>
+<li class="ibm-toc-l2"><a href="#diagrams">Diagrams</a></li>
+<li class="ibm-toc-l2"><a href="#documented">Documented</a></li>
+<li class="ibm-toc-l1"><a href="#130---2026-12-05">[1.3.0] - 2026-12-05</a></li>
+<li class="ibm-toc-l2"><a href="#added-3">Added</a></li>
+<li class="ibm-toc-l2"><a href="#config-2">Config</a></li>
+<li class="ibm-toc-l1"><a href="#128---2026-12-05">[1.2.8] - 2026-12-05</a></li>
+<li class="ibm-toc-l2"><a href="#added-4">Added</a></li>
+<li class="ibm-toc-l2"><a href="#documented-1">Documented</a></li>
+<li class="ibm-toc-l1"><a href="#127---2026-12-05">[1.2.7] - 2026-12-05</a></li>
+<li class="ibm-toc-l2"><a href="#added-5">Added</a></li>
+<li class="ibm-toc-l2"><a href="#changed-1">Changed</a></li>
+<li class="ibm-toc-l2"><a href="#fixed-2">Fixed</a></li>
+<li class="ibm-toc-l2"><a href="#documented-2">Documented</a></li>
+<li class="ibm-toc-l1"><a href="#126---2026-12-05">[1.2.6] - 2026-12-05</a></li>
+<li class="ibm-toc-l2"><a href="#added-6">Added</a></li>
+<li class="ibm-toc-l2"><a href="#fixed-3">Fixed</a></li>
+<li class="ibm-toc-l2"><a href="#note">Note</a></li>
+<li class="ibm-toc-l1"><a href="#125---2026-12-05">[1.2.5] - 2026-12-05</a></li>
+<li class="ibm-toc-l2"><a href="#changed-2">Changed</a></li>
+<li class="ibm-toc-l1"><a href="#124---2026-12-04">[1.2.4] - 2026-12-04</a></li>
+<li class="ibm-toc-l2"><a href="#security">Security</a></li>
+<li class="ibm-toc-l2"><a href="#fixed-4">Fixed</a></li>
+<li class="ibm-toc-l2"><a href="#changed-3">Changed</a></li>
+<li class="ibm-toc-l1"><a href="#123---2026-12-04">[1.2.3] - 2026-12-04</a></li>
+<li class="ibm-toc-l2"><a href="#added-7">Added</a></li>
+<li class="ibm-toc-l2"><a href="#changed-4">Changed</a></li>
+<li class="ibm-toc-l2"><a href="#fixed-5">Fixed</a></li>
+<li class="ibm-toc-l2"><a href="#security-1">Security</a></li>
+<li class="ibm-toc-l1"><a href="#107---2026-12-03">[1.0.7] - 2026-12-03</a></li>
+<li class="ibm-toc-l2"><a href="#added-8">Added</a></li>
+<li class="ibm-toc-l1"><a href="#106---2026-12-01">[1.0.6] - 2026-12-01</a></li>
+<li class="ibm-toc-l2"><a href="#fixed-6">Fixed</a></li>
+<li class="ibm-toc-l2"><a href="#changed-5">Changed</a></li>
+<li class="ibm-toc-l2"><a href="#added-9">Added</a></li>
+<li class="ibm-toc-l1"><a href="#105---2026-11-29">[1.0.5] - 2026-11-29</a></li>
+<li class="ibm-toc-l2"><a href="#fixed-regressions">Fixed (regressions)</a></li>
+<li class="ibm-toc-l2"><a href="#security-2">Security</a></li>
+<li class="ibm-toc-l1"><a href="#104---2026-11-29">[1.0.4] - 2026-11-29</a></li>
+<li class="ibm-toc-l2"><a href="#added-10">Added</a></li>
+<li class="ibm-toc-l2"><a href="#changed-6">Changed</a></li>
+<li class="ibm-toc-l2"><a href="#fixed-7">Fixed</a></li>
+<li class="ibm-toc-l1"><a href="#103---2026-11-29">[1.0.3] - 2026-11-29</a></li>
+<li class="ibm-toc-l2"><a href="#security-trust-anchor-directory-model-l1">Security: trust-anchor directory model (L1)</a></li>
+<li class="ibm-toc-l2"><a href="#security-stage-1">Security: stage 1</a></li>
+<li class="ibm-toc-l2"><a href="#security-stage-2">Security: stage 2</a></li>
+<li class="ibm-toc-l2"><a href="#security-stage-3">Security: stage 3</a></li>
+<li class="ibm-toc-l2"><a href="#security-stage-4">Security: stage 4</a></li>
+<li class="ibm-toc-l2"><a href="#security-configuration--hardening-l6l8">Security: configuration &amp; hardening (L6–L8)</a></li>
+<li class="ibm-toc-l1"><a href="#102---2026-11-29">[1.0.2] - 2026-11-29</a></li>
+<li class="ibm-toc-l2"><a href="#changed-7">Changed</a></li>
+<li class="ibm-toc-l1"><a href="#101---2026-11-29">[1.0.1] - 2026-11-29</a></li>
+<li class="ibm-toc-l2"><a href="#added-11">Added</a></li>
+<li class="ibm-toc-l2"><a href="#changed-8">Changed</a></li>
+<li class="ibm-toc-l2"><a href="#fixed-8">Fixed</a></li>
+<li class="ibm-toc-l1"><a href="#100---2026-11-28">[1.0.0] - 2026-11-28</a></li>
+<li class="ibm-toc-l2"><a href="#added-12">Added</a></li>
+<li class="ibm-toc-l2"><a href="#security-3">Security</a></li>
+<li class="ibm-toc-l2"><a href="#notes">Notes</a></li>
+</ol>
+</nav>
+<main class="ibm-manual-body">
+<section class="ibm-section">
+<p>All notable changes to <strong>decode_cer</strong> (the Certificate Toolbox) are recorded
+here. The format follows <a href="https://keepachangelog.com/">Keep a Changelog</a>, and
+the project aims to follow <a href="https://semver.org/">Semantic Versioning</a>.</p>
+<p>The <code>$VERSION</code> string in <code>decode_cer.mpl</code> is the authoritative build number and
+is stamped into the rendered documentation.</p>
+</section>
+<section class="ibm-section">
+<h2 id="143---2026-12-13">[1.4.3] - 2026-12-13</h2>
+<p>PDF report export for a decode result, and railroad (syntax) diagrams for the
+command-line programs in the documentation.</p>
+<h3 id="pdf-report-export">PDF report export</h3>
+<ul>
+<li>A <strong>"Generate PDF report"</strong> checkbox on the decode, PFX, JKS and live-server
+(<strong>"Check a live server"</strong>) forms (shown only when <code>PDF::API2</code> is installed)
+renders the whole result as a single PDF: every certificate in the chain in
+full, the certification path, the per-store trust verification, revocation
+results, any private keys, and the key / request match. An <strong>Export PDF</strong> button
+on the result page streams the file. The PFX and JKS reports note the source
+container and include the key extracted from it; the live-server report adds the
+full <strong>Server</strong> box and the <strong>Supported protocols &amp; ciphers</strong> inventory (with
+the Mozilla cipher ratings when rating was run).</li>
+<li>The report is built from the same per-certificate model the HTML page renders
+(a shared <code>cert_fields()</code> extractor), so the two can never disagree; it is
+generated once, stashed under a short-lived download token, and served as
+<code>application/pdf</code>. Pure-Perl <code>PDF::API2</code> with base-14 fonts (no font files), so
+it renders identically on AIX and in the container. No private-key material is
+involved. Absent <code>PDF::API2</code>, the checkbox and button simply do not appear.</li>
+<li><code>PDF::API2</code> added to the <code>recommends</code> set and to the container image.</li>
+</ul>
+<h3 id="documentation">Documentation</h3>
+<ul>
+<li><strong>Railroad (syntax) diagrams</strong> for the command-line programs (<code>prime_trust.pl</code>,
+<code>imageconvert.pl</code>), generated by <code>tools/gen-syntax-diagrams.py</code> into committed
+SVGs and inlined by the doc renderer — no build-time dependency.</li>
+<li>The documentation renderer now honours <strong>nested lists</strong> (2-space indent), and
+the README Features section was restructured for readability (lead line plus
+labelled sub-points).</li>
+<li>A plain-language <strong>introduction to certificates</strong> at the top of the README, for
+readers new to PKI.</li>
+</ul>
+<h3 id="performance">Performance</h3>
+<ul>
+<li>Cipher classifier (<code>_cipher_attrs</code>) memoised; the PDF report rates each suite
+once instead of up to four times.</li>
+<li>Dropped a dead variable and its stray method call.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="142---2026-12-10">[1.4.2] - 2026-12-10</h2>
+<p>A large release: nightly CRL cache priming, a read-only config viewer and a
+file-system permission probe, service-identity and purpose validation, a
+Certificate Transparency policy verdict, and sharper browser-distrust reporting
+for the cross-signed-root migration.</p>
+<h3 id="crl-handling">CRL handling</h3>
+<ul>
+<li><strong>Nightly CRL priming</strong> (<code>prime_trust.pl --crl</code>, opt-in via <code>PRIME_CRL</code>):
+pre-fetches, signature-verifies (configured <code>openssl</code>) and indexes CRLs into
+<code>CRL_CACHE</code>, so a request never pays the cold-fetch + first-parse cost. URLs come
+from cached intermediates' CDPs, an optional <code>CRL_URL_MANIFEST</code>, and
+<code>PRIME_CRL_URLS</code>; cache lifetime follows each CRL's <code>nextUpdate</code> (<code>--force-crl</code>
+overrides). It also warms oversized CRLs the request path skips. A failure never
+touches the trust bundles.</li>
+<li><strong>Full revoked list as CSV.</strong> A decoded CRL offers a <em>Download CSV (N entries)</em>
+link over every revoked serial (<code>serial_hex, serial_dec, revocation_date_utc, reason</code>); the on-page table still shows the first 50.</li>
+<li><strong><code>.crl</code> and <code>.tpmdevcrt</code></strong> added to the upload picker.</li>
+</ul>
+<h3 id="prime_trustpl">prime_trust.pl</h3>
+<ul>
+<li>Requires an explicit <strong><code>--run</code></strong> (fetch + write) or <strong><code>--dry-run</code></strong> (preview); a
+bare call prints help. The container passes <code>--run</code> automatically; update any
+hand-written cron line to <code>prime_trust.pl --run</code>.</li>
+<li>Honours <strong><code>LOCAL_NETWORK</code></strong> and a new <strong><code>--proxy-exclude</code></strong> (hostname globs, IPs,
+CIDRs), so internal CRL hosts are fetched directly instead of through the proxy.</li>
+<li><strong><code>--email</code></strong> takes <code>from=</code>/<code>smtp=</code>/auth and a new <code>PRIMER_EMAIL_TO</code> from the
+shared <code>SMTP_*</code> config, so a scheduled run can be a bare <code>--run --email</code>.</li>
+<li><strong>Ownership</strong>: <code>--owner</code> / <code>WEB_USER</code> / <code>WEB_GROUP</code> chown the caches the primer
+writes to the web user; the root-owned trust dir is left alone. CRL and CA caches
+default to the shared <code>CRL_CACHE</code> / <code>CA_CACHE</code>, matching the web app.</li>
+<li>Summary gains an always-shown <code>crl-cache</code> line (with the resolved path) and
+per-row labels in the e-mail.</li>
+</ul>
+<h3 id="admin-diagnostics">Admin diagnostics</h3>
+<ul>
+<li><strong>Read-only config viewer</strong> at <code>?config</code>, gated by <code>ALLOW_CONFIG_DISPLAY</code> (default
+0): every whitelisted variable with its current / default / allowed values and
+source; secrets shown as <code>***</code>.</li>
+<li><strong>File-system permission probe</strong> at <code>?rwprobe=1</code>, gated by <code>ALLOW_RWPROBE</code> (default
+0; the container also honours <code>DECODE_CER_RWPROBE</code>). Writes a test file as the web
+user into each cache/trust path and reports owner, writability and a verdict —
+catching a root-owned cache the web user can't update, or a web-writable trust
+store. Works natively and in a container (where it also checks the read-only root
+FS).</li>
+<li>Both are linked from the <strong>About</strong> dialog when enabled.</li>
+</ul>
+<h3 id="validation">Validation</h3>
+<ul>
+<li><strong>Service identity (RFC 9525 / 6125).</strong> The hostname check now also matches IP
+SANs (IPv4/IPv6 by packed form) and reports the match basis (DNS SAN / IP SAN /
+legacy CN); a <strong>Strict identity</strong> option drops the CN fallback (SAN-only). No DNS
+resolution.</li>
+<li><strong>Purpose suitability.</strong> An optional purpose selector (serverAuth, clientAuth,
+codeSigning, …) gives a per-leaf <em>Suitable for X</em> verdict from the leaf EKU +
+KeyUsage, independent of trust-store membership. Distinct from EKU chain-nesting
+and from certificate-policy processing.</li>
+<li><strong>CT policy verdict (display-only):</strong> compliant / not-compliant / indeterminate,
+from signature-valid SCTs on currently-qualified logs meeting Chrome's
+count-by-lifetime and ≥2-operator-diversity policy. It never changes the trust
+verdict and stays indeterminate (never a false fail) when SCTs or operator data are
+absent. <code>prime_trust.pl</code> now writes a 5th CT-log operator column (older lists still
+load) — re-run it to populate.</li>
+</ul>
+<h3 id="trust-reporting-cross-signed-root-migration">Trust reporting (cross-signed-root migration)</h3>
+<ul>
+<li><strong>Browser distrust is judged per store</strong>, on that store's own built path — not the
+union of all chains — so a cert validating via a trusted modern root is no longer
+mislabelled DISTRUSTED because a distrusted legacy root appears in another store's
+path or the cache. SCTNotAfter stays Chrome-only; full distrust hits Chrome and
+Mozilla.</li>
+<li>Distrusted terminal roots are <strong>badged in the chain diagram</strong>, and a <strong>cross-sign
+fork advisory</strong> (only with ≥2 distinct roots) explains which chain to serve.</li>
+<li><strong>Dual-use EKU / clientAuth sunset:</strong> a publicly-anchored leaf carrying both
+<code>serverAuth</code> and <code>clientAuth</code> is flagged against CA/B Forum SC-081, date-aware on
+<code>notBefore</code> (present-tense warning from 2027-03-15, forward-looking before). Not
+shown for internal or serverAuth-only leaves, or CA certs.</li>
+</ul>
+<h3 id="leaf-hygiene">Leaf hygiene</h3>
+<ul>
+<li>Flags <strong>no SAN</strong> (CN-only), <strong>insufficient embedded SCTs</strong> vs Chrome's count,
+<strong>OCSP must-staple</strong> (and a missing staple on the online check), and
+<strong>position-aware SHA-1</strong> (leaf/intermediate vs self-signed root). The over-length
+validity cap stays issue-date-keyed (SC-081: 398/200/100/47 days by <code>notBefore</code>)
+and applies only to a publicly-anchored leaf.</li>
+</ul>
+<h3 id="formats--defaults">Formats &amp; defaults</h3>
+<ul>
+<li><strong>BER (indefinite-length) CMS</strong> now decodes, via an <code>openssl cms -cmsout</code> DER
+re-encode fallback on a first-parse miss, so mGuard <code>.ecs.p7e</code> and SecurID
+<code>.p7sp</code> / <code>.p7sx</code> envelopes render. <code>.p7e</code> / <code>.ecs.p7e</code> added to the CMS picker.</li>
+<li><strong>New-CSR defaults</strong> lifted to <strong>RSA 3072</strong> and <strong>EC P-384</strong> (every size/curve
+still selectable; the out-of-range fallback moved in step; no existing key
+affected — only the form's starting value).</li>
+</ul>
+<h3 id="container--build">Container &amp; build</h3>
+<ul>
+<li>The one-time <strong>OpenSSL base image is reused across base-image digest moves</strong> —
+keyed on the build recipe and the base image <em>family</em> (repo:tag), not the pinned
+digest — so a routine UBI patch no longer forces a recompile (<code>REBUILD_OPENSSL=1</code>
+forces one).</li>
+<li>The build <strong>no longer installs the distro <code>openssl-devel</code></strong>: the Perl XS modules
+(<code>Net::SSLeay</code>, <code>Crypt::OpenSSL::*</code>) are compiled against the app's private
+<code>/usr/local/openssl</code>, making the image independent of the distro's OpenSSL
+packaging.</li>
+<li>The web app honours <strong><code>$DECODE_CER_CFG</code></strong> for the admin config path (falling back
+to <code>/etc/decode_cer.cfg</code>).</li>
+<li><code>find_openssl()</code> / <code>Makefile.PL</code> prefer <code>/usr/local/openssl</code> so the suite resolves
+the private 3.x build on AIX. New <code>t/89-e2e-cgi.t</code> (end-to-end CGI smoke test) and
+<code>make container_test</code> (full suite inside the image).</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="140---2026-12-06">[1.4.0] - 2026-12-06</h2>
+<p>Adds <strong>cipher-suite rating</strong> on the online check and a <strong>Reference data</strong> page.
+Display only - nothing here changes the trust verdict.</p>
+<h3 id="added">Added</h3>
+<ul>
+<li><strong>Cipher-suite rating (Mozilla Server-Side TLS).</strong> The online check's protocol/
+cipher inventory can now be rated against the Mozilla SST profiles. A <strong>Rate
+cipher suites</strong> checkbox turns it on; each enumerated suite gets a four-tier
+verdict: <strong>recommended</strong> (Mozilla modern), <strong>acceptable</strong> (intermediate),
+<strong>legacy</strong> (outside the profiles but not broken - e.g. CBC or no forward secrecy)
+or <strong>forbidden</strong> (a hard break: RC4, 3DES, single DES, NULL, export, anonymous,
+MD5), each with the reason. The summary shows the matched Mozilla profile (and,
+when the offered set is not a clean subset, the profile the forward-secret core
+would reach once the extras are dropped), a <strong>forward-secrecy count</strong>, per-tier
+counts, a legacy-protocol warning, and the oldest compatible clients; an info
+tip explains the profiles. The checkbox is shown only when <code>RATE_CIPHERS</code> is on,
+and is disabled with a warning until the policy is primed. The policy JSON is
+fetched by <code>prime_trust.pl</code> (<code>CIPHER_POLICY_URL</code> -&gt; <code>CIPHER_POLICY_FILE</code>, default
+<code>mozilla-tls.json</code>), parsed with core <code>JSON::PP</code>; a download older than the pinned
+copy is refused. (Mozilla v6 dropped the <em>Old</em> profile; the <strong>legacy</strong> tier keeps
+non-broken legacy suites out of the alarmist <em>forbidden</em> bucket. Display only -
+never changes the trust verdict.)</li>
+<li><strong>Reference data page + tile.</strong> A new <strong>Reference data</strong> tile (just before the
+glossary) shows what the prime script has downloaded - CT log list, Mozilla TLS
+policy, trust and distrust stores - with presence, age and the feature each
+feeds. When a list an enabled feature relies on is missing or stale, a light-red
+summary box appears <strong>below the tiles</strong> and links to the page. Both are gated
+per feature (CT rows only if <code>VERIFY_SCT</code>, the cipher row only if
+<code>RATE_CIPHERS</code>).</li>
+<li><strong>Remember form options (localStorage).</strong> The option checkboxes are remembered
+between requests, client-side only - browser <code>localStorage</code>, never a cookie,
+never sent to the server - so running many checks no longer means re-ticking.
+A stored value only exists once you toggle a box, so server-side defaults are
+untouched until then. Disable with <code>PERSIST_FORM_STATE = 0</code>.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Revocation now runs OCSP before CRL.</strong> OCSP is one small signed request; a CRL
+can be multiple MB (large public-CA CRLs) and slow to fetch. Previously CRL ran
+first (inside each certificate's decode) and a slow CRL could exhaust the
+per-request budget (<code>REQ_BUDGET</code>) before OCSP ran, so OCSP showed <em>not checked -
+request budget exceeded</em>. OCSP is now primed before the first CRL fetch and the
+result memoised, so it gets the budget first and is queried at most once per
+request. Applies to every tool that does live revocation (online check, decode,
+PKCS#12, JKS). Display and ordering of the result sections are unchanged.</li>
+<li><strong>Default limits raised for large public-CA CRLs.</strong> <code>CRL_MAX</code> 6 MB -&gt; <strong>8 MB</strong>
+(a 7 MB Sectigo CRL is otherwise rejected as "too large" out of the box) and
+<code>REQ_BUDGET</code> 60 s -&gt; <strong>90 s</strong> (headroom for a cold large-CRL fetch; the parsed
+CRL is cached, so later checks stay fast). <code>CRL_TIMEOUT</code> is unchanged at 30 s.</li>
+</ul>
+<h3 id="added-1">Added</h3>
+<ul>
+<li><strong>Single-purpose-root / multi-purpose-EKU advisory.</strong> When a TLS server leaf is
+multi-purpose - it asserts serverAuth plus clientAuth and/or a vendor EKU such as
+Intel AMT (<code>2.16.840.1.113741.1.2.3</code>) - the trust panel now explains the
+consequence of Chrome's single-purpose-root policy. If the built chain is already
+anchored at a distrust-listed legacy root, it gives the cause and the fix (reissue
+serverAuth-only from a single-purpose root); otherwise it shows a forward-looking
+advisory. serverAuth+clientAuth alone does not trigger the forward-looking note (too
+common), only the at-a-distrusted-root form.</li>
+<li><strong>Distrust-date provenance.</strong> The browser-distrust note now says when a verdict used
+the built-in <code>%CT_DISTRUST</code> fallback (stamped with an as-of date) rather than the
+primed <code>chrome_distrust.tsv</code>, so a stale fallback date can't silently mislabel a
+certificate. (The curated Sectigo legacy-root SCTNotAfter dates stay at the
+Chrome-confirmed 2026-09-30, not Sectigo's earlier 2026-06-15 forecast.)</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>"Certificates served" no longer double-counts with the handshake trace.</strong>
+When the protocol/cipher trace is enabled, <code>openssl s_client -trace</code> prints
+every certificate twice (once in the <code>-showcerts</code> chain, once in the handshake
+Certificate-message dump), so a 3-certificate server (e.g. www.heise.de) was
+scraped and reported as 6. The served chain is now de-duplicated by
+fingerprint, so the count and the chain diagram reflect what the server
+actually sent.</li>
+<li><strong>Chain diagram no longer invents an alternate trust anchor from the local
+cache.</strong> Cache/AIA backfill now fills only genuine gaps - it climbs from each
+delivered certificate and stops at the first issuer that was already delivered
+or at a self-signed anchor. Previously it resolved a whole chain per served
+cert and, because issuer lookup prefers a self-signed root, a host whose CA
+cache held the self-signed twin of a cross-signed intermediate (e.g. Let's
+Encrypt's self-signed "Root YR" alongside the cross-signed Root YR the server
+delivers) showed that twin as an extra, dangling root node - so the same
+server produced different chains on different hosts (AIX vs. a cold container
+cache). The special per-CA SPKI twin-suppression that papered over this is
+removed. An alternate / cross-signed path is now shown only when the input
+actually contained it. Applies to every tool that builds a chain: live fetch,
+paste/upload decode, PKCS#12 and Java keystore. The upload decode still
+backfills for export; the "incomplete chain - server misconfigured" warning
+stays limited to the live fetch.</li>
+<li><strong>"No input was provided" now shown for the CMS / PKCS#7 and JWK / JWKS tools.</strong>
+Submitting either form with no file and no pasted text re-rendered the form
+silently; both now show the same warning banner the certificate tools do. A
+fresh <code>?tool=cms</code> / <code>?tool=jwk</code> form open stays clean (the warning is gated on
+the tool's hidden submit field).</li>
+<li><strong><code>make test</code> on non-Linux (e.g. AIX).</strong> <code>t/50-container-config.t</code> is skipped
+where <code>podman</code> is not installed - the container image can only be built on
+Linux/podman, and <code>make container</code> emits no Makefile targets elsewhere, so the
+container-config lint no longer fails on native-only deploy hosts. Also silenced
+the harmless "uninitialized value" warnings from <code>t/43-tiles.t</code>.</li>
+</ul>
+<h3 id="config">Config</h3>
+<ul>
+<li>New keys (all documented in <code>decode_cer.cfg.sample</code>): <code>RATE_CIPHERS</code>
+(default 1 - the feature master switch), <code>CIPHER_POLICY_FILE</code>, <code>CIPHER_POLICY_URL</code>,
+<code>PERSIST_FORM_STATE</code> (default 1).</li>
+</ul>
+<h3 id="container">Container</h3>
+<ul>
+<li>The shipped admin profile enables <code>RATE_CIPHERS = 1</code> and <code>PERSIST_FORM_STATE = 1</code>;
+the nightly prime now also fetches the Mozilla TLS policy. <code>make container_configure</code>
+prompts for <code>RATE_CIPHERS</code>.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="131---2026-12-06">[1.3.1] - 2026-12-06</h2>
+<p>Adds <strong>Certificate Transparency SCT signature verification</strong> (display only) and a
+small navigation fix. No change to the trust verdict.</p>
+<h3 id="added-2">Added</h3>
+<ul>
+<li><strong>SCT signature verification (RFC 6962).</strong> Each embedded SCT is now verified:
+its log is matched by log ID to a public key from the CT log list, and the
+signature is checked against the issuing CA key (<code>issuer_key_hash</code>) and the
+log's key, reconstructing the precertificate <code>TBSCertificate</code> (the SCT-list
+extension removed) per RFC 6962 §3.2. The SCT row shows a per-SCT badge —
+<strong>signature valid</strong> / <strong>INVALID</strong> / <strong>not verified</strong> (unknown log or issuer
+absent) — with the log's name. This is <strong>display only</strong>: it never changes the
+trust verdict, and it needs <code>CryptX</code> plus a CT log list (so it is inert until
+primed). An unknown log shows <em>not verified</em>, never <em>invalid</em>, so a stale list
+under-claims. Full CT <strong>policy</strong> (SCT count/diversity, log qualification,
+inclusion proofs) remains out of scope — the badge says "signature valid", never
+"CT compliant".</li>
+<li><strong><code>prime_trust.pl</code> fetches the CT log list.</strong> It downloads Google's v3
+<code>all_logs_list.json</code> (the most complete source), verifies its detached
+signature against the Google signing key (fail-closed: an invalid signature
+rejects the list), and writes a processed <code>log_id → public key</code> table
+(<code>ct-logs.tsv</code>) next to <code>chrome_distrust.tsv</code>. <code>--no-ct</code> skips it; an optional
+Apple list can be unioned in. The signing key resolves to an explicit
+<code>CT_LOG_PUBKEY</code>, else a bundled key, else a previously pinned key, else a
+<strong>one-time bootstrap-fetch</strong> from the official URL pinned under the trust dir —
+so list-signature verification works out of the box (verify the pinned key's
+fingerprint out-of-band; the summary flags it). The summary — and the <code>--email</code>
+report — now include the <strong>signing-key SHA-256 fingerprint</strong> (identical to
+<code>openssl pkey -pubin … -outform DER | openssl dgst -sha256</code>), so the admin can
+verify it and notice a key change. Both RFC 6962 <code>logs[]</code> and the newer
+Static-CT-API <code>tiled_logs[]</code> are parsed, so SCTs from tiled 2027+ log shards
+verify too.</li>
+<li><strong><code>prime_trust.pl</code> auto-discovers the config.</strong> When <code>--config</code> is omitted it
+now reads <code>$DECODE_CER_CFG</code> then <code>/etc/decode_cer.cfg</code> — the same file the web
+app reads — so the <strong>proxy</strong>, cache dir and CT settings are picked up by default
+(a bare run on a proxy-only host no longer fails to connect). CLI flags still
+override; <code>--config=''</code> opts out.</li>
+</ul>
+<h3 id="config-1">Config</h3>
+<ul>
+<li>New keys, all with the current Google URLs as defaults so an untouched install
+just works: <code>VERIFY_SCT</code>, <code>CT_LOG_LIST</code>, <code>CT_LOG_LIST_URL</code>, <code>CT_LOG_SIG_URL</code>,
+<code>CT_LOG_SIG_ALG</code>, <code>CT_LOG_LIST_URL_APPLE</code>, <code>CT_LOG_PUBKEY</code>, <code>CT_LOG_PUBKEY_URL</code>.
+All fetch endpoints are configurable (internal mirror / Google path change)
+without a code edit. <code>CT_LOG_SIG_ALG</code> selects the list-signing-key algorithm:
+<code>auto</code> (default) detects <strong>RSA</strong> vs ECDSA — Google's log-list key is RSA, so the
+list signature now verifies (an earlier build hardcoded ECDSA and rejected it);
+pin <code>rsa-sha256</code> / <code>ecdsa-sha256</code> if Google changes the key type. <code>CT_LOG_PUBKEY</code>
+is a trust anchor shipped with the package, documented in
+<code>decode_cer.cfg.sample</code> and the README <em>Certificate Transparency</em> section.</li>
+</ul>
+<h3 id="fixed-1">Fixed</h3>
+<ul>
+<li><strong>SCT signature verification now resolves the issuer from the submission.</strong> The
+SCT check (and the CRL issuer lookup) previously searched only the persistent CA
+cache for the issuer whose key a precert SCT is signed under. That cache is cold
+on a fresh container and is written only on a same-origin POST (<code>$REQ_WRITE_OK</code>),
+so a pasted leaf+chain showed <em>not verified (issuer absent)</em> in a container even
+though the issuer was supplied — while a warm cache on a long-running native
+install hid it. The issuer is now resolved from a request-scoped set of the
+certificates in the current paste/upload (<code>@REQ_CERT_DERS</code>), unioned with the CA
+cache and customer roots, so it no longer depends on cache warmth, AIA, or the
+same-origin write gate. Still display-only; <em>issuer absent</em> now means the issuer
+was genuinely not supplied and is not cached.</li>
+<li>On the CSR <strong>e-mail</strong> pages (compose / preview / send), the top <strong>"New query"</strong>
+button returned to the tile picker instead of the CSR entry form;
+<code>_current_tool</code> now attributes the mail flow to the CSR tool. <strong>"← Tools"</strong> still
+goes to the picker.</li>
+</ul>
+<h3 id="container-1">Container</h3>
+<ul>
+<li>The shipped admin profile (<code>decode_cer.cfg.container</code>) now enables the optional
+outbound features <strong>by default</strong>: <code>ENABLE_ONLINE_CHECK = 1</code> (the live-server
+tab) and <code>ENABLE_AIA_FETCH = 1</code> (the "Fetch missing issuers via AIA" checkbox).
+Both only make the control <em>available</em> — a fetch still happens per request and
+under the existing proxy/SSRF rules and budget — and AIA also supplies the
+issuer needed to verify a pasted leaf's SCTs. <code>make container_configure</code> now
+also prompts for <code>ENABLE_AIA_FETCH</code>. Set either to <code>0</code> to hide its control.</li>
+<li><code>install.sh</code> no longer silently skips an existing <code>decode_cer.cfg</code> /
+<code>decode_cer.env</code>: when it <strong>keeps</strong> your file it now drops the shipped template
+beside it as <code>&lt;file&gt;.new</code> (only when they differ) so you can diff it and pick up
+new keys; when it <strong>overwrites</strong> (<code>FORCE=1</code> or an interactive <em>yes</em>) it saves the
+old file as <code>&lt;file&gt;.YYYYMMDD_HH-MM-SS</code> instead of a single <code>.bak</code>.</li>
+</ul>
+<h3 id="diagrams">Diagrams</h3>
+<ul>
+<li>The <em>Validation &amp; check flows</em> diagrams now include <strong>SCT signature
+verification</strong> and <strong>CT log list acquisition (<code>prime_trust.pl</code>)</strong>, and the
+<strong>JWK / JWKS</strong> flow was regrouped (per-key analysis vs. the x5c chain) for
+legibility.</li>
+<li>Each diagram is also shipped as a <strong>single-page A3 PDF</strong> under <code>help/</code>, linked
+from the rendered <code>README.html</code> (the Help page) and served alongside it; the PDF
+links open in a new tab (<code>render-doc.pl</code> adds <code>target="_blank"</code> to <code>.pdf</code> links).
+A guarded generator — <code>tools/gen-help-pdf.sh</code> / <code>make help-pdf</code> — rebuilds them
+from the README mermaid blocks on a host that has <code>mmdc</code> + Chrome; see
+<code>help-pdf.md</code>. <code>README.md</code> stays the single source of truth.</li>
+</ul>
+<h3 id="documented">Documented</h3>
+<ul>
+<li>README <strong>SLES 15 SP7</strong> notes now also cover the <strong>optional</strong> modules: install
+<code>cpanm</code> from the openSUSE <code>devel:languages:perl</code> repo, then pull <code>Crypt::PKCS10</code>
+and <code>Crypt::X509::CRL</code> (pure Perl) from CPAN; <code>Crypt::OpenSSL::PKCS12</code> is XS and
+needs <code>gcc make libopenssl-devel</code> first — including the <code>libopenssl-1_1-devel</code>
+→ <code>libopenssl-devel</code> (OpenSSL 3.x) conflict and its resolution.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="130---2026-12-05">[1.3.0] - 2026-12-05</h2>
+<p>Deepens RFC 5280 path validation. <strong>The trust verdict can change on upgrade:</strong> a
+chain whose leaf is left with no usable EKU purpose now reports <strong>REJECTED</strong> where
+it previously read TRUSTED (configurable). No change to decoding or to the three
+existing path checks.</p>
+<h3 id="added-3">Added</h3>
+<ul>
+<li><strong>Unprocessable critical-extension handling (RFC 5280 §6.1.3(f)).</strong> A leaf or
+intermediate carrying a <em>critical</em> extension the validator cannot process is
+flagged in the Path-validation panel — both an unknown OID <strong>and</strong> a known one
+whose value will not parse. In particular a malformed critical <code>nameConstraints</code>
+or <code>keyUsage</code> is treated as unprocessable rather than silently as "no constraint"
+/ "KeyUsage absent" (either of which would have dropped a real check). Default is
+a <strong>caution</strong> (so an
+unusual-but-benign critical extension does not flip a chain to REJECTED); set
+<code>STRICT_CRITICAL_EXT = 1</code> to make it <strong>REJECTED</strong>.</li>
+<li><strong>Extended Key Usage nesting.</strong> Applied to the standard PKIX <code>id-kp</code> purposes
+(<code>1.3.6.1.5.5.7.3.*</code>): the effective EKU is the leaf's standard purposes
+intersected with every CA above it that constrains EKU (<code>anyExtendedKeyUsage</code>, or
+no EKU extension, imposes no limit). A leaf left with <strong>no</strong> usable standard
+purpose is <strong>REJECTED</strong> by default (<code>ENFORCE_EKU = 1</code>; set <code>0</code> for a caution). A
+leaf that keeps a usable purpose (e.g. <code>serverAuth</code>) but carries an <em>extra</em>
+standard one its issuer does not list stays valid for the survivors — a
+<strong>caution</strong>, never a reject, as browsers treat such a certificate.
+<strong>Vendor/application EKUs</strong> outside the <code>id-kp</code> arc (Microsoft, Intel AMT, …) are
+validated by their own ecosystem and are <strong>exempt</strong> from nesting (informational
+only) — e.g. an Intel AMT remote-configuration cert (<code>2.16.840.1.113741.1.2.3</code>)
+under a public serverAuth CA passes cleanly. This is the CA/Browser-Forum +
+Microsoft nesting rule, not core RFC 5280.</li>
+<li><strong>Certificate-policy continuity (display only).</strong> The panel now shows which
+policy OIDs run contiguously leaf→root (anyPolicy as a wildcard), with the
+well-known CA/B policies labelled (DV/OV/EV/IV). The full policy tree, mappings
+and constraints are still not processed; this never rejects a path.</li>
+</ul>
+<h3 id="config-2">Config</h3>
+<ul>
+<li>New booleans <code>STRICT_CRITICAL_EXT</code> (default <code>0</code>) and <code>ENFORCE_EKU</code> (default <code>1</code>),
+both documented in <code>decode_cer.cfg.sample</code> and the README.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="128---2026-12-05">[1.2.8] - 2026-12-05</h2>
+<p>Adds a JWK / JWKS viewer and a friendlier "wrong ecosystem" hint. No change to
+the existing decode paths or the trust verdict.</p>
+<h3 id="added-4">Added</h3>
+<ul>
+<li><strong>JWK / JWKS viewer (new tile).</strong> Inspect a JSON Web Key or key set (RFC 7517):
+per key it shows the type, curve or RSA size, the RSA public exponent, <code>use</code>,
+<code>alg</code>, <code>kid</code>, <code>key_ops</code> and <code>x5u</code>, computes the <strong>RFC 7638 thumbprint</strong>, and
+detects private/secret members without ever echoing them. When <code>use</code> and
+<code>key_ops</code> are both present it flags the RFC 7517 §4.3 advisory. An embedded
+<strong><code>x5c</code></strong> chain is decoded and trust-checked through the normal certificate
+path; the JWK's public key is checked against the leaf (<strong>certificate
+binding</strong> — an exact SubjectPublicKeyInfo match, byte-for-byte with the
+certificate, falling back to a key-material test), and <strong><code>x5t</code> / <code>x5t#S256</code></strong>
+are verified against it. A malformed
+<code>x5c</code> reports a <strong>precise reason</strong> (base64url characters, a non-base64
+character, or a truncated DER structure) instead of a generic error. The tile
+is gated on <code>JSON::PP</code> (core since Perl 5.14) and sits just before the Glossary.
+Pasting a JWK/JWKS into the main decoder now points to this tile.</li>
+</ul>
+<h3 id="documented-1">Documented</h3>
+<ul>
+<li><strong>Glossary</strong> gains JWK, JWKS, x5c and SPKI TLV entries (in-app and README), and
+a JWK decode-flow diagram in the README.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="127---2026-12-05">[1.2.7] - 2026-12-05</h2>
+<p>OCSP joins the revocation proxy↔direct fallback, completing the resilience work
+begun in 1.2.6. No change to certificate decoding or the trust verdict.</p>
+<h3 id="added-5">Added</h3>
+<ul>
+<li><strong>OpenSSH-key hint.</strong> Pasting an SSH key (OpenSSH PEM block or an
+<code>authorized_keys</code> public line) into the decoder now returns a tailored "this is
+an SSH key, not X.509" message instead of the generic "no PEM block" notice.</li>
+<li><strong>Glossary tile.</strong> A new, always-available "Glossary" tile (kept last on the
+landing page) opens an in-app, letter-grouped glossary of the abbreviations the
+tool uses plus the wider PKI/TLS/web-security terms — no need to open the README.</li>
+<li><strong>OCSP: automatic proxy↔direct fallback.</strong> The OCSP responder fetch now falls
+back the same way CRL and AIA already do (1.2.6): if it cannot connect on the
+route the config picked, it retries once via the other route, within the
+request budget. Only connection-level failures fall back; an OCSP transport
+error that is a real HTTP answer does not. The fallback lives in the single
+shared <code>ocsp_check</code>, so it is active for <strong>every</strong> entry point — paste, file
+upload, PKCS#12/keystore and the live-server check. The direct route keeps the
+full SSRF vetting (IP-pinned to the already-resolved, already-allowed address).</li>
+</ul>
+<h3 id="changed-1">Changed</h3>
+<ul>
+<li><strong>Trust-verification legend reworked.</strong> The TRUSTED / UNTRUSTED / DISTRUSTED /
+REJECTED definitions are now a bulleted list, each verdict self-contained and
+colour-matched to its table badge. The closing note states the CA check
+precisely as <em>CA capability</em> (<code>basicConstraints cA:TRUE</code> with <code>keyCertSign</code>)
+rather than the looser "CA key usage".</li>
+<li><strong>Decode spinner names AIA.</strong> The latency hint now reads "Revocation and issuer
+lookups (CRL / OCSP / AIA)" — issuer fetches are outbound, proxied and cached
+like revocation, so they belong in the warning.</li>
+</ul>
+<h3 id="fixed-2">Fixed</h3>
+<ul>
+<li><strong>Config: an inline <code># comment</code> after a value silently disabled the setting.</strong>
+The loader stripped whole-line and trailing-whitespace only, so a value such as
+<code>ALLOW_CSR_MAIL = 1  # master switch</code> was read as <code>1  # master switch</code> — which,
+for a boolean, failed its exact-match coercion and became <strong>0</strong> (and the CSR
+mail composer never appeared, with no error). Values now drop a
+whitespace-introduced trailing <code># …</code> comment; a value that must contain a
+literal <code> #</code> is quoted (an inner <code>#</code> inside quotes is preserved). Applies to
+every config key, string and boolean alike.</li>
+<li><strong>Generated-CSR page was missing the top nav.</strong> The CSR <em>generator</em> result page
+did not emit the standard <strong>New query / ← Tools</strong> top-nav bar that every other
+result page shows; it now does (bottom nav was already present).</li>
+</ul>
+<h3 id="documented-2">Documented</h3>
+<ul>
+<li><strong>README glossary.</strong> A glossary, grouped by letter, now defines the
+abbreviations the tool and its output use (AIA, CRL, OCSP, SAN, SCT, SPKI,
+STARTTLS, X.509, …) plus the wider PKI/TLS/web-security terms that place them in
+context (PKI, PKIX, HSTS, ACME, CA/B Forum, JWT, mTLS, …).</li>
+<li><strong>Container hardening: the deferred "S8" audit items.</strong> README <em>Security notes</em>
+now records which container-audit findings are intentionally <strong>not</strong> applied —
+a non-root in-image <code>USER</code> and a toolchain-stripping multi-stage build — and
+why they are a deliberate trade-off (not an escalation path) under the shipped
+rootless, read-only-root-FS Quadlet, rather than an oversight.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="126---2026-12-05">[1.2.6] - 2026-12-05</h2>
+<p>Online-check proxy control and revocation resilience. No change to certificate
+decoding or the trust verdict.</p>
+<h3 id="added-6">Added</h3>
+<ul>
+<li><strong>Online check: a 3-way proxy override</strong> (Auto / Force direct / Force proxy),
+replacing the "Disable proxy" checkbox. <em>Force proxy</em> routes a target via the
+proxy even when it is in <code>LOCAL_NETWORK</code> — for a split-horizon internal host the
+proxy can reach but a direct connection cannot. <em>Auto</em> (default) follows the
+config; <em>Force direct</em> is the old bypass. The legacy <code>p_no_proxy=1</code> still maps
+to Force direct.</li>
+<li><strong>Revocation: automatic proxy↔direct fallback.</strong> A CRL or AIA fetch that cannot
+connect on the route the config picked retries once via the other route, within
+the request budget, so a split-horizon distribution point resolves without a
+manual switch. Only connection-level failures fall back; an HTTP status (404,
+403, …) is a real answer and does not. The direct fallback keeps the full SSRF
+vetting — loopback / private / reserved targets outside <code>LOCAL_NETWORK</code> stay
+blocked.</li>
+<li><strong>Read-only-FS probe: Owner and Root-write columns.</strong> The admin diagnostic now
+shows each path's <code>owner:group mode</code> and whether <em>root</em> (<code>prime_trust.pl</code>) can
+write it even where the web user cannot — distinguishing a root-owned dir on a
+read-write volume from a genuinely read-only mount.</li>
+</ul>
+<h3 id="fixed-3">Fixed</h3>
+<ul>
+<li><strong>BasicConstraints field order was non-deterministic.</strong> <code>Crypt::X509</code> returns
+the <code>cA</code> and <code>pathLenConstraint</code> components in hash-key order, which Perl
+randomises per hash instance, so the <em>same</em> certificate could render
+<code>cA = TRUE, pathLenConstraint = N</code> or the reverse — visible when a PKCS#12
+carries a cert more than once (e.g. an ELSTER <code>.pfx</code>). The row is now
+canonicalised to the DER/RFC 5280 order (cA first, then pathLenConstraint).</li>
+<li><strong>Proxy note said "revocation" only.</strong> The decode/PFX options note and the
+online-check intro now say that <em>non-local outbound lookups (CRL/OCSP
+revocation and AIA issuer fetches)</em> use the proxy — the AIA chain-completion
+fetches follow the same proxy rule, which the note previously omitted.</li>
+<li><strong>Chain diagram: duplicate certs and a mislabeled node.</strong> The <em>Certificate
+chain</em> view now collapses byte-identical duplicates (a PKCS#12 often carries
+the same CA cert twice — an ELSTER <code>.pfx</code> repeats SoftCA/RootCA) so each unique
+cert appears once, and labels each node by its own basicConstraints (<code>is_ca</code>)
+rather than by whether something in the set is issued by it. Previously a
+duplicated CA cert with no children in the graph was drawn as a separate node
+and mislabeled "end-entity". Distinct certs that only share a Subject DN
+(cross-signs, or ELSTER's two same-CN signing/encryption leaves) differ by
+fingerprint and are still shown separately.</li>
+</ul>
+<h3 id="note">Note</h3>
+<ul>
+<li>OCSP uses a distinct openssl-POST fetch path; its proxy↔direct fallback is not
+yet included (CRL and AIA are), to keep this change bounded.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="125---2026-12-05">[1.2.5] - 2026-12-05</h2>
+<p>Container hardening and operational polish. No change to certificate decoding or
+the trust verdict.</p>
+<h3 id="changed-2">Changed</h3>
+<ul>
+<li><strong>Read-only root filesystem by default.</strong> The Quadlet unit sets <code>ReadOnly=true</code>
+with tmpfs for <code>/run</code>, <code>/tmp</code> and <code>/var/log/httpd</code> (the entrypoint recreates
+<code>/run/httpd</code>). Persistent state stays on the cache volume; Apache logs become
+ephemeral — use <code>podman logs</code>. <code>ReadOnly=false</code> opts out.</li>
+<li><strong>Automatic base-image digest pinning.</strong> <code>make container</code> / <code>build.sh</code> resolve
+the ubi9 tag to its current registry digest and build every layer against that
+snapshot. <code>BASE_IMAGE=…@sha256:&lt;hex&gt;</code> is used verbatim; <code>PIN_BASE=0</code> disables it.</li>
+<li><strong>Read-only-FS probe (admin diagnostic).</strong> An opt-in table on the landing page
+reports per-path writability, to confirm the read-only mounts. Triple-gated —
+container + <code>DECODE_CER_RWPROBE=1</code> (default 0) + <code>?rwprobe=1</code> — so it is off in
+production and inert on a native install. See CONTAINER.install.md 11.1.</li>
+<li><strong>Installer restart hint.</strong> <code>install.sh</code> advises a scope-aware
+<code>systemctl [--user] restart decode_cer</code> when the service is already running.</li>
+<li><strong>SLES 15 SP7 install guide.</strong> New companion doc
+<code>INSTALL-additional-Perl-modules-SLES15-SP7.md</code> for installing the two required
+XS modules from the openSUSE <code>devel:languages:perl</code> repo; linked from README.</li>
+<li><strong>Nav:</strong> the top result-page button row now matches the bottom's spacing.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="124---2026-12-04">[1.2.4] - 2026-12-04</h2>
+<p>Hardening release: fixes for an external security/consistency audit. No new
+features and no behavioural change for well-formed certificates; the trust
+verdict for a compliant chain is unchanged.</p>
+<h3 id="security">Security</h3>
+<ul>
+<li><strong>Pre-auth DoS via DER length (S1).</strong> The low-level TLV reader <code>_tlv</code> is now
+bounded — it rejects a length that runs past the buffer and returns a
+terminating sentinel, and every extension decode loop (AIA, name constraints,
+policy constraints, policy mappings, QC statements) stops on it. A single
+crafted certificate can no longer pin a worker.</li>
+<li><strong>Decompression bomb (S2).</strong> CRL, AIA and OCSP responses are read as the raw,
+size-capped bytes and never passed through <code>decoded_content</code>, which would
+inflate a gzip/deflate body in memory before any size check. A response that
+carries a <code>Content-Encoding</code> is refused rather than inflated.</li>
+<li><strong>Unbounded / cross-site outbound fetches (S4).</strong> A per-request wall-clock
+budget (<code>REQ_BUDGET</code>, default 60 s) stops every fetch/probe loop once spent;
+caIssuers URLs are capped per certificate (<code>AIA_MAX_URLS</code>) and AIA fetches per
+request (<code>AIA_MAX_FETCHES</code>); and the CRL, OCSP and AIA fetches now require a
+same-origin POST, like the CA-cache write and the online check.</li>
+<li><strong>CSR-mail open relay (S3).</strong> A send now requires a same-origin POST and a
+single-use token that the preview issues and binds to a hash of the fields, so
+a cross-site POST, a replay or any post-preview tampering is refused; the
+carried CSR is re-parsed before sending; an optional sender-domain allow-list
+(<code>CSR_MAIL_SENDER_DOMAINS</code>, local-part + server-chosen domain), recipient
+allow-list (<code>CSR_MAIL_RECIPIENTS</code>) and recipient cap (<code>CSR_MAIL_MAX_RCPT</code>)
+constrain who the composer can mail.</li>
+<li><strong>Path validation gaps (S5).</strong> A certificate counts as a CA only with
+basicConstraints cA:TRUE (keyCertSign alone no longer qualifies); the RFC 5280
+directoryName constraint now compares the DER RDN sequence, so a comma inside
+an attribute value cannot forge an RDN boundary; and a validation exception now
+fails the path closed instead of passing it.</li>
+<li><strong>CA cache honesty (S6).</strong> The Cached-CA Viewer no longer claims entries were
+signature-verified before caching (they are verified when placed in a chain);
+<code>find_issuer_der</code> prefers an issuer whose chain reaches a trust anchor, so a
+look-alike cross-sign is not shown ahead of the genuine one.</li>
+<li><strong>Temp-file safety (S7).</strong> <code>make_pfx</code>, <code>make_jks</code>, <code>ocsp_check</code> and
+<code>cert_signed_by_openssl</code> now create their key/response temp files through the
+owner/mode-checked <code>conv_tmp_dir()</code>.</li>
+<li><strong>Container hardening (S8).</strong> The OpenSSL source checksum is mandatory (the
+build refuses an unverified tarball); the Quadlet units set <code>NoNewPrivileges</code>
+and drop all Linux capabilities bar the few the entrypoint needs; and the
+redundant root-run recursive <code>chown</code> over the web-writable cache was removed
+(prime_trust.pl already writes each file as the web user). (Base-image digest
+pinning and a read-only root filesystem followed in 1.2.5; CPAN version pinning
+and a non-root <code>USER</code> remain recommended.)</li>
+</ul>
+<h3 id="fixed-4">Fixed</h3>
+<ul>
+<li><strong>subjectAltName types rendered wrong.</strong> iPAddress showed raw bytes,
+directoryName / otherName showed <code>HASH(0x..)</code>. SANs are now decoded from the
+DER (certificate and CSR): IPv4/IPv6 as text (RFC 5952 <code>::</code> compression),
+directoryName as a DN, a Microsoft UPN otherName as <code>UPN:&lt;principal&gt;</code>.</li>
+<li><strong>Public key size wrong for non-NIST EC and DSA.</strong> brainpool curves now report
+their field size (e.g. 256 bits) instead of the SPKI bit-string length, and a
+DSA key reports the prime-P length (e.g. 2048 bits) with the algorithm named.</li>
+<li><strong>Signature hash empty for RSA-PSS, SHA-3 and DSA.</strong> The hash is now read from
+the RSASSA-PSS parameters, and the DSA / ECDSA-with-SHA-3 signature OIDs are
+mapped, so the <em>Signature hashing algorithm</em> row is populated.</li>
+<li><strong>Weak-key warning used the SPKI bit string</strong>, ~112 bits larger than the
+modulus, so a 1940–2047-bit RSA modulus slipped past the <code>&lt; 2048</code> test. It now
+checks the true modulus length.</li>
+<li><strong><code>critical</code> leaked into extension values.</strong> The KeyUsage list and
+BasicConstraints row no longer show a literal <code>critical</code> entry (moved to a
+<code>(critical)</code> row-label suffix); a critical cA:FALSE now shows <code>cA = FALSE</code>
+instead of just <code>critical</code>.</li>
+<li><strong>BasicConstraints cA shown as a boolean word.</strong> Crypt::X509 renders the cA
+BOOLEAN as <code>cA = 1</code> / <code>cA = 0</code>; the row now shows <code>cA = TRUE</code> / <code>cA = FALSE</code>
+(pathLenConstraint is kept).</li>
+</ul>
+<h3 id="changed-3">Changed</h3>
+<ul>
+<li><strong>Config: every key is now in the sample, and the container config is split.</strong>
+The seven keys added in 1.2.4 (<code>AIA_MAX_URLS</code>, <code>AIA_MAX_FETCHES</code>, <code>REQ_BUDGET</code>,
+<code>CSR_MAIL_SENDER_DOMAINS</code>, <code>CSR_MAIL_RECIPIENTS</code>, <code>CSR_MAIL_MAX_RCPT</code>,
+<code>CSR_MAIL_TOKEN_TTL</code>) were missing from <code>decode_cer.cfg.sample</code>; all keys are
+now present, each shown at its default. A new optional base-config layer is
+loaded before <code>/etc/decode_cer.cfg</code> when <code>DECODE_CER_BASE_CFG</code> is set and is
+overridden by it. The container uses it: image-fixed settings (OpenSSL paths,
+docroot, cache/trust layout) move to a baked read-only
+<code>decode_cer.base.cfg</code>, and the mounted <code>decode_cer.cfg.container</code> now lists
+only admin-tunable keys, each at its default. Documented in README.md and
+CONTAINER.install.md.</li>
+<li><strong>Navigation: consistent back-links atop result pages.</strong> All "Tools" links use
+the <code>← Tools</code> (arrow) form, and the decode/PFX/JKS/online result pages now carry
+both a blue <strong>New query</strong> button and <strong>← Tools</strong> at the top — the same pair
+shown at the bottom — so starting over or returning to the picker is one click
+from the top of a result.</li>
+<li><strong>No warning spam when a new numeric config key is left blank.</strong> The new
+<code>CSR_MAIL_MAX_RCPT</code>, <code>CSR_MAIL_TOKEN_TTL</code>, <code>REQ_BUDGET</code>, <code>AIA_MAX_URLS</code> and
+<code>AIA_MAX_FETCHES</code> keys fall back to their defaults when set empty, instead of
+emitting an <code>uninitialized value in numeric gt</code> warning to the error log.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="123---2026-12-04">[1.2.3] - 2026-12-04</h2>
+<p>Consolidated release of all work since 1.0.7.</p>
+<h3 id="added-7">Added</h3>
+<ul>
+<li><strong>RFC 5280 path validation</strong> in the trust check — name constraints, path
+length (<code>pathLenConstraint</code>) and CA key usage (<code>keyCertSign</code>), run as the
+acceptance test inside the backtracking chain walk. A path that reaches an
+anchor but fails one is <strong>REJECTED</strong> (distinct from UNTRUSTED); a per-leaf
+<em>Path validation</em> panel shows each check and the reason. Certificate policies,
+EKU chaining and unknown-critical-extension rejection stay out of scope.</li>
+<li><strong>CMS / PKCS#7 decoder tile</strong> — message type, algorithms, each signer and
+recipient, attached-vs-detached content, and embedded certificates (decoded in
+full). For attached <code>SignedData</code> a <em>Signed content</em> panel extracts and inspects
+the payload (type, charset, SHA-256; text up to 128 KiB, <code>.eml</code> headers, hex
+for binary). Structural view only — nothing is verified or decrypted.</li>
+<li><strong>TLS protocol &amp; cipher enumeration</strong> on the live-server check (opt-in) — each
+TLS version the OpenSSL build can speak is probed and its cipher suites listed.
+Build capability is detected locally (<code>openssl ciphers -&lt;proto&gt;</code>) and probes
+run under a relaxed policy (<code>@SECLEVEL=0</code> / optional <code>TLS_ENUM_OPENSSL_CONF</code>)
+so legacy versions are reachable; the container's OpenSSL is built with SSLv3.
+An inventory, not a security assessment.</li>
+<li><strong>Authority Information Access (AIA)</strong> — the decode shows the OCSP and
+caIssuers URLs; an opt-in caIssuers fetch (<code>ENABLE_AIA_FETCH</code>) completes a
+chain by fetching a missing issuer (DER or <code>.p7c</code>), marked <em>Fetched via AIA</em>,
+over the SSRF-vetted proxy path.</li>
+<li><strong>Five more X.509 v3 extensions</strong> decoded from the DER: Name Constraints,
+Policy Constraints, inhibit-anyPolicy, Policy Mappings and Qualified-Certificate
+Statements (eIDAS set named); critical ones flagged.</li>
+<li><strong>Email this request</strong> on a generated CSR (opt-in, <code>ALLOW_CSR_MAIL</code>) — a
+compose → preview → confirm → send flow with a generic <code>SMTP_*</code> config block,
+branded HTML + plain-text body and the <code>.csr</code> attached. Hard preview gate,
+per-send logging.</li>
+<li><strong>"Open in decoder" button</strong> on certificates shown by the other tiles (CMS,
+live server, PFX/JKS, cached-CA, AIA) — re-posts the cert into the main
+decoder with trust validation on.</li>
+<li><strong>Upload size limit</strong> shown on every upload form and enforced client-side
+before the request is sent (no more bare Apache 413; container ships a styled
+<code>ErrorDocument 413</code>).</li>
+<li><strong>Timing</strong> on the live-server check (handshake + fetch, enumeration scan time),
+and the revocation-timing line moved inside the OCSP box.</li>
+</ul>
+<h3 id="changed-4">Changed</h3>
+<dl class="ibm-parml">
+<dt class="ibm-pt ibm-pt--term">CSR subject hardened</dt>
+<dd class="ibm-pd">server-side validation, plain-ASCII only (portable
+substitutes suggested), per-field length caps, and a Country dropdown of ISO
+3166-1 codes, to avoid UTF8String CSRs that public CAs reject.</dd>
+<dt class="ibm-pt ibm-pt--term">Favicon is an inline <code>data:</code> URI</dt>
+<dd class="ibm-pd">no served <code>css/decode_cer.svg</code> to deploy
+or 404; the <code>.svg</code> remains only as the e-mail logo master.</dd>
+</dl>
+<h3 id="fixed-5">Fixed</h3>
+<ul>
+<li><strong>Signature hash name spelling was inconsistent.</strong> The <em>Signature hashing
+algorithm</em> row showed <code>SHA384</code> for RSA (straight from <code>Crypt::X509</code>) but
+<code>SHA-384</code> for ECDSA. It is now normalised to the hyphenated FIPS 180-4 /
+RFC 6234 form (<code>SHA-384</code>) for every key type; the <em>Signature algorithm
+(OpenSSL)</em> row keeps its PKIX spelling (<code>sha384WithRSAEncryption</code>,
+<code>ecdsa-with-SHA384</code>). SHA-3 / SHAKE names are left untouched.</li>
+<li><strong>Certificate policies rendered a raw Perl structure.</strong> The row printed
+<code>Crypt::X509</code>'s <code>CertificatePolicies</code> verbatim (<code>policyQualifiers=ARRAY(0x..)</code>,
+a stray leading comma on the CPS URI). It is now decoded straight from the
+<code>certificatePolicies</code> extension DER into readable lines - <code>Policy: &lt;oid&gt;</code>, and
+per qualifier <code>CPS: &lt;uri&gt;</code> or <code>User notice: &lt;text&gt;</code> - with the critical flag,
+for every certificate (not just EC).</li>
+<li><strong>EC public keys were mislabelled as an RSA modulus.</strong> <code>Crypt::OpenSSL::X509</code>'s
+<code>modulus</code> returns the EC public point for a non-RSA key, so the <em>Public key
+size</em> row read e.g. <code>772 bits (RSA modulus)</code> for an ECDSA P-384 root. The RSA
+path is now gated on the RSA public-key OID; EC keys report the curve field
+size read from the SPKI namedCurve (<code>384 bits (EC P-384)</code>), and Ed25519/Ed448
+are labelled too.</li>
+<li><strong>Empty signature algorithm fields for ECDSA / EdDSA certs.</strong> The "Signature
+encryption algorithm" and "Signature hashing algorithm" rows came straight from
+<code>Crypt::X509</code>, which only decodes the RSA PKCS#1 OIDs - for an ECDSA or EdDSA
+certificate both returned undef, so the hashing row was blank and the
+encryption row showed only the bare OID. They now fall back to the signature
+OID itself (e.g. <code>ecdsa-with-SHA384</code> -&gt; ECDSA / SHA-384), where the hash is
+encoded in the composite algorithm.</li>
+<li><strong><code>make test</code> aborted on a host without <code>CGI.pm</code>.</strong> The new RFC 5280 test
+(<code>t/67</code>) hard-<code>use</code>d <code>CGI</code> and <code>Crypt::X509</code>, so on a build host lacking them
+(e.g. SLES, where <code>CGI</code> is not installed) the file failed to compile instead of
+skipping. It now installs the same minimal <code>CGI::escapeHTML</code> stub the other
+tests use and guards the openssl-backed block behind <code>Crypt::X509</code>, matching the
+suite's degrade-gracefully convention.</li>
+<li><strong>Container units pointed at a stale image tag.</strong> <code>build.sh</code> tags the image
+<code>:&lt;version&gt;</code> (now <code>1.2.3</code>) and <code>:latest</code>, but the Quadlet units
+(<code>decode_cer.container</code>, <code>decode_cer-prime.container</code>), <code>decode_cer-ctl.sh</code> and
+the Kubernetes manifest hardcoded <code>localhost/decode_cer:1.0.9</code> (kube: <code>1.0.7</code>),
+so after a rebuild <code>systemctl start</code> tried to pull a nonexistent <code>:1.0.9</code> image
+and failed (exit 125). They now track <strong><code>:latest</code></strong> (which <code>build.sh</code> always
+tags), so the tag can no longer drift; a <code>t/50</code> guard rejects any pinned
+<code>decode_cer:&lt;version&gt;</code> in the shipped units.</li>
+<li><strong><code>configure.sh</code>: the "e-mail a summary after refresh?" prompt ignored the
+saved value.</strong> It always showed <code>[y/N]</code> and, on re-run, lost the configured
+sender/recipient/SMTP. It now defaults to the current state (<code>[Y/n]</code> when
+already on), pre-fills the sub-fields from the existing <code>--email=</code> flag, and a
+plain Enter keeps the setting (answering <code>n</code> now actually turns it off).</li>
+<li><strong><code>make container</code> could not find <code>openssl-tls-enum.cnf</code>.</strong> The Containerfile
+<code>COPY</code>s it, but <code>container/build.sh</code> never staged it into the build context, so
+the build stopped at that <code>COPY</code> (<em>"no such file or directory"</em>). It is now
+staged with the other image-config files, and a <code>t/50</code> guard cross-checks every
+bare Containerfile <code>COPY</code> source against build.sh's staging.</li>
+<li><strong>OCSP full-chain verification</strong> — the response signer is validated against the
+issuer's full chain to a root, fixing a false <strong>UNKNOWN</strong> for responders (e.g.
+Sectigo) whose signer chains above the immediate issuer; <code>-issuer</code> still
+enforces delegated-responder authorization. Transient/soft failures are retried
+once and shown as a warning.</li>
+<li><strong>AIA chasing walked from <code>undef</code></strong> — a <code>my ( %seen, $cur ) = ( (), $leaf )</code>
+list assignment let <code>%seen</code> slurp the list, leaving <code>$cur</code> undefined (logging
+<em>Odd number of elements</em> / Convert::ASN1 warnings) and making AIA chasing a
+silent no-op.</li>
+<li>CSR decode no longer warns "isn't numeric" when <code>Crypt::PKCS10</code> returns the
+version as a string.</li>
+</ul>
+<h3 id="security-1">Security</h3>
+<ul>
+<li>The mail feature is off by default and must stay behind a network ACL: CR/LF
+stripped from header values, addresses format-checked, attachment re-parsed
+server-side, SMTP connection per request, and no plaintext fallback.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="107---2026-12-03">[1.0.7] - 2026-12-03</h2>
+<p>Feature release: two new read-only browse tools, plus a summary index so their
+lists do not re-decode every certificate on each view.</p>
+<h3 id="added-8">Added</h3>
+<ul>
+<li><strong>Trust Store Viewer</strong> (new tool tile). Browses the primed public root stores
+(Mozilla / Chrome / Microsoft / Apple) and the enterprise CAs in
+<code>customer-trusted-ca.d</code>, in two tabs. Each public root shows which stores carry
+it (per-store badges), its trust/distrust status (including the Chrome
+SCTNotAfter constraint, with distrusted roots behind a toggle), key, expiry and
+SHA-256. Client-side filter box; click any row for the full decode; per-cert
+<strong>PEM download</strong>.</li>
+<li><strong>Cached CA Viewer</strong> (new tool tile; shown when the CA cache is enabled).
+Browses the harvested intermediates/roots used for chain completion - role
+(Root / Intermediate), issuer, key, expiry, SHA-256 - with the same
+filter / detail / PEM-download affordances and a clear "caching is not trust"
+note.</li>
+<li><strong>Per-certificate detail</strong> reuses the full decoder, so "View" shows every
+field, extension and SCT, not a reduced summary.</li>
+<li><strong>Summary index</strong> so the viewer lists do not re-decode hundreds of
+certificates on each view: a per-process memo backed by an on-disk index under
+the cache volume (<code>.viewer_public.idx</code> / <code>.viewer_cache.idx</code> /
+<code>.viewer_custom.idx</code>), each keyed on a cheap signature of its sources (the
+trust-bundle mtimes, which change only on prime; the cache / customer dir
+file-set otherwise) and rebuilt automatically only when that changes. Browser
+distrust is recomputed per view (it depends on live data), needing no parse.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="106---2026-12-01">[1.0.6] - 2026-12-01</h2>
+<p>Feature and packaging release focused on the container deployment path and on
+removing several deploy-time footguns. No security regressions; the 1.0.5
+hardening is carried forward unchanged.</p>
+<h3 id="fixed-6">Fixed</h3>
+<ul>
+<li><strong>About dialog could report an unsupported "FastCGI" run mode.</strong> Only plain
+CGI and mod_perl are supported, but <code>_run_mode()</code> also detected and labelled
+fcgid/FastCGI environments. That branch is removed: an FCGI environment now
+reports as plain CGI, and the README no longer lists FastCGI as a run mode.</li>
+<li><strong><code>make</code> failed to parse on AIX.</strong> The container postamble used GNU make's
+<code>?=</code> operator, which AIX make rejects ("Dependency line needs colon…"),
+breaking <code>make</code>, <code>make test</code> and <code>make install</code> for the native AIX build even
+though the container targets are Linux-only. <code>Makefile.PL</code> now emits the whole
+container block only on Linux; AIX (and every other non-Linux platform) gets a
+Makefile with just the normal build/test/install/doc targets.</li>
+<li><strong>No spinner on the online certificate check.</strong> Pressing <em>Fetch certificate</em>
+left the page with no feedback for the 3-5 s the TLS fetch and trust/revocation
+checks take, until the result page (which has its own spinner) arrived. The
+submit handler now recognises the online-check form (<code>p_host</code>) and shows the
+overlay immediately, labelled "Fetching certificate…"; the decode tools set
+their own "Decoding…" text so the two never bleed together on a back-button
+restore.</li>
+<li><strong>Prime e-mail never sent under Quadlet, and not on manual prime.</strong> The
+<code>decode_cer.env</code> file (where <code>PRIME_ARGS=--email=…</code> lives) was never loaded by
+the Quadlet units — <code>decode_cer.container</code> carried only inline <code>Environment=</code>
+lines with <code>PRIME_ARGS</code> commented out — so <code>prime_trust.pl</code> always ran without
+<code>--email</code>. The units now load the env file via <code>EnvironmentFile=</code>, making it
+the single config surface for both the Quadlet and the ctl/podman-run paths.
+Separately, <code>decode_cer-ctl.sh prime</code> uses <code>podman exec</code>, which does not
+inherit the container's start-up environment, so it now forwards <code>PRIME_ARGS</code>
+(and <code>CERTCACHE_SMTP_PASSWORD</code>) explicitly, and the entrypoint recovers
+<code>PRIME_ARGS</code> from PID 1 as a fallback — so the on-demand prime mails exactly
+like the scheduled one.</li>
+<li><strong>Quadlet unit and kube/ctl image tags were stuck at <code>1.0.5</code>.</strong> Bumped the
+<code>Image=</code> / <code>image:</code> / ctl <code>IMAGE</code> defaults to <code>1.0.6</code> so a fresh deploy runs
+the built image.</li>
+<li><strong><code>make test</code> failed on hosts without <code>CGI.pm</code></strong> (e.g. SLES 15, Perl 5.26,
+where CGI is no longer core). <code>t/19-spki-match.t</code> carried a vestigial
+<code>use CGI ()</code> even though it defines its own <code>esc()</code>; the import is removed, so
+the whole suite now runs with no CGI installed (the application still needs
+CGI at run time — only the tests no longer do).</li>
+<li><strong>Internal-CA trust directory only read <code>*.pem</code>.</strong> A root dropped into
+<code>customer-trusted-ca.d</code> as <code>.crt</code>, <code>.cer</code>, <code>.cert</code> or <code>.der</code> (or in binary DER
+form) was silently ignored, so a local certificate chaining to it verified as
+untrusted. The loader now accepts those extensions and falls back to raw DER
+when a file holds no PEM block. Downstream validation is unchanged, so this
+only widens which anchor files are seen, never which chains verify.</li>
+<li><strong><code>ENABLE_PROXY is deprecated; use ENABLE_PROXY</code> self-referential warning.</strong>
+The config loader matched the deprecated-alias table before the canonical
+table and compared keys case-insensitively, so a canonical key that also
+appeared as its own alias warned about itself. Canonical names now win and the
+alias table holds only genuine renames.</li>
+<li><strong>CSS/font 404s under a vhost root.</strong> Assets were requested under a hard-coded
+<code>/decode_cer/</code> prefix and <code>@font-face</code> pointed at a fixed <code>/fonts</code>. <code>URL_BASE</code>
+now defaults to <code>''</code> (vhost root) and a new <code>FONTS_BASE</code> (default <code>/fonts</code>)
+drives the emitted <code>@font-face</code>. The IBM Plex faces are shipped with the
+package; their OFL-1.1 notice is in <code>COPYING</code>.</li>
+<li><strong>Help-page sidebar</strong> was neither sticky nor flush to the window edge
+(<code>.layout</code> was centered with <code>margin: 0 auto</code>); it is now left-anchored.</li>
+<li><strong><code>build.sh</code> / <code>entrypoint.sh</code> / <code>decode_cer-ctl.sh</code> lost their execute bits</strong>
+in the tarball, so <code>make container</code> failed with <code>Permission denied</code> (exit
+126). Execute bits are restored and guarded by <code>t/56-file-modes.t</code>.</li>
+<li><strong><code>imageconvert.pl</code> and <code>render-doc.pl</code> shipped read-only (<code>0555</code>)</strong> - runnable
+but not owner-writable, so they could not be edited in place after extraction.
+Both are now <code>0755</code>, and <code>t/56-file-modes.t</code> now asserts the exact mode <code>0755</code>
+(not merely the execute bit) for every shipped script, catching a read-only
+regression too.</li>
+<li><strong><code>HEALTHCHECK</code> dropped</strong> when buildah defaulted to the OCI format; the build
+now pins <code>--format docker</code>.</li>
+<li><strong>OpenSSL recompiled on every <code>make container</code>.</strong> OpenSSL 3.5.9 is now built
+once into a dedicated base image (<code>decode_cer-openssl:&lt;ver&gt;</code>, via
+<code>Containerfile.openssl</code>) and <code>COPY --from</code>'d into the app image; subsequent
+builds print <code>&gt;&gt; reusing OpenSSL base image</code>.</li>
+<li><strong>Quadlet install glitches.</strong> <code>ContainerName=decode_cer</code> is set so the unit's
+container resolves by name; <code>decode_cer-ctl.sh</code> resolves <code>systemd-%N</code> as a
+fallback; <code>prime</code> runs as root inside the container so it can write the
+persistent volume; the docs' <code>cp ... ~/.config/containers/systemd/</code> gains the
+missing <code>mkdir -p</code>.</li>
+<li><strong><code>prime --email</code> did not send.</strong> The argument carried a space
+(<code>--email from=...</code>) that systemd/shell split; it is now <code>--email=from=...</code>
+everywhere.</li>
+</ul>
+<h3 id="changed-5">Changed</h3>
+<ul>
+<li><strong>The container now includes a JRE by default (<code>WITH_JAVA=1</code>).</strong> The JKS/JCEKS
+keystore tab works out of the box; the image is correspondingly larger. Build
+with <code>make container WITH_JAVA=0</code> to drop the JRE for a smaller image. (The
+build still prints a note when it omits Java.)</li>
+</ul>
+<h3 id="added-9">Added</h3>
+<ul>
+<li><strong>Configurable container subnet.</strong> Podman's default bridge is <code>10.88.0.0/16</code>;
+on a site that routes that range the container became unreachable. A new
+<code>decode_cer.network</code> Quadlet unit puts the container on its own network with an
+editable <code>Subnet=</code> (default <code>10.89.0.0/24</code>), wired into both <code>.container</code>
+units via <code>Network=</code>. The ctl/<code>podman run</code> path honours <code>SUBNET=</code> / <code>NETWORK=</code>
+from <code>decode_cer.env</code> (auto-creating the network). <code>container_uninstall</code> lists
+the leftover <code>podman network rm decode_cer</code>. Documented in §9.1.</li>
+<li><strong>Directory / mount / permission map</strong> (<code>CONTAINER.install.md</code> §4.4): every
+host and in-volume directory the deployment uses, with owner, mode and
+read-only vs read-write status - the read-only <code>/etc/decode_cer</code> config tree
+and the single writable <code>decode_cer-cache</code> volume (<code>cache/</code>, <code>crl/</code>, <code>tmp/</code>,
+<code>trusted-ca.d/</code>).</li>
+<li><strong><code>make container_uninstall</code> now reports what it did NOT remove.</strong> It prints
+concrete removal commands for the built images (<code>localhost/decode_cer</code> and the
+<code>decode_cer-openssl</code> base), any stray container, the optional host-scheduled
+prime units, and — with <code>PURGE=1</code> — the volume or config dir if they could not
+be removed, plus a reminder to uninstall the other scope if used.</li>
+<li><strong>The build warns when it omits Java.</strong> <code>make container</code> without <code>WITH_JAVA=1</code>
+now prints a note that the JKS keystore tab will be absent and how to enable
+it, so the missing tile is no longer a surprise (JKS needs a JRE in the image;
+it is a build option, not runtime config, so <code>make container_configure</code> cannot
+add it).</li>
+<li><strong><code>make container</code> forwards <code>WITH_JAVA</code> / <code>OPENSSL_SHA256</code> / <code>BUILD_FORMAT</code></strong>
+so it matches the manual build steps.</li>
+<li><strong><code>make container_install</code> / <code>container_uninstall</code> / <code>container_configure</code>.</strong>
+<code>container_install</code> creates <code>/etc/decode_cer{,/tls,/customer-trusted-ca.d}</code>,
+installs the Quadlet units and <code>decode_cer-ctl.sh</code>, and prompts before
+overwriting existing config (backing up to <code>.bak</code>; <code>FORCE=1</code> to overwrite,
+non-TTY keeps). <code>container_configure</code> runs an interactive editor that writes
+<code>decode_cer.env</code> + <code>decode_cer.cfg</code> from the templates. All <code>container_*</code>
+targets refuse to run on non-Linux (e.g. AIX) or without a suitable podman
+(<code>preflight.sh</code>).</li>
+<li><strong><code>decode_cer.env.container</code> template</strong> (commented, <code>### MUST CHANGE ###</code> on
+required keys).</li>
+<li><strong><code>ENABLE_ONLINE_CHECK</code> and <code>LOCAL_NETWORK</code></strong> added to the container config
+template and documented (online-check availability; proxy-exclude list).</li>
+<li><strong>About dialog shows the deployment environment</strong> (Native / Container
+(Podman|Docker)) via a new <code>_deploy_env()</code>.</li>
+<li><strong>Apache 2.2 and 2.4 <code>certtool.conf</code> samples</strong> (mod_perl, replacing the old
+fcgid config).</li>
+<li><strong>Container runtime install notes</strong> for SLES 15 SP7 and Rocky/RHEL 10.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="105---2026-11-29">[1.0.5] - 2026-11-29</h2>
+<p>Follow-up security release addressing an external re-audit of 1.0.4. Fixes two
+regressions introduced in 1.0.3/1.0.4 and hardens several residuals. Optional
+one-time cleanup on upgrade: <code>rm -f /www/certcache/crl/*.idx</code> (see the README).</p>
+<h3 id="fixed-regressions">Fixed (regressions)</h3>
+<ul>
+<li><strong>N2: the shipped Apache config did not parse.</strong> <code>httpd-decode_cer.conf</code>
+carried trailing comments on the <code>LimitRequestBody</code> / <code>RLimitCPU</code> /
+<code>RLimitMEM</code> directive lines, which Apache rejects, so a container built
+from 1.0.4 would not start (and the L7 limits were never in effect). The
+comments are now on their own lines.</li>
+<li><strong>N1: the root-run trust primer could be redirected by a symlink.</strong>
+<code>prime_trust.pl</code> runs as root but writes the per-certificate completion
+files into the web-writable cache. It opened a predictable <code>"$path.$$.tmp"</code>
+with <code>&gt;</code>, so a symlink planted there by the web user could make root overwrite
+an arbitrary file. <code>write_file</code> now creates the temp with <code>O_CREAT|O_EXCL| O_NOFOLLOW</code> under an unpredictable name, hands the file to the cache dir's
+owner with an fd-based <code>chown</code> (so no root-owned file is left behind and no
+recursive chown is needed), and the remaining <code>chown -R</code> is now <code>-h</code>
+(symlink-safe). The atomic rename never follows a destination symlink.</li>
+</ul>
+<h3 id="security-2">Security</h3>
+<ul>
+<li><strong>F6: CA-cache poisoning by a direct client.</strong> Trust verification walked the
+chain greedily and took the first signing candidate, so a planted look-alike
+intermediate (real subject + key, issued by an unrelated root) could flip a
+TRUSTED verdict to UNTRUSTED. The walk now does a depth-first climb with
+backtracking (<code>_trust_climb</code>): it explores every signing candidate and returns
+TRUSTED if any path reaches an anchor, so a look-alike cannot hide the genuine
+path. The search is bounded by depth and an overall node-expansion budget, so
+a crafted dense signing graph cannot make it blow up. The same-origin write
+gate now accepts only <code>Sec-Fetch-Site: same-origin</code>
+(not <code>same-site</code>/<code>none</code>), and the online check runs only for a same-origin
+POST, so a cross-origin or GET request can no longer make the server connect
+out.</li>
+<li><strong>F4: a slow-request variant.</strong> <code>cert_signed_by</code> fell through to an <code>openssl</code>
+fork whenever the issuer key type differed from the signature type (a 64-cert
+RSA-key/ECDSA-sig input took ~2m30s). Since a type mismatch means the issuer
+cannot have produced the signature, it now returns "not signed" immediately;
+the openssl fork is reached only when the key will not load or CryptX throws.</li>
+<li><strong>F3: a pre-upgrade CRL index was honoured on a failed fetch.</strong> <code>_crl_load</code>
+kept any cached index as the stale fallback, including a pre-1.0.3 index with
+no signature-verified flag, so a revoked certificate could show as "good" when
+the distribution point was unreachable. Only a verified index is kept now.</li>
+<li><strong>F7: the conversion temp-dir fallback was not validated.</strong> When <code>CONV_TMP</code> is
+unsafe, <code>conv_tmp_dir</code> fell back to a predictable <code>&lt;tmp&gt;/decode_cer-&lt;uid&gt;</code> and
+used it even if another user had pre-created it world-writable. It now creates
+the fallback with <code>mkdir(0700)</code>, reuses an existing one only when it is ours
+and not world-writable, and otherwise uses a fresh private random directory.</li>
+<li><strong>L1: a web-writable trust-anchor directory is now caught.</strong> Trust loading
+refuses (fail closed) a group/world-writable anchor directory and warns loudly
+when the directory is owned-and-writable by the web user (the wrong-migration
+symptom).</li>
+<li><strong>F5: trailing-dot host normalisation.</strong> The online check stripped a trailing
+dot only in one code path, so <code>localhost.:5432</code> could be forwarded to the
+proxy verbatim. The dot is now stripped at the single host parse point.</li>
+<li><strong>L4:</strong> the temp-file reaper now also removes stranded <code>cvcrl*</code> CRL-verify
+temp files.</li>
+<li><strong>N3:</strong> the Kubernetes manifest (<code>decode_cer-kube.yaml</code>) is migrated to the
+L1 trust-dir layout (<code>PFX_EXPORT_LEGACY = 0</code>, <code>CA_CACHE</code> under <code>cache/</code>,
+<code>TRUSTED_CA_DIR</code> set); all container image tags are bumped off 1.0.3.</li>
+</ul>
+<p>Still residual (documented, lower exposure): F2 key-usage / path-length / name-
+constraint checks, and HTTPS CRL/OCSP connection pinning.</p>
+</section>
+<section class="ibm-section">
+<h2 id="104---2026-11-29">[1.0.4] - 2026-11-29</h2>
+<h3 id="added-10">Added</h3>
+<ul>
+<li><strong>"Delivered by server" pill.</strong> In the online check, every certificate the
+host actually sent in its TLS handshake now carries a blue <em>Delivered by
+server</em> pill, the complement of the grey <em>Cached</em> pill shown on certificates
+that had to be completed from the local CA cache. This makes the provenance of
+each chain certificate explicit (served vs. cache-completed). The pill appears
+only in the online check; pasted/uploaded chains are unaffected.</li>
+<li><strong>Download-TTL countdown.</strong> On the pages that hold a server-side private-key
+bundle (the generated-CSR key panel and the decoded-certificate conversion
+panel), a centered <em>Download TTL: hh:mm:ss</em> clock in the title bar counts down
+how long the download links stay valid before the bundle is reaped
+(<code>$CONV_BUNDLE_TTL</code>). It is shown only where the TTL really deletes something.</li>
+<li><strong>Test suite can be pointed at a specific <code>openssl</code> (and <code>keytool</code>).</strong> The
+openssl-backed tests resolve the binary via <code>t/testlib.pl</code> (<code>find_openssl</code> /
+<code>find_keytool</code>): <code>$DECODE_CER_OPENSSL</code> → <code>$OPENSSL</code> → common locations
+(<code>/usr/bin</code>, <code>/usr/local/openssl/bin</code>, <code>/opt/freeware/bin</code>, <code>/usr/local/bin</code>)
+→ <code>$PATH</code>. Previously four of them hard-coded <code>/usr/bin/openssl</code> and silently
+skipped on hosts (such as AIX) where the real build lives elsewhere. Run the
+suite against a specific build with either form:
+<code>make test DECODE_CER_OPENSSL=/usr/local/openssl/bin/openssl</code> or
+<code>DECODE_CER_OPENSSL=/usr/local/openssl/bin/openssl prove -I. t/</code>.</li>
+</ul>
+<h3 id="changed-6">Changed</h3>
+<ul>
+<li><strong>No password field is browser-autofillable.</strong> Every password input (decode
+password, PFX/JKS store and key passwords, CSR key password, and all the
+conversion/download passwords) now sets <code>autocomplete="off"</code> plus the
+password-manager ignore hints (<code>data-lpignore</code> / <code>data-1p-ignore</code> /
+<code>data-bwignore</code> / <code>data-form-type="other"</code>). Because the browsers' own
+autofill ignores those, a small script also clears any pre-filled value and
+keeps each field read-only until the user focuses it, which suppresses
+autofill in Firefox, Chrome and Edge. The fields start empty.</li>
+<li><strong>Documentation wording.</strong> The em-dash-heavy prose in the docs was rewritten
+with ordinary punctuation (commas, colons, semicolons), keeping em-dashes only
+in each document's hero line, for a more natural read.</li>
+</ul>
+<h3 id="fixed-7">Fixed</h3>
+<ul>
+<li><strong>Conversion downloads showed a raw error page.</strong> When a download session had
+expired (the server-side key bundle was already reaped), or when conversion
+was requested without HTTPS + "Allow conversion", the handler returned a
+<code>text/plain</code> 4xx, which Apache wrapped in its own raw <code>ErrorDocument</code>, dumping
+HTML source into the browser. Both cases now render a proper, styled page
+(HTTP 200) with a <em>New query</em> action, matching the rest of the tool.</li>
+<li><strong>Encrypted-key download with no password.</strong> Requesting an AES-256 encrypted
+private key (<code>key_enc</code> / <code>key_der_enc</code>) without entering a password now shows
+a styled <em>Password required</em> banner and lets the user enter one, instead of
+producing an unusable file.</li>
+<li><strong>Proxy mentioned only when one is configured.</strong> The decoding spinner's
+revocation note and the OCSP result note now append "through the proxy" /
+"(via the proxy)" only when a proxy is active; a direct deployment no longer
+refers to a proxy that is not there.</li>
+<li><strong>Documentation tables rendered a phantom column.</strong> A table cell containing a
+literal <code>|</code> inside an inline code span (e.g. the footer example
+<code>`decode_cer vX.Y.Z | openssl vX.Y.Z`</code>) was split on that pipe by the
+Markdown renderer, adding a stray column that shifted the whole table (the
+<code>$CONTACT_EMAIL</code> row in the configuration table). <code>render-doc.pl</code> now splits
+table rows only on pipes outside code spans and honours <code>\|</code>, and normalises
+every row to the header's column count.</li>
+<li><strong>Wide configuration tables overflowed the page.</strong> Long inline-code values
+(e.g. the <code>$VALIDITY_PERIODE</code> schedule) were set <code>white-space:nowrap</code>, forcing
+horizontal scrolling. Such values now wrap; the identifier (first) column
+still stays on one line.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="103---2026-11-29">[1.0.3] - 2026-11-29</h2>
+<p>Security release addressing an external audit. Delivered in stages. <strong>Upgrading
+from 1.0.1 requires a one-time directory/config migration: see "Upgrading from
+1.0.1 to 1.0.3" in the README.</strong></p>
+<h3 id="security-trust-anchor-directory-model-l1">Security: trust-anchor directory model (L1)</h3>
+<ul>
+<li><strong>Trust anchors are no longer web-writable.</strong> Previously the primed trust
+bundles lived in the web-user-writable <code>CA_CACHE</code>, so a web-user write
+primitive could replace the trust anchors. They now live in a <strong>root-owned</strong>
+<code>TRUSTED_CA_DIR</code> (default <code>/www/certcache/trusted-ca.d</code>) under a <strong>root-owned
+parent</strong>, with only the caches (<code>cache/</code>, <code>crl/</code>, <code>tmp/</code>) web-writable.</li>
+<li><strong>New config keys</strong> <code>TRUSTED_CA_DIR</code> and <code>MOZILLA_CA</code>. The five vendor keys
+(<code>MOZILLA_CA</code>/<code>CHROME_CA</code>/<code>MICROSOFT_CA</code>/<code>APPLE_CA</code>/<code>CHROME_DISTRUST</code>) now
+default to <code>$TRUSTED_CA_DIR/&lt;name&gt;</code>, so you normally set only <code>TRUSTED_CA_DIR</code>.
+<code>TRUST_CA</code> is now purely an optional <em>extra</em> admin bundle, not the Mozilla
+fallback.
+Defaults: <code>CA_CACHE=/www/certcache/cache</code>, <code>CONV_TMP=/www/certcache/tmp</code>.</li>
+<li><strong><code>prime_trust.pl</code></strong> gains <code>--trust-dir</code> and runs as root: bundles go to the
+root-owned trust dir, the completion cache to the web-writable cache dir.</li>
+<li>The <strong>container entrypoint</strong> lays this out automatically and runs the primer
+as root; just pull the new image.</li>
+</ul>
+<h3 id="security-stage-1">Security: stage 1</h3>
+<ul>
+<li><strong>Keystore alias injection (critical).</strong> An alias read from an uploaded Java
+keystore was passed to <code>keytool</code> unchecked; an alias beginning with <code>-</code>
+(e.g. <code>-J-showversion</code>) was treated as a JVM option, code execution as the
+web user. Aliases are now validated (<code>_alias_safe</code>) before reaching <code>keytool</code>
+on every path, the PKCS#12 friendlyName can no longer start with <code>-</code>, and raw
+<code>keytool</code> stderr (temp paths, JVM internals) is no longer echoed to the page.</li>
+<li><strong>OCSP responses are now authenticated.</strong> The responder's answer is accepted
+only when OpenSSL both exits 0 and reports <code>Response verify OK</code> within a valid
+time window, and the status is read from the per-certificate summary line
+rather than the first <code>Cert Status:</code> in the dump. An unsigned, wrongly-signed,
+stale or replayed response now reports <strong>unknown</strong> instead of a forgeable
+"good".</li>
+<li><strong>mod_perl trust-cache staleness.</strong> The per-request trust-anchor cache is now
+cleared at the start of every request, so a replaced or removed anchor is seen
+immediately instead of after an Apache reload.</li>
+<li><strong>Crash on certificates without an Authority Key Identifier.</strong> Reading the
+authority serial is now guarded, so such a certificate renders instead of
+truncating the page.</li>
+<li><strong>Temp-file reaper.</strong> The stale-file reaper now covers every temp prefix
+(<code>cvcsr</code>/<code>cvcsrk</code>, <code>cvcnf</code>, <code>cvsc</code>, <code>ktout</code>, <code>kterr</code>), so a killed request can
+no longer strand an unencrypted key or password file.</li>
+</ul>
+<h3 id="security-stage-2">Security: stage 2</h3>
+<ul>
+<li><strong>Issuer selection ignored non-CA certificates (false trust).</strong> Chain building
+could pick a leaf or other non-CA as the "issuer" of the next certificate; a
+bundle could be arranged so a walk reached a trusted self-signed root through
+certificates that are not CAs. Candidate issuers must now be CAs
+(<code>cert_is_ca</code>) before a signature is even checked, the self-signed test
+additionally requires the certificate to sign itself, and a <strong>leaf</strong> counts as
+trusted only on an exact fingerprint match, never via a same-key shortcut.</li>
+<li><strong>CRLs are now authenticated before use.</strong> A downloaded CRL is accepted only
+when OpenSSL verifies it against its issuer (<code>crl -CAfile … verify OK</code>);
+an unverified CRL is cached as <code>UNVERIFIED</code> and never used to assert revocation
+status, and the cached-validity window is capped so a verified CRL is
+re-checked at least weekly. Revocation can no longer be forged or suppressed
+with an unsigned CRL.</li>
+</ul>
+<h3 id="security-stage-3">Security: stage 3</h3>
+<ul>
+<li><strong>PEM scanning is now linear (DoS).</strong> The certificate/key/CRL block extractors
+used a lazy <code>.*?</code> regex that backtracks pathologically on crafted input; they
+now scan forward with <code>index()</code>. A multi-megabyte "BEGIN"-flood returns at
+once instead of pinning a CPU.</li>
+<li><strong>Signature-check results are memoised</strong> and a definite CryptX answer skips the
+OpenSSL fork, bounding the work one request can trigger during chain building.</li>
+<li><strong>Response-size and distribution-point caps.</strong> OCSP/CRL fetches cap the
+response body (<code>max_size</code>) and at most three CRL distribution points are tried,
+so a hostile responder cannot stream an unbounded body or fan the server out.</li>
+<li><strong>SSRF range coverage widened and failed closed.</strong> The blocked-address set now
+also covers <code>192.0.0.0/24</code>, <code>198.18.0.0/15</code>, IPv6 <code>2002::/16</code>, <code>fec0::/10</code>,
+NAT64 <code>64:ff9b::/96</code> and IPv4-compatible <code>::a.b.c.d</code>; a trailing dot is
+stripped from the host; and when there is no outbound proxy to vet egress, a
+host that resolves to an address we cannot clear is refused rather than
+fetched. Both the direct and proxied paths vet the resolved address.</li>
+</ul>
+<h3 id="security-stage-4">Security: stage 4</h3>
+<ul>
+<li><strong>CA-cache writes require a same-origin POST (CSRF / cache poisoning).</strong> The
+shared CA-completion cache is written only when the request is a same-origin
+POST (<code>_same_origin_post</code>, via <code>Sec-Fetch-Site</code>/<code>Origin</code>); a cross-origin page
+or a GET link can no longer poison or flood it. Decoding and rendering are
+unaffected, only the persistent write is gated.</li>
+<li><strong>Conversion temp dir and bundle are used only when we own them.</strong> The temp
+directory is rejected (and a private per-uid fallback used) if it is not
+owned by the web user or is group/world-writable, and an encrypted conversion
+bundle is read back only when the on-disk file is ours and not world-writable,
+so a file planted by another local user is never <code>Storable::thaw</code>-ed.</li>
+<li><strong>Keystores are HTTPS-only (L5).</strong> The Java KeyStore tool is offered and its
+uploads processed only over HTTPS, matching the existing PKCS#12 rule, so a
+keystore and its store password are never accepted over plaintext HTTP.</li>
+</ul>
+<h3 id="security-configuration--hardening-l6l8">Security: configuration &amp; hardening (L6–L8)</h3>
+<ul>
+<li><strong>Legacy PKCS#12 export is off by default (L6).</strong> The container config ships
+<code>PFX_EXPORT_LEGACY = 0</code>, so exported PFX files use modern AES-256 rather than
+RC2-40/3DES unless an operator deliberately opts in for an ancient consumer.</li>
+<li><strong>Apache resource limits (L7).</strong> The bundled vhost sets <code>TimeOut</code>,
+<code>LimitRequestBody</code>, <code>RLimitCPU</code> and <code>RLimitMEM</code>, bounding a single request's
+body size, CPU and memory.</li>
+<li><strong>Helper-script hardening (L8).</strong> <code>prime_trust.pl</code> now checks every
+write/rename for errors, takes the SMTP password from <code>$CERTCACHE_SMTP_PASSWORD</code>
+or <code>passwordfile=</code> instead of the command line (where <code>ps</code> would expose it),
+and uses STARTTLS before authenticating when the server offers it.
+<code>diag_cache.pl</code> no longer builds shell commands from <code>$ENV{OPENSSL}</code> or a PEM
+and uses a private <code>File::Temp</code> directory instead of a predictable <code>/tmp</code> name.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="102---2026-11-29">[1.0.2] - 2026-11-29</h2>
+<h3 id="changed-7">Changed</h3>
+<ul>
+<li><code>prime_trust.pl --help</code> now carries an example showing how to override every
+trust-store source URL (and the Chrome distrust feed) in a single run, with a
+note that the same per-list names work for <code>--file</code> offline priming.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="101---2026-11-29">[1.0.1] - 2026-11-29</h2>
+<h3 id="added-11">Added</h3>
+<ul>
+<li><strong>Tile-based landing screen.</strong> The home page now opens on a responsive grid of
+tool tiles (Decode PEM/DER, Generate CSR, PKCS#12/PFX, Java KeyStore, Check a
+live server), each with a short description and a "Run tool" button, instead of
+one long stacked page. Picking a tile opens just that tool's form (server-side,
+via a <code>?tool=</code> selector - no new client-side script, and each tool is
+bookmarkable). Only the tools the deployment actually has are shown, and the
+grid reflows from several columns to one with the viewport width.</li>
+<li>A <strong>Tools</strong> button is shown alongside every <strong>New query</strong> button: <em>Tools</em>
+returns to the tile picker, <em>New query</em> reopens the current tool's blank form.</li>
+<li><strong>Live-server routing is now automatic.</strong> Non-local targets are routed through
+the proxy without any checkbox. The former "Ignore local network (fetch via
+proxy)" option is replaced by a <strong>Disable proxy</strong> override that forces a direct
+connection for the target. Revocation (CRL/OCSP) lookups ignore this override
+and always follow the configured proxy and local-network excludes.</li>
+<li>The <strong>Check a live server</strong> intro now lists the revocation-proxy note and the
+configured proxy excludes (local network) verbatim as a bullet list, so the
+routing is visible before a query is run.</li>
+</ul>
+<h3 id="changed-8">Changed</h3>
+<ul>
+<li><strong>Faster tooltips.</strong> Info-icon tooltips now use a lightweight custom bubble
+that appears about 30% sooner than the browser's native <code>title</code> delay; the
+accessible name stays on <code>aria-label</code>.</li>
+<li><strong>Consistent panel text.</strong> Inside a tool panel, all labels, field hints and
+notes now read in the default ink colour (like the checkbox labels) instead of
+a black/grey mix. Result and output areas keep their lighter hierarchy.</li>
+<li><strong>New CSR page layout.</strong> The whole form now sits in one green tool box titled
+<em>New Certificate Request (CSR)</em> (the separate black heading is gone, and the
+intro moved inside the box). The <strong>Subject</strong>, <strong>Subject alternative names</strong> and
+<strong>Key &amp; signature</strong> sections became inset light-blue sub-panels, matching the
+single-box look of the other tools while keeping their headings.</li>
+</ul>
+<h3 id="fixed-8">Fixed</h3>
+<ul>
+<li><strong>"Cancel" on the New CSR screen no longer dead-ends.</strong> When the CSR form was
+primed from a decoded certificate, <em>Cancel</em> used the browser's history, but the
+decoded page is a <code>no-store</code> POST result, so Firefox showed "Document Expired".
+This affected every source whose decode is a POST - a live-server check, a
+PKCS#12/PFX or a Java keystore (both uploaded with a password), and a paste.
+<em>Cancel</em> now re-decodes the certificate it was primed from via a fresh request,
+returning to the decoded view. Only the certificate itself (public) is
+resubmitted - never the private key, the store password, the uploaded file, or
+a live re-fetch. The returned page carries a styled info banner noting that any
+private-key or password-protected material from the original source was not
+carried back.</li>
+<li><strong>Oversized requests now report an error.</strong> A POST larger than <code>MAX_POST</code>
+(4 MiB) made CGI abort parsing and arrive with no parameters, silently dropping
+the user back to the landing page. It now shows a clear "Request too large"
+error page.</li>
+<li><strong>A failed live-server check keeps your input.</strong> A bad <code>host:port</code> or a fetch
+error now re-renders the online form prefilled (host, StartTLS, Disable-proxy
+and trace options) so you can correct and resubmit instead of retyping.</li>
+<li><strong>Input length caps.</strong> Every text and password field now carries a <code>maxlength</code>
+(host 255, keystore/PFX aliases 255, passwords 256, and the CSR subject fields
+at their RFC 5280 upper bounds), giving immediate feedback on over-long input.</li>
+<li>The <strong>New CSR</strong> page now shows the <strong>Tools</strong> top-nav like every other tool.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="100---2026-11-28">[1.0.0] - 2026-11-28</h2>
+<p>First public release. A Perl CGI / mod_perl web tool to decode,
+analyse, convert and request X.509 certificates, designed to run behind Apache
+on AIX or Linux with optional OpenSSL 1.0.2–3.x support.</p>
+<h3 id="added-12">Added</h3>
+<ul>
+<li><strong>Decoding.</strong> One or many certificates from pasted PEM and/or uploaded files,
+in PEM, binary DER or PKCS#7 (<code>.p7b</code>/<code>.p7c</code>); certificate requests (PKCS#10),
+CRLs, private keys, PKCS#12/PFX containers and Java keystores (<code>.jks</code>/<code>.jceks</code>).</li>
+<li><strong>Per-certificate detail.</strong> Subject/issuer, validity with an expiry countdown,
+SANs, key algorithm and size, signature algorithm, serial, fingerprints, the
+<code>pin-sha256</code> SPKI pin, and embedded SCT timestamps (millisecond precision).
+The public-key size leads with the true RSA modulus (e.g. 2048 bits), keeping
+the raw SubjectPublicKeyInfo bit-string length as a parenthetical.</li>
+<li><strong>Duplicate-bag warning.</strong> A stackable banner below the title bar when a
+PKCS#12/PFX (or any upload) carries the same certificate more than once; the
+chain graphic still shows every copy, while trust verification collapses the
+duplicate end-entity to a single verdict.</li>
+<li><strong>Chain analysis.</strong> Cross-sign-aware chain building with a Mermaid diagram,
+gap completion from a local CA cache (clearly marked, never a trust anchor),
+and a note when a live server fails to serve a required intermediate.</li>
+<li><strong>Trust verification</strong> (pure Perl, no <code>openssl verify</code>): membership against
+every available store, the configured/Mozilla, Chrome, Microsoft and Apple
+root stores plus a drop-in customer/enterprise directory, with a per-store
+TRUSTED / UNTRUSTED / DISTRUSTED verdict and browser-distrust metadata
+(e.g. Chrome <code>SCTNotAfter</code>).</li>
+<li><strong>CSR generator</strong> ("New CSR" on each end-entity certificate): a separate
+screen primed from the certificate's Subject and SANs, editable, with select
+boxes for a new key (RSA 2048/3072/4096 or EC P-256/384/521) and signature
+digest, or an existing pasted key for a same-key renewal.</li>
+<li><strong>Online check</strong> ("Check a live server"): fetches the chain a host actually
+serves via <code>openssl s_client</code>, and reports the negotiated TLS version, cipher,
+key-exchange group (ephemeral key / curve; <code>Peer Temp Key</code> and <code>Server Temp Key</code> labels both recognised), the handshake signature type, ALPN protocol, TLS
+compression (flagged if not NONE), secure-renegotiation support, and, on TLS
+1.2, extended-master-secret status, plus the OCSP-stapling status. An optional
+"Show offered groups &amp; signature algorithms" box (shown only when the local
+openssl was built with <code>enable-ssl-trace</code>) additionally lists, via <code>s_client -trace</code>, the groups, signature algorithms and TLS versions the client
+advertised, and the negotiated cipher suite's IANA name and wire code. For KEM
+/ PQC-hybrid key exchange (e.g. <code>X25519MLKEM768</code>), which openssl prints no Temp
+Key line for, the key-exchange group is recovered from the ServerHello in that
+trace.</li>
+<li><strong>Revocation checks</strong> via CRL (fetched and cached as a parsed serial index)
+and OCSP, routed through the forward proxy where configured.</li>
+<li><strong>Conversions / downloads.</strong> PEM/DER, PKCS#8 (plain and encrypted), PKCS#12
+and JKS, plus full-chain and bundle exports, gated behind HTTPS and an
+explicit "Allow conversion" opt-in.</li>
+<li><strong>OpenSSL 3.x support</strong> (<code>OPENSSL_BIN</code>/<code>OPENSSL_CONF</code>/<code>OPENSSL_MODULES</code>): an
+auto-detected capability model drives the legacy provider, <code>-legacy</code> export
+and provider-env injection, kept apart from the system 1.0.2 that Apache and
+the Perl XS modules link. The version and <code>-trace</code> probes are cached in
+<code>$CA_CACHE</code>, keyed on the binary's path, mtime and size, so under plain CGI a
+fresh process re-execs openssl only when the binary actually changes.</li>
+<li><strong>About dialog.</strong> Clicking the title-bar logo opens an About box showing the
+tool version, the OpenSSL version, the server run mode (plain CGI, mod_perl or
+FastCGI, auto-detected), the copyright and the GPLv3+ licence. Closes on OK,
+the x, Esc/Enter or a backdrop click. The footer is now just
+<code>decode_cer vX.Y.Z | openssl vX.Y.Z</code> (contact details moved into the dialog).</li>
+<li><strong>Configuration.</strong> Validity-period warning schedule (<code>VALIDITY_PERIODE</code>),
+intercepting-CA banner (<code>INTERCEPT_CA</code>), forward proxy with a <code>LOCAL_NETWORK</code>
+direct-route list, configurable footer contact (<code>CONTACT_EMAIL</code>), top-right
+menu (<code>MENU</code>) and CSR defaults (<code>CSR_DEFAULT_*</code>). All keys are documented in
+the README and <code>decode_cer.cfg.sample</code>.</li>
+</ul>
+<h3 id="security-3">Security</h3>
+<ul>
+<li>CRL, OCSP and online-check fetches are SSRF-guarded: loopback, link-local,
+multicast and reserved addresses are always refused, private ranges only when
+<code>LOCAL_NETWORK</code> covers them, and the direct path pins the vetted IP so DNS
+rebinding between the check and the connection cannot redirect it.</li>
+<li>Private-key material is held server-side only, delivered through an opaque,
+TTL-bound token bundle, and is never written into the page. The on-disk bundle
+is encrypted (SHA-256 counter-mode keystream keyed on the token) under a
+token-hashed filename, and stale bundles are reaped on every request.</li>
+<li>CSR Subject values go through <code>openssl -subj</code> (escaped) and SANs through a
+generated, validated <code>openssl.cnf</code>, so no field can inject a directive.</li>
+<li>Strict Content-Security-Policy with a per-request nonce, plus
+<code>X-Content-Type-Options</code>, <code>X-Frame-Options</code>, <code>Referrer-Policy</code> and (over
+HTTPS) <code>Strict-Transport-Security</code>. Download tokens and the CSP nonce use a
+CSPRNG and fail closed if none is available.</li>
+<li>Request-size caps (<code>MAX_POST</code>, <code>MAX_BLOCKS</code>, <code>CRL_MAX</code>); passphrases are
+passed to OpenSSL via <code>-pass file:</code> and never on the command line or the
+environment.</li>
+</ul>
+<h3 id="notes">Notes</h3>
+<ul>
+<li>No application-level authentication: the tool stores nothing per user (only a
+shared intermediate/root completion cache), so access control is left to the
+fronting Apache (network ACL or <code>mod_auth_pgsql</code>).</li>
+</ul>
+</section>
+</main>
+</body>
+</html>

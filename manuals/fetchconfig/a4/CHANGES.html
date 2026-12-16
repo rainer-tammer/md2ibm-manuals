@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fetchconfig -- Changes: fetchconfig Version 9.80</title>
+<meta name="author" content="Everton da Silva Marques, Rainer Tammer and others">
+<meta name="generator" content="md2ibm.py">
+<style>
+:root {
+  --ibm-blue: #0056b3;
+  --ibm-ink: #000000;
+  --ibm-bg: #ffffff;
+  --ibm-screen-bg: #f4f4f4;
+  --ibm-border: #888888;
+  --font-sans: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Times New Roman", Times, Georgia, serif;
+  --font-mono: "Courier New", Courier, monospace;
+  --margin-left-col: 13rem;
+}
+
+@page {
+  size: A4;
+  margin: 0.9in 0.8in 0.9in 1.75in;
+  @top-left {
+    content: string(chapter-title);
+    font-family: var(--font-sans);
+    font-size: 8.5pt;
+    border-bottom: 0.5pt solid #000;
+    width: 100%;
+  }
+  @bottom-left {
+    content: "© Copyright 2006, 2026 Everton da Silva Marques, Rainer Tammer and others";
+    font-family: var(--font-sans);
+    font-size: 8pt;
+  }
+  @bottom-right {
+    content: counter(page);
+    font-family: var(--font-sans);
+    font-weight: bold;
+    font-size: 9pt;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--ibm-bg);
+  color: var(--ibm-ink);
+  font-family: var(--font-serif);
+  font-size: 10.5pt;
+  line-height: 1.45;
+  margin: 0 auto;
+  max-width: 56rem;
+  padding: 2rem 2rem 4rem calc(var(--margin-left-col) + 2rem);
+}
+
+/* Cover Header */
+.ibm-cover {
+  margin-left: calc(-1 * var(--margin-left-col));
+  border-top: 6pt solid var(--ibm-blue);
+  border-bottom: 2pt solid var(--ibm-ink);
+  padding: 1.5rem 0 1.25rem 0;
+  margin-bottom: 2.5rem;
+}
+
+.ibm-brand {
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-size: 20pt;
+  letter-spacing: 0.12em;
+  color: var(--ibm-blue);
+  margin-bottom: 0.25rem;
+}
+
+.ibm-doc-type {
+  font-family: var(--font-sans);
+  font-size: 9pt;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1.5rem;
+}
+
+.ibm-title {
+  font-family: var(--font-sans);
+  font-size: 22pt;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 0.5rem 0;
+}
+
+.ibm-subtitle {
+  font-family: var(--font-sans);
+  font-size: 12pt;
+  font-weight: 400;
+  margin: 0 0 1.5rem 0;
+}
+
+.ibm-pub-number {
+  font-family: var(--font-mono);
+  font-size: 9.5pt;
+  font-weight: bold;
+}
+
+/* Outdented Headings & Rules */
+h2 {
+  string-set: chapter-title content();
+  font-family: var(--font-sans);
+  font-size: 14pt;
+  font-weight: 700;
+  margin: 2.25rem 0 0.75rem calc(-1 * var(--margin-left-col));
+  padding-top: 0.4rem;
+  border-top: 1.25pt solid var(--ibm-ink);
+  page-break-after: avoid;
+}
+
+h3 {
+  font-family: var(--font-sans);
+  font-size: 11.5pt;
+  font-weight: 700;
+  margin: 1.5rem 0 0.5rem calc(-1 * var(--margin-left-col));
+  page-break-after: avoid;
+}
+
+h4 {
+  font-family: var(--font-sans);
+  font-size: 10.5pt;
+  font-weight: 700;
+  margin: 1.1rem 0 0.35rem 0;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 0.75rem 0;
+}
+
+/* Inline Code & UI Elements */
+code, .ibm-cmd {
+  font-family: var(--font-mono);
+  font-size: 9.5pt;
+}
+
+.ibm-ui {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 9.5pt;
+}
+
+/* Screen & Railroad Syntax Blocks */
+.ibm-screen {
+  background: var(--ibm-screen-bg);
+  border: 0.75pt solid var(--ibm-border);
+  font-family: var(--font-mono);
+  font-size: 9pt;
+  line-height: 1.35;
+  padding: 0.65rem 0.85rem;
+  margin: 0.9rem 0;
+  overflow-x: auto;
+  page-break-inside: avoid;
+}
+
+.ibm-syntax {
+  background: transparent;
+  border-left: 2pt solid var(--ibm-ink);
+  font-family: var(--font-mono);
+  font-size: 9pt;
+  line-height: 1.25;
+  padding: 0.4rem 0 0.4rem 0.75rem;
+  margin: 0.9rem 0;
+  overflow-x: auto;
+  page-break-inside: avoid;
+}
+
+/* Admonitions (Note, Attention, Caution, Danger) */
+.ibm-note {
+  border-top: 1pt solid var(--ibm-ink);
+  border-bottom: 1pt solid var(--ibm-ink);
+  padding: 0.55rem 0;
+  margin: 1rem 0;
+  page-break-inside: avoid;
+}
+
+.ibm-note--danger,
+.ibm-note--caution {
+  border: 1.5pt solid var(--ibm-ink);
+  padding: 0.65rem 0.8rem;
+}
+
+.ibm-note-label {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 9.5pt;
+  margin-right: 0.4rem;
+}
+
+/* Parameter Lists */
+.ibm-parml {
+  margin: 0.75rem 0;
+}
+
+.ibm-pt {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 9.5pt;
+  margin-top: 0.5rem;
+}
+
+.ibm-pd {
+  margin: 0.15rem 0 0.5rem 1.5rem;
+}
+
+/* Tables */
+.ibm-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 9.5pt;
+  page-break-inside: avoid;
+}
+
+.ibm-table th {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  text-align: left;
+  border-top: 1.5pt solid var(--ibm-ink);
+  border-bottom: 1pt solid var(--ibm-ink);
+  padding: 0.4rem 0.5rem;
+}
+
+.ibm-table td {
+  vertical-align: top;
+  border-bottom: 0.5pt solid #cccccc;
+  padding: 0.4rem 0.5rem;
+}
+
+.ibm-table tbody tr:last-child td {
+  border-bottom: 1.5pt solid var(--ibm-ink);
+}
+
+/* Responsive fallback for narrow screens */
+@media screen and (max-width: 768px) {
+  body {
+    padding: 1.25rem;
+  }
+  .ibm-cover, h2, h3 {
+    margin-left: 0;
+  }
+}
+
+@media print {
+  body {
+    max-width: none;
+    padding: 0;
+  }
+  .ibm-cover, h2, h3 {
+    margin-left: -1.15in;
+  }
+}
+
+/* ==========================================================================
+   Extensions (not part of the reference sheet): contents, figures, lists,
+   long-block pagination, screen sizes from the type rules, link colours.
+   ========================================================================== */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+h1, h2, h3, h4, .ibm-table th, .ibm-note-label { letter-spacing: -0.01em; }
+h1 code, h2 code, h3 code, h4 code { font-size: 0.92em; font-weight: 700; }
+
+a { color: var(--ibm-blue); }
+hr { border: 0; border-top: 0.5pt solid var(--ibm-ink); margin: 1.5rem 0; }
+ul, ol { margin: 0 0 0.75rem 0; padding-left: 1.35rem; }
+li { margin: 0 0 0.3rem 0; }
+li > ul, li > ol { margin: 0.3rem 0 0.3rem 0; }
+ul ul { list-style: "\2013\00a0\00a0"; }
+li > p { margin-bottom: 0.35rem; }
+blockquote { margin: 0.9rem 0 0.9rem 1.5rem; }
+img { max-width: 100%; height: auto; }
+p, li, dd { orphans: 2; widows: 2; }
+.ibm-lead { page-break-after: avoid; }
+
+/* Cover extras */
+.ibm-logo-bar { line-height: 1.1; }
+.ibm-logo { float: right; margin: 0 0 0.5rem 1.5rem; }
+.ibm-title { color: var(--ibm-blue); }
+
+/* Open title page (default): label and logo on top, large title, no frame */
+.ibm-cover.ibm-cover--open {
+  border-top: 0; border-bottom: 0.5pt solid var(--ibm-ink); padding: 0.5rem 0 1.25rem 0;
+}
+.ibm-cover--open .ibm-logo-bar { min-height: 0.8in; margin-bottom: 2.25rem; }
+.ibm-cover--open .ibm-doc-type { margin: 0; padding-top: 0.24in; }
+.ibm-cover--open .ibm-brand { font-size: 12pt; margin: 0; padding-top: 0.1in; }
+.ibm-cover--open .ibm-brand + .ibm-doc-type { padding-top: 0.05in; }
+.ibm-cover--open .ibm-title { font-size: 30pt; margin-bottom: 0.9rem; }
+.ibm-cover--open .ibm-subtitle { font-size: 13pt; max-width: 34rem; margin-bottom: 2.5rem; }
+.ibm-cover-foot { display: flex; justify-content: space-between; align-items: flex-end; }
+.ibm-cover-foot .ibm-edition { margin: 0 2rem 0 0; }
+.ibm-cover-foot .ibm-pub-number { font-size: 8.5pt; font-weight: normal; white-space: nowrap; margin-left: auto; }
+.ibm-edition {
+  font-family: var(--font-sans);
+  font-size: 8.5pt;
+  margin: 0.9rem 0 0 0;
+  max-width: 34rem;
+}
+
+/* Contents */
+.ibm-toc ol { list-style: none; margin: 0 0 2rem 0; padding: 0; }
+.ibm-toc li { margin: 0; font-family: var(--font-sans); font-size: 9.5pt; line-height: 1.5; }
+.ibm-toc li.ibm-toc-l1 { font-weight: 700; margin-top: 0.3rem; }
+.ibm-toc li.ibm-toc-l2 { padding-left: 1.25rem; }
+.ibm-toc li.ibm-toc-part {
+  font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+  border-bottom: 0.5pt solid var(--ibm-ink); margin: 0.9rem 0 0.2rem 0; page-break-after: avoid;
+}
+.ibm-toc li.ibm-toc-part:first-child { margin-top: 0; }
+.ibm-toc a { color: inherit; text-decoration: none; }
+.ibm-toc a:hover { text-decoration: underline; }
+
+/* Notices: block variant, and the remaining notice types */
+.ibm-note-text > p:first-child { display: inline; }
+div.ibm-note-text { display: contents; }
+div.ibm-note-text > :last-child { margin-bottom: 0; }
+div.ibm-note-text > p:first-child + * { margin-top: 0.5rem; }
+.ibm-note--danger .ibm-note-label,
+.ibm-note--caution .ibm-note-label { text-transform: uppercase; }
+
+/* Parameter lists: glossary-style (non-code) terms are set in sans */
+.ibm-pt code { font-weight: 700; }
+.ibm-pt--term { font-family: var(--font-sans); }
+.ibm-pt { page-break-after: avoid; }
+.ibm-pq { font-family: var(--font-sans); font-weight: 400; font-size: 8.5pt; margin-left: 0.6em; }
+.ibm-pq code { font-size: 8.5pt; font-weight: 400; }
+.ibm-flags > .ibm-pt { margin-top: 0.9rem; }
+
+/* Numbered notes ("[^N]: text" definitions) and their references */
+.ibm-fnref { font-family: var(--font-sans); font-size: 0.7em; line-height: 0; }
+.ibm-fnref a { text-decoration: none; }
+.ibm-fn { margin: 0.75rem 0 1rem 0; font-size: 9.5pt; }
+.ibm-fn-label { font-family: var(--font-sans); font-weight: 700; font-size: 9.5pt; margin: 0 0 0.3rem 0; }
+.ibm-fn ol { margin: 0; padding-left: 1.6rem; }
+.ibm-fn li { margin-bottom: 0.3rem; }
+.ibm-fn code { font-size: 8.5pt; }
+
+/* Check-box lists */
+ul.ibm-tasks { list-style: none; padding-left: 0.2rem; }
+li.ibm-task { list-style: none; }
+.ibm-box {
+  display: inline-block; width: 8pt; height: 8pt; border: 0.75pt solid var(--ibm-ink);
+  margin-right: 5pt; vertical-align: -1pt; text-align: center;
+  font: 700 7pt/7pt Helvetica, Arial, sans-serif;
+}
+
+/* Exit / return code lists */
+.ibm-exit { border-collapse: collapse; margin: 0.35rem 0 0.75rem 0; }
+.ibm-exit th {
+  font-family: var(--font-mono); font-weight: 700; font-size: 9.5pt;
+  text-align: right; vertical-align: top; white-space: nowrap; padding: 0.1rem 0.8rem 0.1rem 0;
+}
+.ibm-exit td { vertical-align: top; padding: 0.1rem 0; }
+.ibm-exit tr { page-break-inside: avoid; }
+.ibm-pd > :last-child { margin-bottom: 0; }
+
+/* Tables */
+.ibm-table-wrap { overflow-x: auto; margin: 1rem 0; }
+.ibm-table-wrap > .ibm-table { margin: 0; }
+.ibm-table td code, .ibm-table th code { font-size: 8.5pt; }
+.ibm-table code.ibm-brk { overflow-wrap: anywhere; }
+.ibm-table code.ibm-nb { white-space: nowrap; }
+.ibm-table tr { page-break-inside: avoid; }
+.ibm-table--long { page-break-inside: auto; }
+.ibm-table--dense th, .ibm-table--dense td { padding-left: 0.3rem; padding-right: 0.3rem; }
+.ibm-table--dense th code { font-size: 8pt; }
+.ibm-table--facts { width: auto; min-width: 60%; }
+.ibm-table--facts th {
+  border-top: 0; border-bottom: 0.5pt solid #cccccc; white-space: nowrap; padding-right: 1.5rem;
+}
+.ibm-table--facts tr:first-child > * { border-top: 1.5pt solid var(--ibm-ink); }
+.ibm-table--facts tbody tr:last-child > th { border-bottom: 1.5pt solid var(--ibm-ink); }
+
+/* Screen blocks */
+.ibm-screen code, .ibm-syntax code { font-size: inherit; }
+.ibm-screen--long { page-break-inside: auto; }
+.ibm-wrap { display: none; }                 /* print-only line break inside an overlong line */
+
+/* Figures (line art rendered from diagram source) */
+.ibm-figure { margin: 1.1rem 0 1.25rem 0; page-break-inside: avoid; }
+.ibm-figure-art { overflow-x: auto; }
+.ibm-figure svg { display: block; height: auto; }
+.ibm-figure figcaption {
+  font-family: var(--font-sans);
+  font-size: 9pt;
+  margin-top: 0.5rem;
+}
+.ibm-figure-label { font-weight: 700; }
+figure.ibm-syntax { margin-left: 0; margin-right: 0; }
+figure.ibm-syntax figcaption code { font-size: 8.5pt; }
+.ibm-print-only { display: none; }
+
+@media screen {
+  body { font-size: 15px; }
+  code, .ibm-cmd, .ibm-pt, .ibm-ui { font-size: 13.5px; }
+  .ibm-screen, .ibm-syntax { font-size: 13px; }
+  .ibm-table { font-size: 13.5px; }
+  .ibm-table td code, .ibm-table th code { font-size: 12.5px; }
+  p code, li code, dd code, .ibm-note code { overflow-wrap: anywhere; }
+  .ibm-figure svg { width: var(--sw); min-width: min(var(--smin), var(--sw)); max-width: 100%; }
+}
+@media screen and (min-width: 769px) {
+  .ibm-section > p, .ibm-section > ul, .ibm-section > ol,
+  .ibm-section > dl, .ibm-section > blockquote, .ibm-section > .ibm-note { max-width: 65ch; }
+  .ibm-toc { margin-bottom: 3rem; }
+}
+@media screen and (max-width: 768px) {
+  .ibm-pd { margin-left: 1rem; }
+  .ibm-brand { font-size: 15pt; }
+  .ibm-cover--open .ibm-title { font-size: 22pt; }
+  .ibm-cover-foot { display: block; }
+  .ibm-cover-foot .ibm-pub-number { margin-top: 0.6rem; }
+  .ibm-title { font-size: 19pt; }
+}
+
+@page :first {
+  @top-left { content: none; border-bottom: none; }
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+@page {
+  @top-left { vertical-align: bottom; padding-bottom: 3pt; margin-bottom: 0.3in;
+              margin-left: -1.15in; width: 6.87in; }
+  @bottom-left { vertical-align: top; padding-top: 0.25in; }
+  @bottom-right { vertical-align: top; padding-top: 0.25in; }
+}
+@page ibm-landscape {
+  size: A4 landscape;
+  margin: 0.9in 0.8in 0.9in 0.8in;
+  @top-left { margin-left: 0; width: 100%; }
+}
+
+@media print {
+  a { color: inherit; text-decoration: none; }
+  .ibm-screen-only { display: none; }
+  .ibm-print-only { display: block; }
+
+  /* Cover on a page of its own, contents on the next */
+  .ibm-cover { margin-top: 1.6in; page-break-after: always; }
+  .ibm-cover.ibm-cover--open {
+    border-bottom: 0; margin-top: 0.35in; padding: 0; position: relative; height: 9.39in;
+  }
+  .ibm-cover--open .ibm-logo-bar { margin-bottom: 1.05in; }
+  .ibm-cover--open .ibm-title { font-size: 32pt; }
+  .ibm-cover--open .ibm-cover-foot { position: absolute; left: 0; right: 0; bottom: 0; }
+  .ibm-toc { page-break-after: always; }
+  .ibm-toc--short { page-break-after: auto; margin-bottom: 0.4in; }
+  .ibm-toc h2 { margin-top: 0; }
+  .ibm-toc li { font-size: 9pt; line-height: 1.38; }
+  .ibm-toc li.ibm-toc-l1 { margin-top: 0.12rem; }
+  .ibm-toc a { display: block; }
+  .ibm-toc a::after { content: leader(dotted) target-counter(attr(href url), page); font-weight: 400; }
+  .ibm-section:first-child > :first-child { margin-top: 0; }
+
+  /* Long lines wrap instead of running off the sheet */
+  .ibm-screen { white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; }
+  .ibm-screen--fit { font-size: var(--fs, 8pt); padding-left: 0.5rem; padding-right: 0.5rem; }
+  .ibm-wrap { display: inline; }
+  .ibm-table-wrap, .ibm-figure-art { overflow: visible; }
+  .ibm-table thead { display: table-header-group; }
+
+  .ibm-figure svg { width: var(--pw); height: var(--ph); }
+  .ibm-figure--wide { margin-left: -1.15in; }
+  /* Wide figure on a portrait page: art and caption turned 90 degrees counter-clockwise
+     (top of the figure at the left edge). Header and footer are page margin boxes and stay. */
+  .ibm-figure--rotated { position: relative; height: var(--rs); }
+  .ibm-figure--rotated.ibm-figure--alone { page-break-before: always; }
+  .ibm-figure--rotated .ibm-figure-turn {
+    position: absolute; left: 0; top: 0; width: var(--rl);
+    transform-origin: 0 0; transform: translate(0, var(--rl)) rotate(-90deg);
+  }
+  .ibm-figure--landscape, .ibm-lead--landscape { page: ibm-landscape; }
+  .ibm-figure--landscape svg { margin-left: var(--pml); }
+}
+</style>
+</head>
+<body>
+<header class="ibm-cover ibm-cover--open">
+  <div class="ibm-logo-bar"><svg xmlns="http://www.w3.org/2000/svg" class="ibm-logo" role="img" aria-label="Logo" viewBox="3.40 3.40 83.20 58.20" style="width:1.072in;height:0.750in">
+    
+    <rect width="90" height="65" fill="white" />
+    
+    
+    <g transform="translate(45, 30)" fill="#0056b3">
+        
+        <circle cx="0" cy="0" r="8" />
+        
+        <line x1="0" y1="0" x2="-25" y2="-20" stroke="#0056b3" stroke-width="2" />
+        <circle cx="-25" cy="-20" r="5" />
+        
+        <line x1="0" y1="0" x2="25" y2="-20" stroke="#0056b3" stroke-width="2" />
+        <circle cx="25" cy="-20" r="5" />
+        
+        <line x1="0" y1="0" x2="-35" y2="10" stroke="#0056b3" stroke-width="2" />
+        <circle cx="-35" cy="10" r="5" />
+        
+        <line x1="0" y1="0" x2="35" y2="10" stroke="#0056b3" stroke-width="2" />
+        <circle cx="35" cy="10" r="5" />
+        
+        <line x1="0" y1="0" x2="0" y2="25" stroke="#0056b3" stroke-width="2" />
+        <circle cx="0" cy="25" r="5" />
+    </g>
+
+</svg><div class="ibm-doc-type">Documentation</div></div>
+  <h1 class="ibm-title">fetchconfig -- Changes</h1>
+  <p class="ibm-subtitle">fetchconfig Version 9.80</p>
+  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 9.80 of fetchconfig. Generated from CHANGES.md, branch fetchconfig-ng, commit c3c9976 (2026-12-13).</p><div class="ibm-pub-number">FCFG-0980-01</div></div>
+</header>
+<nav class="ibm-toc" aria-label="Contents">
+<h2 id="ibm-contents">Contents</h2>
+<ol>
+<li class="ibm-toc-l1"><a href="#980">9.80</a></li>
+<li class="ibm-toc-l1"><a href="#978">9.78</a></li>
+<li class="ibm-toc-l1"><a href="#977">9.77</a></li>
+<li class="ibm-toc-l1"><a href="#976">9.76</a></li>
+<li class="ibm-toc-l1"><a href="#975">9.75</a></li>
+<li class="ibm-toc-l1"><a href="#974">9.74</a></li>
+<li class="ibm-toc-l1"><a href="#973">9.73</a></li>
+<li class="ibm-toc-l1"><a href="#972">9.72</a></li>
+<li class="ibm-toc-l1"><a href="#971">9.71</a></li>
+<li class="ibm-toc-l1"><a href="#970">9.70</a></li>
+<li class="ibm-toc-l1"><a href="#969">9.69</a></li>
+<li class="ibm-toc-l1"><a href="#968">9.68</a></li>
+<li class="ibm-toc-l1"><a href="#966">9.66</a></li>
+<li class="ibm-toc-l1"><a href="#965">9.65</a></li>
+<li class="ibm-toc-l1"><a href="#964">9.64</a></li>
+<li class="ibm-toc-l1"><a href="#963">9.63</a></li>
+<li class="ibm-toc-l1"><a href="#962">9.62</a></li>
+<li class="ibm-toc-l1"><a href="#961">9.61</a></li>
+<li class="ibm-toc-l1"><a href="#960">9.60</a></li>
+<li class="ibm-toc-l1"><a href="#959">9.59</a></li>
+<li class="ibm-toc-l1"><a href="#958">9.58</a></li>
+<li class="ibm-toc-l1"><a href="#957">9.57</a></li>
+<li class="ibm-toc-l1"><a href="#956">9.56</a></li>
+<li class="ibm-toc-l1"><a href="#025">0.25</a></li>
+<li class="ibm-toc-l1"><a href="#024">0.24</a></li>
+<li class="ibm-toc-l1"><a href="#023">0.23</a></li>
+<li class="ibm-toc-l1"><a href="#022">0.22</a></li>
+<li class="ibm-toc-l1"><a href="#021">0.21</a></li>
+<li class="ibm-toc-l1"><a href="#020">0.20</a></li>
+<li class="ibm-toc-l1"><a href="#019">0.19</a></li>
+<li class="ibm-toc-l1"><a href="#018">0.18</a></li>
+<li class="ibm-toc-l1"><a href="#017">0.17</a></li>
+<li class="ibm-toc-l1"><a href="#016">0.16</a></li>
+<li class="ibm-toc-l1"><a href="#015">0.15</a></li>
+<li class="ibm-toc-l1"><a href="#014">0.14</a></li>
+<li class="ibm-toc-l1"><a href="#013">0.13</a></li>
+<li class="ibm-toc-l1"><a href="#012">0.12</a></li>
+<li class="ibm-toc-l1"><a href="#011">0.11</a></li>
+<li class="ibm-toc-l1"><a href="#010">0.10</a></li>
+<li class="ibm-toc-l1"><a href="#09">0.9</a></li>
+<li class="ibm-toc-l1"><a href="#08">0.8</a></li>
+<li class="ibm-toc-l1"><a href="#07">0.7</a></li>
+<li class="ibm-toc-l1"><a href="#06">0.6</a></li>
+<li class="ibm-toc-l1"><a href="#05">0.5</a></li>
+<li class="ibm-toc-l1"><a href="#04">0.4</a></li>
+<li class="ibm-toc-l1"><a href="#03">0.3</a></li>
+<li class="ibm-toc-l1"><a href="#02">0.2</a></li>
+<li class="ibm-toc-l1"><a href="#01">0.1</a></li>
+</ol>
+</nav>
+<main class="ibm-manual-body">
+<section class="ibm-section">
+<h2 id="980">9.80</h2>
+<ul>
+<li>SNMP device inventory: a new, model-independent collector reads
+make/model/serial/OS (plus the device's own sysName/sysLocation/sysContact)
+and stack members/FRUs over SNMP (ENTITY-MIB) during a backup and writes them
+to the fetchconfig-web dashboard DB (web schema 2.15), the per-component
+firmware/ROMMON rev to device_inventory_component.fw_version (web schema 2.16)
+and sysName/sysLocation/sysContact to device_inventory (web schema 2.17) where
+the DB has them, and the state + headline to the &lt;dev_id&gt;.status file. Off
+unless an SNMP credential is set (snmp_community or snmp_write_community for
+v1/v2c, snmp_user for v3); independent of the config backup and non-fatal
+unless snmp_fatal=on. An agent that does not answer (wrong community, filtered,
+or unreachable) fails fast after the first probe instead of timing out on
+every request. A device that answers SNMP but has no ENTITY-MIB (e.g.
+Hirschmann classic switches) still gets a one-line headline rather than
+failing -- vendor/model/OS, optionally read from a vendor private MIB via new
+"oid" lines in snmp-profiles.conf. An "override" directive in that file can
+also REPLACE a wrong ENTITY value (e.g. a chipset codename a switch reports as
+its model, like PLANET's "Luton26") from sysDescr or another OID; PLANET is
+now a built-in vendor. A device that reports its identity on an ENTITY "stack"
+entry rather than a chassis (e.g. Zyxel) has that stack entry promoted to a
+chassis so its model/serial/OS are collected; Zyxel is a built-in vendor too.
+Aruba WLAN (enterprise 14823: AOS-8 / Instant APs) is a built-in vendor; its model
+comes from the sysDescr "(MODEL: nnn)" token. The "oid"/"override" rules now also
+apply on the ENTITY-less headline path, and an "oid"/"override" OID ending in ".<em>"
+is treated as a table-column base and walked (GETNEXT) to its first row, so a MAC-
+or slot-indexed value needs no per-device index; the ".</em>" walk is opt-in per rule
+and affects no other device. A new "members" directive records one chassis member
+per row of a vendor private-MIB table - e.g. an Aruba virtual controller that lists
+its member APs in AI-AP-MIB aiAPTable - so each member's serial/model/name is
+inventoried like a stack member. String fields are read as text even when they
+contain a non-ASCII byte (e.g. an AP name with an umlaut): the SNMP session
+turns off OCTET STRING hex translation, so such a name is stored as its UTF-8
+text rather than a "0x..." hex string. Many new snmp_* options control it (transport,
+inventory depth, history, a per-device refresh interval -- see README).
+backup_duration_sec now covers the config fetch plus the SNMP read. The
+summary e-mail gains an Inventory column (per device: success/failed/N-A/
+not-due) and an Inventory count table beside the backup statistics;
+"not due" marks an snmp_inventory_interval skip.</li>
+<li>tools/fc-snmp-inventory.pl: a read-only SNMP inventory probe. It drives the
+same collector the backup uses, so it reports exactly what the inventory
+feature would store (vendor/model/serial/OS, the per-member/part list), plus
+the raw system group and ENTITY-MIB table and -- for onboarding a new device
+or vendor -- which snmp-profiles.conf directive matched. See
+README.fc-snmp-inventory.</li>
+<li>pw: credential aliases: define a user/pass once (pw: user $U1 name /
+pw: pass $P1 secret) and reference $U1/$P1 as the whole value of any
+user=/pass=/enable=/snmp_* credential, like directory: tags; pass values are
+masked. An unquoted $Name is an alias (an undefined or wrong-kind one is an
+error, never a silent literal); to use a literal starting with $ or , escape
+the first character ($ecret) or quote it ("$ecret"). A malformed pw: line
+refuses the run, and new --list-credentials lists and validates the aliases.</li>
+<li>procurve-snmp: its SNMP options moved to the snmp_* namespace
+(community -&gt; snmp_community, timeout -&gt; snmp_timeout); update affected
+device_table lines.</li>
+<li>DB history outbox drain is now concurrency- and crash-safe without a lock, so
+two fetchconfig runs may share a repository (e.g. overlapping cron jobs). Each
+spool file is claimed by an atomic rename to &lt;repo&gt;/.db-&lt;pid&gt;-&lt;ts&gt;.draining.&lt;pid&gt;
+before it is read, so exactly one drainer processes a file (no double-apply, and
+no duplicate device_inventory_component rows); a failed drain renames the file
+back and stops in order; a file orphaned by a crashed drainer is reclaimed on a
+later run (dead-PID detection, with the db_max_outbox_days drop as backstop). No
+config or schema change.</li>
+<li>DEVELOPER-GUIDE: the "Call graph -- core &lt;-&gt; model &lt;-&gt; Abstract" diagram is now
+a vertical layout that renders at full size (was shrunk to unreadable width).</li>
+<li>-P parallel fetch: fixed the work distribution. Workers shared one pipe and read
+it buffered, so one worker's stdio buffer could slurp a chunk (starving the rest)
+and a chunk boundary could split a device id between two workers (a device
+silently skipped or misprocessed) at fleet scale. Workers now pull one whole id
+at a time under an exclusive lock, read unbuffered (fetchconfig::Tools::dequeue).</li>
+<li>--rename-device-id no longer races an in-flight backup of the same device. A
+fetch releases the device-table lock after parsing, so a rename could move a
+device's files/.status and queue its DB rename while a backup of it was still
+running. The rename now also takes that device's own backup lock (when lock=on)
+and refuses (exit 2, retryable) if a backup holds it.</li>
+<li>dump_config: a backup is no longer failed when make_path reports a benign error
+for a shared date directory that a concurrent -P worker created at the same
+instant (older File::Path); the directory existing is treated as success.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="978">9.78</h2>
+<ul>
+<li>New --rename-device-id --old X --new Y: renames a device id everywhere it is
+used -- the device-table line (only field 2 is rewritten; model, host, options,
+comment and spacing are preserved, via an atomic temp+rename), the on-disk
+backup tree (every dated leaf directory &lt;repo&gt;/YYYYMM/YYYYMMDD/&lt;id&gt;/ and the
+&lt;id&gt;.run.* files in it, plus the repository-root &lt;id&gt;.status/&lt;id&gt;.debug), and,
+when a db: line is set, the backup-history database (UPDATE dev_id across
+backup_current/backup_runs/backup_versions). The new id is validated against the
+device-id rules and refused if it is already in use in the table, on disk, or in
+the DB. The operation holds an exclusive lock on a new "&lt;devices&gt;.lock" sidecar;
+an interrupted rename leaves a .rename-&lt;old&gt;-to-&lt;new&gt;.inprogress journal in the
+repository so re-running resumes it. -T previews every change (and the SQL)
+without writing. Exits 0 done, 1 if the DB change was left queued (DB
+unreachable), 2 on a validation/collision refusal.</li>
+<li>The DB rename is carried on the existing statistics outbox as a new op=rename
+record, applied by the normal drain (idempotent by WHERE dev_id=old). It needs
+GRANT UPDATE (dev_id) on the three history tables, added on the fetchconfig-web
+side; without it the op stays queued and is reported.</li>
+<li>New --replay-db-change: drain any pending history-DB operations (queued renames
+or statistics left behind while the DB was down) from every loaded device's
+repository outbox, then exit; no fetching. The catch-up after a DB outage. -T
+reports what is pending. Requires a db: line.</li>
+<li>Normal runs now take a SHARED lock on each -devices= file (the same
+"&lt;devices&gt;.lock" sidecar) while they parse it, waiting up to 2 s; a run that
+collides with an in-progress rename aborts rather than parse a table mid-change.
+If the sidecar cannot be created (e.g. a read-only directory) the run proceeds
+without locking, so this never breaks an existing deployment.</li>
+<li>The --rename-device-id report e-mail now uses the same styled frame as the
+backup summary mail (dark header bar with the inline logo and version, white
+card, copyright/version footer) via a new Mailer::build_notice_html, instead of
+a bare HTML list.</li>
+<li>--rename-device-id now preserves the device-table file's owner, group and mode
+across the atomic rewrite (the temp+rename would otherwise leave it owned by the
+caller, e.g. root under cron, with the default umask mode), so fetchconfig-web
+can still edit the table. A warning is logged if the owner cannot be restored.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="977">9.77</h2>
+<ul>
+<li>Per-version line deltas (lines_added/lines_removed on backup_versions): the
++added/-removed of the ignore-normalized diff against the previous version, so a
+same-size edit no longer reads as 0 B. The live writer computes them from the
+normalized view; --db-backfill fills them too, and UPDATEs existing rows whose
+deltas are still NULL. The two columns are owned by fetchconfig-web 2.12 - the
+engine probes for them and writes them only when present, so an older web side
+keeps working (columns stay unpopulated). Dependency-free line diff; a backfilled
+generic-template device counts raw lines (its template is not loaded).</li>
+<li>Corrected several documentation issues across DEVELOPER-GUIDE, README and the
+HTML manual (and tidied two older CHANGES entries), found by auditing the docs
+against the code: the per-device pipeline order, the backup/.status on-disk
+paths, model registration, directory-allowlist and exit-code details, the
+per-option mutual-exclusion lists (now including --db-backfill), and a few stale
+notes. No code change.</li>
+<li>Documentation consolidated into a single manual: the standalone
+fetchconfig-documentation.html/.md was merged into README.html/.md, which is now
+the one styled manual - a deduplicated superset of both. All of the old manual's
+content lives in README: the styled presentation, the command-line/flag reference,
+the full per-model option tables, and a new "Upgrading &amp; compatibility" chapter.
+fetchconfig-documentation.md/.html were removed and "make doc" no longer
+special-cases a second manual. The code-box highlighter now colours all four
+device-table directives (default:/email:/db:/directory:) consistently. The
+plain-text generator (tools/md2html.py) was also fixed: it drops the HTML-only
+hero tiles from the text README, wraps wide description tables to 80 columns,
+and renders the per-model matrix and HTML entities as ASCII. Fixed a Mermaid
+syntax error in the DEVELOPER-GUIDE sequence diagram (a ";" in a message label
+ends the statement) and refreshed the diagram SVG cache so every diagram ships
+pre-rendered. No change to fetchconfig itself.</li>
+<li>Merged README.generic-model, README.template_engine and README.record-session
+into a single README.generic-model (the generic model and template engine, plus
+the record-session.pl capture tool); the other two files were removed and all
+current references repointed. The styled doc hero now shows the full
+"fetchconfig -- &lt;title&gt;" at one size (no separate small eyebrow), and a stale
+fallback lede on docs without an intro paragraph was dropped. No change to
+fetchconfig itself.</li>
+<li>Documentation navigation and emphasis styling: DEVELOPER-GUIDE,
+README.generic-model and How-To-add-a-model now group their sidebar nav into
+labelled sections, and DEVELOPER-GUIDE drops its manual section numbers in
+favour of linked cross-references (so renumbering can no longer go stale). A
+few key asides are rendered as note/warning callouts. The plain-text doc
+generator (tools/md2html.py) now renders GitHub-alert markers ("[!NOTE]",
+"[!WARNING]") as clean "NOTE:"/"WARNING:" labels instead of leaking the raw
+marker. No change to fetchconfig itself.</li>
+<li>Cross-document references now resolve per output format: a relative sibling
+link written as "<a href="https://github.com/rainer-tammer/fetchconfig/blob/fetchconfig-ng/X.md">X.md</a>" in the Markdown becomes a link to X.html in the
+generated HTML and the bare text-twin name "X" in the plain-text version. The
+DEVELOPER-GUIDE document map uses this, so each format points at the file a
+reader of that format can actually open. No change to fetchconfig itself.</li>
+<li>Removed the DEVELOPER-GUIDE references to the deferred SSH host-key
+verification design (audit finding F3) and its out-of-tree plan file; the
+current host-key behaviour stays documented in the README security section.
+No change to fetchconfig itself.</li>
+<li>README: added a consolidated "Exit codes" section (one row per mode, plus the
+cross-cutting 255/2 codes) so a script author has every option's return status
+in one place; the per-flag exit lists are unchanged. No change to fetchconfig
+itself.</li>
+<li>Doc tooling: both doc generators now treat an inline code span as atomic, so a
+literal asterisk run inside backticks (e.g. the password mask) can no longer be
+swallowed by the bold/italic passes -- it was rendering "<code>****</code> → <code>****</code>"
+as mangled emphasis in HTML and the wrong asterisk count in the text twin.
+No change to fetchconfig itself.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="976">9.76</h2>
+<ul>
+<li>New "--db-backfill": fill the history DB from the backups already on disk -- a
+backup_versions row (sha1 recomputed from the file, identical to a live save)
+and a backup_runs row per stored backup, plus backup_current where missing.
+Idempotent and repeatable; "-T" previews the counts; needs a "db:" line and
+never overwrites a row a live run wrote. Only saved change-events are added --
+the dense run history (unchanged/failed runs) leaves no file to rebuild from.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="975">9.75</h2>
+<ul>
+<li>Optional backup-history DB writer (engine side), inert without a "db:" line
+(default: level; DBI/DBD::Pg load only then). Each run records health (one row
+per run) and change history (one row per saved backup, with sha1) to PostgreSQL
+8.2+ via a per-repository write-ahead spool (&lt;repository&gt;/.db-*) drained one
+transaction per file at end of run: the fetch path never waits on the DB, and an
+outage is non-fatal (records buffer and replay). ".status" is unchanged; the DB
+is a separate sink.</li>
+<li>Each run logs a "-----[DB writer]-----" section with the result ("all N
+record(s) written; outbox empty", or INCOMPLETE with the pending count); the
+summary mail shows it as a status box in the card (green written / red
+incomplete / grey when no "db:" is set). db: keys: db_inst, db_user, db_pass,
+db_host (IPv6-capable), db_connect_timeout (5), db_sslmode (disable),
+db_max_outbox_days (90).</li>
+<li>Summary mail renders correctly in Outlook (Word engine): the report button is a
+VML button and the status pill a table-cell badge, both behind [if mso] blocks
+(normal styled HTML for every other client). The summary tables use soft zebra
+shading, no cell borders, and border-collapse so Word leaves no inter-row gap to
+paint (the faint 1px seam it drew under darker rows); all clients render it the
+same. The HTML part is now sent quoted-printable (was 8bit) so an MTA can never
+fold a long table-row line past the 998-octet SMTP limit and corrupt the markup.</li>
+<li>Schema, writer role and grants are owned by fetchconfig-web
+(fetchconfig-web-dbsetup.pl --upgrade); the engine only writes, never DDL. See
+README ("db:") and DEVELOPER-GUIDE.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="974">9.74</h2>
+<p>Note: Several generic-model templates in ./templates are new - please test them
+against real hardware and let us know whether they work cleanly. The ones marked
+"# Note: DRAFT - please verify on real hardware." especially need confirmation;
+those marked "# Note: Verified on real hardware." have already been checked.</p>
+<ul>
+<li>Generic template engine: new prompt_settle_ms, type_delay_ms and show_cmd
+directives (plus "send show_cmd"), so templates reproduce the SSH-settle,
+slow-typing and show-command options of the Perl models.</li>
+<li>templates/: new generic-model templates derived from the existing CLI models
+(all except mediant-sbc; web/SNMP models excluded). Each carries a "# Note:"
+line marking it verified or draft; drafts need real-hardware confirmation.</li>
+<li>generate_template.pl and contrib/windows/generate_template.py scaffold the two
+timing directives as commented TODOs (they cannot be inferred from a capture).</li>
+<li>Change-report / e-mail diff masking now covers the "password encrypted &lt;hash&gt;"
+form (e.g. Zyxel): the hash is masked, the username and keywords kept.</li>
+<li>Hirschmann: the re-salted "users passwd ... :v1:&lt;hash&gt;:" field no longer forces
+a save every run - the salt is canonicalised before the changes_only compare
+(keeping the password-derived prefix), so only a real password change is saved.
+New generic-model template directive "canon /PATTERN/REPLACEMENT/" does the same.</li>
+<li>Generic model: the "trying (generic template)" debug line now also names the
+template (", model &lt;name&gt;"), so the log says which template a backup used.</li>
+<li>Docs: each shipped template now has a state-machine diagram beside it
+(templates/&lt;name&gt;.md/.html, Mermaid with an ASCII twin and a states table),
+generated from the .tmpl by tools/gen-template-docs.pl (run by "make doc"),
+indexed under "Model state machines" in README.template_engine.</li>
+<li>templates/integrity.sha1: a SHA-1 manifest of the shipped templates, generated
+by tools/integrity.pl during "make doc" (core Digest::SHA, so it works on AIX),
+so a viewer can tell a stock template from an edited or user-added one.
+Informational only; it does not affect template use.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="973">9.73</h2>
+<ul>
+<li><p>-devices= now finds a relative device-table name in the current directory
+first, then beside fetchconfig.pl (FindBin); an absolute path is used as
+given. A table kept with the script is found from any working directory.</p></li>
+<li><p>Build: "make doc" now launches the Python doc tools through tools/pyrun,
+which selects the host interpreter (python3 on Linux, python on AIX)
+instead of assuming an unversioned "python".</p></li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="972">9.72</h2>
+<ul>
+<li><p>Security: the planet model no longer writes the login and enable passwords
+(or the switch's echo of them) to the debug session log. slow_print() types
+credentials one character at a time and never touched the logs, and the
+switch echoes the password back, so with debug=on both landed in clear text
+in &lt;repository&gt;/&lt;dev_id&gt;.debug (mode 0600, but readable by anyone allowed to
+read that file). The passwords and their echoes are now kept out of the log
+(suspend_logs/restore_logs around each send and the read that consumes its
+echo); typing speed and the type_delay option are unchanged. Existing debug
+files from before this fix still contain the passwords - they are overwritten
+on the next run of that device; delete them and rotate any captured password.</p></li>
+<li><p class="ibm-lead">Model-framework code-review fixes:</p>
+<ul>
+<li><p>MikroTik: expect_enable_prompt_paging() called escape_brackets() as a
+package sub (&amp;escape_brackets), which does not exist in the MikroTik
+package and died on every fetch; it now calls the inherited
+$self-&gt;escape_brackets().</p></li>
+<li><p>ProCurveSSH: the final-line ANSI strip is now guarded against an empty
+config (matching ProCurve.pm) - a switch that answers the show command
+with nothing but its prompt no longer crashes.</p></li>
+<li><p>JunOS: chat_login() now returns undef (not 1) when the pager-disable
+command fails, so the caller treats it as a login failure instead of
+continuing with a bogus prompt.</p></li>
+<li><p>Generic template model: the template ssh_extra_opts directive is now
+actually passed to the ssh client (it was parsed but ignored); the
+procurve.tmpl directive is written in "-o Key=Value" form to match the
+ProCurveSSH model.</p></li>
+<li><p>mediant-sbc: the prompt_settle_ms option (default 150 ms) is now honoured
+on SSH (drain to idle before matching the prompt), as it already is for
+nexus-ssh and aruba-cx-ssh.</p></li>
+<li><p>Detector: device-table log masking now also masks community= values
+(previously only pass= and enable=).</p></li>
+</ul></li>
+<li><p>Removed the generic-template prompt_settle directive. It was accepted by
+the template parser and emitted by generate_template, but never consumed by
+the generic engine, whose timing is governed by per-state timeouts and
+fetch_delay. Removed from the parser, both template generators
+(generate_template.pl / .py) and the shipped templates (procurve.tmpl,
+cisco-ios.tmpl). The SSH-model option prompt_settle_ms is a different
+option and is unaffected.</p></li>
+<li><p>Removed dead code: %holding and %started (fetchconfig.pl parallel-fetch
+bookkeeping that was never read) and the unused entry_state() in
+GenericTemplateParser. dump_options() (model::Abstract) is kept as a
+documented debugging helper, with its call left commented out.</p></li>
+<li><p>Fixed the --help text: the --check-template and --template-syntax option
+descriptions were spliced together; each now describes its own option.</p></li>
+<li><p>Windows portability: fetchconfig again starts and runs on native Windows
+for telnet, web-UI and procurve-snmp devices. The SSH models no longer load
+Net::OpenSSH at compile time (Abstract::ssh_open still requires it lazily,
+only when an SSH device is fetched), so a Windows Perl without
+Net::OpenSSH/IO::Pty no longer aborts at startup. On native Windows the SSH
+models are unsupported; backup comparison (-g ... -m) and change-report
+diffs are disabled with a clear error (they need an external diff); -P is
+forced to 1 (no fork); and the lock-file O_NOFOLLOW flag is dropped where
+Fcntl lacks it. Unix/AIX behaviour is unchanged; under Cygwin/WSL
+fetchconfig behaves as on Linux.</p></li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="971">9.71</h2>
+<ul>
+<li><p>New DEVELOPER-GUIDE.md / .html: a comprehensive architecture and
+engineering guide (execution model, the per-device pipeline, parallel
+fetch, all data structures, the device-table format, the model API, the
+security mechanisms and deliberate non-mitigations, extension recipes,
+testing and conventions), with an ASCII fetch-pipeline sequence diagram
+and an Abstract-API call graph, for engineers extending fetchconfig. The
+How-To-add-a-model skeleton now sends the password with print_secret()
+(not a raw print, which would reach the .debug log) and cross-references
+the developer guide.</p></li>
+<li><p>debug=on now works for ALL device models. Previously only the SSH, HTTP
+and SNMP models (and a few telnet models) wrote a &lt;dev_id&gt;.debug session
+log; the remaining ~19 telnet models (cisco-ios, cisco-cat, cisco-pix,
+cisco-iosxr, cisco-sg300, dell, junos, fortigate, hirschmann, mikrotik,
+riverstone, acme, parks, mediant, terayon, coriant-8600, 3com-msr,
+tellabs-msr, nec-univerge-ix, dmswitch, cisco-asa, mikrotik) ignored it
+(cisco-asa and mikrotik had the debug attach commented out). A shared
+open_telnet_debug_file() helper (in model::Abstract, mirroring
+open_ssh_debug_file) now attaches the telnet dump_log to a 0600
+&lt;repository&gt;/&lt;dev_id&gt;.debug for every telnet model. Login and enable
+passwords stay out of the log because the models already send them with
+print_secret(), which suspends the log around the send.</p></li>
+<li><p>The helper tools now report the release version and accept -V/--version:
+generate_template.pl and md2html.py gained the option (record-session.pl
+already had it), and every script under tools/ is pinned to the
+fetchconfig version (9.71), so "&lt;tool&gt; --version" always matches the
+package.</p></li>
+<li><p>The "there is no latest config" notice (logged when a freshly added
+device has no previous backup yet) is now logged at info level, not
+error, and appears inside the device's own log block (after the
+-----[dev]----- header) rather than before it. It is the normal
+first-run state, not a failure.</p></li>
+<li><p>record-session.pl: fixed several capture bugs found while porting the
+tool. Secret masking now runs once at end of session on COMPLETE lines,
+so a secret, a -m token, or a typed password split across two network
+reads is masked as a whole instead of leaking (a community that spanned
+a read boundary was being saved as "xxxlic"); the .hex still keeps the
+original per-read framing. Password masking now stops at the Enter even
+when the next command arrives in the same read (it used to mask the
+command too). The .txt render no longer leaks a charset select ("ESC (
+B" shown as "(B"), an escape split across two reads, or telnet
+negotiation bytes. Over telnet the tool now answers option negotiation
+(accepts ECHO/SGA, offers TTYPE/NAWS); the raw IAC bytes stay in the
+.hex so generate_template still detects telnet captures.</p></li>
+<li><p>Documentation build ("make doc"): each *.md now regenerates BOTH its
+.html and its plain-text companion, so the shipped text files no longer
+drift out of sync with the Markdown. The title now comes from a single
+source: each .md's "# fetchconfig -- &lt;Subtitle&gt;" H1 becomes the .html</p>
+<p>&lt;title&gt; "fetchconfig &amp;mdash; &lt;Subtitle&gt;" and the text's first line
+"fetchconfig -- &lt;Subtitle&gt;". The four docs whose H1 used a different
+wording were normalised to this format. DEVELOPER-GUIDE now ships a
+plain-text version too, and md2html.py's text renderer drops HTML comment
+blocks (the &lt;!--MERMAID--&gt; diagram sources) so only the readable ASCII
+diagrams remain in the text. CHANGES and DEPENDENCIES are now kept as
+.md too (CHANGES.md, DEPENDENCIES.md), with their text and .html forms
+generated the same way. Every shipped .md source is pure 7-bit ASCII.</p></li>
+<li><p>Styled HTML documentation (new tools/render-doc.py): the .html docs now render
+as a sidebar/hero manual - scroll-spy navigation, numbered section kickers,
+callouts, styled tables, dark code blocks, IBM Plex from a CDN with a
+system-font fallback. README.md -&gt; README.html, X.md -&gt; X.html; the plain-text
+(ASCII) companions and the verbatim LICENSE still come from md2html.py. Mermaid
+diagrams (the &lt;!--MERMAID--&gt; blocks) render from the CDN with an embedded-SVG
+fallback - pre-rendered into tools/mermaid-cache/ by tools/gen-mermaid-svg.py -
+so the pages also work offline / on AIX; the plain-text docs keep the ASCII
+diagram. The HTML is 7-bit-ASCII entity-encoded (VI-safe).</p></li>
+<li><p>The top-level README is now the single documentation source, converted to
+Markdown (README.md): ALL-CAPS section headers became "##" sections (the
+in-body "IMPORTANT CHANGE ..." / "INSTALLATION (Windows)" notes became "###"
+sub-sections), and the DEVICE OPTIONS reference is now a consistent
+"Option | Description" table per module group. Its H1 is
+"# fetchconfig -- README / Documentation", so the generated page &lt;title&gt; is
+"fetchconfig — README / Documentation" (fetchconfig-web reads the</p>
+<p>&lt;title&gt; to build its Help-menu entries). The hero carries the
+testers/compatibility notice as a
+red info box plus a pointer to the fetchconfig-web companion project. The old
+hand-maintained fetchconfig-documentation.html was retired in favour of
+README.html (generated from README.md), which added the pager_cmd option the old
+page was missing. (A styled fetchconfig-documentation manual was later
+reintroduced as a generated .md and is the current reference.)</p></li>
+<li><p>contrib/windows/: Python ports of the two developer tools -
+record_session.py and generate_template.py - with the same command line
+and the same .hex/.txt formats as the Perl versions. build.cmd packages
+them into standalone record_session.exe and generate_template.exe with
+PyInstaller, so Windows users need no Perl, PuTTY or OpenSSH; the .py
+files also run on POSIX (paramiko for ssh). The notes are kept in
+contrib/windows/README.windows.md, from which "make doc" derives the
+README.windows text and .html like every other document.</p></li>
+<li><p>Licensing is now sourced from a single file, LICENSE.md: an H1 title
+wrapping the verbatim GNU GPL version 2 in a fenced block. "make doc"
+derives LICENSE (plain text) and LICENSE.html from it, and copies LICENSE
+to COPYING. The license text is preserved byte-for-byte: md2html.py now
+renders a document that is just a title plus one fenced block as a
+verbatim pass-through (no heading, no indentation, no transliteration), so
+LICENSE and COPYING are identical to the canonical FSF GPLv2 text; the
+.html keeps the text verbatim inside a &lt;pre&gt;. The license is pure 7-bit
+ASCII (the five form-feed page breaks are the FSF original's).</p></li>
+<li><p>New LICENSE-ADDITIONS.md (with derived LICENSE-ADDITIONS text and .html): a
+supplemental warranty and liability disclaimer for recipients in Germany
+and the EU. It does not alter or restrict the GPL (it adds no term within
+the meaning of GPL section 6); it clarifies how the GPLv2 warranty and
+liability disclaimers (sections 11 and 12) apply under mandatory German/EU
+law - excluding liability to the maximum extent permitted, keeping the
+mandatory carve-outs (intent, gross negligence, injury to life/body/health,
+Produkthaftungsgesetz, fraudulent concealment, Kardinalpflichten) and the
+section 521 BGB limitation for gratuitous provision - with severability and
+German governing law (CISG excluded).</p></li>
+<li><p>t/42-directory-allowlist.t now skips gracefully (plan skip_all) when
+model::Detector cannot be loaded because the transport CPAN modules
+(Net::Telnet, ...) are absent, matching the guard already used in
+t/45/46/51. Previously it used require_ok and reported a hard failure on a
+minimal host without the transports; the directory-allowlist logic it tests
+needs no transport.</p></li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="970">9.70</h2>
+<ul>
+<li><p>The e-mail's text/plain part now carries a plain-text summary - the
+statistics block and a per-device table (auto-sized columns, no diffs),
+matching the HTML data - so text-only clients and previews are useful,
+not just a "view in HTML" notice.</p></li>
+<li><p>The HTML summary e-mail was restyled to match the fetchconfig-web mail:
+a grey canvas, a white rounded card with a dark-blue (#1f4e79) header bar
+carrying a small inline logo and "fetchconfig vX.Y", and the copyright
+footer placed below/outside the card. The logo is embedded in the mail as
+multipart/related image (Content-ID &lt;fcwlogo&gt;) inside a multipart/related{
+multipart/alternative{ text/plain; text/html }; image } structure matching the
+fetchconfig-web mailer exactly - 12-byte random boundaries and folded
+multipart Content-Type headers. The embedded logo is the complete
+fetchconfig-web PNG (an earlier build shipped a truncated copy with no
+IDAT/IEND, which mail clients could not render). The summary card is 820px
+wide so the full-report link fits on one line on desktop. The full-report link
+is now a styled button with a "copy this link" text fallback, and the
+plain-text part carries the report URL too. The embedded mail logo is
+independent of the report_logo= used in the on-disk HTML report, which is
+unchanged.</p></li>
+<li><p>web_report_url is now the BASE URL of fetchconfig-web (the CGI itself,
+no query string, e.g. https://host/cgi-bin/fetchconfig-web.cgi).
+fetchconfig appends "?action=view_report&amp;file=&lt;report&gt;" automatically so
+the e-mail's "full report" link points at the specific report that was
+written, not at the overview. Any query string already on the configured
+value is ignored, so an existing "?action=report" setting keeps working.</p></li>
+<li><p>Documentation and source-comment consistency pass (README, HTML manual,
+and in-source comments brought into line with the 9.69 code - the -D/-T
+option descriptions, the same-second backup note now that writes use
+O_EXCL, and the system-directory/allowlist wording).</p></li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="969">9.69</h2>
+<ul>
+<li><p>Device locking (lock=on, default off): before backing up a device,
+fetchconfig takes an exclusive flock on a per-device lock file so two
+runs cannot back up the same device at once (overlapping cron, or a
+"Backup Now" over a cron run). On contention it retries lock_retry times
+(default 5) at lock_retry_time-second intervals (default 10), then
+records the device as "skipped" - the existing per-device backup state -
+and continues; the process exit code is NOT changed by a lock-skip. The
+lock is released automatically when the run ends (even on crash) and the
+lock file is never unlinked. Options (per-device and default:):
+lock=on|off, lock_dir=$TAG|/path, lock_retry=N (&gt;=0; 0 = skip on first
+contention), lock_retry_time=N (&gt;=1 seconds). The lock directory is
+lock_dir=, else "&lt;dir of fetchconfig.pl&gt;/.lock", created 0700 if absent;
+if it cannot be created or used, fetchconfig exits 10 after the run.
+The lock key is sha256(dev_id). A new "directory: lock $TAG /path"
+allowlist type restricts lock_dir= when an allowlist is in use. Lock
+files are opened O_NOFOLLOW and created 0600. Use a LOCAL filesystem -
+flock over NFS (AIX) is unreliable.</p></li>
+<li><p>A lock-skipped device is now reported as "skipped" in the e-mail
+summary (its own statistics row and State column) instead of "failed",
+and its per-device status file is written correctly - the skip path now
+records the repository and timing like the normal paths did. This also
+covers the system-directory and allowlist skips.</p></li>
+<li><p>New --clean-lock-dir [N]: remove lock files older than N days (default
+30, minimum 1) from the lock directory, then exit. A lock file is only
+removed if it is not currently held (flock is tried first), so an in-use
+lock is never deleted. With -T it is a dry run: it shows what would be
+removed without removing anything.</p></li>
+<li><p>A backup is written with O_EXCL: if a backup with the exact same name
+already exists - two runs completing within the same one-second
+filename resolution - fetchconfig refuses rather than silently
+truncating the earlier run's completed file and then comparing it with
+itself. (Device locking, lock=on, prevents the collision entirely; this
+is the safety net for runs that do not use it.)</p></li>
+<li><p>keep= is validated when the device table is loaded: a value that is not
+a positive integer (a typo, or an inherited default:) is rejected with a
+clear error instead of being coerced to 0 and deleting every backup for
+the device on the next run.</p></li>
+<li><p>timeout, fetch_timeout, banner_timeout and prompt_settle_ms are
+validated: a non-positive-integer value is ignored (with a warning) so
+the documented default applies, rather than coercing to 0 - where
+Net::Telnet's Timeout =&gt; 0 would block forever.</p></li>
+<li><p>Fix a permission regression from 9.68: backup files and their directories
+were being forced to owner-only (0600/0700), which broke an unprivileged
+reader - fetchconfig-web runs fetchconfig as "nobody" for -l (list), -g
+(read content) and -g -m (diff), and could no longer traverse the
+directories or read the files. Repository permissions again follow the
+process umask, as before 9.68 (a setgid repository root still propagates,
+e.g. drwxr-sr-x). Only the parallel-fetch worker scratch files, which
+live in a private temp dir and are never read that way, stay owner-only.
+Restrict the repository directory yourself if the host is shared.</p></li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="968">9.68</h2>
+<ul>
+<li><p>on_fetch_run is run without a shell: the value is split into a program
+plus literal arguments (quoting honoured) and executed directly, so
+shell syntax like ";", "|" or "$(...)" is passed as plain text, not
+interpreted. A start failure, signal or non-zero exit is logged. To run
+a pipeline, put it in a script and name the script.</p></li>
+<li><p>repository=, template_dir= and the on_fetch_run program may not be a
+system directory (/bin, /sbin, /lib*, /usr/bin, /usr/sbin, /usr/lib*,
+/usr/share, /usr/include, /etc, /boot, /dev, /proc, /sys, /run,
+/var/run, /var/lock, the root "/", or anything under them). A device
+value is rejected and the device skipped; a directory: allowlist line
+that declares one is rejected at parse time.</p></li>
+<li><p>A directory: allowlist that fails to parse (a bad or system-directory
+path, a duplicate or malformed tag) now aborts the run before any fetch
+or lookup, instead of continuing with a silently reduced allowlist.
+Each error is logged as before; the run exits non-zero.
+--list-allowed-dirs is exempt, so it can still report the errors.</p></li>
+<li><p>Without a directory: allowlist, each distinct non-system repository=,
+template_dir= and on_fetch_run directory in use is reported once per run
+as a warning, so unrestricted paths are visible. (A system directory is
+always rejected, as above - it never reaches this warning.) The
+allowlist stays optional.</p></li>
+<li><p>mask_secrets() masks by key prefix: password=, passphrase=, secret=,
+key= and token= are masked as well as pass=, enable= and community=,
+and a quoted value (commas/spaces included) is masked whole.</p></li>
+<li><p>Parallel-fetch (-P) worker scratch files (in the private temp dir) are
+created owner-only. Repository backup files and directories continue to
+follow the process umask - an unprivileged reader such as fetchconfig-web
+(running as "nobody" for -l/-g) must be able to read them, so a hardcoded
+owner-only mode is wrong here; restrict the repository directory yourself
+if the host is shared.</p></li>
+<li><p>comware-ssh, hirschmann, procurve and procurve-ssh now quote the learned
+prompt with regexp_quote_keep_bytes() like the other models, so a
+non-ASCII hostname cannot produce a prompt that never matches.</p></li>
+<li><p>Templates may declare the syntax of the config they produce with a
+"# syntax_style: &lt;token&gt;" header comment (e.g. "# syntax_style:
+cisco-ios"). It is a plain comment - the template parser and the backup
+path ignore it entirely, so it is optional and backward-compatible and
+cannot change how a device is backed up. It is metadata for a config
+viewer (e.g. fetchconfig-web) to pick a syntax highlighter for a
+generic-model backup, whose "generic" model name otherwise says nothing
+about the output syntax. New option --template-syntax PATH reads one
+template and prints its declared style to stdout (exit 0), or nothing
+(exit 1) if undeclared, or an error (exit 2) if the file is unreadable;
+log output stays on stderr so stdout carries only the value. The value
+is a free-text token [A-Za-z0-9_-]+. The shipped cisco-ios.tmpl and
+procurve.tmpl now declare their style as examples.</p></li>
+<li><p>-z and -Z gained -D and -T, mirroring -o/-e: with -D the zero-byte
+backups found are deleted (each by one plain unlink on its exact path -
+only the files, not directories; run -e -D afterwards to prune any
+emptied day/month dirs), and -T previews them ("would delete: unlink
+..."). Without -D the behaviour is unchanged (list only). The exit
+status is still that of the check (1 if any zero-byte backups were
+found, 0 otherwise), whether or not they were deleted. -D now accepts
+-o, -e, -z or -Z; -T still requires -D.</p></li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="966">9.66</h2>
+<ul>
+<li><p>cisco-asa-ssh and cisco-asa: a rejected enable password no longer hangs
+the fetch for the whole fetch_timeout. The ASA re-prompts "Password: "
+when the enable secret is wrong; the models now detect that second
+prompt and fail immediately with "enable failed: the device rejected
+the enable password ..." (the message points at a likely cause - a
+missing device-specific enable= falling back to a default: enable= that
+does not apply). The successful path (enable accepted, "#" prompt) is
+unchanged.</p></li>
+<li><p>Change report: the Devices sidebar is hidden when the report is printed
+(an @media print rule), so the printed page uses the full width.</p></li>
+<li><p>New documented device option "site=": a free-text site/location tag, like
+comment= (fetchconfig itself does not use it). It is intended for the
+fetchconfig-web application, which uses it for per-site access control -
+users see and edit only the devices whose site matches a site assigned in
+their user record; a device with no site= is visible only to "all sites"
+(site 0) users. Values should be single-byte characters. (The device-table
+parser already accepted arbitrary key=value options, so no parser change
+was needed - this documents site= as an official option.)</p></li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="965">9.65</h2>
+<ul>
+<li><p>Change report: the "Changes" count per device now counts diff hunks (the
+number of places that differ) instead of old+new diff lines, which
+double-counted each changed line (e.g. 2 changed lines showed as 4).</p></li>
+<li><p>Report masking: added the Hirschmann "users passwd &lt;user&gt; :vN:&lt;hash&gt;:"
+form - the username is kept and only the hash is masked (the generic
+passwd rule no longer masks the username on these lines). The :vN:&lt;hash&gt;:
+token is masked wherever it appears.</p></li>
+<li><p>Report masking: added built-in masking for "wpa-passphrase &lt;value&gt;" and a
+bare "key &lt;hex&gt;". New email: report_hide=&lt;regex&gt; option (one per line,
+accumulating) masks the matched substring with **** for secrets the
+built-ins do not cover; invalid patterns are logged and skipped. All
+masking (built-in and custom) is governed by the mask_secrets master.
+The report_hide value is taken verbatim (the whole rest of the line), so a
+regex may contain commas (e.g. {m,n}), = and spaces with no quoting.</p></li>
+<li><p>A first-ever backup is now reported as "initial" (not "changed") in the
+e-mail summary (its own statistics row and the device row) and in the
+change report. A first backup has no previous config to compare against,
+so marking it "changed" was misleading; "initial" is detected from the
+absence of a previous backup at save time.</p></li>
+<li><p>Change report: a new device (one backup, no previous config) is now
+detected from the backup count and reported as "New" without attempting a
+diff - this removes the spurious, duplicated "requested backup 2 but only
+1 available" error lines a first-ever backup produced.</p></li>
+<li><p>Change reports. After a run fetchconfig can write an HTML change report (a
+summary table plus a coloured diff per changed device) to an allowlisted
+"report" directory, and embed up to email_max_diff device diffs in the summary
+e-mail (email_max_diff defaults to 0 - no diffs unless set) with a link to the
+full report. New "directory: report" and "directory: report none" allowlist
+entries (the allowlist, when present, now covers four types). New email:
+options report_dir, write_report, email_max_diff, web_report_url, report_logo
+(embedded, 250x50), report_days
+(prune, exact-name unlink) and mask_secrets. Secret masking is best effort
+(common forms, after diffing, both sides) - reports remain sensitive. Each
+report diff is an "armored" &lt;div data-device=...&gt; for fetchconfig-web. No
+new libraries (MIME::Base64 is core). report_dir should be group-owned by
+the web server group with the setgid bit (g+s) so reports inherit the group
+for fetchconfig-web; fetchconfig does not change ownership itself.</p></li>
+<li><p>procurve.tmpl: dropped the trailing space in the /Username:/ and
+/Password:/ expects - on a VT100/telnet device the space can arrive in a
+separate read, causing an intermittent login timeout. Validated over
+telnet on R.11 (menu) and K.15 (direct-to-CLI) firmware.</p></li>
+<li><p>SECURITY FIX: the directory: allowlist was bypassed when repository=,
+template_dir= or on_fetch_run= was set only on a default: line - the
+check read the device line only. Enforcement now validates the effective
+value (default + device) via a new dev_option_raw accessor.</p></li>
+<li><p>Template grammar: every state is now declared with the "state" keyword,
+including the per-transport entry states (e.g. "state state_login_ssh"),
+so a state header is always recognisable. An explicit "-&gt; stay" transition
+is accepted (a plain expect with no arrow still defaults to stay). The two
+shipped templates and generate_template.pl were updated accordingly.</p>
+<p>INCOMPATIBLE grammar change - a template written for 9.64 or earlier will
+no longer parse. To migrate, add the "state" keyword before each bare
+entry-state header:
+state_login_ssh        -&gt;  state state_login_ssh
+state_password_ssh     -&gt;  state state_password_ssh
+state_login_telnet     -&gt;  state state_login_telnet
+state_password_telnet  -&gt;  state state_password_telnet
+(goto targets and other states are unchanged.) Verify with
+"fetchconfig.pl --check-template PATH".</p></li>
+<li><p>generate_template.pl no longer emits the removed
+first_config_line_starts_with directive (it emits capture_from), and uses
+the new state syntax.</p></li>
+<li><p>Directory allowlist state is reset at each device-table load (safe for a
+future long-lived process).</p></li>
+<li><p>Documentation: reorganised the HTML manual into a clearer flow (front
+matter, getting started, configuration, supported devices, features,
+reference), added a Key concepts intro and a Security cross-reference to
+the allowlist, and documented the template lexical conventions and the
+stay transition. Silenced two harmless "used only once" compile warnings.</p></li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="964">9.64</h2>
+<ul>
+<li><p>directory: $TAG aliases are now expanded centrally in dev_option, so ALL
+commands that read repository=/template_dir=/on_fetch_run= (fetch, -g, -l,
+-z, -Z, -e, -o, -s, -S, -t, --list-allowed-dirs) resolve a $TAG to its
+real path - previously only fetch and -t did, so e.g. -l reported "no
+backups" when the table used repository=$REPO1. -t still shows the
+configured value (the $TAG) in its template_dir column.</p></li>
+<li><p>Fix -t/--list-template: a generic device that inherits template_dir from
+the "default: generic" line was wrongly reported as a "device" entry
+(duplicating the default directory). It is now correctly counted under the
+default scope; only a device's OWN template_dir= makes a "device" entry.</p></li>
+<li><p>Fix -t/--list-template with directory: $TAG aliases: a template_dir set to
+a $TAG (as fetchconfig-web writes it) is now expanded to scan the real
+directory instead of failing. The template_dir column shows the configured
+value (the $TAG or literal path) so a consumer can match the device table;
+full_path is always the real resolved path.</p></li>
+<li><p>directory: allowlist extended with a third type, fetch_run, constraining
+on_fetch_run= to programs in allowed directories ($TAG expanded in place;
+"directory: fetch_run none" forbids on_fetch_run). A directory: section
+must now cover all three types (repository, template, fetch_run).</p></li>
+<li><p>New optional directory: allowlist in the device table. When present, a
+device's repository= and template_dir= must name a listed directory (by
+$TAG or exact path, trailing slash ignored, paths checked for /../, /./ and
+illegal characters, typed repository/template); an off-list value is rejected
+at fetch time and the device skipped. Absent section = no enforcement. New
+--list-allowed-dirs prints AND lints the allowlist (exit 2 if an entry is
+malformed or its directory is missing). Intended to let a less-trusted editor
+(fetchconfig-web) change devices without widening the set of usable
+directories.</p></li>
+<li><p>-t/--list-template output changed to one TAB-separated row per template:
+&lt;id&gt; &lt;section&gt; &lt;full_path&gt; &lt;model&gt; &lt;template_dir&gt;, where &lt;section&gt; is
+"default" (the default: scope's directory, or the program default) or
+"device" (a device-specific template_dir=), so a consumer can populate the
+defaults editor and the device editor from one cached query. Device
+directories are deduplicated by configured path; a model may appear under
+both sections. Every directory to be scanned must exist - a missing
+configured path now exits 2.</p></li>
+<li><p>Fix -t/--list-template: template directories are now deduplicated by their
+real (symlink-resolved) path, so the same physical templates directory
+reached through different paths (e.g. an install-dir version symlink) is
+scanned and listed once, not twice. Configured template_dir= paths are
+listed before the default templates/ fallback.</p></li>
+<li><p>README/HTML/device_table.example: clarified that the generic model's
+model= (template selection) may be set on a "default: generic" line and is
+inherited by all generic devices, with per-device override.</p></li>
+<li><p>README: renamed the "OPTIONS" section to "DEVICE OPTIONS" and restored the
+blank line before "PROCURVE SNMP BACKUPS".</p></li>
+<li><p>README/HTML: the generic model is now the first entry in the per-model
+options list (README OPTIONS section) and the first row of the HTML
+per-model option matrix (was missing from the matrix, and listed last in
+the README).</p></li>
+<li><p>README/HTML: the command-line options are now grouped by purpose
+(retrieval, housekeeping, template, fetching, output, generic) instead of
+one flat list under "retrieving a config"; -t/--list-template and
+--check-template are included in the reference. No behaviour change.</p></li>
+<li><p>-v / --version now prints just the program version to stdout and exits 0
+(previously -v exited after the startup banner without a clean version
+line).</p></li>
+<li><p>New -t / --list-template option: list the templates found in the default
+templates/ directory (always scanned) and in every template_dir= a loaded
+device configures, numbered, unique names; exit 0 if any found, 1 if none.
+It reads template_dir from the generic model's "default: generic
+template_dir=..." line as well as from individual devices, and logs each
+scanned directory as "N. template dir: &lt;path&gt;".</p></li>
+<li><p>Makefile.PL: new "make doc" target regenerates the .md-derived docs
+(README.*, How-To-add-a-model) via tools/md2html.py.</p></li>
+<li><p>New --check-template PATH option: structurally validate a generic-model
+template (grammar plus the load-time validator) without a device, and
+exit 0 (ok), 1 (errors) or 2 (file problem). PATH is the full path to the
+.tmpl file (a bare name is not resolved, as the same name can exist in
+different template_dir directories). It is a structural check only; it
+does not verify the template against a real device.</p></li>
+<li><p>make test now validates every shipped templates/*.tmpl
+(t/41-shipped-templates.t), so a structurally broken template cannot be
+released.</p></li>
+<li><p>Orphaned-backup cleanup (-o) now also finds a removed device's
+&lt;dev_id&gt;.status and &lt;dev_id&gt;.debug files at the repository root, not only
+its dated backup directories. They are listed by -o and, with -D, deleted
+with the orphaned backups (exact-name match, each file individually). This
+clears a decommissioned device's debug log, which can contain credentials.</p></li>
+<li><p>Documentation: clarified in the generic-model and template-engine notes
+that the SAVED CONFIG itself contains credentials (encrypted or not),
+independent of the debug-log password masking, so a backup is sensitive
+even though the debug log masks the passwords sent during login.</p></li>
+<li><p>Documentation: reworded the SECURITY NOTES in README and the HTML manual
+to note that config secrets are not always hashed - SNMP communities and
+some routing/VPN keys are cleartext, and Cisco type-7 passwords are
+reversible - rather than implying everything is a one-way hash.</p></li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="963">9.63</h2>
+<ul>
+<li><p>The main README and fetchconfig-documentation.html now include a short
+overview of the template-driven generic model, pointing to
+README.generic-model, README.template_engine and README.record-session
+(the HTML links to the .html versions).</p></li>
+<li><p>Added a template-driven "generic" model: a device can be backed up from
+a template file (templates/&lt;name&gt;.tmpl) instead of a hand-written Perl
+module. The template describes the login, enable, show and logout
+interaction as a small state machine - expect/send steps with the
+transport, prompt, timeouts, interrupt screens and ignore-lines as data</p>
+<ul>
+<li>and the model fetchconfig/model/GenericTemplate.pm interprets it,
+reusing the shared SSH transport, prompt handling and escape stripping.
+A device selects it with model=&lt;name&gt;; transport is ssh or telnet. Per-
+transport entry states (state_login_ssh, state_login_telnet and their
+password states) let one template serve both transports. Verified
+against Cisco IOS-XE over telnet and SSH. The engine is new; verify a
+template against the target device before relying on it in production.</li>
+</ul></li>
+<li><p>Added templates for two device families: cisco-ios.tmpl (clean CLI,
+telnet and SSH) and procurve.tmpl (HP ProCurve menu/VT100 firmware,
+using escape stripping, interrupt screens and menu navigation).</p></li>
+<li><p>Added tools/generate_template.pl, which scaffolds a template from a
+session captured with record-session.pl. It infers the transport,
+prompt, show command and capture boundaries and marks the remaining
+judgement calls; the output is a draft to review and test.</p></li>
+<li><p>Added template directives to trim the saved configuration: capture_from
+starts the file at the first line matching a regex, and skip_first drops
+a fixed number of leading lines, so the echoed command and the
+"Building configuration..." preamble are removed and the file starts at
+the real configuration, as a direct TFTP backup would. The number of
+lines dropped and the number saved are logged.</p></li>
+<li><p>Added the send_match template action, which selects a menu item by its
+shown number (the captured group of an expect regex) rather than a
+hard-coded key, so a device that renumbers its menu still works.</p></li>
+<li><p>Fixed clear-text passwords in the telnet session debug log: passwords
+are now sent through a shared helper (print_secret) that suspends
+dump_log around the write, so debug=on no longer records them. This
+applies to every telnet-capable model, not only the generic one.</p></li>
+<li><p>Documentation (README.template_engine, README.generic-model,
+README.record-session) is now written in Markdown, with the plain-text
+and HTML versions generated by tools/md2html.py; "md2html.py --all DIR"
+converts a whole tree.</p></li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="962">9.62</h2>
+<ul>
+<li><p>Replaced the hand-rolled command-line parser with Getopt::Long. The
+single-dash option syntax is unchanged, and "-g=value" is now accepted
+alongside "-g value".</p></li>
+<li><p>Added tools/record-session.pl, a standalone helper that records a telnet
+or SSH session with a device as a byte-accurate hex dump and a readable,
+VT100-emulated transcript, for developing models and gathering test
+fixtures. Known secrets and password-prompt input are masked; see
+README.record-session.</p></li>
+<li><p>Added the DEPENDENCIES file, documenting which Perl modules are core and
+which come from CPAN, per feature, for the supported Perl versions.</p></li>
+<li><p>Added a LICENSE file (GPL-2.0-or-later, matching COPYING) and a
+.gitignore.</p></li>
+<li><p>Fixed the HTML manual's sidebar navigation to follow the document's
+reading order.</p></li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="961">9.61</h2>
+<ul>
+<li><p>Moved the repository maintenance and lookup modes (-g, -l, -z, -Z, -o,
+-e, -s, -S) out of fetchconfig.pl into a new module, fetchconfig/Tools.pm.
+Behaviour is unchanged - every mode keeps its arguments and exit codes -
+and fetchconfig.pl drops from about 1700 to under 600 lines.</p></li>
+<li><p>Added a test suite under t/, run with "prove -I. t/" or "make test":
+pure-function tests (escape stripping, prompt quoting, backup-filename
+and timezone parsing, option handling) and filesystem tests against
+temporary repositories (backup writing, latest-backup selection,
+change comparison, directory maintenance). 178 assertions across eight
+files; only core Perl is required.</p></li>
+<li><p>Added Makefile.PL. "make test" runs the suite; "make" and "make install"
+are placeholders (fetchconfig is installed by hand, see the README).</p></li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="960">9.60</h2>
+<ul>
+<li><p>Added the mediant-sbc model for AudioCodes Mediant SBCs and gateways
+with the current Cisco-style CLI, over SSH (default) or telnet. It
+drives the device's pager, enters enable mode, and reads the
+configuration; an automatic transport fallback never downgrades a
+credential from SSH to cleartext on an authentication failure.</p></li>
+<li><p>Added shared wait_for_command_prompt() handling for full-screen and
+menu-driven CLIs, with a per-model hook for the banners and menus a
+device interposes before its prompt; ProCurve now uses it.</p></li>
+<li><p>Added a "How to add a model" manual (Markdown and HTML) and a small,
+dependency-free generator (tools/md2html.py) that produces the HTML
+from the Markdown.</p></li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="959">9.59</h2>
+<ul>
+<li><p>Added a shared SSH transport (ssh_open) used by all SSH models, with a
+per-model hook for the legacy key-exchange and cipher settings older
+switches require. Removed the duplicated connection code from the
+individual models.</p></li>
+<li><p>Fixed the debug trace for SSH models so that debug=on records the SSH
+client's own diagnostics followed by the session, in a 0600 file.</p></li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="958">9.58</h2>
+<ul>
+<li><p>Added shared expect_enable_prompt() handling with per-model hooks
+(prompt prefix and suffix) for device-specific prompts, and migrated
+the models to it, removing their private copies where no
+model-specific behaviour was needed. Login and enable-mode behaviour
+is unchanged.</p></li>
+<li><p>Added shared ANSI/VT100 escape-sequence stripping and migrated the
+ProCurve models to it.</p></li>
+<li><p>Added parallel device fetching (-P N): independent devices are fetched
+concurrently, with each device's output shown as one uninterrupted
+block in completion order. -P 1 (the default) is unchanged.</p></li>
+<li><p>Fixed ProCurve cursor-control and hide-cursor escape handling, and
+stopped treating an empty configuration as valid data.</p></li>
+</ul>
+<ul>
+<li>Fixed a race between parallel workers (-P) and the repository scan.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="957">9.57</h2>
+<ul>
+<li><p>Added the nexus-ssh model for Cisco Nexus (NX-OS) over SSH.</p></li>
+<li><p>Made the per-device repository scan much faster by descending only
+into the relevant directory instead of walking the whole tree.</p></li>
+<li><p>Completed the model list in the README.</p></li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="956">9.56</h2>
+<p>This entry summarises how the 9.x fork differs from upstream 0.25.
+Intermediate fork versions that were later superseded are not listed.</p>
+<p>MODELS AND TRANSPORTS</p>
+<ul>
+<li><p>Added SSH counterparts of the telnet models where the device allows it
+(Cisco IOS, Cisco ASA, Comware, ProCurve). These transports do not
+verify the SSH host key; the limitation is documented.</p></li>
+<li><p>Added new models and transports: Comware (SSH), Hirschmann, Zyxel,
+PLANET (SSH), Aruba CX (SSH), TP-Link Easy Smart (web UI), ProCurve
+1700 (web UI), and ProCurve ProVision (SNMP + TFTP).</p></li>
+<li><p>Improved prompt handling for devices that change their prompt between
+login, enable, configuration and command modes.</p></li>
+<li><p>Added per-model handling of volatile configuration lines so that
+values expected to change between fetches do not create spurious
+differences.</p></li>
+<li><p>A failed fetch no longer replaces a good backup with an empty file.</p></li>
+</ul>
+<p>BACKUP FILES AND COMPARISON</p>
+<ul>
+<li>Preserved the trailing newline in saved configurations.</li>
+<li>Parse backup timestamps and timezone tokens (numeric offset, AIX,
+Solaris and Windows forms) and order backups by parsed time rather
+than by filename.</li>
+<li>Validated the filename suffix option (filename_append_suffix).</li>
+<li>Gave operations a 30-second default timeout so they cannot wait
+indefinitely.</li>
+</ul>
+<p>COMMAND-LINE OPTIONS</p>
+<ul>
+<li>Added maintenance and lookup options for listing, retrieving,
+comparing and cleaning up stored configurations (-g, -m, -n, -l, -z,
+-Z, -s, -S, -o, -e, -D, -T), and -f to write results to a file.</li>
+<li>Clearer errors for invalid option combinations and values.</li>
+</ul>
+<p>E-MAIL</p>
+<ul>
+<li>Added an e-mail summary of each run, with options for recipients,
+formatting and TLS, and without exposing passwords in diagnostics.</li>
+</ul>
+<p>STATUS</p>
+<ul>
+<li>Added a per-device status file recording the outcome of the last run,
+so a failed fetch does not leave misleading success information.</li>
+</ul>
+<p>SECURITY</p>
+<ul>
+<li>Validated device identifiers and other externally supplied values.</li>
+<li>Masked passwords and community strings in logs and e-mail.</li>
+<li>Created debug files with restrictive (0600) permissions.</li>
+<li>Used safer filesystem calls (three-argument open, File::Path).</li>
+<li>Documented the security limitations of each transport.</li>
+</ul>
+<p>CORE</p>
+<ul>
+<li>Reduced duplicated per-model code by moving common behaviour into
+shared helpers.</li>
+<li>Improved error propagation so failures are reported rather than
+silently treated as success.</li>
+<li>Preserved command-line and backup compatibility throughout.</li>
+</ul>
+<p>DOCUMENTATION</p>
+<ul>
+<li>Updated the README, model documentation, command-line help and
+configuration examples for the new models, transports and options.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="025">0.25</h2>
+<ul>
+<li>CiscoSG300.pm: support for Cisco SG300.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="024">0.24</h2>
+<ul>
+<li>Coriant8600.pm: support for Coriant 8600.</li>
+<li>CiscoIOSXR.pm: support for Cisco IOS XR.</li>
+<li>NECUnivergeIX.pm: support for NEC Univerge IX series.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="023">0.23</h2>
+<ul>
+<li>support for -line=string switch for passing device table lines
+directly into the command-line.</li>
+<li>option on_fetch_cat=1 issues current configuration to stdout.</li>
+<li>Acme.pm: support for Oracle Acme Packet.</li>
+<li>Mediant.pm: support for Audiocodes Mediant.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="022">0.22</h2>
+<ul>
+<li>JunOS.pm: support for Juniper JunOS.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="021">0.21</h2>
+<ul>
+<li>TellabsMSR.pm: support for Tellabs MSR Routers.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="020">0.20</h2>
+<ul>
+<li>CiscoPIX.pm: support for Cisco PIX.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="019">0.19</h2>
+<ul>
+<li>suport for Mikrotik RB800.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="018">0.18</h2>
+<ul>
+<li>support for 3Com MSR devices.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="017">0.17</h2>
+<ul>
+<li>bug #25475: Stuart Schneis added compatibility for Dell 6224P, 5324, 5424</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="016">0.16</h2>
+<ul>
+<li>rip@devco.net added CiscoASA.pm sr #106606: Cisco ASA Support</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="015">0.15</h2>
+<ul>
+<li>support equal '=' character in values for options.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="014">0.14</h2>
+<ul>
+<li>option timezone=hide omits timezone name from file name.</li>
+<li>added DmSwitch.pm for Datacom DmSwitch devices.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="013">0.13</h2>
+<ul>
+<li>resort to strftime -%Z for tz name in systems which
+lack support for strftime %z for tz offset (Solaris 7).</li>
+<li>added FETCHCONFIG_DEV_ID and FETCHCONFIG_DEV_HOST
+environmental variables to external on_fetch_run program.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="012">0.12</h2>
+<ul>
+<li>option on_fetch_run to call an external program whenever
+a config backup is fetched.</li>
+<li>append timezone offset to backup filename.</li>
+<li>Sergey Alexanov added Terayon.pm for Old Terayon 3200/3500 CMTS.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="011">0.11</h2>
+<ul>
+<li>add retrieval timing info into log.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="010">0.10</h2>
+<ul>
+<li>bug #21501: Problem if device-specific-options are not specified</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="09">0.9</h2>
+<ul>
+<li>Slightly better device table parser in order to support
+options with blank spaces. Example: show_cmd=show run</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="08">0.8</h2>
+<ul>
+<li>Julien Louis added Dell.pm for Dell PowerConnect switches.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="07">0.7</h2>
+<ul>
+<li>added Riverstone.pm for Alcatel Ethernet Routers.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="06">0.6</h2>
+<ul>
+<li>added Parks.pm.</li>
+<li>log program version. (cmd line option: -v)</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="05">0.5</h2>
+<ul>
+<li>added show_cmd option for older routers in CiscoIOS.pm. (Task 6204)</li>
+<li>added FortiGate.pm.  (Doug Schaapveld / Task 6205)</li>
+<li>modified CiscoIOS.pm, FortiGate.pm to strip leading "show" commands
+and other info.  This results in clean configs that can be used
+as-is to restore a device.  (Doug Schaapveld)</li>
+<li>added ProCurve.pm for HP Procurve switches.  (Doug Schaapveld)</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="04">0.4</h2>
+<ul>
+<li>added CiscoCAT.pm contributed by Marcos Sandez.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="03">0.3</h2>
+<ul>
+<li>ported to Windows.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="02">0.2</h2>
+<ul>
+<li>new filesystem layout.</li>
+<li>FSF address updated.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="01">0.1</h2>
+<ul>
+<li>notes about the device id.</li>
+<li>copyright notice at beginning of source files.</li>
+<li>added this CHANGES file.</li>
+</ul>
+</section>
+</main>
+</body>
+</html>

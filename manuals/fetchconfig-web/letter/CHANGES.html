@@ -1,0 +1,1977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fetchconfig-web -- Change Log: fetchconfig-web Version 2.19</title>
+<meta name="author" content="Rainer Tammer">
+<meta name="generator" content="md2ibm.py">
+<style>
+:root {
+  --ibm-blue: #0056b3;
+  --ibm-ink: #000000;
+  --ibm-bg: #ffffff;
+  --ibm-screen-bg: #f4f4f4;
+  --ibm-border: #888888;
+  --font-sans: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Times New Roman", Times, Georgia, serif;
+  --font-mono: "Courier New", Courier, monospace;
+  --margin-left-col: 13rem;
+}
+
+@page {
+  size: letter;
+  margin: 0.9in 0.8in 0.9in 1.75in;
+  @top-left {
+    content: string(chapter-title);
+    font-family: var(--font-sans);
+    font-size: 8.5pt;
+    border-bottom: 0.5pt solid #000;
+    width: 100%;
+  }
+  @bottom-left {
+    content: "© Copyright Rainer Tammer 2026";
+    font-family: var(--font-sans);
+    font-size: 8pt;
+  }
+  @bottom-right {
+    content: counter(page);
+    font-family: var(--font-sans);
+    font-weight: bold;
+    font-size: 9pt;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--ibm-bg);
+  color: var(--ibm-ink);
+  font-family: var(--font-serif);
+  font-size: 10.5pt;
+  line-height: 1.45;
+  margin: 0 auto;
+  max-width: 56rem;
+  padding: 2rem 2rem 4rem calc(var(--margin-left-col) + 2rem);
+}
+
+/* Cover Header */
+.ibm-cover {
+  margin-left: calc(-1 * var(--margin-left-col));
+  border-top: 6pt solid var(--ibm-blue);
+  border-bottom: 2pt solid var(--ibm-ink);
+  padding: 1.5rem 0 1.25rem 0;
+  margin-bottom: 2.5rem;
+}
+
+.ibm-brand {
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-size: 20pt;
+  letter-spacing: 0.12em;
+  color: var(--ibm-blue);
+  margin-bottom: 0.25rem;
+}
+
+.ibm-doc-type {
+  font-family: var(--font-sans);
+  font-size: 9pt;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1.5rem;
+}
+
+.ibm-title {
+  font-family: var(--font-sans);
+  font-size: 22pt;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 0.5rem 0;
+}
+
+.ibm-subtitle {
+  font-family: var(--font-sans);
+  font-size: 12pt;
+  font-weight: 400;
+  margin: 0 0 1.5rem 0;
+}
+
+.ibm-pub-number {
+  font-family: var(--font-mono);
+  font-size: 9.5pt;
+  font-weight: bold;
+}
+
+/* Outdented Headings & Rules */
+h2 {
+  string-set: chapter-title content();
+  font-family: var(--font-sans);
+  font-size: 14pt;
+  font-weight: 700;
+  margin: 2.25rem 0 0.75rem calc(-1 * var(--margin-left-col));
+  padding-top: 0.4rem;
+  border-top: 1.25pt solid var(--ibm-ink);
+  page-break-after: avoid;
+}
+
+h3 {
+  font-family: var(--font-sans);
+  font-size: 11.5pt;
+  font-weight: 700;
+  margin: 1.5rem 0 0.5rem calc(-1 * var(--margin-left-col));
+  page-break-after: avoid;
+}
+
+h4 {
+  font-family: var(--font-sans);
+  font-size: 10.5pt;
+  font-weight: 700;
+  margin: 1.1rem 0 0.35rem 0;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 0.75rem 0;
+}
+
+/* Inline Code & UI Elements */
+code, .ibm-cmd {
+  font-family: var(--font-mono);
+  font-size: 9.5pt;
+}
+
+.ibm-ui {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 9.5pt;
+}
+
+/* Screen & Railroad Syntax Blocks */
+.ibm-screen {
+  background: var(--ibm-screen-bg);
+  border: 0.75pt solid var(--ibm-border);
+  font-family: var(--font-mono);
+  font-size: 9pt;
+  line-height: 1.35;
+  padding: 0.65rem 0.85rem;
+  margin: 0.9rem 0;
+  overflow-x: auto;
+  page-break-inside: avoid;
+}
+
+.ibm-syntax {
+  background: transparent;
+  border-left: 2pt solid var(--ibm-ink);
+  font-family: var(--font-mono);
+  font-size: 9pt;
+  line-height: 1.25;
+  padding: 0.4rem 0 0.4rem 0.75rem;
+  margin: 0.9rem 0;
+  overflow-x: auto;
+  page-break-inside: avoid;
+}
+
+/* Admonitions (Note, Attention, Caution, Danger) */
+.ibm-note {
+  border-top: 1pt solid var(--ibm-ink);
+  border-bottom: 1pt solid var(--ibm-ink);
+  padding: 0.55rem 0;
+  margin: 1rem 0;
+  page-break-inside: avoid;
+}
+
+.ibm-note--danger,
+.ibm-note--caution {
+  border: 1.5pt solid var(--ibm-ink);
+  padding: 0.65rem 0.8rem;
+}
+
+.ibm-note-label {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 9.5pt;
+  margin-right: 0.4rem;
+}
+
+/* Parameter Lists */
+.ibm-parml {
+  margin: 0.75rem 0;
+}
+
+.ibm-pt {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 9.5pt;
+  margin-top: 0.5rem;
+}
+
+.ibm-pd {
+  margin: 0.15rem 0 0.5rem 1.5rem;
+}
+
+/* Tables */
+.ibm-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 9.5pt;
+  page-break-inside: avoid;
+}
+
+.ibm-table th {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  text-align: left;
+  border-top: 1.5pt solid var(--ibm-ink);
+  border-bottom: 1pt solid var(--ibm-ink);
+  padding: 0.4rem 0.5rem;
+}
+
+.ibm-table td {
+  vertical-align: top;
+  border-bottom: 0.5pt solid #cccccc;
+  padding: 0.4rem 0.5rem;
+}
+
+.ibm-table tbody tr:last-child td {
+  border-bottom: 1.5pt solid var(--ibm-ink);
+}
+
+/* Responsive fallback for narrow screens */
+@media screen and (max-width: 768px) {
+  body {
+    padding: 1.25rem;
+  }
+  .ibm-cover, h2, h3 {
+    margin-left: 0;
+  }
+}
+
+@media print {
+  body {
+    max-width: none;
+    padding: 0;
+  }
+  .ibm-cover, h2, h3 {
+    margin-left: -1.15in;
+  }
+}
+
+/* ==========================================================================
+   Extensions (not part of the reference sheet): contents, figures, lists,
+   long-block pagination, screen sizes from the type rules, link colours.
+   ========================================================================== */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+h1, h2, h3, h4, .ibm-table th, .ibm-note-label { letter-spacing: -0.01em; }
+h1 code, h2 code, h3 code, h4 code { font-size: 0.92em; font-weight: 700; }
+
+a { color: var(--ibm-blue); }
+hr { border: 0; border-top: 0.5pt solid var(--ibm-ink); margin: 1.5rem 0; }
+ul, ol { margin: 0 0 0.75rem 0; padding-left: 1.35rem; }
+li { margin: 0 0 0.3rem 0; }
+li > ul, li > ol { margin: 0.3rem 0 0.3rem 0; }
+ul ul { list-style: "\2013\00a0\00a0"; }
+li > p { margin-bottom: 0.35rem; }
+blockquote { margin: 0.9rem 0 0.9rem 1.5rem; }
+img { max-width: 100%; height: auto; }
+p, li, dd { orphans: 2; widows: 2; }
+.ibm-lead { page-break-after: avoid; }
+
+/* Cover extras */
+.ibm-logo-bar { line-height: 1.1; }
+.ibm-logo { float: right; margin: 0 0 0.5rem 1.5rem; }
+.ibm-title { color: var(--ibm-blue); }
+
+/* Open title page (default): label and logo on top, large title, no frame */
+.ibm-cover.ibm-cover--open {
+  border-top: 0; border-bottom: 0.5pt solid var(--ibm-ink); padding: 0.5rem 0 1.25rem 0;
+}
+.ibm-cover--open .ibm-logo-bar { min-height: 0.8in; margin-bottom: 2.25rem; }
+.ibm-cover--open .ibm-doc-type { margin: 0; padding-top: 0.24in; }
+.ibm-cover--open .ibm-brand { font-size: 12pt; margin: 0; padding-top: 0.1in; }
+.ibm-cover--open .ibm-brand + .ibm-doc-type { padding-top: 0.05in; }
+.ibm-cover--open .ibm-title { font-size: 30pt; margin-bottom: 0.9rem; }
+.ibm-cover--open .ibm-subtitle { font-size: 13pt; max-width: 34rem; margin-bottom: 2.5rem; }
+.ibm-cover-foot { display: flex; justify-content: space-between; align-items: flex-end; }
+.ibm-cover-foot .ibm-edition { margin: 0 2rem 0 0; }
+.ibm-cover-foot .ibm-pub-number { font-size: 8.5pt; font-weight: normal; white-space: nowrap; margin-left: auto; }
+.ibm-edition {
+  font-family: var(--font-sans);
+  font-size: 8.5pt;
+  margin: 0.9rem 0 0 0;
+  max-width: 34rem;
+}
+
+/* Contents */
+.ibm-toc ol { list-style: none; margin: 0 0 2rem 0; padding: 0; }
+.ibm-toc li { margin: 0; font-family: var(--font-sans); font-size: 9.5pt; line-height: 1.5; }
+.ibm-toc li.ibm-toc-l1 { font-weight: 700; margin-top: 0.3rem; }
+.ibm-toc li.ibm-toc-l2 { padding-left: 1.25rem; }
+.ibm-toc li.ibm-toc-part {
+  font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+  border-bottom: 0.5pt solid var(--ibm-ink); margin: 0.9rem 0 0.2rem 0; page-break-after: avoid;
+}
+.ibm-toc li.ibm-toc-part:first-child { margin-top: 0; }
+.ibm-toc a { color: inherit; text-decoration: none; }
+.ibm-toc a:hover { text-decoration: underline; }
+
+/* Notices: block variant, and the remaining notice types */
+.ibm-note-text > p:first-child { display: inline; }
+div.ibm-note-text { display: contents; }
+div.ibm-note-text > :last-child { margin-bottom: 0; }
+div.ibm-note-text > p:first-child + * { margin-top: 0.5rem; }
+.ibm-note--danger .ibm-note-label,
+.ibm-note--caution .ibm-note-label { text-transform: uppercase; }
+
+/* Parameter lists: glossary-style (non-code) terms are set in sans */
+.ibm-pt code { font-weight: 700; }
+.ibm-pt--term { font-family: var(--font-sans); }
+.ibm-pt { page-break-after: avoid; }
+.ibm-pq { font-family: var(--font-sans); font-weight: 400; font-size: 8.5pt; margin-left: 0.6em; }
+.ibm-pq code { font-size: 8.5pt; font-weight: 400; }
+.ibm-flags > .ibm-pt { margin-top: 0.9rem; }
+
+/* Numbered notes ("[^N]: text" definitions) and their references */
+.ibm-fnref { font-family: var(--font-sans); font-size: 0.7em; line-height: 0; }
+.ibm-fnref a { text-decoration: none; }
+.ibm-fn { margin: 0.75rem 0 1rem 0; font-size: 9.5pt; }
+.ibm-fn-label { font-family: var(--font-sans); font-weight: 700; font-size: 9.5pt; margin: 0 0 0.3rem 0; }
+.ibm-fn ol { margin: 0; padding-left: 1.6rem; }
+.ibm-fn li { margin-bottom: 0.3rem; }
+.ibm-fn code { font-size: 8.5pt; }
+
+/* Check-box lists */
+ul.ibm-tasks { list-style: none; padding-left: 0.2rem; }
+li.ibm-task { list-style: none; }
+.ibm-box {
+  display: inline-block; width: 8pt; height: 8pt; border: 0.75pt solid var(--ibm-ink);
+  margin-right: 5pt; vertical-align: -1pt; text-align: center;
+  font: 700 7pt/7pt Helvetica, Arial, sans-serif;
+}
+
+/* Exit / return code lists */
+.ibm-exit { border-collapse: collapse; margin: 0.35rem 0 0.75rem 0; }
+.ibm-exit th {
+  font-family: var(--font-mono); font-weight: 700; font-size: 9.5pt;
+  text-align: right; vertical-align: top; white-space: nowrap; padding: 0.1rem 0.8rem 0.1rem 0;
+}
+.ibm-exit td { vertical-align: top; padding: 0.1rem 0; }
+.ibm-exit tr { page-break-inside: avoid; }
+.ibm-pd > :last-child { margin-bottom: 0; }
+
+/* Tables */
+.ibm-table-wrap { overflow-x: auto; margin: 1rem 0; }
+.ibm-table-wrap > .ibm-table { margin: 0; }
+.ibm-table td code, .ibm-table th code { font-size: 8.5pt; }
+.ibm-table code.ibm-brk { overflow-wrap: anywhere; }
+.ibm-table code.ibm-nb { white-space: nowrap; }
+.ibm-table tr { page-break-inside: avoid; }
+.ibm-table--long { page-break-inside: auto; }
+.ibm-table--dense th, .ibm-table--dense td { padding-left: 0.3rem; padding-right: 0.3rem; }
+.ibm-table--dense th code { font-size: 8pt; }
+.ibm-table--facts { width: auto; min-width: 60%; }
+.ibm-table--facts th {
+  border-top: 0; border-bottom: 0.5pt solid #cccccc; white-space: nowrap; padding-right: 1.5rem;
+}
+.ibm-table--facts tr:first-child > * { border-top: 1.5pt solid var(--ibm-ink); }
+.ibm-table--facts tbody tr:last-child > th { border-bottom: 1.5pt solid var(--ibm-ink); }
+
+/* Screen blocks */
+.ibm-screen code, .ibm-syntax code { font-size: inherit; }
+.ibm-screen--long { page-break-inside: auto; }
+.ibm-wrap { display: none; }                 /* print-only line break inside an overlong line */
+
+/* Figures (line art rendered from diagram source) */
+.ibm-figure { margin: 1.1rem 0 1.25rem 0; page-break-inside: avoid; }
+.ibm-figure-art { overflow-x: auto; }
+.ibm-figure svg { display: block; height: auto; }
+.ibm-figure figcaption {
+  font-family: var(--font-sans);
+  font-size: 9pt;
+  margin-top: 0.5rem;
+}
+.ibm-figure-label { font-weight: 700; }
+figure.ibm-syntax { margin-left: 0; margin-right: 0; }
+figure.ibm-syntax figcaption code { font-size: 8.5pt; }
+.ibm-print-only { display: none; }
+
+@media screen {
+  body { font-size: 15px; }
+  code, .ibm-cmd, .ibm-pt, .ibm-ui { font-size: 13.5px; }
+  .ibm-screen, .ibm-syntax { font-size: 13px; }
+  .ibm-table { font-size: 13.5px; }
+  .ibm-table td code, .ibm-table th code { font-size: 12.5px; }
+  p code, li code, dd code, .ibm-note code { overflow-wrap: anywhere; }
+  .ibm-figure svg { width: var(--sw); min-width: min(var(--smin), var(--sw)); max-width: 100%; }
+}
+@media screen and (min-width: 769px) {
+  .ibm-section > p, .ibm-section > ul, .ibm-section > ol,
+  .ibm-section > dl, .ibm-section > blockquote, .ibm-section > .ibm-note { max-width: 65ch; }
+  .ibm-toc { margin-bottom: 3rem; }
+}
+@media screen and (max-width: 768px) {
+  .ibm-pd { margin-left: 1rem; }
+  .ibm-brand { font-size: 15pt; }
+  .ibm-cover--open .ibm-title { font-size: 22pt; }
+  .ibm-cover-foot { display: block; }
+  .ibm-cover-foot .ibm-pub-number { margin-top: 0.6rem; }
+  .ibm-title { font-size: 19pt; }
+}
+
+@page :first {
+  @top-left { content: none; border-bottom: none; }
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+@page {
+  @top-left { vertical-align: bottom; padding-bottom: 3pt; margin-bottom: 0.3in;
+              margin-left: -1.15in; width: 7.10in; }
+  @bottom-left { vertical-align: top; padding-top: 0.25in; }
+  @bottom-right { vertical-align: top; padding-top: 0.25in; }
+}
+@page ibm-landscape {
+  size: letter landscape;
+  margin: 0.9in 0.8in 0.9in 0.8in;
+  @top-left { margin-left: 0; width: 100%; }
+}
+
+@media print {
+  a { color: inherit; text-decoration: none; }
+  .ibm-screen-only { display: none; }
+  .ibm-print-only { display: block; }
+
+  /* Cover on a page of its own, contents on the next */
+  .ibm-cover { margin-top: 1.6in; page-break-after: always; }
+  .ibm-cover.ibm-cover--open {
+    border-bottom: 0; margin-top: 0.35in; padding: 0; position: relative; height: 8.70in;
+  }
+  .ibm-cover--open .ibm-logo-bar { margin-bottom: 1.05in; }
+  .ibm-cover--open .ibm-title { font-size: 32pt; }
+  .ibm-cover--open .ibm-cover-foot { position: absolute; left: 0; right: 0; bottom: 0; }
+  .ibm-toc { page-break-after: always; }
+  .ibm-toc--short { page-break-after: auto; margin-bottom: 0.4in; }
+  .ibm-toc h2 { margin-top: 0; }
+  .ibm-toc li { font-size: 9pt; line-height: 1.38; }
+  .ibm-toc li.ibm-toc-l1 { margin-top: 0.12rem; }
+  .ibm-toc a { display: block; }
+  .ibm-toc a::after { content: leader(dotted) target-counter(attr(href url), page); font-weight: 400; }
+  .ibm-section:first-child > :first-child { margin-top: 0; }
+
+  /* Long lines wrap instead of running off the sheet */
+  .ibm-screen { white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; }
+  .ibm-screen--fit { font-size: var(--fs, 8pt); padding-left: 0.5rem; padding-right: 0.5rem; }
+  .ibm-wrap { display: inline; }
+  .ibm-table-wrap, .ibm-figure-art { overflow: visible; }
+  .ibm-table thead { display: table-header-group; }
+
+  .ibm-figure svg { width: var(--pw); height: var(--ph); }
+  .ibm-figure--wide { margin-left: -1.15in; }
+  /* Wide figure on a portrait page: art and caption turned 90 degrees counter-clockwise
+     (top of the figure at the left edge). Header and footer are page margin boxes and stay. */
+  .ibm-figure--rotated { position: relative; height: var(--rs); }
+  .ibm-figure--rotated.ibm-figure--alone { page-break-before: always; }
+  .ibm-figure--rotated .ibm-figure-turn {
+    position: absolute; left: 0; top: 0; width: var(--rl);
+    transform-origin: 0 0; transform: translate(0, var(--rl)) rotate(-90deg);
+  }
+  .ibm-figure--landscape, .ibm-lead--landscape { page: ibm-landscape; }
+  .ibm-figure--landscape svg { margin-left: var(--pml); }
+}
+</style>
+</head>
+<body>
+<header class="ibm-cover ibm-cover--open">
+  <div class="ibm-logo-bar"><svg xmlns="http://www.w3.org/2000/svg" class="ibm-logo" role="img" aria-label="Logo" viewBox="3.40 3.40 83.20 58.20" style="width:1.072in;height:0.750in">
+    
+    <rect width="90" height="65" fill="white" />
+    
+    
+    <g transform="translate(45, 30)" fill="#0056b3">
+        
+        <circle cx="0" cy="0" r="8" />
+        
+        <line x1="0" y1="0" x2="-25" y2="-20" stroke="#0056b3" stroke-width="2" />
+        <circle cx="-25" cy="-20" r="5" />
+        
+        <line x1="0" y1="0" x2="25" y2="-20" stroke="#0056b3" stroke-width="2" />
+        <circle cx="25" cy="-20" r="5" />
+        
+        <line x1="0" y1="0" x2="-35" y2="10" stroke="#0056b3" stroke-width="2" />
+        <circle cx="-35" cy="10" r="5" />
+        
+        <line x1="0" y1="0" x2="35" y2="10" stroke="#0056b3" stroke-width="2" />
+        <circle cx="35" cy="10" r="5" />
+        
+        <line x1="0" y1="0" x2="0" y2="25" stroke="#0056b3" stroke-width="2" />
+        <circle cx="0" cy="25" r="5" />
+    </g>
+
+</svg><div class="ibm-doc-type">Documentation</div></div>
+  <h1 class="ibm-title">fetchconfig-web -- Change Log</h1>
+  <p class="ibm-subtitle">fetchconfig-web Version 2.19</p>
+  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 2.19 of fetchconfig-web. Generated from CHANGES.md, commit e71b306 (2026-12-13).</p><div class="ibm-pub-number">FCWB-0219-01</div></div>
+</header>
+<nav class="ibm-toc" aria-label="Contents">
+<h2 id="ibm-contents">Contents</h2>
+<ol>
+<li class="ibm-toc-l1"><a href="#219">2.19</a></li>
+<li class="ibm-toc-l2"><a href="#ldaps-authentication">LDAP(S) authentication</a></li>
+<li class="ibm-toc-l2"><a href="#user-management">User management</a></li>
+<li class="ibm-toc-l2"><a href="#device-list">Device list</a></li>
+<li class="ibm-toc-l2"><a href="#other">Other</a></li>
+<li class="ibm-toc-l1"><a href="#2182">2.18.2</a></li>
+<li class="ibm-toc-l1"><a href="#2181">2.18.1</a></li>
+<li class="ibm-toc-l1"><a href="#218">2.18</a></li>
+<li class="ibm-toc-l2"><a href="#dashboard">Dashboard</a></li>
+<li class="ibm-toc-l2"><a href="#device-backups-page">Device backups page</a></li>
+<li class="ibm-toc-l2"><a href="#cleanup">Cleanup</a></li>
+<li class="ibm-toc-l1"><a href="#21716">2.17.16</a></li>
+<li class="ibm-toc-l1"><a href="#21715">2.17.15</a></li>
+<li class="ibm-toc-l1"><a href="#21714">2.17.14</a></li>
+<li class="ibm-toc-l1"><a href="#21713">2.17.13</a></li>
+<li class="ibm-toc-l1"><a href="#21712">2.17.12</a></li>
+<li class="ibm-toc-l1"><a href="#21711">2.17.11</a></li>
+<li class="ibm-toc-l1"><a href="#21710">2.17.10</a></li>
+<li class="ibm-toc-l1"><a href="#2179">2.17.9</a></li>
+<li class="ibm-toc-l1"><a href="#2178">2.17.8</a></li>
+<li class="ibm-toc-l1"><a href="#2177">2.17.7</a></li>
+<li class="ibm-toc-l1"><a href="#2176">2.17.6</a></li>
+<li class="ibm-toc-l1"><a href="#2175">2.17.5</a></li>
+<li class="ibm-toc-l1"><a href="#2174">2.17.4</a></li>
+<li class="ibm-toc-l1"><a href="#2173">2.17.3</a></li>
+<li class="ibm-toc-l1"><a href="#2172">2.17.2</a></li>
+<li class="ibm-toc-l1"><a href="#2171">2.17.1</a></li>
+<li class="ibm-toc-l1"><a href="#2170">2.17.0</a></li>
+<li class="ibm-toc-l1"><a href="#2166">2.16.6</a></li>
+<li class="ibm-toc-l1"><a href="#2165">2.16.5</a></li>
+<li class="ibm-toc-l1"><a href="#2164">2.16.4</a></li>
+<li class="ibm-toc-l1"><a href="#2163">2.16.3</a></li>
+<li class="ibm-toc-l1"><a href="#2162">2.16.2</a></li>
+<li class="ibm-toc-l1"><a href="#2161">2.16.1</a></li>
+<li class="ibm-toc-l1"><a href="#216">2.16</a></li>
+<li class="ibm-toc-l1"><a href="#215">2.15</a></li>
+<li class="ibm-toc-l1"><a href="#214">2.14</a></li>
+<li class="ibm-toc-l1"><a href="#212">2.12</a></li>
+<li class="ibm-toc-l1"><a href="#211">2.11</a></li>
+<li class="ibm-toc-l2"><a href="#dashboard-enable_dashboard-default-0">Dashboard (<code>ENABLE_DASHBOARD</code>, default 0)</a></li>
+<li class="ibm-toc-l2"><a href="#database">Database</a></li>
+<li class="ibm-toc-l2"><a href="#other-1">Other</a></li>
+<li class="ibm-toc-l1"><a href="#210">2.10</a></li>
+<li class="ibm-toc-l2"><a href="#security">Security</a></li>
+<li class="ibm-toc-l2"><a href="#templates">Templates</a></li>
+<li class="ibm-toc-l2"><a href="#hardening-and-documentation">Hardening and documentation</a></li>
+<li class="ibm-toc-l1"><a href="#209">2.09</a></li>
+<li class="ibm-toc-l2"><a href="#template-state-machine-diagram">Template state-machine diagram</a></li>
+<li class="ibm-toc-l2"><a href="#templates-overview">Templates overview</a></li>
+<li class="ibm-toc-l2"><a href="#credential-masking-config--template-views">Credential masking (config / template views)</a></li>
+<li class="ibm-toc-l1"><a href="#208">2.08</a></li>
+<li class="ibm-toc-l2"><a href="#show-schedule-tools">Show schedule (Tools)</a></li>
+<li class="ibm-toc-l2"><a href="#device-debug-logs">Device debug logs</a></li>
+<li class="ibm-toc-l2"><a href="#debug-log-permissions">Debug log permissions</a></li>
+<li class="ibm-toc-l2"><a href="#other-2">Other</a></li>
+<li class="ibm-toc-l2"><a href="#viewer-size-limits">Viewer size limits</a></li>
+<li class="ibm-toc-l2"><a href="#reading-root-owned-debug-logs">Reading root-owned debug logs</a></li>
+<li class="ibm-toc-l2"><a href="#security-1">Security</a></li>
+<li class="ibm-toc-l1"><a href="#207">2.07</a></li>
+<li class="ibm-toc-l2"><a href="#requires">Requires</a></li>
+<li class="ibm-toc-l2"><a href="#template-management">Template management</a></li>
+<li class="ibm-toc-l2"><a href="#security-and-validation">Security and validation</a></li>
+<li class="ibm-toc-l2"><a href="#documentation">Documentation</a></li>
+<li class="ibm-toc-l1"><a href="#204">2.04</a></li>
+<li class="ibm-toc-l1"><a href="#203">2.03</a></li>
+<li class="ibm-toc-l1"><a href="#202">2.02</a></li>
+<li class="ibm-toc-l1"><a href="#201">2.01</a></li>
+<li class="ibm-toc-l1"><a href="#200">2.00</a></li>
+<li class="ibm-toc-l2"><a href="#highlights">Highlights</a></li>
+<li class="ibm-toc-l2"><a href="#security-2">Security</a></li>
+<li class="ibm-toc-l2"><a href="#other-3">Other</a></li>
+<li class="ibm-toc-l1"><a href="#152">1.52</a></li>
+<li class="ibm-toc-l1"><a href="#151">1.51</a></li>
+<li class="ibm-toc-l1"><a href="#150">1.50</a></li>
+<li class="ibm-toc-l1"><a href="#115">1.15</a></li>
+<li class="ibm-toc-l1"><a href="#112">1.12</a></li>
+<li class="ibm-toc-l1"><a href="#111">1.11</a></li>
+<li class="ibm-toc-l1"><a href="#110">1.10</a></li>
+<li class="ibm-toc-l1"><a href="#19">1.9</a></li>
+<li class="ibm-toc-l1"><a href="#18">1.8</a></li>
+<li class="ibm-toc-l1"><a href="#17">1.7</a></li>
+<li class="ibm-toc-l1"><a href="#16">1.6</a></li>
+<li class="ibm-toc-l1"><a href="#15-and-earlier">1.5 and earlier</a></li>
+</ol>
+</nav>
+<main class="ibm-manual-body">
+<section class="ibm-section">
+<p>Release history for fetchconfig-web, newest version first.</p>
+</section>
+<section class="ibm-section">
+<h2 id="219">2.19</h2>
+<p>LDAP(S) authentication, plus Devices-page and user-management refinements.
+<strong>Database change:</strong> <code>fetchconfig-web-dbsetup.pl --upgrade</code> applies
+<code>fetchconfig-web-dbupdate-2.19.sql</code> (adds the <code>ldap_servers</code> table and the
+<code>users.ldap_auth</code> / <code>users.ldap_server</code> columns). New config key <code>ENABLE_LDAP</code>
+(default <code>0</code>, off). <em>Upgrading:</em> copy the new <code>.cgi</code> and <code>.css</code>, run <code>--upgrade</code>;
+LDAP stays off until a directory is configured.</p>
+<h3 id="ldaps-authentication">LDAP(S) authentication</h3>
+<ul>
+<li>Selected accounts authenticate against an external directory (typically Active
+Directory) by a <strong>verbatim bind</strong> -- the stored username (a UPN) is the bind
+identity; no bind DN and no directory search. Other accounts keep local
+passwords. <code>ENABLE_LDAP</code> = <code>0</code> off, <code>1</code> encrypted connections only, <code>2</code> also
+plain LDAP; the <code>Net::LDAP</code> stack is loaded only when it is on.</li>
+<li><strong>Directory servers</strong> are managed under <em>User -&gt; LDAP</em> (admins): name, enable
+flag, primary and optional secondary host, encryption (LDAPS / STARTTLS /
+plain), timeout, and an uploaded root CA (stored, decoded for display, used for
+TLS). A <strong>Test connection</strong> button binds a trial credential and reports each
+step. A server still assigned to a user cannot be deleted.</li>
+<li><strong>Login</strong> binds the entered credentials against the account's server (primary,
+then secondary only on a connection failure). TLS is always CA-verified
+(<code>verify =&gt; require</code>, TLS 1.2+); a blank password is refused before binding; a
+rejected bind looks like a wrong local password; an unreachable directory shows
+a distinct "login currently not possible" notice and is <strong>not</strong> counted against
+the login throttle. The protected <code>admin</code> is always local.</li>
+<li><strong>Switching an account to LDAP scrubs its local password</strong> (random value), so a
+previously known password cannot resurface; switching back to local then needs
+a <em>Reset password</em>. LDAP users cannot change or reset a password in the app -- a
+reset request e-mails a help-desk notice, never a reset link.</li>
+</ul>
+<h3 id="user-management">User management</h3>
+<ul>
+<li><strong>Rename a user</strong> (short name to full UPN) in one transaction, repointing site
+access, reset tokens, audit history and the login-throttle key.</li>
+<li><strong>E-mail addresses are unique</strong> across accounts; a duplicate is rejected.</li>
+<li>The user list gains an <strong>Auth</strong> column (local / LDAP) and <strong>Edit</strong> / <strong>Rename</strong>
+tools; <em>Reset password</em> is greyed for <code>admin</code> and LDAP accounts.</li>
+<li>The <em>Forgot password?</em> form now takes <strong>username and/or e-mail</strong> in two explicit
+fields, so a UPN login name is never mistaken for an address.</li>
+</ul>
+<h3 id="device-list">Device list</h3>
+<ul>
+<li>New sortable <strong>sysLocation</strong> column (SNMP sysLocation) after Site.</li>
+<li>The <strong>Comment</strong> column and its filter were removed (the device-table editor
+keeps comment editing).</li>
+<li>The <strong>Statistics</strong> panel folds into a slim vertical tab pinned to the right
+browser edge -- folded by default, click to open, remembered per browser; open,
+it sits one stripe from the edge so the table uses the full width.</li>
+</ul>
+<h3 id="other">Other</h3>
+<ul>
+<li><strong>Top / Bottom</strong> navigation added to the Inventory dashboard, Debug logs and
+Templates pages.</li>
+<li>Audit-log <strong>User</strong> filter widened to fit a full UPN.</li>
+<li>Template highlighter colours <code>prompt_settle_ms</code> and <code>show_cmd</code> as directives.</li>
+<li><code>render-doc.py</code> gains <code>--version=V.R.M</code>, to render standalone Markdown without
+reading <code>fetchconfig-web.cgi</code>.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="2182">2.18.2</h2>
+<p>Per-device UI text size. No database change, no configuration change.</p>
+<ul>
+<li>A small <strong>A / A / A</strong> control in the titlebar, just left of the user name, switches
+the whole UI between three fixed sizes -- <strong>small 12px / normal 14px / large 16px</strong> --
+for comfortable use on laptops as well as large displays. The choice is remembered
+per device in a cookie (<code>fcweb_fontsize</code>, ~1 year, <code>SameSite=Lax</code>, <code>Secure</code> on HTTPS);
+<strong>16px (large) is the default, so existing installs and large displays look unchanged</strong>
+and laptop users drop to 14 or 12.</li>
+<li>The size is applied by <code>page_head()</code> on the first server paint (<code>html{font-size}</code>),
+so there is no flash, and switched live by the control with no page reload. The whole
+layout rescales from that one anchor because the UI is em-relative; the <strong>dashboard
+donut now scales with it</strong> too (sized in em). The e-mail template keeps its fixed size.</li>
+<li>The cookie value is whitelisted to the three levels; an unknown or tampered value falls
+back to normal and never reaches the stylesheet.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="2181">2.18.1</h2>
+<p>Concurrency hardening. No database change, no configuration change.</p>
+<ul>
+<li><strong>Device-table reads can no longer be torn by a concurrent save.</strong> The table is
+rewritten in place (the web user cannot create files in its directory, so an atomic
+temp-and-rename is not available), and only <em>writers</em> took the sidecar lock. Readers
+now take a shared lock for the duration of the read, so a page render never parses a
+half-written table while a save is in flight. Writers that already hold the exclusive
+lock read through an unlocked path, so they cannot self-deadlock.</li>
+<li><strong>Login throttle no longer loses failure counts under concurrency.</strong> The per-key
+failure counter is incremented atomically in the database (<code>failures = failures + 1</code>)
+instead of read-then-written, so two simultaneous failed logins can no longer both
+write the same value. (PostgreSQL 8.2 compatible; no <code>RETURNING</code>/<code>ON CONFLICT</code>.)</li>
+<li><strong>Orphan dashboard cleanup re-checks membership before deleting.</strong> The orphan id list
+is re-verified against the device table inside the delete handler, so a device that was
+re-added between listing and confirmation is skipped rather than having its fresh rows
+removed.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="218">2.18</h2>
+<p>Orphaned dashboard/DB entries (a device-id with history or inventory rows but no
+device-table entry, e.g. a decommissioned or externally removed device) are now
+surfaced and cleaned consistently. No database change.</p>
+<h3 id="dashboard">Dashboard</h3>
+<ul>
+<li><strong>All devices</strong> marks an orphan with a red <strong>Orphan DB</strong> pill instead of the yellow
+<em>Stale</em>, so a decommissioned device no longer inflates the stale count. The status filter
+gains an <strong>Orphan DB</strong> entry, and the orphan's row shows an <strong>Orphan dashboard cleanup</strong>
+button in place of <strong>View</strong> (its View only produced an "unknown device" error).</li>
+<li><strong>Overview ("Backup health")</strong> now excludes orphans from the fleet counts (Total / Fresh /
+Stale / Failed / Never), the age buckets and the by-site breakdown, so an orphan is no longer
+counted as <em>Stale</em>. Any orphans are surfaced in a separate <strong>Orphan DB</strong> notice (admins only)
+that links to the cleanup.</li>
+</ul>
+<h3 id="device-backups-page">Device backups page</h3>
+<ul>
+<li>For an orphan, <strong>Backup now</strong> (and Compare/Download) is hidden and replaced by a red
+<strong>Orphan dashboard cleanup</strong> button; <strong>Inventory</strong> is kept so the stored data can be
+reviewed first. A device-id that is in neither the table nor the DB now shows a plain
+"No such device" message instead of the raw engine error.</li>
+</ul>
+<h3 id="cleanup">Cleanup</h3>
+<ul>
+<li><strong>Tools -&gt; Cleanup dashboard</strong> is renamed <strong>Orphan dashboard cleanup</strong>, and its delete now
+also removes the orphan's inventory rows (<code>device_inventory</code>, <code>device_inventory_component</code>,
+<code>device_inventory_history</code>) alongside the <code>backup_*</code> tables, in one transaction. The on-disk
+<strong>Orphaned backup cleanup</strong> tool cross-links to it.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="21716">2.17.16</h2>
+<ul>
+<li>Device backups page: when the backup list cannot be retrieved (e.g. an orphan device -- a
+dashboard/DB entry whose id is no longer in the device table), the engine output is now shown in
+the standard dark tool-output box with the per-model "registering model" preamble collapsed,
+instead of a bare red paragraph dumping the whole registration list. New <code>tool_output_box()</code>
+helper for consistent tool-output rendering.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="21715">2.17.15</h2>
+<ul>
+<li>Device-table editor: deleting an option now restores it to that card's "+ add option" menu.
+Previously, adding an option then deleting it removed it from the dropdown for the rest of the
+session, so it could not be added back (e.g. snmp_inventory_level). The option is re-inserted in
+sorted order with its correct type; applies to device, model-defaults and Email cards.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="21714">2.17.14</h2>
+<ul>
+<li>Performance: the device-table editor's <code>--list-allowed-dirs</code> engine fork (~340 ms, the largest
+remaining cost) is now cached across FastCGI requests, like the <code>-t</code> cache -- reused while the
+device table is unchanged and younger than the TTL, invalidated at once by any save/table change.
+Plain CGI is unaffected.</li>
+<li>dbsetup (PostgreSQL 8.2): inventory sequence ownership now uses <code>ALTER TABLE &lt;seq&gt; OWNER TO</code>
+instead of <code>ALTER SEQUENCE ... OWNER TO</code> (the latter is 8.3+ and errored on 8.2), guarded by an
+existence check; <code>CREATE LANGUAGE plpgsql</code> is skipped when the language already exists (no more
+spurious error in the server log). Existing installs can set the ownership directly -- see the
+2.17.14 upgrade note.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="21713">2.17.13</h2>
+<ul>
+<li>Performance: schema/column existence probes now use <code>pg_catalog</code> (pg_class / pg_attribute)
+instead of the <code>information_schema</code> views, which are very slow on PostgreSQL 8.2. A single
+<code>information_schema.tables</code> probe was ~340 ms and dominated the device-table editor render; it is
+now sub-millisecond. Same fix applied to the inventory viewer, the inventory dashboard, the
+backup-health check and the schema-version lookup. One-time migration <code>.sql</code> files are unchanged.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="21712">2.17.12</h2>
+<ul>
+<li>Diagnostics: with <code>SHOW_RENDER_TIME=1</code>, the device-table editor now appends an HTML comment
+breaking the server render time into phases (auth/DB, parse, templates <code>-t</code>, inventory DB, row
+build), and the "Rendered in" line shows the device count. View source to read it. No cost when
+the flag is off.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="21711">2.17.11</h2>
+<ul>
+<li>Performance (FastCGI): the device-table editor forked <code>fetchconfig.pl -t</code> on every load just to
+check for broken templates. That result is now cached across requests and reused while the device
+table is unchanged and the result is younger than 60s, so a healthy install forks the engine at
+most once per minute. A save, or any device-table change, invalidates it immediately. Plain CGI is
+unaffected.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="21710">2.17.10</h2>
+<ul>
+<li>Performance: the device-table editor renders much faster on large fleets. <code>mask_secrets()</code>
+(run on every escaped value) now short-circuits strings that cannot contain a credential, so
+the device list is built with a fraction of the work. Output is byte-for-byte identical. In
+testing, server-side render of 2600 devices dropped from ~1.4s to ~0.1s.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="2179">2.17.9</h2>
+<ul>
+<li>Device-table editor: the "Save changes" button stays greyed out until the editor is dirty, and a
+save only writes a device table when there are actual changes. It enables on the first edit in any
+tab (devices, defaults, email, general) and after a Preview round-trip.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="2178">2.17.8</h2>
+<ul>
+<li>Inventory dashboard: the Needs-attention empty state no longer claims every device was collected
+while some are still pending their first collection. It now reads "No failed or disabled
+collections" and points at the Pending tile. (Needs attention still lists failed/disabled only.)</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="2177">2.17.7</h2>
+<p>Inventory dashboard: distinguish "pending" from "not configured".</p>
+<ul>
+<li>A device with no inventory row is now split into <strong>Pending</strong> (SNMP inventory is configured -- on its
+own line or via a <code>default:</code> line -- but not collected yet) and <strong>Not configured</strong> (no SNMP
+credentials). Determined from the device table using the engine enable rule (<code>snmp_inventory != 0</code>
+and a community / v3 user present). Separate KPI tiles, and a three-way Collection-coverage bar.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="2176">2.17.6</h2>
+<p>Inventory dashboard: per-panel "Show N" selector.</p>
+<ul>
+<li>By vendor / Top models / OS versions and Needs attention each get a <strong>Show N</strong> select in the
+upper-right (5 / 10 / 25 / 50 / 100 / All). Defaults: 10 for the ranked panels, 25 for Needs
+attention. The choice is saved per panel in the <code>fcweb_invshow</code> cookie and read server-side, so the
+first render already matches it.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="2175">2.17.5</h2>
+<p>Inventory dashboard fixes.</p>
+<ul>
+<li><strong>Collection status</strong> now uses the real status values (<code>successful</code> / <code>failed</code> / <code>disabled</code>);
+shows OK / Failed / (Disabled) / Not collected.</li>
+<li><strong>Firmware</strong> tile now counts devices that actually have firmware (read from
+<code>device_inventory_component.fw_version</code>), instead of always showing <code>n/a</code>.</li>
+<li><strong>Needs attention</strong> now lists only devices that failed or are disabled — not successful or
+never-collected ones.</li>
+<li><strong>Top models / OS versions</strong> now show the vendor in front; long labels wrap. Status label "OK" →
+"Successful". Added vertical spacing between the dashboard's panel rows. Header now reads
+"Last (partial) collection attempt seen".</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="2174">2.17.4</h2>
+<p>Inventory dashboard. Code + CSS, no database change (reads the existing inventory tables).</p>
+<ul>
+<li>New <strong>Dashboard -&gt; Inventory</strong>: a read-only, fleet-wide roll-up of the SNMP inventory
+(<code>device_inventory</code>) -- KPI tiles (devices, with/without inventory, failed, stacked, firmware set),
+collection coverage and status bars, ranked <strong>By vendor / Top models / OS versions</strong> breakdowns,
+a data-freshness view (age of the last success), and a <strong>Needs attention</strong> list (failed / partial /
+stale devices, each linking to its Inventory data page). Shown only when <code>ENABLE_DASHBOARD = 1</code>;
+scoped to the viewer's visible devices (global vs restricted scope pill), and degrades to a short
+notice if the inventory schema is absent or unreadable. Reuses the existing dashboard styling.</li>
+<li><strong>Docs:</strong> README documents the new dashboard, and the Tools-menu entry list is reordered to match
+the actual menu order.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="2173">2.17.3</h2>
+<p>Devices list: column reorder, plus a documentation note. Code + docs, no DB change, no CSS change.</p>
+<ul>
+<li><strong>Devices -&gt; Devices</strong> column order is now <strong>Model | Device-ID | Hostname | Vendor | HW Model |
+Site | Comment | Note</strong> (Device-ID and Hostname moved up next to Model). The filter row follows
+the same order (Model, device, hostname, Site, comment). Purely cosmetic: sorting still keys off
+each header's <code>data-key</code> and filtering off the row <code>data-*</code> attributes, so neither is affected.</li>
+<li><strong>Docs:</strong> README gains a "Secret masking" section describing the two placeholder forms the
+config/compare/device-table views use -- a quoted value keeps its quotes and masks the contents
+(<code>"***"</code>), a bare value becomes the sentinel <code>?***?</code> -- and which credential patterns
+<code>mask_secrets</code> covers. No behaviour change.</li>
+<li><strong>Docs:</strong> new <code>QUICK-INSTALL</code> -- a one-page, command-only install checklist that points back to the
+matching INSTALL step for each item, for operators who want the fast path.</li>
+<li><strong>Docs:</strong> the rendered HTML now prints in a smaller, print-native type size (body 10pt, code blocks
+8.5pt) on top of the existing print rules (nav hidden, full-width, wrapped code). Render-only.</li>
+<li><strong>Docs:</strong> documentation consistency pass. Corrected the stated minimum engine version to 9.80
+(README/INSTALL had 9.77; <code>MIN_FETCHCONFIG_VERSION</code> is 9.80); added the 2.17 sysName/sysLocation/
+sysContact fields to the README inventory summary; added INSTALL upgrade notes and TOC entries for
+2.17.0-2.17.3; and refreshed stale version examples. Doc-only.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="2172">2.17.2</h2>
+<p>Two fixes. Code + docs, no DB change.</p>
+<ul>
+<li><strong>Secret masking:</strong> a PLANET switch config uses the bare <code>snmp community &lt;value&gt;</code> command (no
+<code>-server</code>), e.g. <code>snmp community "public" ro</code> or <code>no snmp community public</code>. The config/diff
+viewer now masks the community in that form too (quoted or bare, with an optional <code>no</code> prefix);
+the <code>ro</code>/<code>rw</code> access level stays visible. Previously only <code>snmp-server community</code> / <code>set snmp community</code> were masked, so planet-ssh communities showed in cleartext.</li>
+<li><strong>LICENSE page:</strong> <code>LICENSE.html</code> is regenerated from the plain <code>LICENSE</code> master (as INSTALL
+documents) instead of <code>LICENSE.md</code>; the full licence text now renders inside a <code>&lt;pre&gt;</code> block
+rather than collapsing into the page lede with a literal <code> </code> ```.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="2171">2.17.1</h2>
+<p>Devices list: the HW Model column now <strong>wraps</strong> instead of truncating. Code + CSS, no DB change.</p>
+<ul>
+<li>The capped HW Model column (so it can't dominate the row) lets a long value <strong>wrap onto further
+lines</strong> rather than being clipped with a fade (2.16.6) -- nothing is hidden. The title tooltip
+stays.</li>
+<li>Docs: the rendered reference manual is now <strong><code>README.html</code></strong> (was
+<code>fetchconfig-web-documentation.html</code>) so every <code>X.md</code> renders to <code>X.html</code> consistently; the page
+title is unchanged ("fetchconfig-web -- Documentation"). Update any deploy script or bookmark that
+referenced the old name.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="2170">2.17.0</h2>
+<p>Inventory: device SNMP system-group fields (sysName / sysLocation / sysContact). Schema
+<strong>2.16 -&gt; 2.17</strong>; run <code>fetchconfig-web-dbsetup.pl --upgrade</code>.</p>
+<ul>
+<li>Three new nullable <code>text</code> columns on <code>device_inventory</code> -- <code>sysname</code>, <code>syslocation</code>,
+<code>syscontact</code> (SNMPv2-MIB system-group scalars). Additive only: no change to any existing
+table, column, grant or index.</li>
+<li>The per-device Inventory viewer shows them in the Summary table (next to Vendor/Model/Serial);
+a NULL shows as an em-dash.</li>
+<li>Current-state only: these are <strong>not</strong> change-detection triggers and are not written to the
+inventory history (a rename/relocation is administrative, not a hardware event).</li>
+<li><code>fetchconfig-web-dbupdate-2.17.sql</code> (8.2-safe, idempotent, no grant change); <code>@UPDATES</code> gains
+the 2.17 row with a <code>col_exists</code> signature probe. The columns stay NULL until an engine build
+that collects them is deployed; one web build runs against both a 2.16 and a 2.17 database.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="2166">2.16.6</h2>
+<p>Devices list: tame the HW Model column. Code + CSS, no DB change.</p>
+<ul>
+<li>The HW Model cell is capped at ~25 characters on one line, with the overflow <strong>faded out</strong>
+(CSS mask) instead of widening the column; the full value is in the cell's native <strong>title
+tooltip</strong>. No extra DOM -- just a <code>title</code> attribute and a CSS mask (browsers without
+mask-image support fall back to a plain clip).</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="2165">2.16.5</h2>
+<p>Backup Now page tidy-up. Code only, no DB or CSS change.</p>
+<ul>
+<li>Removed the redundant blue "Return to backups for ..." button at the bottom; the green
+breadcrumb button above the output now reads "Backup view &lt;device&gt;" and links to the same
+place.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="2164">2.16.4</h2>
+<p>Inventory-view wrapping fix. Code + CSS, no DB change.</p>
+<ul>
+<li>The Components and Change-history tables now use a fixed column grid pinned to the content
+width, so they can never grow past the content box -- long cells wrap instead (2.16.3 fixed
+only the Summary "Hardware set" row).</li>
+<li>Docs: the new "User/secret alias conventions" section rendered literal <code>&amp;rarr;</code>/<code>&amp;rArr;</code>
+entities as text; they are now plain <code>-&gt;</code> / <code>=&gt;</code>.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="2163">2.16.3</h2>
+<p>Device-table editor: <code>pw:</code> credential aliases (Step 2), plus two view tweaks. Code + CSS, no
+DB change. Alias references need engine 9.79+; the first-character escaping of a verbatim value
+starting with <code>$</code> or <code>\</code> needs the engine's de-escape grammar
+(<code>fetchconfig-pw-alias-grammar-engine.md</code>).</p>
+<ul>
+<li>Credential fields (<code>user</code>, <code>pass</code>, <code>enable</code>, <code>snmp_user</code>, <code>snmp_community</code>,
+<code>snmp_write_community</code>, <code>snmp_authpass</code>, <code>snmp_privpass</code>) become a dropdown of the
+matching-kind <code>pw:</code> aliases plus a verbatim field. An alias is stored and shown as <code>$Name</code>
+(never masked, with an info note); a verbatim secret stays masked, a verbatim user name is
+shown in clear. On save a literal is quoted (comma/whitespace) or leading-escaped (<code>\$</code>/<code>\\</code>),
+never both; interior <code>\</code>/<code>$</code> are untouched.</li>
+<li>New <code>ALIAS_REPLACE_ON_SAVE</code> config key (<code>off</code> | <code>secrets</code> | <code>users</code> | <code>all</code>, default <code>off</code>):
+fold a verbatim value that matches a defined alias's value back into <code>$Alias</code> on save
+(compared in memory, never displayed or logged).</li>
+<li><code>snmp_level</code> is now a dropdown (<code>noAuthNoPriv</code> / <code>authNoPriv</code> / <code>authPriv</code>, or blank to derive
+from the passphrases) instead of free text.</li>
+<li>Inventory view: Hardware set and the change-history Members list show one component per line.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="2162">2.16.2</h2>
+<p>Fix: the 2.16.1 Dismiss-button inline script was emitted malformed (a brace-counting bug),
+which broke the page's other scripts. Now built correctly, with a balanced-JS regression test.
+Code only.</p>
+</section>
+<section class="ibm-section">
+<h2 id="2161">2.16.1</h2>
+<p>The external device-table-change warning banner gains a Dismiss button: it clears the viewer's
+one-shot notice server-side (audited), without reloading the page. Code only.</p>
+</section>
+<section class="ibm-section">
+<h2 id="216">2.16</h2>
+<p>Schema level 2.16: adds <code>device_inventory_component.fw_version</code> (firmware / ROMMON version),
+written by the engine's SNMP inventory collector. DB change (one nullable column, additive);
+run <code>fetchconfig-web-dbsetup.pl --upgrade</code>.</p>
+<ul>
+<li>Release minimum engine raised 9.78 -&gt; 9.80 (a soft, non-blocking header warning appears on an
+older engine).</li>
+<li><code>fetchconfig-web-dbupdate-2.16.sql</code> adds <code>fw_version TEXT</code> to <code>device_inventory_component</code>
+(8.2-safe, idempotent, no grant change).</li>
+<li>The per-device Inventory viewer gains an FW version column (after SW).</li>
+<li>Fixed: the About dialog now reads the applied DB schema level live, instead of caching it for
+the FastCGI process lifetime (it went stale after <code>--upgrade</code>).</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="215">2.15</h2>
+<p>Device Inventory (engine 9.79+): the DB schema, the SNMP inventory editor options, and a
+read-only per-device viewer, plus <code>pw:</code> credential allow-list preservation. DB change at schema
+2.15 (<code>--upgrade</code>); the feature stays inert until an SNMP-inventory engine is configured.</p>
+<ul>
+<li>Schema 2.15 (<code>fetchconfig-web-dbupdate-2.15.sql</code>): three writer-owned tables
+(<code>device_inventory</code>, <code>device_inventory_component</code>, <code>device_inventory_history</code>) -- web login
+<code>SELECT</code>-only, no foreign keys (all keyed on <code>dev_id</code>), 8.2-safe and idempotent.</li>
+<li>Device editor: the <code>snmp_*</code> option set (community / version / port / timeout / retries, the
+SNMPv3 set, <code>snmp_inventory*</code>, <code>snmp_fatal</code>, <code>snmp_max_repetitions</code>, <code>snmp_inventory_interval</code>;
+<code>snmp_profile_file</code> is <code>default:</code>-only), offered via <strong>+ add option</strong>. SNMP credential options
+are masked like <code>pass=</code>. <code>procurve-snmp</code>'s <code>community</code> is renamed to <code>snmp_community</code>.</li>
+<li>Read-only Inventory page per device (summary, component list, change history), with the same
+per-site access check as the backups page.</li>
+<li>The <code>pw:</code> credential allow-list is preserved verbatim from disk and never editable in the web
+UI; <code>pw: pass</code> values are masked, the <code>$alias</code> stays visible. (Editor alias selection arrived
+in 2.16.3.)</li>
+<li>Editor fixes: an empty option value is no longer written as <code>key=</code>; <code>on/off</code> options accept
+the engine's permissive forms (<code>1</code>/<code>0</code>/<code>yes</code>/<code>no</code>) without blocking a save; every model shows
+<code>site</code> as a dropdown; an existing <code>default:</code> entry's model is locked (it is the entry key);
+the Defaults tab is sorted by model with a filter box.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="214">2.14</h2>
+<p>Setup devices -&gt; Rename device-id: a web front-end for the engine's device-id rename (requires
+fetchconfig 9.78+). Privilege-only DB change (<code>--upgrade</code>).</p>
+<ul>
+<li>Rename a device id everywhere -- device table, on-disk backup tree, and dashboard history --
+under the engine's lock, with a mandatory dry-run Preview; runs through the sudo helper. The
+device note moves with it and the rename is audited. An existing device's Device-ID becomes
+read-only in the editor.</li>
+<li>Replay DB change button: flush the history-database outbox after a rename that queued while
+the database was unreachable.</li>
+<li><code>fetchconfig-web-dbupdate-2.14.sql</code> grants the writer role <code>UPDATE</code> on <code>dev_id</code> for
+<code>backup_runs</code> / <code>backup_versions</code> (column-scoped on PostgreSQL 8.4+, whole-table below) and
+records schema 2.14. The web login stays <code>SELECT</code>-only.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="212">2.12</h2>
+<p>Adds the <strong>Changes</strong> dashboard view (configuration churn) and per-version line
+counts.</p>
+<ul>
+<li><strong>Dashboard -&gt; Changes</strong> (<code>ENABLE_DASHBOARD</code>, open + site-scoped): change
+frequency, independent of backup freshness -- KPI tiles, a 16-week churn chart
+(pre-cut-over weeks marked, spikes flagged), a 30-day most-changed leaderboard,
+time-since-change buckets, and a <strong>Top N recently changed - last D days</strong> feed
+(N/days inputs) showing <code>+added / -removed</code> line counts, each with a <strong>View diff</strong>
+that opens exactly that version against its predecessor. The Overview gains a
+compact <em>Recently changed</em> card. Read-only; no file I/O on load.</li>
+<li>Every Overview and Changes tile <strong>and panel</strong> carries a <strong>scope pill</strong> --
+<code>global</code> (whole fleet, for unrestricted viewers) or <code>restricted</code> (limited to the
+viewer's sites).</li>
+<li>The <strong>About</strong> dialog now shows the applied <strong>DB schema</strong> version.</li>
+<li><strong><code>fetchconfig-web-dbupdate-2.12.sql</code></strong>: adds <code>lines_added</code> / <code>lines_removed</code>
+(nullable) to <code>backup_versions</code>; <code>dbsetup.pl --upgrade</code> applies it, grants the
+writer <code>UPDATE</code> on them, and grants the web user <code>SELECT</code> on <code>schema_migrations</code>.</li>
+<li><strong>Requires fetchconfig 9.77+</strong> (<code>MIN_FETCHCONFIG_VERSION</code>) for the line counts,
+which the engine writes and backfills. Older engines: a non-blocking header
+warning; the view works, deltas show <code>--</code>.</li>
+<li><strong>UI / webfonts</strong>: the interface now uses the bundled <strong>IBM Plex Sans</strong>, and the
+config / diff / log views use <strong>IBM Plex Mono</strong> (both SIL OFL 1.1, in <code>fonts/</code>),
+loaded via <code>@font-face</code> with <code>font-display: swap</code> and a system-font fallback --
+so a consistent look where the fonts are installed, the platform fonts where they
+are not. Copy <code>fonts/</code> into <code>WEB_DIR</code> (see INSTALL).</li>
+<li><strong>Devices -&gt; Compare devices</strong>: a side-by-side comparison of <strong>any two
+devices</strong> (any models/extractors -- an old-style extractor on one side and
+generic on the other is fine). Pick each device (with an optional per-site
+filter and type-to-filter) and a backup version -- the latest of each by
+default, or an older one for a point-in-time comparison. The result reuses the
+aligned diff view (secrets masked) with a difference count, <em>Only differences</em>
+and <em>Ignore whitespace</em> toggles, <strong>Swap</strong>, a plain-text <strong>Download diff</strong>, and
+<strong>New comparison</strong>. Access is per device: site-limited users can only pick and
+compare devices in their own sites.</li>
+<li>An <strong>unknown or unsupported <code>action</code></strong> now returns a proper <em>404 Not Found</em>
+error page instead of silently falling back to the device list.</li>
+<li>CSS cleanup</li>
+<li>UI cleanup to ensure consistency</li>
+<li>Corrected several documentation issues.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="211">2.11</h2>
+<p>Adds the optional <strong>Backup Dashboard</strong>, backed by history tables the fetchconfig
+engine (<strong>9.75</strong>) writes through its optional DB writer. With the dashboard off,
+nothing changes. Also adds a schema-version ledger and an <code>--upgrade</code> mode for the
+setup tool.</p>
+<h3 id="dashboard-enable_dashboard-default-0">Dashboard (<code>ENABLE_DASHBOARD</code>, default 0)</h3>
+<ul>
+<li><strong>Overview</strong> ("Backup health"): fleet KPIs, freshness bar, status donut,
+backup-age histogram, 14-day trend and a <strong>By site</strong> panel -- all with a
+Fresh/Stale/Failed/Never colour legend. Open to every user (site-limited users
+see only their own sites); never filtered.</li>
+<li><strong>All devices</strong> (admin): Device / Site (<code>code / description</code>) / Model / Last
+backup / Status / Size, with <strong>View</strong> (<code>?dev=</code>), a Device/Site/Status filter,
+sortable Last backup (default) and Status, a pager and <strong>Export CSV</strong>. Devices
+with no DB row yet show <strong>No data</strong> (vs <strong>Never</strong> = a row but no good backup).</li>
+<li><strong>Tools -&gt; Cleanup dashboard</strong> (admin): delete orphaned statistics (device-ids
+no longer in the device table), all-or-nothing, via a writer connection.</li>
+<li><strong>Backups</strong> page: a small <strong>SHA1</strong> button per backup copies that version's
+integrity checksum (from <code>backup_versions</code>), shown only when on file.</li>
+<li>After login, users land on the Overview when the dashboard is enabled.</li>
+<li>DB-only and best-effort: with the schema missing/empty the pages show setup
+guidance (including the exact <code>db:</code> line, password masked) instead of failing.</li>
+</ul>
+<h3 id="database">Database</h3>
+<ul>
+<li><strong><code>schema_migrations</code> ledger + <code>fetchconfig-web-dbsetup.pl --upgrade</code></strong> (run as
+root): applies every pending <code>fetchconfig-web-dbupdate-*.sql</code> and sets up the
+writer role and grants -- all via Perl DBI, <strong>no <code>psql</code> dependency</strong>.</li>
+<li><strong><code>fetchconfig-web-dbupdate-2.11.sql</code></strong>: the three history tables
+(<code>backup_current</code>, <code>backup_runs</code>, <code>backup_versions</code>) + indexes; 8.2-safe,
+idempotent. <code>--upgrade</code> makes the <strong>writer</strong> own them (the web login stays
+<code>SELECT</code>-only); the ledger stays superuser-owned.</li>
+<li>Timestamps are a <strong>naive local wall-clock epoch</strong> (single box, one TZ).</li>
+</ul>
+<h3 id="other-1">Other</h3>
+<ul>
+<li><code>db_pass</code> is added to the secret-masking rules.</li>
+<li>The editor's third tab is renamed <strong>"General parameters"</strong> and holds the
+admin-only <code>db:</code> fields (round-tripped into the <code>default:</code>-level <code>db:</code> line).</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="210">2.10</h2>
+<p>Requires fetchconfig 9.74 (was 9.72). A security-hardening release (no database
+change) that also adds template-integrity awareness to the Templates page.
+Addresses an external source review: mandatory bcrypt, secure-by-default HTTPS,
+and a subprocess output cap, plus authorization and documentation hardening.</p>
+<h3 id="security">Security</h3>
+<ul>
+<li><strong>Require bcrypt by default (<code>REQUIRE_BCRYPT</code>, default 1).</strong> New and changed
+passwords are never written as the weaker Apache MD5 (<code>$apr1$</code>); if
+<code>Crypt::Bcrypt</code> cannot be loaded the login screen says so and <strong>login is
+disabled</strong>, rather than silently using a weak hash. Legacy <code>$apr1$</code> hashes
+still verify and upgrade to bcrypt on the owner's next login. Set
+<code>REQUIRE_BCRYPT=0</code> to allow the fallback on a stack without the module (e.g. an
+AIX dev box). [F-01]</li>
+<li><strong>Secure by default -- <code>HTTPS_ENABLED</code> now defaults to 1.</strong> The <code>Secure</code> cookie
+flag and HSTS are on unless you opt out. A new <code>effective_https()</code> also
+auto-detects TLS from the web-server environment (<code>HTTPS</code> / <code>REQUEST_SCHEME</code>)
+and, with the new <strong><code>TRUST_FORWARDED_PROTO</code></strong> (default 0), from a reverse
+proxy's <code>X-Forwarded-Proto</code>. <strong>HTTP-only deployments must now set
+<code>HTTPS_ENABLED=0</code></strong> (see <em>Upgrading to 2.10</em>). [F-02]</li>
+<li><strong>Subprocess output cap -- <code>CAPTURE_MAX_BYTES</code> (default 50 MiB, 0 = off).</strong>
+Every captured subprocess (fetchconfig runs, <em>Backup Now</em>, the privileged
+helper) is bounded so a runaway child cannot exhaust worker memory; on overflow
+the child is terminated and a controlled error is returned (<em>Backup Now</em> keeps
+the partial transcript). [F-04]</li>
+<li><strong>Password-reset transport documented.</strong> <code>SITE_URL</code> may be <code>http://</code> so the app
+can run HTTP-only, but that sends the reset token over cleartext -- use
+<code>https://</code> in production. (Reset tokens are already SHA-256-hashed at rest,
+single-use and TTL-bound, and are never derived from the <code>Host</code> header.) [F-03]</li>
+<li><strong>Fixed: secrets could leak in the configuration <em>compare</em> view.</strong>
+<code>render_unified_diff()</code> masked each line <em>after</em> the diff marker (<code>-</code>/<code>+</code>/<code>&lt;</code>/
+<code>&gt;</code>) was prepended, which moved the start of the line and defeated every
+<code>^</code>-anchored masking rule -- the Aruba CX indented <code>key</code>, both SNMP community
+forms, the Hirschmann positional community, and the radius/tacacs <code>key</code> (incl.
+the Nexus numeric type). It now masks the config content and re-attaches the
+marker, so the compare view masks exactly what the normal config view does.
+(The side-by-side view and the normal config view were never affected.)</li>
+</ul>
+<h3 id="templates">Templates</h3>
+<ul>
+<li><strong>New "Orig" column</strong> on Tools -&gt; <em>Templates</em>, classifying each file by its
+SHA-1 against the <code>integrity.sha1</code> manifest fetchconfig ships (fetchconfig owns
+the templates): <strong>Original</strong> (hash matches a shipped template), <strong>Edited</strong> (hash
+listed but differs -- a shipped template modified locally, which will be
+overwritten on the next fetchconfig update, shown as a warning), or <strong>Custom</strong>
+(no hash available -- the admin's own template, including any template in a
+directory that has no manifest, such as an additional template directory).</li>
+<li><strong>Shipped templates are protected from in-place changes.</strong> On an Original/Edited
+row, <em>Edit</em> and <em>Delete</em> are disabled and <em>Rename</em> is replaced by a green
+<strong>Copy</strong> button that creates an editable custom copy -- name pre-filled
+<code>&lt;name&gt;-cust</code> (editable; <code>.tmpl</code> is always added), into a chosen configured
+template directory or, when none are configured, the source template's own
+directory. An existing name, or a shipped manifest name, is never overwritten.
+Custom templates keep full edit/rename/delete as before.</li>
+</ul>
+<h3 id="hardening-and-documentation">Hardening and documentation</h3>
+<ul>
+<li><strong>Authorization regression guard</strong> (<code>t/E0-authz-matrix.t</code>): asserts every
+privileged handler keeps an authorization check -- an in-body predicate, the
+dispatcher's central device-scope guard, or delegation to one that checks. [A-01]</li>
+<li><strong>Output-encoding regression tests</strong> for the central <code>esc()</code> HTML encoder. [A-02]</li>
+<li><strong>Security hardening checklist</strong> added to INSTALL (non-root CGI; config, session
+and backup-repo permissions; scoped sudo; enforced HTTPS/HSTS). [A-03]</li>
+<li><strong>Dependency-scanning guidance</strong> added to DEVELOPER (scan the deployed Perl
+modules and OS packages, not just the source). [A-04]</li>
+<li>New tests <code>t/E1</code>..<code>t/E4</code> cover require-bcrypt, <code>effective_https()</code>, the capture
+cap, and output encoding.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="209">2.09</h2>
+<p>Requires fetchconfig 9.72. Adds a state-machine diagram to the template viewer,
+colour-codes the template <strong>Used</strong> column, and closes several credential-masking
+gaps in the config and template views. No database change.</p>
+<h3 id="template-state-machine-diagram">Template state-machine diagram</h3>
+<ul>
+<li>The <strong>Template viewer</strong> (<code>view_template</code>) now draws the template's
+login/collect state machine (Mermaid <code>stateDiagram-v2</code>) below the text -- the
+same diagram the shipped template HTML docs use. The source is built
+server-side from fetchconfig's own
+<code>fetchconfig::model::GenericTemplateParser</code> (loaded by absolute path from
+<code>FETCHCONFIG_PATH</code>, never copied); the browser renders it with the bundled,
+self-hosted <code>js/mermaid.min.js</code> -- fully offline, loaded only on this page.
+Edge labels sit on the panel background, not on white boxes.</li>
+<li>New config key <strong><code>JS_BASE_URL</code></strong> (default <code>/js</code>). The release now ships <code>js/</code>
+(<code>mermaid.min.js</code>) and <code>fonts/</code> (IBM Plex Sans, needed so labels fit); copy
+both directories into <code>WEB_DIR</code>. A short note replaces the diagram if the
+renderer, the font, or the parser is missing, or the template fails to parse --
+a stale diagram is never shown.</li>
+</ul>
+<h3 id="templates-overview">Templates overview</h3>
+<ul>
+<li>On Tools -&gt; <em>Templates</em> (<code>view_templates</code>), the <strong>Used</strong> column is now
+colour-coded: <strong>Yes</strong> green, <strong>No</strong> red.</li>
+</ul>
+<h3 id="credential-masking-config--template-views">Credential masking (config / template views)</h3>
+<ul>
+<li><strong>Fixed:</strong> encrypted password hashes in a viewed config could be shown
+unmasked. Two gaps: <code>mask_secrets</code> only redacted a numeric-type password
+(<code>password 7 &lt;hash&gt;</code>), missing the keyword-typed forms -- Zyxel
+<code>password encrypted &lt;hash&gt;</code>, HPE Comware <code>password cipher &lt;hash&gt;</code>, Huawei
+<code>password irreversible-cipher &lt;hash&gt;</code>, <code>password hash &lt;hash&gt;</code>; and the syntax
+highlighters isolate the encrypted blob into its own fragment and escape it
+alone, so the multi-token <code>password encrypted &lt;hash&gt;</code> context never reached the
+masker. <code>highlight_config</code> now masks the whole config up front, so the value is
+redacted regardless of how a highlighter splits the line.</li>
+<li><strong>Fixed:</strong> Hirschmann password hashes were shown unmasked. The hash is a
+<code>:v&lt;N&gt;:&lt;hash&gt;:</code> blob on a <code>users passwd &lt;user&gt; :v1:&lt;hash&gt;:</code> line (hirschmann
+model, and generic devices driven by the hirschmann template); masking now
+keeps <code>users passwd &lt;user&gt;</code>, the <code>:vN:</code> tag and the closing <code>:</code>, and redacts
+only the hash.</li>
+<li><strong>Fixed:</strong> SNMP community masking leaked on Hirschmann configs, where the
+community is a quoted string placed AFTER positional keywords
+(<code>snmp-server community ipaddr 0.0.0.0 "secret"</code>, <code>... ro "secret"</code>). The old
+rule masked the first token (the keyword) and left the quoted community
+exposed. Masking now redacts the quoted community wherever it sits on the line,
+and only falls back to masking a bare first-token community (Cisco/Comware)
+when the line has no quoted community -- no device-type detection needed.</li>
+<li><strong>Fixed:</strong> Aruba CX (aruba-cx-ssh) secrets using the <code>ciphertext</code> encoding
+keyword were mishandled. <code>user ... password ciphertext &lt;blob&gt;</code> was not masked
+at all, and <code>radius-server host ... key ciphertext &lt;blob&gt;</code> masked the keyword
+<code>ciphertext</code> instead of the blob. Masking now recognises the encoding keywords
+(<code>ciphertext</code>/<code>plaintext</code>/<code>cipher</code>/<code>encrypted</code>) after <code>password</code> and after
+<code>key</code>, keeps the keyword, and redacts the value -- on server lines and on the
+indented <code>key</code> form alike.</li>
+<li><strong>Fixed:</strong> Cisco Nexus (nexus-ssh) <code>tacacs-server</code>/<code>radius-server</code> lines use a
+numeric key TYPE before the secret (<code>key 7 "secret"</code>); masking redacted the
+type digit <code>7</code> instead of the secret. The <code>key</code> rule now treats a leading
+numeric type (as well as the Aruba CX encoding keywords) as the type, keeps it,
+and masks the value -- a lookahead prevents it from re-masking the visible type
+when the secret is the quoted token.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="208">2.08</h2>
+<p>Requires fetchconfig 9.72. Adds a viewer for device debug logs and a
+read-only schedule tool.</p>
+<h3 id="show-schedule-tools">Show schedule (Tools)</h3>
+<ul>
+<li>New <strong>Tools -&gt; Show schedule</strong> (admin only). Two panels:
+<ul>
+<li><strong>Current schedule</strong> -- lists <code>CRON_USER</code>'s crontab (read-only) and shows
+the lines running <code>FETCHCONFIG_PATH/FETCHCONFIG_BIN</code>, parsed into schedule,
+a plain-language "when", the command and its log file. Commented-out
+fetchconfig lines are shown too, flagged <em>disabled</em>. Other jobs on the
+crontab (and any secrets on their command lines) are not shown.</li>
+<li><strong>Build a crontab entry</strong> -- pick minute / hour / day-of-month / month /
+weekday and copy the complete line (command from
+<code>FETCHCONFIG_PATH/FETCHCONFIG_BIN</code>, log from <code>FETCHCONFIG_LOG</code>). The tool
+never writes the crontab; you add the line yourself with <code>crontab -e</code>.</li>
+</ul></li>
+<li>New optional config key <strong><code>CRON_USER</code></strong> -- the user whose crontab holds the
+job. The page shows which settings are missing if any of <code>CRON_USER</code>,
+<code>FETCHCONFIG_PATH</code>, <code>FETCHCONFIG_BIN</code> or <code>FETCHCONFIG_LOG</code> is unset.</li>
+<li>Reading another user's crontab goes through the existing privileged helper
+(<code>TEMPLATE_HELPER</code> + sudo) -- a new read-only <code>list-cron</code> subcommand -- because
+the cron spool directory is root-owned. <strong>No new sudoers rule is needed</strong>; the
+helper is redeployed. The target user comes only from the config and must
+exist (<code>getpwnam</code>).</li>
+<li>Helper <strong>v1.7</strong>: <code>list-cron</code> forces <code>LC_ALL=C</code> and an absolute <code>crontab</code> path,
+so the viewer works on a non-English Linux host (RHEL/SLES/Debian) where cron's
+"no crontab for &lt;user&gt;" message would otherwise be localized and misread.</li>
+</ul>
+<h3 id="device-debug-logs">Device debug logs</h3>
+<ul>
+<li><strong>View</strong> on the <em>Device backup status</em> page, in a new <strong>Debug</strong> column
+shown to admins and holders of the new <code>read_debug</code> right. Greyed out when
+the device has no <code>&lt;device-id&gt;.debug</code> file.</li>
+<li>The buttons key on the <strong>file</strong>, not on the <code>debug</code> option -- a device set
+back to <code>debug=off</code> keeps the log written while it was on.</li>
+<li>The viewer highlights the <code>Net::Telnet</code> hex dump, with <strong>SEND</strong> / <strong>RECV</strong>
+badges, a per-direction tint and a rule where the direction turns.</li>
+<li><strong>Sent only</strong> / <strong>Received only</strong> filter in the browser; <strong>Transcript</strong> view
+reassembles the bytes into a readable session.</li>
+<li><strong>SSH log hidden / shown</strong> -- the ssh client's own stderr, hidden by
+default. Classified by complement (not a hex line, not a <code>#</code> marker), so it
+can never hide device traffic; the <code>#</code> markers always stay visible.</li>
+<li><strong>Copy</strong> returns the log as shown, with the original <code>&lt;</code> / <code>&gt;</code> markers:
+the badges are CSS generated content, not markup.</li>
+<li>New Tools entry <strong>Device debug logs</strong>: every device that has one, plus
+<strong>Delete all debug logs</strong>.</li>
+<li>Views and deletions are audited (<code>view_debug</code>, <code>delete_debug</code>,
+<code>delete_all_debug</code>).</li>
+</ul>
+<h3 id="debug-log-permissions">Debug log permissions</h3>
+<ul>
+<li>New per-user right <strong><code>read_debug</code></strong> -- view device debug logs, for the
+user's own sites. <strong>Not</strong> implied by being site-unrestricted, unlike the
+other per-user rights: a debug log can contain the device password in clear
+text, so it must be granted explicitly.</li>
+<li><strong>Download</strong> (raw file) and <strong>Delete</strong> stay <strong>admin only</strong>.</li>
+<li>Buttons: <em>Device backup status</em> has <strong>View</strong> only; Tools has
+<strong>View | Download | Delete</strong>; the viewer has <strong>Download</strong> and <strong>Delete</strong> for
+admins.</li>
+<li>The viewer returns to the page it was opened from.</li>
+</ul>
+<h3 id="other-2">Other</h3>
+<ul>
+<li><em>Device backup status</em> gains <strong>Site</strong> and <strong>Device-ID</strong> filters, with the
+same behaviour as the device list (site exact, device-id a
+case-insensitive substring). Filters persist in the existing cookie.</li>
+<li><em>Device backup status</em> and Tools -&gt; <em>Device debug logs</em> are sorted by
+device-id, case-insensitively, instead of device-table order.</li>
+<li><strong>Fixed:</strong> sorting a column on <em>Device backup status</em> reordered only the
+rows on the current page. It now sorts the whole table, as the device list
+already did.</li>
+<li>The user editor's permission boxes are wider, so no permission label wraps.</li>
+<li>The <em>Device backup status</em> filter row uses the same control sizes as the
+Devices page.</li>
+<li><strong>Fixed:</strong> the stylesheet is now cache-busted by <code>APP_VERSION_INTERNAL</code> (the
+true shipped version), not by <code>APP_VERSION</code>. <code>APP_VERSION</code> is display-only and
+config-overridable, so it may be any string without affecting the CSS.</li>
+<li><em>Per page</em> on <em>Device backup status</em> now offers All/10/20/40/80/160,
+defaulting to 40, as the device list does.</li>
+</ul>
+<h3 id="viewer-size-limits">Viewer size limits</h3>
+<ul>
+<li>Under 2 MB in full; 2--16 MB as the first and last 1 MB with
+<code>----- content cut because of a 2 MB viewing size limit -----</code> between them;
+over 16 MB not displayed or downloaded (it can still be deleted).</li>
+<li>Chunks are cut on line boundaries, so no half hex-dump line is rendered.</li>
+</ul>
+<h3 id="reading-root-owned-debug-logs">Reading root-owned debug logs</h3>
+<ul>
+<li>fetchconfig creates <code>&lt;device-id&gt;.debug</code> as <strong>root, mode 0600</strong>, so the
+web-server user can neither read nor delete it (<code>unlink</code> needs write
+permission on the root-owned <em>repository directory</em>).</li>
+<li>With <strong><code>TEMPLATE_HELPER</code></strong> set, the viewer reads and deletes through that
+helper. It is the one the template editor already uses -- <strong>no new sudoers
+rule</strong>; redeploy the helper.</li>
+<li>Without it the buttons explain the permission problem instead of failing
+with a generic error.</li>
+<li>Helper <strong>v1.5</strong> adds <code>read-debug</code> and <code>delete-debug</code>, hardened like the
+template commands: absolute path, no <code>..</code>, must end <code>.debug</code>, plain file
+only. <code>read-debug</code> takes a byte window, so a large log is not pulled through
+the pipe in full.</li>
+</ul>
+<p><strong>Upgrading:</strong> run <code>fetchconfig-web-dbupdate-2.08.sql</code> once, and redeploy the
+helper.</p>
+<h3 id="security-1">Security</h3>
+<ul>
+<li>A debug log is a full session transcript and <strong>can contain device
+credentials</strong>. Secret masking cannot help -- it matches <code>key=value</code>, while a
+password in a hex dump is split across 16-byte lines as hex <em>and</em> ASCII. The
+controls are the admin-only gate and fetchconfig's own <code>print_secret()</code>.</li>
+<li>The delete path takes a <strong>device id only</strong>. The file path is re-derived from
+the device table, symlinks are refused, and a missing file is not an error.</li>
+<li>Read errors show generic text; the reason goes to the audit log.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="207">2.07</h2>
+<p>Requires fetchconfig 9.72. Template management on the Templates page, plus a
+server-side input-validation audit and its fixes.</p>
+<p class="ibm-lead"><strong>Upgrading:</strong> add the second sudoers rule -- <em>without it every template write
+fails</em> -- and redeploy the helper (now v1.3):</p>
+<pre class="ibm-screen ibm-screen--fit" style="--fs:7.5pt"><code>&lt;webuser&gt; ALL=(root) NOPASSWD: /usr/local/fetchconfig/fetchconfig-web-install-template.pl</code></pre>
+<h3 id="requires">Requires</h3>
+<ul>
+<li><strong>fetchconfig 9.72</strong> (was 9.71).</li>
+<li><code>prompt_settle</code> removed from the <code>generic</code> model -- dropped in 9.72, it was a
+no-op. An existing <code>prompt_settle=</code> is preserved as an "(unrecognized)" chip,
+not discarded. Unrelated to <code>prompt_settle_ms</code>, which stays.</li>
+<li>Perl floors <strong>lowered</strong> to what the code uses: CGI 4.31, DBD::Pg 3.0.0,
+DBI 1.614. The old floors made <code>perl Makefile.PL</code> fail on stock RHEL 9 and
+SLES 15. Security guidance moved to INSTALL.md, where it belongs -- a floor
+rejects a patched vendor build and accepts an unpatched CPAN one.</li>
+</ul>
+<h3 id="template-management">Template management</h3>
+<ul>
+<li><strong>Upload, download, rename and delete templates.</strong> Uploads are name-checked,
+capped at 100 KB, syntax-checked before install, and never overwrite
+(atomic). Rename and delete are refused for a template in use by a device,
+re-checked server-side.</li>
+<li>New <strong>Used</strong> column on the Templates page.</li>
+<li><strong>Generate a template from a HEX capture</strong> via fetchconfig's
+<code>generate_template.pl</code>, stamping the chosen <code>syntax_style</code>. The result is a
+draft -- review it against the device.</li>
+<li><strong>Session-recorder downloads</strong> (<code>record_session.exe</code>, <code>record_session.py</code>),
+each shown only when present, with size, date and a cached SHA-256. Not
+shipped; build the exe from fetchconfig's <code>contrib/windows</code>.</li>
+<li>Helper <strong>v1.3</strong>: adds <code>install-new</code>, <code>delete</code> and <code>rename</code> (v1.2), and
+refuses a symlinked <code>.bak</code> on <code>revert</code> (v1.3). The existing sudoers entry
+covers every subcommand. Helper errors in the UI are condensed to the single
+error line instead of its full <code>--help</code>.</li>
+</ul>
+<h3 id="security-and-validation">Security and validation</h3>
+<p class="ibm-lead">An audit asked whether all input is validated on the server or only in the
+browser. It was not. Fixed:</p>
+<ul>
+<li><strong>Per-site scope on the device page.</strong> The scope check keyed on the action
+name, and that page is reached with no action, so a site-limited user could
+read any device's backups by typing the URL. Unmasked downloads were gated
+separately and never exposed.</li>
+<li><strong>Unknown model no longer destroys the stored <code>enable</code> password.</strong> The secret
+write-back keyed on the catalog type; for a model outside the catalog it
+wrote the mask string into the table as the password. No attacker needed --
+the editor keeps an unknown model, so a table from a newer fetchconfig lost
+the secret on any ordinary save. It now keys on the mask alone.</li>
+<li><strong>Report logo upload/delete, and report delete/prune, are admin-only.</strong> All
+four handlers were reachable by any logged-in user; the admin-only menu was
+the only gate. Controls are hidden for non-admins <em>and</em> the handlers check.</li>
+<li><strong><code>lock_dir</code> is checked against the directory allow-list</strong> (opt-in: without a
+<code>lock</code> line it stays unrestricted, as documented).</li>
+<li><strong>Option values are checked against their catalog type</strong> -- the same sets the
+widgets offer, case-insensitively -- and <code>report_logo</code> against
+<code>valid_logo_name()</code>. <em>Behaviour change:</em> a table hand-edited to carry a value
+outside the documented set (say <code>changes_only=yes</code>) is now refused on save,
+with an error naming the record, option and accepted values.</li>
+<li>Unknown models and option keys are still <strong>accepted</strong> and labelled
+"(unknown)" / "(unrecognized)", so a table written by a newer fetchconfig
+stays editable -- but checked for illegal content: an option name cannot
+carry <code>=</code> or <code>,</code>, and no value may contain a control character.</li>
+<li><strong>Bounded the editor's form indices.</strong> A crafted <code>&lt;key&gt;__&lt;n&gt;</code> pre-extended a
+Perl array; the record loop also re-read every parameter per record.</li>
+<li><strong>Site codes reject <code>,</code> <code>=</code> <code>#</code></strong> -- they are written as <code>site=&lt;code&gt;</code> into
+the device table.</li>
+<li>Template rename without the helper is now atomic (<code>link()</code>, not
+check-then-act).</li>
+<li>Name and token validators anchor on <code>\z</code>, not <code>$</code>, which also matches before
+a trailing newline.</li>
+<li>An oversized POST now returns 413 instead of a misleading "No file was
+selected."</li>
+<li>Removed the legacy <code>set_download_full_report</code> / <code>set_download_full_config</code>
+handlers -- dead since 1.63; <code>do_user_save</code> covers the same rights and still
+emits the same audit actions.</li>
+<li><code>run_check_empty()</code> removed (dead).</li>
+<li>Global <code>$CGI::POST_MAX</code> of 2 MB.</li>
+<li>New suites <code>t/C8-server-validation.t</code>, <code>t/C9-lock-dir-optin.t</code> and
+<code>t/D0-helper-revert.t</code>, each verified to fail against the previous code.</li>
+</ul>
+<h3 id="documentation">Documentation</h3>
+<ul>
+<li><p><strong>The device-table editor and bulk editor now POST url-encoded, not
+multipart.</strong> CGI.pm's <code>start_form</code> defaults to <code>multipart/form-data</code>, which
+costs about 86 bytes of framing <em>per field</em> -- neither form has a file input,
+so that was pure overhead against <code>$CGI::POST_MAX</code>. The same table is now
+4-6x smaller (1000 collapsed devices: 196 KB -&gt; 34 KB), raising the ceiling
+from roughly 10,600 to 55,000 collapsed devices. Upload forms stay multipart,
+as they must.</p></li>
+<li><p><strong>A device-table save that would exceed the request limit is now refused in
+the browser</strong>, with the estimated and permitted sizes, instead of being
+discarded by CGI.pm and losing every edit in the form. The estimate carries a
+20% margin (the browser picks its own multipart boundary, and non-ASCII
+values encode to a variable number of bytes). Advisory only -- the server
+enforces <code>$CGI::POST_MAX</code> regardless.</p></li>
+<li><p><strong>Over-sized uploads are now refused in the browser, before the request
+starts.</strong> Once an upload is under way an over-sized one cannot be reported
+properly -- the server answers while the browser is still sending, the
+connection is reset, and the browser shows its own error page whatever
+<code>ErrorDocument</code> is configured (Apache bug 17722). The three upload forms now
+carry their cap as <code>data-max-upload</code> and a file over it is refused with a
+styled message and no upload. This is a convenience, <strong>not</strong> a control: the
+server re-checks every upload and remains the only thing that decides. The
+caps live in one place (<code>UPLOAD_MAX_LOGO</code> / <code>_TEMPLATE</code> / <code>_HEX</code>), used by
+both the forms and the handlers, so the hint cannot drift from the rule.</p></li>
+<li><p><strong>INSTALL's web-server setup consolidated into one Step 7.</strong> The Apache
+configuration was spread over Steps 4, 7, 7a, 7b and 7c and shown six times
+over. It is now a single complete virtual host, given once in 2.4 syntax,
+with the three lines that differ on 2.2 listed beside it -- plus TLS, the
+FastCGI choice, the size limits, the plain-CGI variant and how to verify.</p></li>
+<li><p>INSTALL's Apache snippets now cover <strong>both 2.2 and 2.4</strong>: the Step 4 sample
+used <code>Require all granted</code>, which is 2.4-only and makes 2.2 fail to start
+with <code>Invalid command 'Require'</code>, and the mod_fcgid <code>&lt;Directory&gt;</code>
+block carried no access directive at all, so a copied vhost answered 403 on
+either branch.</p></li>
+<li><p><strong>mod_fcgid deployments must raise <code>FcgidMaxRequestLen</code></strong> (default 131072 =
+128 KB) to <code>2097152</code>, matching <code>$CGI::POST_MAX</code>. Below that, mod_fcgid
+rejects an upload <em>before the script runs</em> -- a bare 500, with
+<code>exceeds MaxRequestLen</code> in the error log -- so a 100 KB logo or template
+fails and a 1 MB HEX capture can never succeed. Documented in Step 7, in a
+callout beside the timeout requirements, and in the verification checklist.
+Plain CGI is unaffected.</p></li>
+<li><p>Audited against the source: the missing sudoers rule, per-distribution
+package names for RHEL 9 / SLES 15 / Ubuntu, bcrypt (not <code>$apr1$</code>) password
+storage, the DB-backed login throttle, a documented action that never
+existed, and assorted stale names and values.</p></li>
+<li><p>New <em>Installing newer modules from CPAN</em> section in INSTALL.md.</p></li>
+<li><p>The application is <strong>not</strong> a single self-contained file: the logo and login
+icon are inlined for load performance, while the stylesheet, fonts, favicon,
+help tree and <code>back.jpg</code> are deployed under <code>WEB_DIR</code>. Document headers now
+read <em>Perl FCGI/CGI</em>, and the prose no longer describes the app as
+plain-CGI-only.</p></li>
+<li><p>Help menus list up to 15 files (was 10).</p></li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="204">2.04</h2>
+<p>Bug fix: Backup Now no longer reports a false failure on an initial backup.</p>
+<ul>
+<li>"Backup now" now takes its pass/fail verdict from the device's per-run
+<code>.status</code> file (<code>backup_state</code>) -- the same signal fetchconfig records and the
+summary email and backup overview already use -- instead of scraping the log
+for an <code>error:</code> line. An initial backup logs a benign
+<code>&lt;model&gt;: there is no latest config</code> (there is no prior config to diff
+against) while the fetch still succeeds; that no longer trips a
+"Backup run FAILED" message.</li>
+<li>A hard error (timeout / fork failure) is still a failure. When no <code>.status</code>
+file is available (an older fetchconfig, or a crash before it is written) the
+log is still scanned as a fallback, with that benign line ignored, and a
+genuine failure (bad enable password, unreachable device -&gt; <code>backup_state = failed</code>) is still reported.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="203">2.03</h2>
+<p>Help menu restructured.</p>
+<ul>
+<li>The Help menu is now served from a help tree, <code>&lt;WEB_DIR&gt;&lt;HELP_BASE_URL&gt;</code>
+(new <code>HELP_BASE_URL</code> config key, default <code>/help</code>). <code>help.html</code> lives directly
+in it.</li>
+<li>Two "additional help" sections -- "fetchconfig-web - additional help" and
+"fetchconfig - additional help" -- are built by scanning the <code>fetchconfig-web/</code>
+and <code>fetchconfig/</code> sub-directories of the help tree for <code>*.html</code> documents.
+Each document's menu label is taken from its <code>&lt;title&gt;</code>; entries are sorted by
+label and open in a new tab. You curate each menu simply by placing the files
+you want exposed in the directory. The sub-directories are read-only to the
+application (no web-server write access needed).</li>
+<li>A sub-directory that is missing or holds no <code>*.html</code> shows a muted
+"No additional helpfiles available - see INSTALL.md"; one with more than ten
+<code>*.html</code> files shows a single "too many help documents in &lt;dir&gt;"
+placeholder.</li>
+<li>New <strong>About</strong> entry at the bottom of the Help menu, opening the same dialog as
+the title-bar program icon.</li>
+<li>The bundled help pages now carry a uniform <code>&lt;title&gt;</code> in the house style
+(<code>fetchconfig-web &amp;mdash; &lt;Subtitle&gt;</code>, em dash), so the auto-derived menu
+labels are consistent.</li>
+<li>The previous flat Help-menu list of fixed document names in <code>WEB_DIR</code> was
+removed. See the Upgrading section of INSTALL for the migration steps.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="202">2.02</h2>
+<p>Requires fetchconfig 9.71 or newer.</p>
+<ul>
+<li>The <code>debug=on|off</code> session-log toggle is now available on every model in the
+device-table editor (it became a universal option in fetchconfig 9.71). It
+was moved into the editor's common option set, so the previous per-model
+<code>debug</code> entries were removed.</li>
+<li>Minimum fetchconfig raised to 9.71 (was 9.69).</li>
+<li>Reworded the "device table modified outside fetchconfig-web" editor warning
+for clarity; the audit-log link text is now "audit log".</li>
+<li>The notice now also shows the on-disk file owner and the table's last-
+written date/time (yyyy-mm-dd / HH:MM:SS).</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="201">2.01</h2>
+<p>Maintenance release.</p>
+<ul>
+<li>Fixed report deep links from notification emails: opening a
+<code>?action=view_report&amp;file=...</code> link while logged out now returns to that exact
+report after authenticating (the <code>file=</code> argument was previously dropped across
+the login). The carried argument is re-validated with the target action's own
+validator so only a safe report file / template path is kept;
+<code>valid_report_name</code> was tightened to a safe character set.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="200">2.00</h2>
+<p>Major release consolidating 1.53-1.63. Requires fetchconfig 9.69 or newer.
+Database: adds users.download_full_config and the device_notes table
+(run fetchconfig-web-dbupdate-1.62.sql on an existing install).</p>
+<h3 id="highlights">Highlights</h3>
+<ul>
+<li>User management redesigned: slim user list -&gt; per-user edit page (identity,
+permissions, site access, password); one save writes all fields and logs one
+audit line per changed permission. Permissions live in one place only.</li>
+<li>Device notes: a per-device free-text note (optionally "keep"), with a notes
+viewer and an orphaned-notes cleanup tool.</li>
+<li>Unmasked-config right: the config view is always masked; a per-user
+download_full_config right gates the unmasked copy/download, both audited.</li>
+<li>Device locking (fetchconfig 9.69): lock / lock_dir / lock_retry /
+lock_retry_time device options, lock_dir resolved against a "directory: lock"
+allow-list; a lock-skip shows as the "skipped" state.</li>
+</ul>
+<h3 id="security-2">Security</h3>
+<ul>
+<li>Host-header reset-link poisoning fixed: reset links use a configured SITE_URL
+only; no SITE_URL -&gt; no reset mail.</li>
+<li>Session ids, reset tokens and password salts come from /dev/urandom with a
+loop on short reads and fail closed (no weak rand() fallback).</li>
+<li>Reset tokens hashed with SHA-256; login/reset throttling hardened (no timing
+oracle, no FastCGI-worker exhaustion); forgot-password audits every outcome.</li>
+<li>Password policy (length and character classes), config-file permission check,
+HSTS/Cache-Control headers, and a login-failures viewer.</li>
+<li>Config masking extended to switch-config secret forms (SNMP community,
+RADIUS/TACACS keys, WPA passphrases, Aruba CX controller/auth-server keys)
+and to Cisco IOS hashed secrets -- "secret &lt;type&gt; &lt;hash&gt;" and
+"password &lt;type&gt; &lt;hash&gt;" (enable secret, username secret/password), in both
+the plain and syntax-highlighted backup views.</li>
+</ul>
+<h3 id="other-3">Other</h3>
+<ul>
+<li>All notification emails (test, password reset, admin verify) share one modern
+HTML style (program icon via a CID image so Thunderbird/Outlook show it
+inline) plus a plain-text part; the reset mail has a "Set a new password"
+button.</li>
+<li>Consistent UI: every tool/editor/compare/result page uses the green
+tool-section box; the Devices list uses a blue box with the statistics box
+beside it; menu labels match the page titles.</li>
+<li>The stylesheet moved out of the CGI into an external, cacheable file,
+fetchconfig-web.css, linked with a ?v=&lt;version&gt; cache-buster and served from
+WEB_DIR via CSS_BASE_URL. Config reworked into web paths: WEB_DIR (filesystem
+root, presence checks), BASE_URL (URL root), and CSS_BASE_URL/FONT_BASE_URL/
+IMAGE_BASE_URL sub-paths (defaults /css, /fonts, /images). HELP_DIR,
+HELP_FILE and HELP_BASE_URL are removed (help.html is a fixed name under
+WEB_DIR); a missing stylesheet shows a red "directories not configured"
+banner. The login backdrop image loads from BASE_URL + IMAGE_BASE_URL +
+/back.jpg. Ship fetchconfig-web.css into WEB_DIR/css (see INSTALL).</li>
+<li>Removed the DEVICE_ID_FIELD config key: the Device-ID is always the second
+column of a device-table line, so the knob only confused (and the main parser
+ignored it anyway).</li>
+<li>The log viewer is renamed "View last fetchconfig schedule log" (menu, page
+and box title); the box title now shows the log's date and time.</li>
+<li>Tool-output pages (Backup Now, orphaned/empty backup and directory
+check/delete) now use the full window width; the dark result box fills it and
+scrolls long lines internally instead of forcing the whole page to scroll.</li>
+<li>The "Backups for &lt;device&gt;" page drops the "Check for empty backups" button
+(and its now-unused checkempty action); a 0-byte (empty) backup row is
+highlighted red instead. The site-wide Tools -&gt; Empty backup cleanup is
+unaffected.</li>
+<li>Ships favicon.ico.</li>
+<li>FastCGI deployment (FCGI optional).</li>
+<li>Every function now carries a uniform header block.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="152">1.52</h2>
+<ul>
+<li>Requires fetchconfig 9.67 or newer (MIN_FETCHCONFIG_VERSION bumped from 9.65);
+the version warning banner and the required-version notes updated accordingly.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="151">1.51</h2>
+<p>Adds the audit log and an external-change tripwire for the device table.</p>
+<ul>
+<li><strong>Audit log</strong> -- a new append-only <code>audit_log</code> table records state-changing
+actions (device-table saves as one row per changed option with old -&gt; new,
+restores, backup runs, deletes/cleanups, user/site/password/logo/template
+changes, logins/logouts/denied attempts); secret values are stored as <code>***</code>.
+The web DB user gets INSERT + SELECT only, so the log is immutable from the
+app; audit writes are fail-open (a failure warns in the footer, the action
+still completes).</li>
+<li><strong>Audit log viewer</strong> (Tools, admin): 100 rows/page newest-first, AJAX-loaded,
+user/action/object/text/date filters, CSV export, and top and bottom pagers.</li>
+<li><strong>External-change tripwire</strong> -- the app stores the device table's content token
+after its own writes and flags an <code>external_change</code> (audit row plus an amber
+banner on login and editor open) when the table was changed outside the
+application; an mtime-only touch is ignored. The editor banner notes it has
+loaded the current on-disk table.</li>
+<li><strong><code>fetchconfig-web-clean-audit.pl</code></strong> -- prune old audit rows via a dedicated
+privileged role; the prune is itself audited and never deletes its own records.</li>
+<li><strong>Backup Now</strong> gains a wall-clock timeout (<code>BACKUP_TIMEOUT</code>, default 120s);
+output is shown even on error/timeout and pass/fail is read from the output.</li>
+<li>The per-device empty-backup check becomes a site-wide <strong>Empty Backup Cleanup</strong>
+tool (check / delete, with a spinner and AJAX result).</li>
+<li>New <strong>LICENSE-ADDITIONS</strong> and <strong>PRIVACY</strong> documents and a <code>cpanfile</code>;
+<code>render-doc.py</code> also renders the GPLv3 LICENSE verbatim.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="150">1.50</h2>
+<p>A large release: per-site access control and a rewritten device-table editor.</p>
+<ul>
+<li><strong>Per-site device access</strong> -- devices carry a <code>site=</code> tag; site codes live in
+new <code>sites</code> / <code>user_sites</code> tables and users are assigned one or more. A
+site-limited user sees and edits only their own devices (Devices / Status /
+Reports filtered, direct URLs guarded, saves merged into the full table
+server-side); admins manage codes and assignments. (Run
+<code>fetchconfig-web-dbupdate.sql</code>; all users start unrestricted.)</li>
+<li><strong>Device-table editor rewritten for large tables</strong> -- devices show as collapsed
+summary rows and the editable card is fetched on demand (<code>edit_card</code>);
+unexpanded devices round-trip verbatim. For ~2500 devices the page drops from
+~9.5 MB to ~1 MB. Writes take an exclusive flock and re-check a
+hires-mtime + size + content-digest staleness token under it.</li>
+<li><strong>Generic template model</strong> -- <code>model=generic</code> with a template drop-down, a
+read-only <strong>Template viewer</strong> and a split-view <strong>Template editor</strong> (syntax
+check, single <code>.bak</code>, revert); template writes go through a privileged helper
+(<code>TEMPLATE_HELPER</code>, sudo). A <strong>directory allow-list</strong> (<code>directory:</code> lines) turns
+the repository / template / report / fetch_run fields into drop-downs of allowed
+aliases, and a table using a non-listed directory is refused.</li>
+<li><strong>Reports page</strong> -- lists the HTML change-reports fetchconfig writes into
+<code>report_dir</code> (View / Download / Delete / prune older than N days); all access
+goes through the login.</li>
+<li>New config keys <strong><code>HELP_BASE_URL</code></strong>, <strong><code>FONT_BASE_URL</code></strong>, <strong><code>IMAGE_BASE_URL</code></strong>,
+<strong><code>TEMPLATE_HELPER</code></strong>, <strong><code>SHOW_RENDER_TIME</code></strong>, <strong><code>HTTPS_ENABLED</code></strong> and
+<strong><code>SESSION_MAX_LIFETIME</code></strong> (an absolute session cap).</li>
+<li><strong>UI</strong> -- application-style drop-down menus (one page per tool / user action),
+the green/blue section-box layout with a 900px minimum, an <strong>About</strong> dialog, a
+report-logo drop-down and upload tool, session rotation on password change, and
+a throttled sweep of expired session files.</li>
+<li>A device-table save is validated by fetchconfig (<code>-t</code> and <code>--list-allowed-dirs</code>)
+before it is written; new <strong>INSTALL.md</strong>.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="115">1.15</h2>
+<ul>
+<li>After logging in, an unauthenticated user who opened a specific page URL
+(e.g. ?action=report) is returned to that page instead of always landing on
+Devices. Only a whitelist of read-only landing actions is honoured (no
+open redirect, no state-changing action).</li>
+<li>The Status page table is wrapped in the same green "tool-section" box as the
+Tools pages, for a consistent look.</li>
+<li>The template viewer (Tools) and the new Reports page use the backup-table
+style: the green "tool-section" box with a bordered list and View/Edit/
+Download/Delete as buttons.</li>
+<li>New "Reports" page (top menu, between Status and Setup): lists the HTML
+change-reports fetchconfig writes into the email: report_dir, newest first,
+with styled table and button actions; View (collapsible per-device diffs,
+parsed and escaped, Expand/Collapse
+all), Download (streamed as an attachment through the CGI), Delete, and a
+"delete reports older than N days" prune. All file access goes through the
+login since the web server cannot read the report directory directly.</li>
+<li>Removed the per-device "Check backup suffixes" button from the backups page;
+the Tools page "Check devices for consistent backup suffixes" covers this.</li>
+<li>New template-driven "generic" model: a device selects model=generic and a
+model=&lt;template&gt; option, with model= rendered as a drop-down of the templates
+fetchconfig reports. Adopts fetchconfig's tab-separated --list-allowed-dirs /
+-t output and its exit codes (a missing directory blocks the editor and
+viewer with the fetchconfig output; "stay" is highlighted as a transition).</li>
+<li>Tools: "Template viewer" lists the generic-model templates read-only with
+syntax highlighting, and "Template editor" edits them in a split view with a
+syntax check, single .tmpl.bak backup, revert, and unsaved-changes guard.
+Template writes go through a new privileged helper
+(fetchconfig-web-install-template.pl, run via sudo, configured by
+TEMPLATE_HELPER); non-regular files (symlinks, hard links) are refused.</li>
+<li>Directory allow-list: the device table may carry "directory:" lines
+(repository / template / fetch_run / report, each $ALIAS + path), read
+server-side from
+the table so they cannot be forged and written back verbatim, armored with
+"must be edited on the server" comments (shown red in the Setup view). When
+present, the editor's repository=, template_dir= and on_fetch_run fields
+become drop-downs of the allowed aliases (expanded path shown in gray;
+on_fetch_run splits into a directory + a command field), saved lines store the
+$ALIAS, and a table using a directory not on the list cannot be saved.</li>
+<li>New config keys FONT_BASE_URL, IMAGE_BASE_URL, HELP_BASE_URL (URL-path bases,
+validated at startup) and TEMPLATE_HELPER; integer config keys now report a
+clear configuration error on an invalid value instead of silently defaulting.</li>
+<li>A device-table save is now validated by fetchconfig (-t and
+--list-allowed-dirs against the exact bytes) before being written, so an
+invalid table never reaches disk; the Bulk edit page runs the same checks.</li>
+<li>Added a Makefile.PL and a t/ unit-test suite (Test::More), plus
+imageconvert.pl
+(encodes an image as a base64 Perl snippet, with README.imageconvert).</li>
+<li>Model-option audit against the fetchconfig README (timeout optional
+everywhere, plus per-model option corrections).</li>
+<li>Custom confirmation dialogs replace the browser's confirm(); wider,
+full-width layout for the config/compare/log/backup views; editor, preview
+and bulk-edit action buttons moved to the top of the page.</li>
+<li>Documentation restructured into parts with a table of contents and quick
+start.</li>
+<li>Minimum required fetchconfig version is now 9.65; fetchconfig-web is 1.15.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="112">1.12</h2>
+<ul>
+<li>New models: "mediant-sbc" (AudioCodes Mediant SBC, Cisco-style CLI;
+user/pass/enable, optional transport=ssh|telnet|auto, adds an enum_transport
+editor field and an AudioCodes-syntax highlighter) and "nexus-ssh" (Cisco
+Nexus / NX-OS over SSH, with a dedicated NX-OS highlighter).</li>
+<li>Tools: run the device scans (without-backups / empty / suffix) in parallel,
+controlled by MAX_PARALLEL_SCAN (1..5, default 1); the progress line shows
+how many scan processes are active.</li>
+<li>Fixed intermittent scan failures by rewriting session files atomically (temp
+file + rename) and hardening child-process I/O (EINTR retry, checked
+waitpid, ASCII-safe JSON); each failed device now shows why.</li>
+<li>Tools: new "Empty Directory Cleanup" (fetchconfig.pl -e / -e -D) and "Check
+devices for consistent backup suffixes" (fetchconfig.pl -s), plus a per-device
+"Check backup suffixes" button; and, under Restore device table, "Delete
+backups older than N days" (always keeps the newest).</li>
+<li>Login page shows a full-page backdrop image (IMAGE_BASE_URL/back.jpg) behind
+the title bar, login box and bottom-centred footer.</li>
+<li>New config keys FONT_BASE_URL and IMAGE_BASE_URL (URL-path bases for fonts
+and images).</li>
+<li>Config: the fetchconfig executable is now two keys -- FETCHCONFIG_PATH
+(install dir, also used to find Constants.pm) and FETCHCONFIG_BIN
+(executable name); the old single full-path form is no longer accepted.</li>
+<li>The page footer shows the installed fetchconfig version, and a warning
+banner appears if it is older than the required minimum or cannot be
+determined.</li>
+<li>Device-table editor: numeric time fields show their unit (s / ms); the Email
+tab gained optional "port" and "tls" (off|starttls|ssl) options; the aruba-
+cx-ssh model gained optional prompt_settle_ms.</li>
+<li>Fixed: coriant-8600 no longer wrongly requires an "enable" password.</li>
+<li>Backup-filename parsing tolerates fetchconfig's filename_append_suffix (the
+backup list dates/times stay correct and "Download latest configuration"
+keeps a dotted suffix, else .cfg).</li>
+<li>Empty-backup check also recognises fetchconfig's newer "N zero-byte
+backup(s)" message.</li>
+<li>Security hardening: device ids/usernames reject a leading "-" (central
+valid_id, so an id can't be read as a CLI option); unsalted {SHA} password
+hashes removed ($apr1$/$1$/$5$/$6$/DES kept); session cookie SameSite=Lax;
+uniform 2s delay on failed logins; Backup-Now cleartext temp file auto-removed
+on exit; SESSION_TTL is now an idle timeout; numeric/boolean config keys
+validated with fallback to defaults.</li>
+<li>Licensed under the GNU GPL v3+ (headers in both programs, LICENSE file,
+README section).</li>
+<li>render-doc.py runs on Python 3 and 2.7.</li>
+<li>Documentation reworked (added a "How fetchconfig.pl is invoked" reference
+and a security overview; wider HTML manual).</li>
+<li>APP_VERSION is a built-in constant, overridable by the config.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="111">1.11</h2>
+<ul>
+<li>Config file default path is now /etc/fetchconfig-web.cfg (was
+/etc/fetchconfig.cfg); rename on upgrade.</li>
+<li>Backup list: new "Download latest configuration" button (newest backup as
+"&lt;Device-ID&gt;-YYMMDD-HHMMSS.cfg", web-binary models as their decoded file).</li>
+<li>New "Status" page (nav, between Devices and Setup): a table of every device's
+last-run status from the per-device .status files -- Device-ID, start/end
+date+time, duration, state and changed, colour-coded, with dropdown filters,
+sorting, paging and a load-time line (N/A when no status file).</li>
+<li>Tools: new "View fetchconfig log" -- opens the scheduled (cron) run's output
+(FETCHCONFIG_LOG) on its own page, split into collapsible per-device sections
+(green ok / red failed, failed expanded), with Expand/Collapse all and a
+LOG_MAX_DEVICES cap (default 1000).</li>
+<li>Backup Now overlay: shows the elapsed runtime (with a "this can take a while"
+note after 10s) and, when a per-device .status file exists (fetchconfig
+<blockquote>
+<p>= 9.52), the last run's runtime/state/changed.</p>
+</blockquote></li>
+<li>Devices page: statistics panel shows a "Device table load time".</li>
+<li>Device-table editor, Email tab: added the optional "footer" option.</li>
+<li>Fixed: with multiple email: lines the editor wrongly reported from/to/smtp
+missing (the mandatory check now merges all email: lines); and email: values
+are no longer needlessly quoted for spaces (only commas force quoting).</li>
+<li>Button labels made sentence case app-wide (Backup now, Compare selected, ...).</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="110">1.10</h2>
+<ul>
+<li>New device models: "procurve-snmp" (HP ProCurve ProVision incl. 4000M/8000M,
+backed up over SNMP+TFTP -- no user/pass, mandatory "community" secret,
+masked; text backup, no highlighter); "aruba-cx-ssh" (Aruba CX / AOS-CX over
+SSH, no enable, with a dedicated AOS-CX highlighter); "planet-ssh" (PLANET
+managed switches, Cisco-IOS-like, reuses the IOS highlighter);
+"tplink-web-sg105e" and "procurve-web-1700" (web-managed, no CLI: opaque
+uuencoded backups, so Compare/checkboxes are hidden and the view offers a
+Download of the transparently uudecoded binary; procurve-web-1700 makes user
+optional).</li>
+<li>Devices page: added a Hostname column with its own filter (IPv4 sorts numeric,
+then names); the pager gained First/Last buttons (editor Devices tab too); the
+"+ Add model defaults" button adds at the top.</li>
+<li>Fixed UTF-8 handling: backups with non-ASCII characters (e.g. umlauts) are now
+decoded before display (no mojibake), and the Copy button's legacy fallback
+puts UTF-8 text on the clipboard correctly over plain HTTP.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="19">1.9</h2>
+<ul>
+<li>New device model "zyxel" (user/pass/repository/keep/timeout mandatory; enable,
+show_cmd, debug optional), with a dedicated IOS-like highlighter.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="18">1.8</h2>
+<ul>
+<li>Device-table editor (Setup -&gt; Edit device table): a structured three-tab
+editor (Devices / Defaults / Email) driven by a per-model option catalog,
+replacing raw-table editing. Masked-secret fields with keep-on-save, per-model
+"+ add option" menus, host validation (IPv4/IPv6/FQDN), duplicate-ID checks, a
+"Preview raw table" step, an mtime concurrency guard, and a timestamped backup
+to $BACKUP_DEVICE_TABLE before each save (table overwritten in place; option
+parsing/serialisation matches fetchconfig exactly). Devices tab paginates at
+100 and has Device-ID/comment filters (cookie-persisted).</li>
+<li>Bulk Edit (Setup, admin only): plain-text editor for the device lines only;
+saving replaces the DEVICES SECTION with all-or-nothing validation, the mtime
+guard and a backup (default:/email: untouched).</li>
+<li>Tools (admins only): "Check for orphaned backups" / "Delete orphaned backups"
+(fetchconfig -o / -o -D); "Devices without backups" and "Check devices for
+empty backups" scans (fetchconfig -l / -z) with a live progress bar and
+Start/Cancel; and "Restore device table" -- list the timestamped backups with
+View / Restore / Delete (Restore backs up first; strict name validation) and
+compare any two configs (unified or side-by-side, newer green / older red,
+quote-aware; passwords masked with a reveal checkbox).</li>
+<li>"admin_function" per-user right (a full admin, like the built-in admin),
+managed from the User page; new users-table column (see README for the upgrade
+SQL).</li>
+<li>Config syntax highlighting on the backup view for cisco-ios / cisco-ios-ssh
+(extensible per-model registry; cosmetic only, same masking/escaping).</li>
+<li>New device model "hirschmann" (user/pass/repository/keep/timeout mandatory;
+enable, show_cmd optional).</li>
+<li>UI: model filter is a dropdown of models in use (cookie-persisted); a live
+"devices filtered" count; floating Top/Bottom nav on long pages; editor action
+buttons moved to the top; User page areas separated into boxes.</li>
+<li>Fixed: "Check devices for empty backups" misparsed the single-device -z output
+and treated -z exit 1 ("empties found") as an error; and the read-only Compare
+form used the wrong enctype.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="17">1.7</h2>
+<ul>
+<li>Intermediate development version introducing the first structured
+device-table editor; superseded by the consolidated 1.8 above.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="16">1.6</h2>
+<ul>
+<li>User accounts moved from the htpasswd file to a PostgreSQL database
+(DBI/DBD::Pg). Standalone setup script fetchconfig-web-dbsetup.pl creates
+the database/table, can import existing htpasswd accounts, and can write
+/etc/fetchconfig.cfg. New-password hashing is pure-Perl Apache MD5
+($apr1$), so the htpasswd binary and its sudo rule are no longer needed.</li>
+<li>Per-user "edit_device_table" right (grantable from the User page) that
+also grants read access to the Setup page.</li>
+<li>Default-password login warning until an account changes away from the
+default password.</li>
+<li>All configuration moved to an external file, /etc/fetchconfig.cfg
+(key = value); only the config-file path, app title, and cookie name stay
+hard-coded.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="15-and-earlier">1.5 and earlier</h2>
+<ul>
+<li>Login, device list with live filter and sortable Model/Device-ID columns,
+per-device backup list with Date/Time columns, backup content view with
+copy-to-clipboard, unified "Compare" and "Side by Side" diff views,
+"Backup Now" and "Check Empty Backups", the read-only Setup page, in-UI
+user management, and the Help page. CSRF protection and server-side
+session store throughout.</li>
+</ul>
+</section>
+</main>
+</body>
+</html>
