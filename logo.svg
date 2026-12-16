@@ -1,0 +1,26 @@
+<svg width="400" height="230" viewBox="0 0 400 230" xmlns="http://www.w3.org/2000/svg">
+    <!-- Background -->
+    <rect width="90" height="65" fill="white" />
+    
+    <!-- Abstract IT/Network Pictogram (No RT) -->
+    <g transform="translate(45, 30)" fill="#0056b3">
+        <!-- Central Node -->
+        <circle cx="0" cy="0" r="8" />
+        <!-- Connections and Outer Nodes -->
+        <line x1="0" y1="0" x2="-25" y2="-20" stroke="#0056b3" stroke-width="2" />
+        <circle cx="-25" cy="-20" r="5" />
+        
+        <line x1="0" y1="0" x2="25" y2="-20" stroke="#0056b3" stroke-width="2" />
+        <circle cx="25" cy="-20" r="5" />
+        
+        <line x1="0" y1="0" x2="-35" y2="10" stroke="#0056b3" stroke-width="2" />
+        <circle cx="-35" cy="10" r="5" />
+        
+        <line x1="0" y1="0" x2="35" y2="10" stroke="#0056b3" stroke-width="2" />
+        <circle cx="35" cy="10" r="5" />
+        
+        <line x1="0" y1="0" x2="0" y2="25" stroke="#0056b3" stroke-width="2" />
+        <circle cx="0" cy="25" r="5" />
+    </g>
+
+</svg>

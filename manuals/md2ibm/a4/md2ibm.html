@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>md2ibm: Markdown to Technical-Manual HTML and PDF: Installation and Reference</title>
+<meta name="author" content="Rainer Tammer">
+<meta name="generator" content="md2ibm.py">
+<style>
+:root {
+  --ibm-blue: #0056b3;
+  --ibm-ink: #000000;
+  --ibm-bg: #ffffff;
+  --ibm-screen-bg: #f4f4f4;
+  --ibm-border: #888888;
+  --font-sans: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Times New Roman", Times, Georgia, serif;
+  --font-mono: "Courier New", Courier, monospace;
+  --margin-left-col: 13rem;
+}
+
+@page {
+  size: A4;
+  margin: 0.9in 0.8in 0.9in 1.75in;
+  @top-left {
+    content: string(chapter-title);
+    font-family: var(--font-sans);
+    font-size: 8.5pt;
+    border-bottom: 0.5pt solid #000;
+    width: 100%;
+  }
+  @bottom-left {
+    content: "© Copyright Rainer Tammer 2026";
+    font-family: var(--font-sans);
+    font-size: 8pt;
+  }
+  @bottom-right {
+    content: counter(page);
+    font-family: var(--font-sans);
+    font-weight: bold;
+    font-size: 9pt;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--ibm-bg);
+  color: var(--ibm-ink);
+  font-family: var(--font-serif);
+  font-size: 10.5pt;
+  line-height: 1.45;
+  margin: 0 auto;
+  max-width: 56rem;
+  padding: 2rem 2rem 4rem calc(var(--margin-left-col) + 2rem);
+}
+
+/* Cover Header */
+.ibm-cover {
+  margin-left: calc(-1 * var(--margin-left-col));
+  border-top: 6pt solid var(--ibm-blue);
+  border-bottom: 2pt solid var(--ibm-ink);
+  padding: 1.5rem 0 1.25rem 0;
+  margin-bottom: 2.5rem;
+}
+
+.ibm-brand {
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-size: 20pt;
+  letter-spacing: 0.12em;
+  color: var(--ibm-blue);
+  margin-bottom: 0.25rem;
+}
+
+.ibm-doc-type {
+  font-family: var(--font-sans);
+  font-size: 9pt;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1.5rem;
+}
+
+.ibm-title {
+  font-family: var(--font-sans);
+  font-size: 22pt;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 0.5rem 0;
+}
+
+.ibm-subtitle {
+  font-family: var(--font-sans);
+  font-size: 12pt;
+  font-weight: 400;
+  margin: 0 0 1.5rem 0;
+}
+
+.ibm-pub-number {
+  font-family: var(--font-mono);
+  font-size: 9.5pt;
+  font-weight: bold;
+}
+
+/* Outdented Headings & Rules */
+h2 {
+  string-set: chapter-title content();
+  font-family: var(--font-sans);
+  font-size: 14pt;
+  font-weight: 700;
+  margin: 2.25rem 0 0.75rem calc(-1 * var(--margin-left-col));
+  padding-top: 0.4rem;
+  border-top: 1.25pt solid var(--ibm-ink);
+  page-break-after: avoid;
+}
+
+h3 {
+  font-family: var(--font-sans);
+  font-size: 11.5pt;
+  font-weight: 700;
+  margin: 1.5rem 0 0.5rem calc(-1 * var(--margin-left-col));
+  page-break-after: avoid;
+}
+
+h4 {
+  font-family: var(--font-sans);
+  font-size: 10.5pt;
+  font-weight: 700;
+  margin: 1.1rem 0 0.35rem 0;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 0.75rem 0;
+}
+
+/* Inline Code & UI Elements */
+code, .ibm-cmd {
+  font-family: var(--font-mono);
+  font-size: 9.5pt;
+}
+
+.ibm-ui {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 9.5pt;
+}
+
+/* Screen & Railroad Syntax Blocks */
+.ibm-screen {
+  background: var(--ibm-screen-bg);
+  border: 0.75pt solid var(--ibm-border);
+  font-family: var(--font-mono);
+  font-size: 9pt;
+  line-height: 1.35;
+  padding: 0.65rem 0.85rem;
+  margin: 0.9rem 0;
+  overflow-x: auto;
+  page-break-inside: avoid;
+}
+
+.ibm-syntax {
+  background: transparent;
+  border-left: 2pt solid var(--ibm-ink);
+  font-family: var(--font-mono);
+  font-size: 9pt;
+  line-height: 1.25;
+  padding: 0.4rem 0 0.4rem 0.75rem;
+  margin: 0.9rem 0;
+  overflow-x: auto;
+  page-break-inside: avoid;
+}
+
+/* Admonitions (Note, Attention, Caution, Danger) */
+.ibm-note {
+  border-top: 1pt solid var(--ibm-ink);
+  border-bottom: 1pt solid var(--ibm-ink);
+  padding: 0.55rem 0;
+  margin: 1rem 0;
+  page-break-inside: avoid;
+}
+
+.ibm-note--danger,
+.ibm-note--caution {
+  border: 1.5pt solid var(--ibm-ink);
+  padding: 0.65rem 0.8rem;
+}
+
+.ibm-note-label {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 9.5pt;
+  margin-right: 0.4rem;
+}
+
+/* Parameter Lists */
+.ibm-parml {
+  margin: 0.75rem 0;
+}
+
+.ibm-pt {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 9.5pt;
+  margin-top: 0.5rem;
+}
+
+.ibm-pd {
+  margin: 0.15rem 0 0.5rem 1.5rem;
+}
+
+/* Tables */
+.ibm-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 9.5pt;
+  page-break-inside: avoid;
+}
+
+.ibm-table th {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  text-align: left;
+  border-top: 1.5pt solid var(--ibm-ink);
+  border-bottom: 1pt solid var(--ibm-ink);
+  padding: 0.4rem 0.5rem;
+}
+
+.ibm-table td {
+  vertical-align: top;
+  border-bottom: 0.5pt solid #cccccc;
+  padding: 0.4rem 0.5rem;
+}
+
+.ibm-table tbody tr:last-child td {
+  border-bottom: 1.5pt solid var(--ibm-ink);
+}
+
+/* Responsive fallback for narrow screens */
+@media screen and (max-width: 768px) {
+  body {
+    padding: 1.25rem;
+  }
+  .ibm-cover, h2, h3 {
+    margin-left: 0;
+  }
+}
+
+@media print {
+  body {
+    max-width: none;
+    padding: 0;
+  }
+  .ibm-cover, h2, h3 {
+    margin-left: -1.15in;
+  }
+}
+
+/* ==========================================================================
+   Extensions (not part of the reference sheet): contents, figures, lists,
+   long-block pagination, screen sizes from the type rules, link colours.
+   ========================================================================== */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+h1, h2, h3, h4, .ibm-table th, .ibm-note-label { letter-spacing: -0.01em; }
+h1 code, h2 code, h3 code, h4 code { font-size: 0.92em; font-weight: 700; }
+
+a { color: var(--ibm-blue); }
+hr { border: 0; border-top: 0.5pt solid var(--ibm-ink); margin: 1.5rem 0; }
+ul, ol { margin: 0 0 0.75rem 0; padding-left: 1.35rem; }
+li { margin: 0 0 0.3rem 0; }
+li > ul, li > ol { margin: 0.3rem 0 0.3rem 0; }
+ul ul { list-style: "\2013\00a0\00a0"; }
+li > p { margin-bottom: 0.35rem; }
+blockquote { margin: 0.9rem 0 0.9rem 1.5rem; }
+img { max-width: 100%; height: auto; }
+p, li, dd { orphans: 2; widows: 2; }
+.ibm-lead { page-break-after: avoid; }
+
+/* Cover extras */
+.ibm-logo-bar { line-height: 1.1; }
+.ibm-logo { float: right; margin: 0 0 0.5rem 1.5rem; }
+.ibm-title { color: var(--ibm-blue); }
+
+/* Open title page (default): label and logo on top, large title, no frame */
+.ibm-cover.ibm-cover--open {
+  border-top: 0; border-bottom: 0.5pt solid var(--ibm-ink); padding: 0.5rem 0 1.25rem 0;
+}
+.ibm-cover--open .ibm-logo-bar { min-height: 0.8in; margin-bottom: 2.25rem; }
+.ibm-cover--open .ibm-doc-type { margin: 0; padding-top: 0.24in; }
+.ibm-cover--open .ibm-brand { font-size: 12pt; margin: 0; padding-top: 0.1in; }
+.ibm-cover--open .ibm-brand + .ibm-doc-type { padding-top: 0.05in; }
+.ibm-cover--open .ibm-title { font-size: 30pt; margin-bottom: 0.9rem; }
+.ibm-cover--open .ibm-subtitle { font-size: 13pt; max-width: 34rem; margin-bottom: 2.5rem; }
+.ibm-cover-foot { display: flex; justify-content: space-between; align-items: flex-end; }
+.ibm-cover-foot .ibm-edition { margin: 0 2rem 0 0; }
+.ibm-cover-foot .ibm-pub-number { font-size: 8.5pt; font-weight: normal; white-space: nowrap; margin-left: auto; }
+.ibm-edition {
+  font-family: var(--font-sans);
+  font-size: 8.5pt;
+  margin: 0.9rem 0 0 0;
+  max-width: 34rem;
+}
+
+/* Contents */
+.ibm-toc ol { list-style: none; margin: 0 0 2rem 0; padding: 0; }
+.ibm-toc li { margin: 0; font-family: var(--font-sans); font-size: 9.5pt; line-height: 1.5; }
+.ibm-toc li.ibm-toc-l1 { font-weight: 700; margin-top: 0.3rem; }
+.ibm-toc li.ibm-toc-l2 { padding-left: 1.25rem; }
+.ibm-toc li.ibm-toc-part {
+  font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+  border-bottom: 0.5pt solid var(--ibm-ink); margin: 0.9rem 0 0.2rem 0; page-break-after: avoid;
+}
+.ibm-toc li.ibm-toc-part:first-child { margin-top: 0; }
+.ibm-toc a { color: inherit; text-decoration: none; }
+.ibm-toc a:hover { text-decoration: underline; }
+
+/* Notices: block variant, and the remaining notice types */
+.ibm-note-text > p:first-child { display: inline; }
+div.ibm-note-text { display: contents; }
+div.ibm-note-text > :last-child { margin-bottom: 0; }
+div.ibm-note-text > p:first-child + * { margin-top: 0.5rem; }
+.ibm-note--danger .ibm-note-label,
+.ibm-note--caution .ibm-note-label { text-transform: uppercase; }
+
+/* Parameter lists: glossary-style (non-code) terms are set in sans */
+.ibm-pt code { font-weight: 700; }
+.ibm-pt--term { font-family: var(--font-sans); }
+.ibm-pt { page-break-after: avoid; }
+.ibm-pq { font-family: var(--font-sans); font-weight: 400; font-size: 8.5pt; margin-left: 0.6em; }
+.ibm-pq code { font-size: 8.5pt; font-weight: 400; }
+.ibm-flags > .ibm-pt { margin-top: 0.9rem; }
+
+/* Numbered notes ("[^N]: text" definitions) and their references */
+.ibm-fnref { font-family: var(--font-sans); font-size: 0.7em; line-height: 0; }
+.ibm-fnref a { text-decoration: none; }
+.ibm-fn { margin: 0.75rem 0 1rem 0; font-size: 9.5pt; }
+.ibm-fn-label { font-family: var(--font-sans); font-weight: 700; font-size: 9.5pt; margin: 0 0 0.3rem 0; }
+.ibm-fn ol { margin: 0; padding-left: 1.6rem; }
+.ibm-fn li { margin-bottom: 0.3rem; }
+.ibm-fn code { font-size: 8.5pt; }
+
+/* Check-box lists */
+ul.ibm-tasks { list-style: none; padding-left: 0.2rem; }
+li.ibm-task { list-style: none; }
+.ibm-box {
+  display: inline-block; width: 8pt; height: 8pt; border: 0.75pt solid var(--ibm-ink);
+  margin-right: 5pt; vertical-align: -1pt; text-align: center;
+  font: 700 7pt/7pt Helvetica, Arial, sans-serif;
+}
+
+/* Exit / return code lists */
+.ibm-exit { border-collapse: collapse; margin: 0.35rem 0 0.75rem 0; }
+.ibm-exit th {
+  font-family: var(--font-mono); font-weight: 700; font-size: 9.5pt;
+  text-align: right; vertical-align: top; white-space: nowrap; padding: 0.1rem 0.8rem 0.1rem 0;
+}
+.ibm-exit td { vertical-align: top; padding: 0.1rem 0; }
+.ibm-exit tr { page-break-inside: avoid; }
+.ibm-pd > :last-child { margin-bottom: 0; }
+
+/* Tables */
+.ibm-table-wrap { overflow-x: auto; margin: 1rem 0; }
+.ibm-table-wrap > .ibm-table { margin: 0; }
+.ibm-table td code, .ibm-table th code { font-size: 8.5pt; }
+.ibm-table code.ibm-brk { overflow-wrap: anywhere; }
+.ibm-table code.ibm-nb { white-space: nowrap; }
+.ibm-table tr { page-break-inside: avoid; }
+.ibm-table--long { page-break-inside: auto; }
+.ibm-table--dense th, .ibm-table--dense td { padding-left: 0.3rem; padding-right: 0.3rem; }
+.ibm-table--dense th code { font-size: 8pt; }
+.ibm-table--facts { width: auto; min-width: 60%; }
+.ibm-table--facts th {
+  border-top: 0; border-bottom: 0.5pt solid #cccccc; white-space: nowrap; padding-right: 1.5rem;
+}
+.ibm-table--facts tr:first-child > * { border-top: 1.5pt solid var(--ibm-ink); }
+.ibm-table--facts tbody tr:last-child > th { border-bottom: 1.5pt solid var(--ibm-ink); }
+
+/* Screen blocks */
+.ibm-screen code, .ibm-syntax code { font-size: inherit; }
+.ibm-screen--long { page-break-inside: auto; }
+.ibm-wrap { display: none; }                 /* print-only line break inside an overlong line */
+
+/* Figures (line art rendered from diagram source) */
+.ibm-figure { margin: 1.1rem 0 1.25rem 0; page-break-inside: avoid; }
+.ibm-figure-art { overflow-x: auto; }
+.ibm-figure svg { display: block; height: auto; }
+.ibm-figure figcaption {
+  font-family: var(--font-sans);
+  font-size: 9pt;
+  margin-top: 0.5rem;
+}
+.ibm-figure-label { font-weight: 700; }
+figure.ibm-syntax { margin-left: 0; margin-right: 0; }
+figure.ibm-syntax figcaption code { font-size: 8.5pt; }
+.ibm-print-only { display: none; }
+
+@media screen {
+  body { font-size: 15px; }
+  code, .ibm-cmd, .ibm-pt, .ibm-ui { font-size: 13.5px; }
+  .ibm-screen, .ibm-syntax { font-size: 13px; }
+  .ibm-table { font-size: 13.5px; }
+  .ibm-table td code, .ibm-table th code { font-size: 12.5px; }
+  p code, li code, dd code, .ibm-note code { overflow-wrap: anywhere; }
+  .ibm-figure svg { width: var(--sw); min-width: min(var(--smin), var(--sw)); max-width: 100%; }
+}
+@media screen and (min-width: 769px) {
+  .ibm-section > p, .ibm-section > ul, .ibm-section > ol,
+  .ibm-section > dl, .ibm-section > blockquote, .ibm-section > .ibm-note { max-width: 65ch; }
+  .ibm-toc { margin-bottom: 3rem; }
+}
+@media screen and (max-width: 768px) {
+  .ibm-pd { margin-left: 1rem; }
+  .ibm-brand { font-size: 15pt; }
+  .ibm-cover--open .ibm-title { font-size: 22pt; }
+  .ibm-cover-foot { display: block; }
+  .ibm-cover-foot .ibm-pub-number { margin-top: 0.6rem; }
+  .ibm-title { font-size: 19pt; }
+}
+
+@page :first {
+  @top-left { content: none; border-bottom: none; }
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+@page {
+  @top-left { vertical-align: bottom; padding-bottom: 3pt; margin-bottom: 0.3in;
+              margin-left: -1.15in; width: 6.87in; }
+  @bottom-left { vertical-align: top; padding-top: 0.25in; }
+  @bottom-right { vertical-align: top; padding-top: 0.25in; }
+}
+@page ibm-landscape {
+  size: A4 landscape;
+  margin: 0.9in 0.8in 0.9in 0.8in;
+  @top-left { margin-left: 0; width: 100%; }
+}
+
+@media print {
+  a { color: inherit; text-decoration: none; }
+  .ibm-screen-only { display: none; }
+  .ibm-print-only { display: block; }
+
+  /* Cover on a page of its own, contents on the next */
+  .ibm-cover { margin-top: 1.6in; page-break-after: always; }
+  .ibm-cover.ibm-cover--open {
+    border-bottom: 0; margin-top: 0.35in; padding: 0; position: relative; height: 9.39in;
+  }
+  .ibm-cover--open .ibm-logo-bar { margin-bottom: 1.05in; }
+  .ibm-cover--open .ibm-title { font-size: 32pt; }
+  .ibm-cover--open .ibm-cover-foot { position: absolute; left: 0; right: 0; bottom: 0; }
+  .ibm-toc { page-break-after: always; }
+  .ibm-toc--short { page-break-after: auto; margin-bottom: 0.4in; }
+  .ibm-toc h2 { margin-top: 0; }
+  .ibm-toc li { font-size: 9pt; line-height: 1.38; }
+  .ibm-toc li.ibm-toc-l1 { margin-top: 0.12rem; }
+  .ibm-toc a { display: block; }
+  .ibm-toc a::after { content: leader(dotted) target-counter(attr(href url), page); font-weight: 400; }
+  .ibm-section:first-child > :first-child { margin-top: 0; }
+
+  /* Long lines wrap instead of running off the sheet */
+  .ibm-screen { white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; }
+  .ibm-screen--fit { font-size: var(--fs, 8pt); padding-left: 0.5rem; padding-right: 0.5rem; }
+  .ibm-wrap { display: inline; }
+  .ibm-table-wrap, .ibm-figure-art { overflow: visible; }
+  .ibm-table thead { display: table-header-group; }
+
+  .ibm-figure svg { width: var(--pw); height: var(--ph); }
+  .ibm-figure--wide { margin-left: -1.15in; }
+  /* Wide figure on a portrait page: art and caption turned 90 degrees counter-clockwise
+     (top of the figure at the left edge). Header and footer are page margin boxes and stay. */
+  .ibm-figure--rotated { position: relative; height: var(--rs); }
+  .ibm-figure--rotated.ibm-figure--alone { page-break-before: always; }
+  .ibm-figure--rotated .ibm-figure-turn {
+    position: absolute; left: 0; top: 0; width: var(--rl);
+    transform-origin: 0 0; transform: translate(0, var(--rl)) rotate(-90deg);
+  }
+  .ibm-figure--landscape, .ibm-lead--landscape { page: ibm-landscape; }
+  .ibm-figure--landscape svg { margin-left: var(--pml); }
+}
+</style>
+</head>
+<body>
+<header class="ibm-cover ibm-cover--open">
+  <div class="ibm-logo-bar"><svg xmlns="http://www.w3.org/2000/svg" class="ibm-logo" role="img" aria-label="Logo" viewBox="3.40 3.40 83.20 58.20" style="width:1.072in;height:0.750in">
+    
+    <rect width="90" height="65" fill="white" />
+    
+    
+    <g transform="translate(45, 30)" fill="#0056b3">
+        
+        <circle cx="0" cy="0" r="8" />
+        
+        <line x1="0" y1="0" x2="-25" y2="-20" stroke="#0056b3" stroke-width="2" />
+        <circle cx="-25" cy="-20" r="5" />
+        
+        <line x1="0" y1="0" x2="25" y2="-20" stroke="#0056b3" stroke-width="2" />
+        <circle cx="25" cy="-20" r="5" />
+        
+        <line x1="0" y1="0" x2="-35" y2="10" stroke="#0056b3" stroke-width="2" />
+        <circle cx="-35" cy="10" r="5" />
+        
+        <line x1="0" y1="0" x2="35" y2="10" stroke="#0056b3" stroke-width="2" />
+        <circle cx="35" cy="10" r="5" />
+        
+        <line x1="0" y1="0" x2="0" y2="25" stroke="#0056b3" stroke-width="2" />
+        <circle cx="0" cy="25" r="5" />
+    </g>
+
+</svg><div class="ibm-doc-type">Documentation</div></div>
+  <h1 class="ibm-title">md2ibm</h1>
+  <p class="ibm-subtitle">Markdown to Technical-Manual HTML and PDF: Installation and Reference</p>
+  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.0 of md2ibm.</p><div class="ibm-pub-number">M2I-0100-00</div></div>
+</header>
+<nav class="ibm-toc" aria-label="Contents">
+<h2 id="ibm-contents">Contents</h2>
+<ol>
+<li class="ibm-toc-l1"><a href="#synopsis">Synopsis</a></li>
+<li class="ibm-toc-l1"><a href="#requirements">Requirements</a></li>
+<li class="ibm-toc-l1"><a href="#installation-on-linux">Installation on Linux</a></li>
+<li class="ibm-toc-l2"><a href="#1-python-and-the-pango-libraries">1. Python and the Pango libraries</a></li>
+<li class="ibm-toc-l2"><a href="#2-python-packages">2. Python packages</a></li>
+<li class="ibm-toc-l2"><a href="#3-nodejs-and-mermaid-cli-diagrams">3. Node.js and mermaid-cli (diagrams)</a></li>
+<li class="ibm-toc-l2"><a href="#4-the-browser-for-mermaid-cli">4. The browser for mermaid-cli</a></li>
+<li class="ibm-toc-l2"><a href="#5-fonts">5. Fonts</a></li>
+<li class="ibm-toc-l2"><a href="#6-test">6. Test</a></li>
+<li class="ibm-toc-l1"><a href="#installation-on-sles-15-sp7">Installation on SLES 15 SP7</a></li>
+<li class="ibm-toc-l2"><a href="#1-modules">1. Modules</a></li>
+<li class="ibm-toc-l2"><a href="#2-python-313-pango-and-the-python-packages">2. Python 3.13, Pango and the Python packages</a></li>
+<li class="ibm-toc-l2"><a href="#3-nodejs">3. Node.js</a></li>
+<li class="ibm-toc-l2"><a href="#4-the-browser-and-mermaid-cli">4. The browser and mermaid-cli</a></li>
+<li class="ibm-toc-l2"><a href="#5-fonts-1">5. Fonts</a></li>
+<li class="ibm-toc-l2"><a href="#6-test-1">6. Test</a></li>
+<li class="ibm-toc-l1"><a href="#installation-on-windows">Installation on Windows</a></li>
+<li class="ibm-toc-l2"><a href="#1-python">1. Python</a></li>
+<li class="ibm-toc-l2"><a href="#2-pango-through-msys2">2. Pango through MSYS2</a></li>
+<li class="ibm-toc-l2"><a href="#3-python-packages">3. Python packages</a></li>
+<li class="ibm-toc-l2"><a href="#4-nodejs-and-mermaid-cli">4. Node.js and mermaid-cli</a></li>
+<li class="ibm-toc-l2"><a href="#5-the-browser">5. The browser</a></li>
+<li class="ibm-toc-l2"><a href="#6-fonts-and-test">6. Fonts and test</a></li>
+<li class="ibm-toc-l1"><a href="#diagrams-mermaid-to-image">Diagrams: Mermaid to image</a></li>
+<li class="ibm-toc-l2"><a href="#wide-figures">Wide figures</a></li>
+<li class="ibm-toc-l1"><a href="#options">Options</a></li>
+<li class="ibm-toc-l1"><a href="#input-reference">Input reference</a></li>
+<li class="ibm-toc-l2"><a href="#render-doc-directives">render-doc directives</a></li>
+<li class="ibm-toc-l1"><a href="#page-sizes-and-print-layout">Page sizes and print layout</a></li>
+<li class="ibm-toc-l2"><a href="#title-page">Title page</a></li>
+<li class="ibm-toc-l2"><a href="#code-blocks">Code blocks</a></li>
+<li class="ibm-toc-l1"><a href="#batch-conversion">Batch conversion</a></li>
+<li class="ibm-toc-l1"><a href="#limits">Limits</a></li>
+<li class="ibm-toc-l1"><a href="#troubleshooting">Troubleshooting</a></li>
+<li class="ibm-toc-l1"><a href="#license">License</a></li>
+</ol>
+</nav>
+<main class="ibm-manual-body">
+<section class="ibm-section">
+<p>Converts a Markdown file into one self-contained HTML5 file styled like an
+early-2000s technical manual (outdented sans-serif headings, serif body, ruled
+notices, flat screen boxes, horizontal-rule tables), and optionally into a
+paginated PDF in A4 or letter. <code>build-all.py</code> runs it over every <code>.md</code> file of
+a set of repositories.</p>
+<p>Version 1.0. Copyright (C) 2026 Rainer Tammer. GNU General Public License,
+version 3 or later (see <a href="#license">License</a>).</p>
+</section>
+<section class="ibm-section">
+<h2 id="synopsis">Synopsis</h2>
+<pre class="ibm-screen ibm-screen--fit" data-lang="sh" style="--fs:7pt"><code>md2ibm.py INPUT.md [-o OUT.html] [--pdf OUT.pdf] [--page-size a4|letter] [options]
+md2ibm.py -h | --help
+md2ibm.py -V | --version
+md2ibm.py --print-mermaid-config
+
+build-all.py --repos DIR --out DIR [--sizes a4,letter] [--jobs N] [--only PROJECT] [--no-pdf]</code></pre>
+<p>Without <code>-o</code> the HTML is written beside the input (<code>INPUT.html</code>). The HTML is
+always written; the PDF only with <code>--pdf</code>.</p>
+</section>
+<section class="ibm-section">
+<h2 id="requirements">Requirements</h2>
+<div class="ibm-table-wrap"><table class="ibm-table">
+<thead>
+<tr><th>Component</th><th>Needed for</th><th>Minimum</th><th>Tested with</th></tr>
+</thead>
+<tbody>
+<tr><td>Python</td><td>everything</td><td>3.10</td><td>3.13.18</td></tr>
+<tr><td>markdown-it-py</td><td>parsing (required)</td><td>4.x needs Python 3.10</td><td>4.2.0</td></tr>
+<tr><td>mdit-py-plugins</td><td>definition lists (optional)</td><td></td><td>0.7.0</td></tr>
+<tr><td>PyYAML</td><td>YAML front matter (optional)</td><td></td><td>6.0.3</td></tr>
+<tr><td>WeasyPrint</td><td><code class="ibm-nb">--pdf</code> (optional)</td><td>Python 3.10, Pango 1.44</td><td>70.0</td></tr>
+<tr><td>Node.js</td><td>mermaid-cli</td><td>18.19, or 20.0 and later</td><td>22.23.5</td></tr>
+<tr><td>@mermaid-js/mermaid-cli (<code class="ibm-nb">mmdc</code>)</td><td>diagrams (optional)</td><td></td><td>11.16.0</td></tr>
+<tr><td>Chrome or Chromium</td><td>mermaid-cli renders in it</td><td></td><td>Chrome for Testing 158</td></tr>
+<tr><td>Fonts</td><td>print</td><td>see <a href="#5-fonts">Fonts</a></td><td>Liberation, TeX Gyre Heros</td></tr>
+</tbody>
+</table></div>
+<p>What is missing is skipped, not fatal: without PyYAML front matter is read as
+plain <code>key: value</code> lines, without mdit-py-plugins definition lists stay
+paragraphs, without <code>mmdc</code> a diagram is printed as its source text (or as the
+ASCII rendition the document carries). <code>--pdf</code> without WeasyPrint is an error.</p>
+<p>The converter was developed and tested on Linux (Ubuntu 24.04). The Windows
+steps below follow the installation instructions of the upstream projects. The
+SLES steps follow the SUSE package lists for 15 SP7. The converter itself has
+not been run on Windows or on SLES.</p>
+</section>
+<section class="ibm-section">
+<h2 id="installation-on-linux">Installation on Linux</h2>
+<h3 id="1-python-and-the-pango-libraries">1. Python and the Pango libraries</h3>
+<p>WeasyPrint draws text with Pango. With the Python wheels only the runtime
+libraries are needed, no compiler.</p>
+<p class="ibm-lead">Debian 11 or later:</p>
+<pre class="ibm-screen ibm-screen--fit" data-lang="sh" style="--fs:7pt"><code>apt install python3-pip python3-venv libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0</code></pre>
+<p class="ibm-lead">Ubuntu 20.04 or later:</p>
+<pre class="ibm-screen" data-lang="sh"><code>apt install python3-pip python3-venv libpango-1.0-0 libharfbuzz0b \
+    libpangoft2-1.0-0 libharfbuzz-subset0</code></pre>
+<p class="ibm-lead">Fedora 39 or later:</p>
+<pre class="ibm-screen" data-lang="sh"><code>dnf install python-pip pango</code></pre>
+<p class="ibm-lead">Arch:</p>
+<pre class="ibm-screen" data-lang="sh"><code>pacman -S python-pip pango</code></pre>
+<p>SLES 15 SP7: see <a href="#installation-on-sles-15-sp7">Installation on SLES 15 SP7</a>.</p>
+<p class="ibm-lead">Other distributions (openSUSE and SLES are not covered by the WeasyPrint
+documentation): install Python 3.10 or later with <code>venv</code> and <code>pip</code>, and the
+runtime packages that provide <code>libpango-1.0</code>, <code>libpangoft2-1.0</code>, <code>libharfbuzz</code>
+and <code>libharfbuzz-subset</code>. Check the versions:</p>
+<pre class="ibm-screen ibm-screen--fit" data-lang="sh" style="--fs:7.5pt"><code>python3 --version        # 3.10 or later
+pango-view --version     # 1.44 or later (pango-view may be in a separate tools package)</code></pre>
+<h3 id="2-python-packages">2. Python packages</h3>
+<pre class="ibm-screen" data-lang="sh"><code>python3 -m venv ~/md2ibm-venv
+. ~/md2ibm-venv/bin/activate
+pip install markdown-it-py mdit-py-plugins PyYAML weasyprint
+weasyprint --info</code></pre>
+<p><code>weasyprint --info</code> prints the WeasyPrint, Python and Pango versions. If it
+fails with <code>cannot load library ...</code>, a Pango library from step 1 is missing.</p>
+<h3 id="3-nodejs-and-mermaid-cli-diagrams">3. Node.js and mermaid-cli (diagrams)</h3>
+<p class="ibm-lead">mermaid-cli 11.16 requires Node.js 18.19, or 20.0 and later. Distribution
+packages are often older. Check, and take a current LTS from
+<a href="https://nodejs.org">https://nodejs.org</a> if needed:</p>
+<pre class="ibm-screen" data-lang="sh"><code>node --version
+npm install -g @mermaid-js/mermaid-cli
+mmdc --version</code></pre>
+<p>A global install as a normal user needs a writable npm prefix
+(<code>npm config set prefix ~/.npm-global</code>, then add <code>~/.npm-global/bin</code> to <code>PATH</code>),
+or run the install as root.</p>
+<h3 id="4-the-browser-for-mermaid-cli">4. The browser for mermaid-cli</h3>
+<p>mermaid-cli drives a headless Chrome through puppeteer. There are two ways to
+provide the browser.</p>
+<p class="ibm-lead"><strong>Puppeteer's own Chrome (default).</strong> <code>npm install</code> downloads a Chrome build
+into <code>~/.cache/puppeteer</code> (<code>PUPPETEER_CACHE_DIR</code> moves it). Nothing else to do.
+If it was not downloaded during the install:</p>
+<pre class="ibm-screen" data-lang="sh"><code>npx puppeteer browsers install</code></pre>
+<p class="ibm-lead"><strong>An installed Chrome or Chromium.</strong> Use this when the download is not
+possible (proxy, air gap). Skip the download at install time and name the
+binary when converting:</p>
+<pre class="ibm-screen" data-lang="sh"><code>PUPPETEER_SKIP_DOWNLOAD=1 npm install -g @mermaid-js/mermaid-cli
+md2ibm.py README.md --chrome /usr/bin/chromium --pdf README.pdf</code></pre>
+<p>Without <code>--chrome</code>, <code>md2ibm.py</code> takes the first of <code>google-chrome</code>,
+<code>chromium</code>, <code>chromium-browser</code> found on <code>PATH</code>, else puppeteer's own.
+The mermaid-cli documentation notes that puppeteer is only guaranteed to work
+with the Chrome build it downloads itself.</p>
+<p><strong>Sandbox.</strong> Chrome does not start with its sandbox as root. <code>md2ibm.py</code> adds
+<code>--no-sandbox</code> by itself when it runs as root. As a normal user the sandbox
+stays on. If Chrome still fails with <code>Failed to launch chrome</code> or a sandbox
+message (containers, restricted user namespaces), add <code>--chrome-no-sandbox</code>.</p>
+<h3 id="5-fonts">5. Fonts</h3>
+<p class="ibm-lead">The stylesheet asks for Helvetica/Arial, Times New Roman and Courier New. On
+Linux install metric-compatible replacements:</p>
+<pre class="ibm-screen" data-lang="sh"><code>apt install fonts-liberation          # Debian, Ubuntu
+dnf install liberation-fonts          # Fedora
+fc-match Helvetica; fc-match "Times New Roman"; fc-match "Courier New"</code></pre>
+<p><code>fc-match</code> shows what will be used. Check marks, arrows and similar symbols
+fall back to any installed font that has them (DejaVu covers them). Diagram
+text is laid out by Chrome and printed by WeasyPrint, so both must resolve
+<code>Helvetica, Arial, sans-serif</code> to the same font. On one machine they do.</p>
+<h3 id="6-test">6. Test</h3>
+<pre class="ibm-screen ibm-screen--fit" data-lang="sh" style="--fs:8.5pt"><code>md2ibm.py --version
+md2ibm.py README.md -o /tmp/README.html --pdf /tmp/README.pdf --page-size a4</code></pre>
+<p>Expected output: <code>wrote /tmp/README.html (N bytes)</code> and
+<code>wrote /tmp/README.pdf (N pages)</code>. A line starting with <code>md2ibm:</code> on stderr is
+a warning (diagram not rendered, link target not found).</p>
+</section>
+<section class="ibm-section">
+<h2 id="installation-on-sles-15-sp7">Installation on SLES 15 SP7</h2>
+<p>Package and module names are taken from the SUSE update announcements and the
+SUSE Package Hub lists for 15 SP7. The steps have not been run on a SLES
+system. <code>SUSEConnect</code> and <code>zypper</code> run as <code>root</code>.</p>
+<p>SLES 15 has Python 3.6 as <code>python3</code> and no Node.js or Chromium in the base
+product.</p>
+<div class="ibm-table-wrap"><table class="ibm-table">
+<thead>
+<tr><th>Needed</th><th>Packages</th><th>Source</th></tr>
+</thead>
+<tbody>
+<tr><td>Python 3.13</td><td><code class="ibm-nb">python313</code>, <code class="ibm-nb">python313-pip</code></td><td>Python 3 Module</td></tr>
+<tr><td>Pango, HarfBuzz</td><td><code class="ibm-nb">libpango-1_0-0</code>, <code class="ibm-nb">libharfbuzz0</code>, <code class="ibm-nb">libharfbuzz-subset0</code></td><td>Basesystem Module</td></tr>
+<tr><td>Node.js 22</td><td><code class="ibm-nb">nodejs22</code>, <code class="ibm-nb">npm22</code>, <code class="ibm-nb">nodejs-common</code></td><td>Web and Scripting Module</td></tr>
+<tr><td>Chromium</td><td><code class="ibm-nb">chromium</code></td><td>SUSE Package Hub</td></tr>
+<tr><td>Fonts</td><td><code class="ibm-nb">liberation-fonts</code>, <code class="ibm-nb">dejavu-fonts</code></td><td>SLES repositories</td></tr>
+</tbody>
+</table></div>
+<p><code>zypper search-packages NAME</code> shows which module provides a package, including
+modules that are not activated.</p>
+<h3 id="1-modules">1. Modules</h3>
+<pre class="ibm-screen" data-lang="sh"><code>SUSEConnect --list-extensions
+SUSEConnect -p sle-module-python3/15.7/x86_64
+SUSEConnect -p sle-module-web-scripting/15.7/x86_64
+SUSEConnect -p PackageHub/15.7/x86_64</code></pre>
+<p><code>--list-extensions</code> prints the activation command of every module for the
+installed architecture. Use those lines if they differ from the ones above.</p>
+<p>Package Hub is needed for Chromium only (step 4). Its packages are built by the
+openSUSE community and are not covered by SUSE support.</p>
+<h3 id="2-python-313-pango-and-the-python-packages">2. Python 3.13, Pango and the Python packages</h3>
+<pre class="ibm-screen ibm-screen--fit" data-lang="sh" style="--fs:8pt"><code>zypper in python313 python313-pip libpango-1_0-0 libharfbuzz0 libharfbuzz-subset0
+python3.13 --version
+rpm -q libpango-1_0-0         # 1.44 or later</code></pre>
+<p><code>libpango-1_0-0</code> contains <code>libpango-1.0</code> and <code>libpangoft2-1.0</code>. The system
+<code>python3</code> (3.6) is too old and stays as it is. Call the new interpreter as
+<code>python3.13</code>.</p>
+<pre class="ibm-screen" data-lang="sh"><code>python3.13 -m venv ~/md2ibm-venv
+. ~/md2ibm-venv/bin/activate
+pip install markdown-it-py mdit-py-plugins PyYAML weasyprint
+weasyprint --info</code></pre>
+<p>Package Hub also has <code>python311-weasyprint</code> 60.2. It is not used here: the
+converter is tested with WeasyPrint 70, and the other Python packages have to
+be in the same interpreter.</p>
+<h3 id="3-nodejs">3. Node.js</h3>
+<pre class="ibm-screen" data-lang="sh"><code>zypper in nodejs22 npm22 nodejs-common
+node --version                # v22.x</code></pre>
+<p>The SUSE binaries are versioned: <code>node22</code>, <code>npm22</code>, <code>npx22</code>. <code>nodejs-common</code>
+provides <code>node</code>, <code>npm</code> and <code>npx</code> without the suffix. <code>mmdc</code> starts through
+<code>node</code>, so the unversioned name is required.</p>
+<h3 id="4-the-browser-and-mermaid-cli">4. The browser and mermaid-cli</h3>
+<p class="ibm-lead">With Chromium from Package Hub, puppeteer's own download is skipped:</p>
+<pre class="ibm-screen" data-lang="sh"><code>zypper in chromium
+PUPPETEER_SKIP_DOWNLOAD=1 npm install -g @mermaid-js/mermaid-cli
+mmdc --version</code></pre>
+<p><code>md2ibm.py</code> finds <code>chromium</code> on <code>PATH</code> by itself. <code>--chrome /usr/bin/chromium</code>
+names it explicitly. The dependencies of the package bring the graphics
+libraries a headless browser needs on a server without a desktop.</p>
+<p class="ibm-lead">If <code>zypper</code> cannot resolve the dependencies of <code>chromium</code> (the Package Hub
+report for 15 SP7 listed the build of version 139 with an unresolved
+<code>libffmpeg.so</code>), use puppeteer's Chrome instead. Install mermaid-cli without
+<code>PUPPETEER_SKIP_DOWNLOAD</code>, list the libraries the downloaded Chrome does not
+find, and install each one by its capability:</p>
+<pre class="ibm-screen" data-lang="sh"><code>npm install -g @mermaid-js/mermaid-cli
+ldd ~/.cache/puppeteer/chrome/*/chrome-linux64/chrome | grep 'not found'
+zypper in -C 'libgbm.so.1()(64bit)'</code></pre>
+<p><code>libgbm.so.1</code> is an example. Repeat the last command with every name the <code>ldd</code>
+line prints.</p>
+<p>Sandbox and <code>--chrome-no-sandbox</code>: as in
+<a href="#4-the-browser-for-mermaid-cli">The browser for mermaid-cli</a>.</p>
+<h3 id="5-fonts-1">5. Fonts</h3>
+<pre class="ibm-screen" data-lang="sh"><code>zypper in liberation-fonts dejavu-fonts
+fc-match Helvetica; fc-match "Times New Roman"; fc-match "Courier New"</code></pre>
+<p>All three <code>fc-match</code> lines must name a Liberation font.</p>
+<h3 id="6-test-1">6. Test</h3>
+<p>As in <a href="#6-test">Test</a>, with the virtual environment of step 2 active.</p>
+</section>
+<section class="ibm-section">
+<h2 id="installation-on-windows">Installation on Windows</h2>
+<h3 id="1-python">1. Python</h3>
+<p>Install the "Python Install Manager" from the Microsoft Store (the route the
+WeasyPrint documentation names), or the installer from <a href="https://www.python.org">https://www.python.org</a>.
+Python 3.10 or later.</p>
+<h3 id="2-pango-through-msys2">2. Pango through MSYS2</h3>
+<p class="ibm-lead">Install MSYS2 from <a href="https://www.msys2.org">https://www.msys2.org</a> with the default options. Open the
+<strong>MSYS2 UCRT64</strong> shell and run:</p>
+<pre class="ibm-screen" data-lang="sh"><code>pacman -S mingw-w64-ucrt-x86_64-pango</code></pre>
+<p>Close the shell.</p>
+<h3 id="3-python-packages">3. Python packages</h3>
+<p class="ibm-lead">In a Command Prompt:</p>
+<pre class="ibm-screen" data-lang="cmd"><code>python -m venv venv
+venv\Scripts\activate.bat
+python -m pip install markdown-it-py mdit-py-plugins PyYAML weasyprint
+python -m weasyprint --info</code></pre>
+<p class="ibm-lead">If <code>--info</code> reports that a DLL cannot be loaded, tell WeasyPrint where MSYS2
+put them (adjust the path if MSYS2 is not in <code>C:\msys64</code>):</p>
+<pre class="ibm-screen" data-lang="cmd"><code>set WEASYPRINT_DLL_DIRECTORIES=C:\msys64\ucrt64\bin</code></pre>
+<p>WeasyPrint also publishes a standalone Windows executable with each release.
+<code>md2ibm.py</code> imports WeasyPrint as a Python module, so the executable alone does
+not serve <code>--pdf</code>. It can convert the HTML that <code>md2ibm.py</code> wrote:
+<code>weasyprint.exe manual.html manual.pdf</code>.</p>
+<h3 id="4-nodejs-and-mermaid-cli">4. Node.js and mermaid-cli</h3>
+<p class="ibm-lead">Install the Node.js LTS from <a href="https://nodejs.org">https://nodejs.org</a> (or
+<code>winget install OpenJS.NodeJS.LTS</code>), open a new Command Prompt, then:</p>
+<pre class="ibm-screen" data-lang="cmd"><code>node --version
+npm install -g @mermaid-js/mermaid-cli
+mmdc --version</code></pre>
+<h3 id="5-the-browser">5. The browser</h3>
+<p class="ibm-lead">As on Linux: puppeteer downloads its own Chrome during <code>npm install</code>. To use an
+installed Chrome instead:</p>
+<pre class="ibm-screen" data-lang="cmd"><code>set PUPPETEER_SKIP_DOWNLOAD=1
+npm install -g @mermaid-js/mermaid-cli
+python md2ibm.py README.md --pdf README.pdf ^
+    --chrome "C:\Program Files\Google\Chrome\Application\chrome.exe"</code></pre>
+<h3 id="6-fonts-and-test">6. Fonts and test</h3>
+<p class="ibm-lead">Arial, Times New Roman and Courier New are part of Windows. Test:</p>
+<pre class="ibm-screen ibm-screen--fit" data-lang="cmd" style="--fs:8.5pt"><code>python md2ibm.py --version
+python md2ibm.py README.md -o README.html --pdf README.pdf --page-size a4</code></pre>
+</section>
+<section class="ibm-section">
+<h2 id="diagrams-mermaid-to-image">Diagrams: Mermaid to image</h2>
+<p><code>md2ibm.py</code> turns each Mermaid block into an SVG with mermaid-cli and embeds it
+in the HTML. No script and no network access is needed to view the result.</p>
+<p class="ibm-lead">For every diagram it runs:</p>
+<pre class="ibm-screen ibm-screen--fit" data-lang="sh" style="--fs:7pt"><code>mmdc -q -p PUPPETEER.json -c MERMAID.json -i DIAGRAM.mmd -o DIAGRAM.svg -b white --svgId ID</code></pre>
+<ul>
+<li><code>MERMAID.json</code> is the built-in black-on-white configuration: theme <code>base</code>,
+white fills, black strokes, Helvetica 13px, SVG text labels (no HTML labels,
+which the PDF engine cannot draw), default curved edges. Print it with
+<code>md2ibm.py --print-mermaid-config</code>.</li>
+<li><code>PUPPETEER.json</code> carries the browser path (<code>--chrome</code>) and the sandbox switch.</li>
+<li>Rendered SVGs are cached by content in <code>--cache-dir</code> (default: <code>md2ibm-cache</code>
+in the system temporary directory). A second run, or the second page size,
+does not start the browser again.</li>
+</ul>
+<p class="ibm-lead">The same conversion by hand, to SVG, PNG or PDF:</p>
+<pre class="ibm-screen" data-lang="sh"><code>md2ibm.py --print-mermaid-config &gt; mermaid.json
+mmdc -c mermaid.json -i diagram.mmd -o diagram.svg -b white
+mmdc -c mermaid.json -i diagram.mmd -o diagram.png -b white
+mmdc -c mermaid.json -i diagram.mmd -o diagram.pdf</code></pre>
+<p>As root add a puppeteer file: <code>echo '{"args":["--no-sandbox"]}' &gt; p.json</code> and
+<code>mmdc -p p.json ...</code>.</p>
+<p>Tested diagram types: <code>flowchart</code>, <code>stateDiagram-v2</code>, <code>sequenceDiagram</code>,
+<code>erDiagram</code>.</p>
+<p class="ibm-lead">How a figure is placed in print:</p>
+<div class="ibm-table-wrap"><table class="ibm-table">
+<thead>
+<tr><th>Case</th><th>Placement</th></tr>
+</thead>
+<tbody>
+<tr><td>Fits the text column</td><td>In the column, at most natural size</td></tr>
+<tr><td>Wider than the column</td><td>Across column and heading margin</td></tr>
+<tr><td>Taller than a page (flowchart, state diagram)</td><td>Continued: "Figure 5 (Part 1 of 2)", cut between two ranks</td></tr>
+<tr><td>Much wider than tall</td><td>Turned 90 degrees on the portrait page, see <a href="#wide-figures">Wide figures</a></td></tr>
+<tr><td>Otherwise</td><td>Scaled to the page</td></tr>
+</tbody>
+</table></div>
+<p>Diagram text is not printed below about 6pt unless the diagram cannot be split
+(sequence and ER diagrams). Large ER diagrams therefore print small.</p>
+<h3 id="wide-figures">Wide figures</h3>
+<p><code>--wide-figures rotate</code> (default): a diagram that is much wider than tall stays
+on a portrait page. The diagram and its caption are turned 90 degrees
+counter-clockwise, so the top of the figure is at the left edge of the page and
+the sheet is turned clockwise to read it. Running header, footer and page
+number are not turned. Every page of the PDF has the same orientation, which
+keeps two-sided printing simple.</p>
+<div class="ibm-table-wrap"><table class="ibm-table">
+<thead>
+<tr><th>Item</th><th>Behaviour</th></tr>
+</thead>
+<tbody>
+<tr><td>Direction</td><td>Counter-clockwise on every page, front and back alike</td></tr>
+<tr><td>Caption</td><td>Turned with the diagram, below it (at the right of the page)</td></tr>
+<tr><td>Lead-in paragraph</td><td>Upright, above the figure on the same page. If that would cost more than 25% of the figure size, the figure takes a page of its own</td></tr>
+<tr><td>Text after the figure</td><td>Continues on the same page when room is left</td></tr>
+<tr><td>Width across the page</td><td>The text column, plus the heading margin when the figure needs it</td></tr>
+<tr><td>Size check</td><td>A figure is only turned when that prints it larger than upright across column and heading margin</td></tr>
+</tbody>
+</table></div>
+<p><code>--wide-figures landscape</code>: the figure and its lead-in paragraph are set on a
+landscape page of their own (<code>@page ibm-landscape</code>), with header and footer
+along the long edge. The PDF then mixes portrait and landscape pages.</p>
+<p>The HTML on screen is the same in both modes. In the HTML a turned figure is
+<code>&lt;figure class="ibm-figure ibm-figure--rotated"&gt;</code> with diagram and caption in
+<code>&lt;div class="ibm-figure-turn"&gt;</code>.</p>
+<p>The caption is the bold lead-in of the nearest preceding paragraph
+(<code>**Input pipeline.** Pasted text ...</code>), else the section heading.</p>
+</section>
+<section class="ibm-section">
+<h2 id="options">Options</h2>
+<div class="ibm-table-wrap"><table class="ibm-table ibm-table--long">
+<thead>
+<tr><th>Option</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td><code class="ibm-nb">-o FILE</code></td><td>HTML output. Default: input name with <code class="ibm-nb">.html</code></td></tr>
+<tr><td><code class="ibm-nb">--pdf FILE</code></td><td>Also write a PDF (WeasyPrint)</td></tr>
+<tr><td><code>--<wbr>page-<wbr>size a4|letter</code></td><td>Print page size. Default <code class="ibm-nb">letter</code>. Also sets figure sizes and code-block widths, so build HTML and PDF with the same value</td></tr>
+<tr><td><code class="ibm-nb">--title</code>, <code class="ibm-nb">--subtitle</code></td><td>Title page: title (printed in the accent colour) and subtitle. Default title: the first H1</td></tr>
+<tr><td><code class="ibm-nb">--doc-type</code></td><td>Title page: label at the top left, e.g. <code class="ibm-nb">Documentation</code></td></tr>
+<tr><td><code class="ibm-nb">--logo FILE</code></td><td>Title page: logo at the top right, 0.75in high. SVG (inlined, cropped to what it draws) or PNG, JPEG, GIF, WebP. At most 2 MiB. An SVG with scripts or external references is refused</td></tr>
+<tr><td><code>--<wbr>logo-<wbr>viewbox "X Y W H"</code></td><td>Crop an SVG logo to this viewBox instead of the computed one</td></tr>
+<tr><td><code class="ibm-nb">--accent #RRGGBB</code></td><td>Accent colour: title, links, frame bar. Default <code class="ibm-nb">#003399</code></td></tr>
+<tr><td><code>--<wbr>wide-<wbr>figures rotate|landscape</code></td><td>Print: placement of a diagram much wider than tall. <code class="ibm-nb">rotate</code> (default) turns it on a portrait page, <code class="ibm-nb">landscape</code> sets it on a landscape page. See <a href="#wide-figures">Wide figures</a></td></tr>
+<tr><td><code class="ibm-nb">--code-min-size PT</code></td><td>Print: smallest font size of a code block, 4 to 9. Default <code class="ibm-nb">6.5</code>. See <a href="#code-blocks">Code blocks</a></td></tr>
+<tr><td><code class="ibm-nb">--cover open|frame</code></td><td>Title page layout, see <a href="#title-page">Title page</a>. Default <code class="ibm-nb">open</code></td></tr>
+<tr><td><code class="ibm-nb">--brand</code></td><td>Title page: optional name line above the label. Not printed unless given</td></tr>
+<tr><td><code class="ibm-nb">--doc-number</code></td><td>Publication number on the cover</td></tr>
+<tr><td><code class="ibm-nb">--edition</code></td><td>Edition notice on the cover</td></tr>
+<tr><td><code class="ibm-nb">--author</code></td><td>HTML/PDF author metadata</td></tr>
+<tr><td><code class="ibm-nb">--copyright</code></td><td>Footer text, bottom left of every page</td></tr>
+<tr><td><code class="ibm-nb">--lang</code></td><td><code class="ibm-nb">lang</code> attribute. Default <code class="ibm-nb">en</code></td></tr>
+<tr><td><code class="ibm-nb">--doc-version</code></td><td>Value for <code class="ibm-nb">{version}</code> in a <code class="ibm-nb">&lt;!--stats--&gt;</code> block</td></tr>
+<tr><td><code class="ibm-nb">--toc-depth 1|2</code></td><td>Contents: chapters, or chapters and sections (default 2)</td></tr>
+<tr><td><code class="ibm-nb">--no-toc</code></td><td>No generated contents</td></tr>
+<tr><td><code class="ibm-nb">--keep-contents</code></td><td>Keep a hand-written <code class="ibm-nb">## Contents</code> list. By default it is dropped in favour of the generated one</td></tr>
+<tr><td><code class="ibm-nb">--base-url URL</code></td><td>Prefix for relative links (for example a repository blob URL)</td></tr>
+<tr><td><code class="ibm-nb">--source-root DIR</code></td><td>Tree searched for link targets and the syntax cache. Default: the input's directory</td></tr>
+<tr><td><code class="ibm-nb">--local-docs</code></td><td>Links to sibling <code class="ibm-nb">.md</code> or <code class="ibm-nb">.html</code> documents point at their manuals (same relative path, <code class="ibm-nb">.html</code>)</td></tr>
+<tr><td><code class="ibm-nb">--doc-path FILE</code></td><td>The input is a preprocessed copy of FILE: links and images resolve as for FILE</td></tr>
+<tr><td><code class="ibm-nb">--no-mermaid</code></td><td>Do not render diagrams</td></tr>
+<tr><td><code class="ibm-nb">--mmdc PATH</code></td><td>mermaid-cli binary. Default: <code class="ibm-nb">mmdc</code> on <code class="ibm-nb">PATH</code></td></tr>
+<tr><td><code class="ibm-nb">--chrome PATH</code></td><td>Browser for mermaid-cli</td></tr>
+<tr><td><code class="ibm-nb">--chrome-no-sandbox</code></td><td>Start the browser without sandbox (implied for root on Linux)</td></tr>
+<tr><td><code class="ibm-nb">--cache-dir DIR</code></td><td>Diagram cache</td></tr>
+<tr><td><code class="ibm-nb">--syntax-cache DIR</code></td><td>Pre-generated railroad SVGs. Default: <code>&lt;source-<wbr>root&gt;/<wbr>tools/<wbr>syntax-<wbr>cache</code></td></tr>
+<tr><td><code>--<wbr>print-<wbr>mermaid-<wbr>config</code></td><td>Print the diagram configuration as JSON and exit</td></tr>
+<tr><td><code class="ibm-nb">-V</code>, <code class="ibm-nb">--version</code></td><td>Print the version and exit</td></tr>
+<tr><td><code class="ibm-nb">-h</code>, <code class="ibm-nb">--help</code></td><td>Print the option summary and exit</td></tr>
+</tbody>
+</table></div>
+<p>Cover and metadata options override YAML front matter with the keys <code>title</code>,
+<code>subtitle</code>, <code>doc_number</code>, <code>doc_type</code>, <code>logo</code>, <code>accent</code>, <code>cover</code>, <code>brand</code>, <code>author</code>, <code>copyright</code>,
+<code>edition</code>, <code>lang</code>, <code>version</code>.</p>
+</section>
+<section class="ibm-section">
+<h2 id="input-reference">Input reference</h2>
+<p>Standard Markdown (CommonMark) with pipe tables and strikethrough.</p>
+<div class="ibm-table-wrap"><table class="ibm-table ibm-table--long">
+<thead>
+<tr><th>Input</th><th>Output</th></tr>
+</thead>
+<tbody>
+<tr><td>Front matter, cover options</td><td><code>&lt;header class="ibm-<wbr>cover"&gt;</code>, see <a href="#title-page">Title page</a></td></tr>
+<tr><td>First <code class="ibm-nb">#</code> heading</td><td>Cover title. With several <code class="ibm-nb">#</code> headings each becomes a chapter</td></tr>
+<tr><td><code class="ibm-nb">##</code></td><td>Chapter: <code>&lt;section class="ibm-<wbr>section"&gt;</code>, ruled heading in the margin, running header</td></tr>
+<tr><td><code class="ibm-nb">###</code></td><td>Heading in the margin</td></tr>
+<tr><td><code class="ibm-nb">####</code></td><td>Heading in the text column</td></tr>
+<tr><td><code class="ibm-nb">&gt; [!NOTE]</code>, <code class="ibm-nb">:::attention</code>, <code>&lt;note type="caution"&gt;</code></td><td><code>&lt;aside class="ibm-<wbr>note ibm-<wbr>note--<wbr>TYPE"&gt;</code></td></tr>
+<tr><td><code class="ibm-nb">&gt; **Lead-in.** text</code></td><td>Note with that lead-in</td></tr>
+<tr><td>Plain <code class="ibm-nb">&gt;</code> quotation</td><td><code class="ibm-nb">&lt;blockquote&gt;</code></td></tr>
+<tr><td><code class="ibm-nb">```syntax</code>, <code class="ibm-nb">```railroad</code> with text</td><td><code>&lt;pre class="ibm-<wbr>syntax"&gt;</code></td></tr>
+<tr><td><code class="ibm-nb">```mermaid</code></td><td>Figure (see above)</td></tr>
+<tr><td>Other fences, indented code</td><td><code>&lt;pre class="ibm-<wbr>screen"&gt;</code></td></tr>
+<tr><td><code class="ibm-nb">- **term** -- text</code> lists (dash or colon), definition lists</td><td><code>&lt;dl class="ibm-<wbr>parml"&gt;</code></td></tr>
+<tr><td>Pipe tables</td><td><code>&lt;table class="ibm-<wbr>table"&gt;</code>, header repeated on every page</td></tr>
+<tr><td><code class="ibm-nb">- [ ]</code>, <code class="ibm-nb">- [x]</code></td><td>Check-box list</td></tr>
+<tr><td><code class="ibm-nb">![alt](file)</code></td><td>Local images are embedded as <code class="ibm-nb">data:</code> URIs (inside the source tree, at most 8 MiB)</td></tr>
+<tr><td>Inline HTML: <code class="ibm-nb">&lt;br&gt;</code>, <code class="ibm-nb">&lt;kbd&gt;</code>, <code class="ibm-nb">&lt;sub&gt;</code>, <code class="ibm-nb">&lt;sup&gt;</code> and similar</td><td>Passed through</td></tr>
+<tr><td>Any other <code class="ibm-nb">&lt;word&gt;</code> in prose</td><td>Printed as text (placeholders such as <code class="ibm-nb">&lt;repository&gt;</code>)</td></tr>
+</tbody>
+</table></div>
+<p>Notice types: <code>note</code>, <code>tip</code>, <code>important</code>, <code>attention</code>, <code>warning</code>, <code>warn</code>,
+<code>restriction</code>, <code>caution</code>, <code>danger</code>, and <code>plain</code> (box without label).
+A title after the marker (<code>&gt; [!warn] Secrets in clear</code>) becomes a bold lead-in.</p>
+<h3 id="render-doc-directives">render-doc directives</h3>
+<p class="ibm-lead">The markup of the fetchconfig documentation renderer (<code>render-doc.py</code>) is
+understood as well:</p>
+<div class="ibm-table-wrap"><table class="ibm-table">
+<thead>
+<tr><th>Input</th><th>Output</th></tr>
+</thead>
+<tbody>
+<tr><td><code class="ibm-brk">## Title {#id} {nav: Short} {.<wbr>class}</code></td><td>Heading id and class. <code class="ibm-nb">nav</code> is ignored</td></tr>
+<tr><td><code>&lt;!--<wbr>nav-<wbr>group: Name--&gt;</code></td><td>Part heading in the contents</td></tr>
+<tr><td><code class="ibm-nb">&lt;!--stats--&gt;</code> with <code class="ibm-nb">value | label</code> lines</td><td>Facts table. <code class="ibm-nb">{version}</code> is replaced by <code class="ibm-nb">--doc-version</code></td></tr>
+<tr><td><code class="ibm-nb">&lt;!--tabs--&gt;</code>, <code class="ibm-nb">&lt;!--tab: Label--&gt;</code></td><td>Consecutive blocks, one <code class="ibm-nb">####</code> heading per tab</td></tr>
+<tr><td><code>&lt;!--<wbr>flag: TAG | REQ--&gt;</code> ... <code class="ibm-nb">&lt;!--/flag--&gt;</code></td><td>Parameter list entry, REQ beside the flag</td></tr>
+<tr><td><code class="ibm-nb">&lt;!--exit-list--&gt;</code> with <code class="ibm-nb">- CODE | text</code> items</td><td>Exit-code table</td></tr>
+<tr><td><code class="ibm-nb">[^N]</code> and a run of <code class="ibm-nb">[^N]: text</code> lines</td><td>Numbered notes at the place of the definitions</td></tr>
+<tr><td><code class="ibm-nb">```railroad</code> naming a diagram</td><td><code>&lt;syntax-<wbr>cache&gt;/<wbr>NAME.<wbr>svg</code>, restyled black on white. Following lines are the caption</td></tr>
+<tr><td><code class="ibm-nb">&lt;!--MERMAID</code> ... <code class="ibm-nb">MERMAID--&gt;</code></td><td>Figure. The <code class="ibm-nb">```text</code> fallback fenced directly before it is dropped when the figure renders</td></tr>
+</tbody>
+</table></div>
+</section>
+<section class="ibm-section">
+<h2 id="page-sizes-and-print-layout">Page sizes and print layout</h2>
+<p><code>--page-size a4</code> or <code>--page-size letter</code> (default). The value sets the <code>@page</code>
+size in the embedded stylesheet, the print dimensions of every figure and the
+font step of wide code blocks. A PDF made by a browser from the HTML uses the
+size the HTML was built with.</p>
+<p>Page geometry: margins 0.9in top and bottom, 0.8in right, 1.75in left.
+Chapter and section headings start 1.15in left of the text column. Running
+header: current chapter. Footer: <code>--copyright</code> text and page number. Title page
+and contents are on pages of their own (a contents list of up to ten entries
+shares the page with the text).</p>
+<h3 id="title-page">Title page</h3>
+<p class="ibm-lead"><code>--cover open</code> (default):</p>
+<div class="ibm-table-wrap"><table class="ibm-table">
+<thead>
+<tr><th>Position</th><th>Content</th></tr>
+</thead>
+<tbody>
+<tr><td>Top left</td><td><code class="ibm-nb">--doc-type</code> label, with <code class="ibm-nb">--brand</code> above it when given</td></tr>
+<tr><td>Top right</td><td><code class="ibm-nb">--logo</code></td></tr>
+<tr><td>Below</td><td>Title in the accent colour, 32pt, then the subtitle</td></tr>
+<tr><td>Bottom left</td><td><code class="ibm-nb">--edition</code></td></tr>
+<tr><td>Bottom right</td><td><code class="ibm-nb">--doc-number</code></td></tr>
+</tbody>
+</table></div>
+<p><code>--cover frame</code> is the earlier layout: the same elements as one block between
+an accent-coloured bar and a black rule, title at 22pt, number and edition
+directly under the subtitle.</p>
+<p>The author is not printed on the title page. It is written to the HTML and PDF
+metadata, and the <code>--copyright</code> text appears in the footer of the other pages.</p>
+<p>An SVG logo is cropped to the bounding box of its shapes, so a mark that sits in
+one corner of a larger canvas is shown at full size. White fills without stroke
+(background plates) do not count. The box is computed for <code>rect</code>, <code>circle</code>,
+<code>ellipse</code>, <code>line</code>, <code>polygon</code>, <code>polyline</code> and paths with absolute <code>M L C S Q T</code>
+commands, under <code>translate()</code> transforms. For anything else (text, images,
+other transforms) the file's own <code>viewBox</code> is used. Set <code>--logo-viewbox</code> to
+choose the crop yourself.</p>
+<h3 id="code-blocks">Code blocks</h3>
+<p class="ibm-lead">Code blocks print at 9pt. A block with a line that does not fit is set smaller,
+in steps of 0.5pt down to <code>--code-min-size</code> (default 6.5pt), until no line
+wraps. Columns of a block in the text column:</p>
+<div class="ibm-table-wrap"><table class="ibm-table ibm-table--dense">
+<thead>
+<tr><th>Size</th><th>9pt</th><th>8.5pt</th><th>8pt</th><th>7.5pt</th><th>7pt</th><th>6.5pt</th></tr>
+</thead>
+<tbody>
+<tr><td>letter</td><td>75</td><td>81</td><td>86</td><td>92</td><td>98</td><td>106</td></tr>
+<tr><td>a4</td><td>72</td><td>78</td><td>82</td><td>88</td><td>94</td><td>102</td></tr>
+</tbody>
+</table></div>
+<p>A block inside a list item, a parameter description, a quotation or a boxed
+notice is narrower. The width such a container takes away is subtracted (three
+columns at 9pt for one list level).</p>
+<p class="ibm-lead">A line that does not fit at the minimum size is broken:</p>
+<ol>
+<li>at the last blank that fits,</li>
+<li>without a blank, after the last <code>/ , ; : &amp; | = )</code> that fits,</li>
+<li>else at the column limit.</li>
+</ol>
+<p>Continuation lines are indented four columns beyond the indent of the line. A
+block with broken lines prints at 8pt or smaller. The breaks exist in print
+only (<code>&lt;span class="ibm-wrap"&gt;</code>, hidden on screen), so text copied from the
+HTML keeps the source lines.</p>
+<p>With <code>--pdf</code> the blocks are checked against the page layout. If a block is
+narrower than computed, all blocks are rebuilt for their measured width and the
+document is laid out a second time. A block that still wraps is reported as
+<code>warning: code block on page N wraps</code>.</p>
+</section>
+<section class="ibm-section">
+<h2 id="batch-conversion">Batch conversion</h2>
+<p><code>build-all.py</code> converts every <code>.md</code> file below each repository listed in its
+<code>PROJECTS</code> table, once per page size, two documents in parallel by default.</p>
+<pre class="ibm-screen" data-lang="sh"><code>build-all.py --repos ~/src --out ~/manuals
+build-all.py --repos ~/src --out ~/manuals --sizes a4 --only fetchconfig</code></pre>
+<p class="ibm-lead"><code>--repos</code> is the directory that holds the checkouts. Output:</p>
+<pre class="ibm-screen"><code>&lt;out&gt;/&lt;project&gt;/&lt;size&gt;/&lt;path of the .md&gt;.html
+&lt;out&gt;/&lt;project&gt;/&lt;size&gt;/&lt;path of the .md&gt;.pdf
+&lt;out&gt;/MANIFEST.txt</code></pre>
+<p>Title page for all documents: label <code>DOC_TYPE</code> (<code>Documentation</code>), accent colour
+<code>ACCENT</code>, and <code>logo.svg</code> beside the script as logo when that file exists.</p>
+<p>Per project the table sets version, copyright line, base URL and the README
+subtitle. Commit, date and branch come from git. Document numbers are
+<code>PREFIX-VERSION-NN</code>, README first. Licence texts (<code>LICENSE*</code>, <code>COPYING*</code>) get
+the project name and version in the footer instead of the copyright line.
+Links between documents stay inside the output tree (<code>--local-docs</code>).</p>
+<p><code>PATCHES</code> holds source corrections that are applied to a temporary copy before
+converting. A correction whose text is no longer found is skipped.</p>
+<p>Exit status: 0, or 1 if a document failed. Warnings from <code>md2ibm.py</code> are shown
+per document and do not fail the build.</p>
+</section>
+<section class="ibm-section">
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Input is Markdown. DITA and other XML sources are not read. Only the
+<code>&lt;note type="..."&gt;</code> element is recognised inside Markdown.</li>
+<li>PDF output is produced by WeasyPrint. Printing the HTML from a browser works,
+but browsers do not implement running chapter headers (<code>string-set</code>), so the
+header stays empty there.</li>
+<li>Figures do not float. A figure that does not fit the rest of a page moves to
+the next page and leaves the space above it empty.</li>
+<li>Sequence and ER diagrams are not continued over several pages. They are
+scaled to one page.</li>
+<li>A diagram is laid out by Chrome and printed by WeasyPrint. Different fonts
+for <code>Helvetica, Arial, sans-serif</code> on the two sides can make labels touch
+their boxes.</li>
+<li>Code block widths assume a monospaced font with Courier metrics (character
+advance 0.6 em). Without <code>--pdf</code> there is no layout check: a browser that
+prints with a wider monospaced font can still wrap lines.</li>
+<li>Headings are not numbered. There is no index and no list of figures.</li>
+<li>Remote images are linked, not embedded.</li>
+<li>Raw HTML blocks in the source are passed through unchanged and unchecked.
+Convert only documents you trust.</li>
+<li>Not tested on SLES, Windows and macOS.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="troubleshooting">Troubleshooting</h2>
+<div class="ibm-table-wrap"><table class="ibm-table">
+<thead>
+<tr><th>Symptom</th><th>Cause and fix</th></tr>
+</thead>
+<tbody>
+<tr><td><code class="ibm-brk">md2ibm: mmdc not found - mermaid blocks are kept as source</code></td><td>mermaid-cli is not on <code class="ibm-nb">PATH</code>. Install it or pass <code class="ibm-nb">--mmdc</code></td></tr>
+<tr><td><code class="ibm-brk">md2ibm: mermaid render failed</code></td><td>Browser did not start or the diagram has a syntax error. Run the <code class="ibm-nb">mmdc</code> command from <a href="#diagrams-mermaid-to-image">Diagrams</a> by hand. As root or in a container try <code class="ibm-nb">--chrome-no-sandbox</code></td></tr>
+<tr><td><code class="ibm-brk">md2ibm: link target not found: #x</code></td><td>A <code class="ibm-nb">#x</code> link has no matching heading in the source. Links that differ from a heading id only in punctuation are repaired silently</td></tr>
+<tr><td><code>cannot load library ...</code> from WeasyPrint</td><td>Pango libraries missing (Linux step 1) or not found (Windows: <code>WEASYPRINT_<wbr>DLL_<wbr>DIRECTORIES</code>)</td></tr>
+<tr><td>Squares instead of characters in the PDF</td><td>No installed font has the character. Install a font that covers it</td></tr>
+<tr><td>Diagram labels are cut or overlap their boxes</td><td>Chrome and WeasyPrint use different fonts. Install the fonts from step 5 and clear the cache directory</td></tr>
+<tr><td>Old diagram after changing fonts or mermaid-cli</td><td>The cache is keyed by diagram source and configuration only. Delete the cache directory</td></tr>
+</tbody>
+</table></div>
+</section>
+<section class="ibm-section">
+<h2 id="license">License</h2>
+<p>Copyright (C) 2026 Rainer Tammer.</p>
+<p>This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. It is distributed in the hope that it will be useful, but <strong>WITHOUT
+ANY WARRANTY</strong>; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See <a href="https://www.gnu.org/licenses/">https://www.gnu.org/licenses/</a>.</p>
+<p>Third-party software used at run time keeps its own licence: markdown-it-py
+(MIT), mdit-py-plugins (MIT), PyYAML (MIT), WeasyPrint (BSD 3-Clause),
+mermaid-cli and Mermaid (MIT), Puppeteer (Apache 2.0).</p>
+</section>
+</main>
+</body>
+</html>

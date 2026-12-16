@@ -1,0 +1,2237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fetchconfig-web -- Installation: fetchconfig-web Version 2.19</title>
+<meta name="author" content="Rainer Tammer">
+<meta name="generator" content="md2ibm.py">
+<style>
+:root {
+  --ibm-blue: #0056b3;
+  --ibm-ink: #000000;
+  --ibm-bg: #ffffff;
+  --ibm-screen-bg: #f4f4f4;
+  --ibm-border: #888888;
+  --font-sans: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Times New Roman", Times, Georgia, serif;
+  --font-mono: "Courier New", Courier, monospace;
+  --margin-left-col: 13rem;
+}
+
+@page {
+  size: letter;
+  margin: 0.9in 0.8in 0.9in 1.75in;
+  @top-left {
+    content: string(chapter-title);
+    font-family: var(--font-sans);
+    font-size: 8.5pt;
+    border-bottom: 0.5pt solid #000;
+    width: 100%;
+  }
+  @bottom-left {
+    content: "© Copyright Rainer Tammer 2026";
+    font-family: var(--font-sans);
+    font-size: 8pt;
+  }
+  @bottom-right {
+    content: counter(page);
+    font-family: var(--font-sans);
+    font-weight: bold;
+    font-size: 9pt;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--ibm-bg);
+  color: var(--ibm-ink);
+  font-family: var(--font-serif);
+  font-size: 10.5pt;
+  line-height: 1.45;
+  margin: 0 auto;
+  max-width: 56rem;
+  padding: 2rem 2rem 4rem calc(var(--margin-left-col) + 2rem);
+}
+
+/* Cover Header */
+.ibm-cover {
+  margin-left: calc(-1 * var(--margin-left-col));
+  border-top: 6pt solid var(--ibm-blue);
+  border-bottom: 2pt solid var(--ibm-ink);
+  padding: 1.5rem 0 1.25rem 0;
+  margin-bottom: 2.5rem;
+}
+
+.ibm-brand {
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-size: 20pt;
+  letter-spacing: 0.12em;
+  color: var(--ibm-blue);
+  margin-bottom: 0.25rem;
+}
+
+.ibm-doc-type {
+  font-family: var(--font-sans);
+  font-size: 9pt;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1.5rem;
+}
+
+.ibm-title {
+  font-family: var(--font-sans);
+  font-size: 22pt;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 0.5rem 0;
+}
+
+.ibm-subtitle {
+  font-family: var(--font-sans);
+  font-size: 12pt;
+  font-weight: 400;
+  margin: 0 0 1.5rem 0;
+}
+
+.ibm-pub-number {
+  font-family: var(--font-mono);
+  font-size: 9.5pt;
+  font-weight: bold;
+}
+
+/* Outdented Headings & Rules */
+h2 {
+  string-set: chapter-title content();
+  font-family: var(--font-sans);
+  font-size: 14pt;
+  font-weight: 700;
+  margin: 2.25rem 0 0.75rem calc(-1 * var(--margin-left-col));
+  padding-top: 0.4rem;
+  border-top: 1.25pt solid var(--ibm-ink);
+  page-break-after: avoid;
+}
+
+h3 {
+  font-family: var(--font-sans);
+  font-size: 11.5pt;
+  font-weight: 700;
+  margin: 1.5rem 0 0.5rem calc(-1 * var(--margin-left-col));
+  page-break-after: avoid;
+}
+
+h4 {
+  font-family: var(--font-sans);
+  font-size: 10.5pt;
+  font-weight: 700;
+  margin: 1.1rem 0 0.35rem 0;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 0.75rem 0;
+}
+
+/* Inline Code & UI Elements */
+code, .ibm-cmd {
+  font-family: var(--font-mono);
+  font-size: 9.5pt;
+}
+
+.ibm-ui {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 9.5pt;
+}
+
+/* Screen & Railroad Syntax Blocks */
+.ibm-screen {
+  background: var(--ibm-screen-bg);
+  border: 0.75pt solid var(--ibm-border);
+  font-family: var(--font-mono);
+  font-size: 9pt;
+  line-height: 1.35;
+  padding: 0.65rem 0.85rem;
+  margin: 0.9rem 0;
+  overflow-x: auto;
+  page-break-inside: avoid;
+}
+
+.ibm-syntax {
+  background: transparent;
+  border-left: 2pt solid var(--ibm-ink);
+  font-family: var(--font-mono);
+  font-size: 9pt;
+  line-height: 1.25;
+  padding: 0.4rem 0 0.4rem 0.75rem;
+  margin: 0.9rem 0;
+  overflow-x: auto;
+  page-break-inside: avoid;
+}
+
+/* Admonitions (Note, Attention, Caution, Danger) */
+.ibm-note {
+  border-top: 1pt solid var(--ibm-ink);
+  border-bottom: 1pt solid var(--ibm-ink);
+  padding: 0.55rem 0;
+  margin: 1rem 0;
+  page-break-inside: avoid;
+}
+
+.ibm-note--danger,
+.ibm-note--caution {
+  border: 1.5pt solid var(--ibm-ink);
+  padding: 0.65rem 0.8rem;
+}
+
+.ibm-note-label {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 9.5pt;
+  margin-right: 0.4rem;
+}
+
+/* Parameter Lists */
+.ibm-parml {
+  margin: 0.75rem 0;
+}
+
+.ibm-pt {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 9.5pt;
+  margin-top: 0.5rem;
+}
+
+.ibm-pd {
+  margin: 0.15rem 0 0.5rem 1.5rem;
+}
+
+/* Tables */
+.ibm-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 9.5pt;
+  page-break-inside: avoid;
+}
+
+.ibm-table th {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  text-align: left;
+  border-top: 1.5pt solid var(--ibm-ink);
+  border-bottom: 1pt solid var(--ibm-ink);
+  padding: 0.4rem 0.5rem;
+}
+
+.ibm-table td {
+  vertical-align: top;
+  border-bottom: 0.5pt solid #cccccc;
+  padding: 0.4rem 0.5rem;
+}
+
+.ibm-table tbody tr:last-child td {
+  border-bottom: 1.5pt solid var(--ibm-ink);
+}
+
+/* Responsive fallback for narrow screens */
+@media screen and (max-width: 768px) {
+  body {
+    padding: 1.25rem;
+  }
+  .ibm-cover, h2, h3 {
+    margin-left: 0;
+  }
+}
+
+@media print {
+  body {
+    max-width: none;
+    padding: 0;
+  }
+  .ibm-cover, h2, h3 {
+    margin-left: -1.15in;
+  }
+}
+
+/* ==========================================================================
+   Extensions (not part of the reference sheet): contents, figures, lists,
+   long-block pagination, screen sizes from the type rules, link colours.
+   ========================================================================== */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+h1, h2, h3, h4, .ibm-table th, .ibm-note-label { letter-spacing: -0.01em; }
+h1 code, h2 code, h3 code, h4 code { font-size: 0.92em; font-weight: 700; }
+
+a { color: var(--ibm-blue); }
+hr { border: 0; border-top: 0.5pt solid var(--ibm-ink); margin: 1.5rem 0; }
+ul, ol { margin: 0 0 0.75rem 0; padding-left: 1.35rem; }
+li { margin: 0 0 0.3rem 0; }
+li > ul, li > ol { margin: 0.3rem 0 0.3rem 0; }
+ul ul { list-style: "\2013\00a0\00a0"; }
+li > p { margin-bottom: 0.35rem; }
+blockquote { margin: 0.9rem 0 0.9rem 1.5rem; }
+img { max-width: 100%; height: auto; }
+p, li, dd { orphans: 2; widows: 2; }
+.ibm-lead { page-break-after: avoid; }
+
+/* Cover extras */
+.ibm-logo-bar { line-height: 1.1; }
+.ibm-logo { float: right; margin: 0 0 0.5rem 1.5rem; }
+.ibm-title { color: var(--ibm-blue); }
+
+/* Open title page (default): label and logo on top, large title, no frame */
+.ibm-cover.ibm-cover--open {
+  border-top: 0; border-bottom: 0.5pt solid var(--ibm-ink); padding: 0.5rem 0 1.25rem 0;
+}
+.ibm-cover--open .ibm-logo-bar { min-height: 0.8in; margin-bottom: 2.25rem; }
+.ibm-cover--open .ibm-doc-type { margin: 0; padding-top: 0.24in; }
+.ibm-cover--open .ibm-brand { font-size: 12pt; margin: 0; padding-top: 0.1in; }
+.ibm-cover--open .ibm-brand + .ibm-doc-type { padding-top: 0.05in; }
+.ibm-cover--open .ibm-title { font-size: 30pt; margin-bottom: 0.9rem; }
+.ibm-cover--open .ibm-subtitle { font-size: 13pt; max-width: 34rem; margin-bottom: 2.5rem; }
+.ibm-cover-foot { display: flex; justify-content: space-between; align-items: flex-end; }
+.ibm-cover-foot .ibm-edition { margin: 0 2rem 0 0; }
+.ibm-cover-foot .ibm-pub-number { font-size: 8.5pt; font-weight: normal; white-space: nowrap; margin-left: auto; }
+.ibm-edition {
+  font-family: var(--font-sans);
+  font-size: 8.5pt;
+  margin: 0.9rem 0 0 0;
+  max-width: 34rem;
+}
+
+/* Contents */
+.ibm-toc ol { list-style: none; margin: 0 0 2rem 0; padding: 0; }
+.ibm-toc li { margin: 0; font-family: var(--font-sans); font-size: 9.5pt; line-height: 1.5; }
+.ibm-toc li.ibm-toc-l1 { font-weight: 700; margin-top: 0.3rem; }
+.ibm-toc li.ibm-toc-l2 { padding-left: 1.25rem; }
+.ibm-toc li.ibm-toc-part {
+  font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+  border-bottom: 0.5pt solid var(--ibm-ink); margin: 0.9rem 0 0.2rem 0; page-break-after: avoid;
+}
+.ibm-toc li.ibm-toc-part:first-child { margin-top: 0; }
+.ibm-toc a { color: inherit; text-decoration: none; }
+.ibm-toc a:hover { text-decoration: underline; }
+
+/* Notices: block variant, and the remaining notice types */
+.ibm-note-text > p:first-child { display: inline; }
+div.ibm-note-text { display: contents; }
+div.ibm-note-text > :last-child { margin-bottom: 0; }
+div.ibm-note-text > p:first-child + * { margin-top: 0.5rem; }
+.ibm-note--danger .ibm-note-label,
+.ibm-note--caution .ibm-note-label { text-transform: uppercase; }
+
+/* Parameter lists: glossary-style (non-code) terms are set in sans */
+.ibm-pt code { font-weight: 700; }
+.ibm-pt--term { font-family: var(--font-sans); }
+.ibm-pt { page-break-after: avoid; }
+.ibm-pq { font-family: var(--font-sans); font-weight: 400; font-size: 8.5pt; margin-left: 0.6em; }
+.ibm-pq code { font-size: 8.5pt; font-weight: 400; }
+.ibm-flags > .ibm-pt { margin-top: 0.9rem; }
+
+/* Numbered notes ("[^N]: text" definitions) and their references */
+.ibm-fnref { font-family: var(--font-sans); font-size: 0.7em; line-height: 0; }
+.ibm-fnref a { text-decoration: none; }
+.ibm-fn { margin: 0.75rem 0 1rem 0; font-size: 9.5pt; }
+.ibm-fn-label { font-family: var(--font-sans); font-weight: 700; font-size: 9.5pt; margin: 0 0 0.3rem 0; }
+.ibm-fn ol { margin: 0; padding-left: 1.6rem; }
+.ibm-fn li { margin-bottom: 0.3rem; }
+.ibm-fn code { font-size: 8.5pt; }
+
+/* Check-box lists */
+ul.ibm-tasks { list-style: none; padding-left: 0.2rem; }
+li.ibm-task { list-style: none; }
+.ibm-box {
+  display: inline-block; width: 8pt; height: 8pt; border: 0.75pt solid var(--ibm-ink);
+  margin-right: 5pt; vertical-align: -1pt; text-align: center;
+  font: 700 7pt/7pt Helvetica, Arial, sans-serif;
+}
+
+/* Exit / return code lists */
+.ibm-exit { border-collapse: collapse; margin: 0.35rem 0 0.75rem 0; }
+.ibm-exit th {
+  font-family: var(--font-mono); font-weight: 700; font-size: 9.5pt;
+  text-align: right; vertical-align: top; white-space: nowrap; padding: 0.1rem 0.8rem 0.1rem 0;
+}
+.ibm-exit td { vertical-align: top; padding: 0.1rem 0; }
+.ibm-exit tr { page-break-inside: avoid; }
+.ibm-pd > :last-child { margin-bottom: 0; }
+
+/* Tables */
+.ibm-table-wrap { overflow-x: auto; margin: 1rem 0; }
+.ibm-table-wrap > .ibm-table { margin: 0; }
+.ibm-table td code, .ibm-table th code { font-size: 8.5pt; }
+.ibm-table code.ibm-brk { overflow-wrap: anywhere; }
+.ibm-table code.ibm-nb { white-space: nowrap; }
+.ibm-table tr { page-break-inside: avoid; }
+.ibm-table--long { page-break-inside: auto; }
+.ibm-table--dense th, .ibm-table--dense td { padding-left: 0.3rem; padding-right: 0.3rem; }
+.ibm-table--dense th code { font-size: 8pt; }
+.ibm-table--facts { width: auto; min-width: 60%; }
+.ibm-table--facts th {
+  border-top: 0; border-bottom: 0.5pt solid #cccccc; white-space: nowrap; padding-right: 1.5rem;
+}
+.ibm-table--facts tr:first-child > * { border-top: 1.5pt solid var(--ibm-ink); }
+.ibm-table--facts tbody tr:last-child > th { border-bottom: 1.5pt solid var(--ibm-ink); }
+
+/* Screen blocks */
+.ibm-screen code, .ibm-syntax code { font-size: inherit; }
+.ibm-screen--long { page-break-inside: auto; }
+.ibm-wrap { display: none; }                 /* print-only line break inside an overlong line */
+
+/* Figures (line art rendered from diagram source) */
+.ibm-figure { margin: 1.1rem 0 1.25rem 0; page-break-inside: avoid; }
+.ibm-figure-art { overflow-x: auto; }
+.ibm-figure svg { display: block; height: auto; }
+.ibm-figure figcaption {
+  font-family: var(--font-sans);
+  font-size: 9pt;
+  margin-top: 0.5rem;
+}
+.ibm-figure-label { font-weight: 700; }
+figure.ibm-syntax { margin-left: 0; margin-right: 0; }
+figure.ibm-syntax figcaption code { font-size: 8.5pt; }
+.ibm-print-only { display: none; }
+
+@media screen {
+  body { font-size: 15px; }
+  code, .ibm-cmd, .ibm-pt, .ibm-ui { font-size: 13.5px; }
+  .ibm-screen, .ibm-syntax { font-size: 13px; }
+  .ibm-table { font-size: 13.5px; }
+  .ibm-table td code, .ibm-table th code { font-size: 12.5px; }
+  p code, li code, dd code, .ibm-note code { overflow-wrap: anywhere; }
+  .ibm-figure svg { width: var(--sw); min-width: min(var(--smin), var(--sw)); max-width: 100%; }
+}
+@media screen and (min-width: 769px) {
+  .ibm-section > p, .ibm-section > ul, .ibm-section > ol,
+  .ibm-section > dl, .ibm-section > blockquote, .ibm-section > .ibm-note { max-width: 65ch; }
+  .ibm-toc { margin-bottom: 3rem; }
+}
+@media screen and (max-width: 768px) {
+  .ibm-pd { margin-left: 1rem; }
+  .ibm-brand { font-size: 15pt; }
+  .ibm-cover--open .ibm-title { font-size: 22pt; }
+  .ibm-cover-foot { display: block; }
+  .ibm-cover-foot .ibm-pub-number { margin-top: 0.6rem; }
+  .ibm-title { font-size: 19pt; }
+}
+
+@page :first {
+  @top-left { content: none; border-bottom: none; }
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+@page {
+  @top-left { vertical-align: bottom; padding-bottom: 3pt; margin-bottom: 0.3in;
+              margin-left: -1.15in; width: 7.10in; }
+  @bottom-left { vertical-align: top; padding-top: 0.25in; }
+  @bottom-right { vertical-align: top; padding-top: 0.25in; }
+}
+@page ibm-landscape {
+  size: letter landscape;
+  margin: 0.9in 0.8in 0.9in 0.8in;
+  @top-left { margin-left: 0; width: 100%; }
+}
+
+@media print {
+  a { color: inherit; text-decoration: none; }
+  .ibm-screen-only { display: none; }
+  .ibm-print-only { display: block; }
+
+  /* Cover on a page of its own, contents on the next */
+  .ibm-cover { margin-top: 1.6in; page-break-after: always; }
+  .ibm-cover.ibm-cover--open {
+    border-bottom: 0; margin-top: 0.35in; padding: 0; position: relative; height: 8.70in;
+  }
+  .ibm-cover--open .ibm-logo-bar { margin-bottom: 1.05in; }
+  .ibm-cover--open .ibm-title { font-size: 32pt; }
+  .ibm-cover--open .ibm-cover-foot { position: absolute; left: 0; right: 0; bottom: 0; }
+  .ibm-toc { page-break-after: always; }
+  .ibm-toc--short { page-break-after: auto; margin-bottom: 0.4in; }
+  .ibm-toc h2 { margin-top: 0; }
+  .ibm-toc li { font-size: 9pt; line-height: 1.38; }
+  .ibm-toc li.ibm-toc-l1 { margin-top: 0.12rem; }
+  .ibm-toc a { display: block; }
+  .ibm-toc a::after { content: leader(dotted) target-counter(attr(href url), page); font-weight: 400; }
+  .ibm-section:first-child > :first-child { margin-top: 0; }
+
+  /* Long lines wrap instead of running off the sheet */
+  .ibm-screen { white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; }
+  .ibm-screen--fit { font-size: var(--fs, 8pt); padding-left: 0.5rem; padding-right: 0.5rem; }
+  .ibm-wrap { display: inline; }
+  .ibm-table-wrap, .ibm-figure-art { overflow: visible; }
+  .ibm-table thead { display: table-header-group; }
+
+  .ibm-figure svg { width: var(--pw); height: var(--ph); }
+  .ibm-figure--wide { margin-left: -1.15in; }
+  /* Wide figure on a portrait page: art and caption turned 90 degrees counter-clockwise
+     (top of the figure at the left edge). Header and footer are page margin boxes and stay. */
+  .ibm-figure--rotated { position: relative; height: var(--rs); }
+  .ibm-figure--rotated.ibm-figure--alone { page-break-before: always; }
+  .ibm-figure--rotated .ibm-figure-turn {
+    position: absolute; left: 0; top: 0; width: var(--rl);
+    transform-origin: 0 0; transform: translate(0, var(--rl)) rotate(-90deg);
+  }
+  .ibm-figure--landscape, .ibm-lead--landscape { page: ibm-landscape; }
+  .ibm-figure--landscape svg { margin-left: var(--pml); }
+}
+</style>
+</head>
+<body>
+<header class="ibm-cover ibm-cover--open">
+  <div class="ibm-logo-bar"><svg xmlns="http://www.w3.org/2000/svg" class="ibm-logo" role="img" aria-label="Logo" viewBox="3.40 3.40 83.20 58.20" style="width:1.072in;height:0.750in">
+    
+    <rect width="90" height="65" fill="white" />
+    
+    
+    <g transform="translate(45, 30)" fill="#0056b3">
+        
+        <circle cx="0" cy="0" r="8" />
+        
+        <line x1="0" y1="0" x2="-25" y2="-20" stroke="#0056b3" stroke-width="2" />
+        <circle cx="-25" cy="-20" r="5" />
+        
+        <line x1="0" y1="0" x2="25" y2="-20" stroke="#0056b3" stroke-width="2" />
+        <circle cx="25" cy="-20" r="5" />
+        
+        <line x1="0" y1="0" x2="-35" y2="10" stroke="#0056b3" stroke-width="2" />
+        <circle cx="-35" cy="10" r="5" />
+        
+        <line x1="0" y1="0" x2="35" y2="10" stroke="#0056b3" stroke-width="2" />
+        <circle cx="35" cy="10" r="5" />
+        
+        <line x1="0" y1="0" x2="0" y2="25" stroke="#0056b3" stroke-width="2" />
+        <circle cx="0" cy="25" r="5" />
+    </g>
+
+</svg><div class="ibm-doc-type">Documentation</div></div>
+  <h1 class="ibm-title">fetchconfig-web -- Installation</h1>
+  <p class="ibm-subtitle">fetchconfig-web Version 2.19</p>
+  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 2.19 of fetchconfig-web. Generated from INSTALL.md, commit e71b306 (2026-12-13).</p><div class="ibm-pub-number">FCWB-0219-04</div></div>
+</header>
+<nav class="ibm-toc" aria-label="Contents">
+<h2 id="ibm-contents">Contents</h2>
+<ol>
+<li class="ibm-toc-l1"><a href="#part-1----before-you-start">Part 1 -- Before you start</a></li>
+<li class="ibm-toc-l2"><a href="#what-is-in-the-package">What is in the package</a></li>
+<li class="ibm-toc-l2"><a href="#requirements">Requirements</a></li>
+<li class="ibm-toc-l2"><a href="#perl-modules">Perl modules</a></li>
+<li class="ibm-toc-l2"><a href="#planning-the-layout">Planning the layout</a></li>
+<li class="ibm-toc-l1"><a href="#part-2----fresh-installation">Part 2 -- Fresh installation</a></li>
+<li class="ibm-toc-l2"><a href="#step-1----install-the-perl-modules">Step 1 -- Install the Perl modules</a></li>
+<li class="ibm-toc-l2"><a href="#step-2----create-the-user-database">Step 2 -- Create the user database</a></li>
+<li class="ibm-toc-l2"><a href="#step-3----write-the-configuration-file">Step 3 -- Write the configuration file</a></li>
+<li class="ibm-toc-l2"><a href="#step-4----install-the-cgi-and-static-files">Step 4 -- Install the CGI and static files</a></li>
+<li class="ibm-toc-l2"><a href="#step-5----directories-and-permissions">Step 5 -- Directories and permissions</a></li>
+<li class="ibm-toc-l2"><a href="#step-6----backup-now-and-sudo">Step 6 -- Backup Now and sudo</a></li>
+<li class="ibm-toc-l2"><a href="#step-7----web-server-configuration">Step 7 -- Web server configuration</a></li>
+<li class="ibm-toc-l2"><a href="#step-8----first-login">Step 8 -- First login</a></li>
+<li class="ibm-toc-l1"><a href="#part-3----upgrading">Part 3 -- Upgrading</a></li>
+<li class="ibm-toc-l2"><a href="#upgrading-the-script">Upgrading the script</a></li>
+<li class="ibm-toc-l2"><a href="#upgrading-to-219">Upgrading to 2.19</a></li>
+<li class="ibm-toc-l2"><a href="#upgrading-to-218">Upgrading to 2.18</a></li>
+<li class="ibm-toc-l2"><a href="#upgrading-to-21716">Upgrading to 2.17.16</a></li>
+<li class="ibm-toc-l2"><a href="#upgrading-to-21715">Upgrading to 2.17.15</a></li>
+<li class="ibm-toc-l2"><a href="#upgrading-to-21714">Upgrading to 2.17.14</a></li>
+<li class="ibm-toc-l2"><a href="#upgrading-to-21713">Upgrading to 2.17.13</a></li>
+<li class="ibm-toc-l2"><a href="#upgrading-to-21712">Upgrading to 2.17.12</a></li>
+<li class="ibm-toc-l2"><a href="#upgrading-to-21711">Upgrading to 2.17.11</a></li>
+<li class="ibm-toc-l2"><a href="#upgrading-to-21710">Upgrading to 2.17.10</a></li>
+<li class="ibm-toc-l2"><a href="#upgrading-to-2179">Upgrading to 2.17.9</a></li>
+<li class="ibm-toc-l2"><a href="#upgrading-to-2178">Upgrading to 2.17.8</a></li>
+<li class="ibm-toc-l2"><a href="#upgrading-to-2177">Upgrading to 2.17.7</a></li>
+<li class="ibm-toc-l2"><a href="#upgrading-to-2176">Upgrading to 2.17.6</a></li>
+<li class="ibm-toc-l2"><a href="#upgrading-to-2175">Upgrading to 2.17.5</a></li>
+<li class="ibm-toc-l2"><a href="#upgrading-to-2174">Upgrading to 2.17.4</a></li>
+<li class="ibm-toc-l2"><a href="#upgrading-to-2173">Upgrading to 2.17.3</a></li>
+<li class="ibm-toc-l2"><a href="#upgrading-to-2172">Upgrading to 2.17.2</a></li>
+<li class="ibm-toc-l2"><a href="#upgrading-to-2171">Upgrading to 2.17.1</a></li>
+<li class="ibm-toc-l2"><a href="#upgrading-to-2170">Upgrading to 2.17.0</a></li>
+<li class="ibm-toc-l2"><a href="#upgrading-to-2162">Upgrading to 2.16.2</a></li>
+<li class="ibm-toc-l2"><a href="#upgrading-to-2161">Upgrading to 2.16.1</a></li>
+<li class="ibm-toc-l2"><a href="#upgrading-to-216">Upgrading to 2.16</a></li>
+<li class="ibm-toc-l2"><a href="#upgrading-to-2153">Upgrading to 2.15.3</a></li>
+<li class="ibm-toc-l2"><a href="#upgrading-to-2152">Upgrading to 2.15.2</a></li>
+<li class="ibm-toc-l2"><a href="#upgrading-to-2151">Upgrading to 2.15.1</a></li>
+<li class="ibm-toc-l2"><a href="#upgrading-to-215">Upgrading to 2.15</a></li>
+<li class="ibm-toc-l2"><a href="#upgrading-to-214">Upgrading to 2.14</a></li>
+<li class="ibm-toc-l2"><a href="#upgrading-to-211">Upgrading to 2.11</a></li>
+<li class="ibm-toc-l2"><a href="#upgrading-to-210">Upgrading to 2.10</a></li>
+<li class="ibm-toc-l2"><a href="#upgrading-to-209">Upgrading to 2.09</a></li>
+<li class="ibm-toc-l2"><a href="#upgrading-to-208">Upgrading to 2.08</a></li>
+<li class="ibm-toc-l2"><a href="#upgrading-to-162">Upgrading to 1.62</a></li>
+<li class="ibm-toc-l2"><a href="#upgrading-to-161">Upgrading to 1.61</a></li>
+<li class="ibm-toc-l2"><a href="#upgrading-to-160">Upgrading to 1.60</a></li>
+<li class="ibm-toc-l2"><a href="#upgrading-the-database-to-151-audit-log">Upgrading the database to 1.51 (audit log)</a></li>
+<li class="ibm-toc-l2"><a href="#upgrading-the-database-to-150">Upgrading the database to 1.50</a></li>
+<li class="ibm-toc-l2"><a href="#new-configuration-keys-in-150">New configuration keys in 1.50</a></li>
+<li class="ibm-toc-l1"><a href="#part-4----verification-and-troubleshooting">Part 4 -- Verification and troubleshooting</a></li>
+<li class="ibm-toc-l2"><a href="#checklist">Checklist</a></li>
+<li class="ibm-toc-l2"><a href="#security-hardening-checklist">Security hardening checklist</a></li>
+<li class="ibm-toc-l2"><a href="#common-problems">Common problems</a></li>
+<li class="ibm-toc-l1"><a href="#running-the-test-suite">Running the test suite</a></li>
+<li class="ibm-toc-l1"><a href="#backup-dashboard-optional">Backup Dashboard (optional)</a></li>
+</ol>
+</nav>
+<main class="ibm-manual-body">
+<section class="ibm-section">
+<p>This guide takes you from an empty web server to a running <strong>fetchconfig-web</strong>
+instance, and covers upgrading an existing installation. It is the
+operator's checklist; the full feature reference lives in <code>README.md</code>
+(rendered as <code>README.html</code>).</p>
+<p>fetchconfig-web is a single Perl script (<code>fetchconfig-web.cgi</code>) that sits
+in front of an existing <a href="https://github.com/rainer-tammer/fetchconfig">fetchconfig</a>
+installation and runs under FastCGI or plain CGI. It needs Perl with a handful
+of modules, a PostgreSQL database for its user accounts, a web server that can
+run FastCGI or CGI, and read access to fetchconfig's device table and
+repository.</p>
+</section>
+<section class="ibm-section">
+<h2 id="part-1----before-you-start">Part 1 -- Before you start</h2>
+<h3 id="what-is-in-the-package">What is in the package</h3>
+<p class="ibm-lead">The release archive <code>fetchconfig-web-2.19.tar</code> unpacks to a directory
+<code>fetchconfig-web-2.19/</code> containing:</p>
+<div class="ibm-table-wrap"><table class="ibm-table ibm-table--long">
+<thead>
+<tr><th>File</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td><code class="ibm-nb">fetchconfig-web.cgi</code></td><td>The application: one self-contained Perl script, run under FastCGI or plain CGI.</td></tr>
+<tr><td><code>fetchconfig-<wbr>web-<wbr>dbsetup.<wbr>pl</code></td><td>Creates the PostgreSQL role, database and tables; bootstraps the <code class="ibm-nb">admin</code> account; can write the config file.</td></tr>
+<tr><td><code>fetchconfig-<wbr>web-<wbr>dbupdate-<wbr>1.<wbr>51.<wbr>sql</code></td><td>Standalone idempotent SQL to add the 1.51 audit-log tables to an existing database (PostgreSQL 8.2+).</td></tr>
+<tr><td><code>fetchconfig-<wbr>web-<wbr>clean-<wbr>audit.<wbr>pl</code></td><td>Standalone script to prune old audit-log rows (needs a privileged DB role; <code class="ibm-nb">-h</code> for help, <code class="ibm-nb">-s</code> to print the role SQL).</td></tr>
+<tr><td><code class="ibm-nb">LICENSE-ADDITIONS.md</code>, <code>LICENSE-<wbr>ADDITIONS.<wbr>html</code></td><td>Additional terms under GPLv3 Section 7 (EU/German liability adaptation).</td></tr>
+<tr><td><code class="ibm-nb">PRIVACY.md</code>, <code class="ibm-nb">PRIVACY.html</code></td><td>GDPR data-privacy notes for the operator (data controller).</td></tr>
+<tr><td><code>fetchconfig-<wbr>web-<wbr>dbupdate-<wbr>1.<wbr>50.<wbr>sql</code></td><td>Idempotent SQL that upgrades an existing database to the 1.50 schema (per-site access).</td></tr>
+<tr><td><code>fetchconfig-<wbr>web-<wbr>dbupdate-<wbr>1.<wbr>60.<wbr>sql</code></td><td>Idempotent SQL that upgrades an existing database to the 1.60 schema (<code class="ibm-nb">users.email</code>, login throttle, password-reset tokens; PostgreSQL 8.2+).</td></tr>
+<tr><td><code>fetchconfig-<wbr>web-<wbr>dbupdate-<wbr>1.<wbr>62.<wbr>sql</code></td><td>Idempotent SQL that upgrades an existing database to the 1.62 schema (<code>users.<wbr>download_<wbr>full_<wbr>config</code>, the <code class="ibm-nb">device_notes</code> table; PostgreSQL 8.2+).</td></tr>
+<tr><td><code>fetchconfig-<wbr>web-<wbr>dbupdate-<wbr>2.<wbr>08.<wbr>sql</code></td><td>Idempotent SQL that upgrades an existing database to the 2.08 schema (<code class="ibm-nb">users.read_debug</code>; PostgreSQL 8.2+).</td></tr>
+<tr><td><code>fetchconfig-<wbr>web-<wbr>dbupdate-<wbr>2.<wbr>11.<wbr>sql</code></td><td>Idempotent SQL that adds the 2.11 Backup-Dashboard history schema (<code class="ibm-nb">schema_migrations</code>, <code class="ibm-nb">backup_current</code>, <code class="ibm-nb">backup_runs</code>, <code class="ibm-nb">backup_versions</code>; PostgreSQL 8.2+). Schema only -- grants are done by <code>fetchconfig-<wbr>web-<wbr>dbsetup.<wbr>pl --<wbr>upgrade</code>.</td></tr>
+<tr><td><code>fetchconfig-<wbr>web-<wbr>dbupdate-<wbr>2.<wbr>12.<wbr>sql</code></td><td>Idempotent SQL that adds the 2.12 per-version line-count columns (<code>backup_<wbr>versions.<wbr>lines_<wbr>added</code>, <code class="ibm-nb">lines_removed</code>; PostgreSQL 8.2+) for the Changes view. Schema only -- grants are done by <code>fetchconfig-<wbr>web-<wbr>dbsetup.<wbr>pl --<wbr>upgrade</code>.</td></tr>
+<tr><td><code>fetchconfig-<wbr>web-<wbr>dbupdate-<wbr>2.<wbr>14.<wbr>sql</code></td><td>Idempotent SQL for the 2.14 device-id rename: grants the writer role UPDATE on <code class="ibm-nb">dev_id</code> for <code class="ibm-nb">backup_runs</code> / <code class="ibm-nb">backup_versions</code> and records DB schema level 2.14 (PostgreSQL 8.2+). Column-level grants need 8.4+; below 8.4 it grants whole-table UPDATE instead. Privilege-only -- no table/column change. <code>fetchconfig-<wbr>web-<wbr>dbsetup.<wbr>pl --<wbr>upgrade</code> issues the same grants with the configured writer name.</td></tr>
+<tr><td><code>fetchconfig-<wbr>web-<wbr>dbupdate-<wbr>2.<wbr>15.<wbr>sql</code></td><td>Idempotent SQL that adds the 2.15 Device-Inventory schema (<code class="ibm-nb">device_inventory</code>, <code>device_<wbr>inventory_<wbr>component</code>, <code>device_<wbr>inventory_<wbr>history</code>; PostgreSQL 8.2+) for the engine's SNMP inventory collector. Schema only -- grants are done by <code>fetchconfig-<wbr>web-<wbr>dbsetup.<wbr>pl --<wbr>upgrade</code>.</td></tr>
+<tr><td><code>fetchconfig-<wbr>web-<wbr>dbupdate-<wbr>2.<wbr>16.<wbr>sql</code></td><td>Idempotent SQL that adds the 2.16 column <code>device_<wbr>inventory_<wbr>component.<wbr>fw_<wbr>version</code> (firmware/ROMMON version; nullable; PostgreSQL 8.2+). Additive, schema only -- <strong>no grant change</strong> (the column inherits the table's existing whole-table privileges).</td></tr>
+<tr><td><code>fetchconfig-<wbr>web-<wbr>dbupdate-<wbr>2.<wbr>17.<wbr>sql</code></td><td>Idempotent SQL that adds the 2.17 columns <code>device_<wbr>inventory.<wbr>sysname</code> / <code class="ibm-nb">syslocation</code> / <code class="ibm-nb">syscontact</code> (SNMPv2-MIB system-group values; nullable; PostgreSQL 8.2+). Additive, schema only -- <strong>no grant change</strong> (the columns inherit the table's existing whole-table privileges).</td></tr>
+<tr><td><code>fetchconfig-<wbr>web-<wbr>dbupdate-<wbr>2.<wbr>19.<wbr>sql</code></td><td>Idempotent SQL that adds the 2.19 LDAP authentication schema: the <code class="ibm-nb">ldap_servers</code> table and the <code class="ibm-nb">users.ldap_auth</code> / <code class="ibm-nb">users.ldap_server</code> columns (PostgreSQL 8.2+). <code>fetchconfig-<wbr>web-<wbr>dbsetup.<wbr>pl --<wbr>upgrade</code> also grants the writer role DML on <code class="ibm-nb">ldap_servers</code> and its sequence.</td></tr>
+<tr><td><code>fetchconfig-<wbr>web-<wbr>clean-<wbr>resets.<wbr>pl</code></td><td>Standalone script to prune spent password-reset tokens and stale login-throttle rows (<code class="ibm-nb">-h</code> for help, <code class="ibm-nb">-s</code> to print the role SQL).</td></tr>
+<tr><td><code>fetchconfig-<wbr>web-<wbr>install-<wbr>template.<wbr>pl</code></td><td>Root-side helper, run via <code class="ibm-nb">sudo</code>: installs, creates, reverts, deletes or renames a template file; reads/deletes a device debug log; and lists <code class="ibm-nb">CRON_USER</code>'s crontab for the schedule viewer (v1.7).</td></tr>
+<tr><td><code class="ibm-nb">imageconvert.pl</code>, <code>README.<wbr>imageconvert.<wbr>md</code> (+ <code class="ibm-nb">.html</code>/<code class="ibm-nb">README.imageconvert</code>)</td><td>Optional helper for embedding a small image as a base64 Perl constant; its manual (Markdown master, with generated HTML and plain-text).</td></tr>
+<tr><td><code class="ibm-nb">images/back.jpg</code></td><td>Login-page backdrop image.</td></tr>
+<tr><td><code class="ibm-nb">favicon.ico</code></td><td>Browser tab/bookmark icon. Optional; copy to the web server's document root (see Step 4) when the application runs on its own vhost or dedicated server.</td></tr>
+<tr><td><code class="ibm-nb">help.html</code></td><td>The in-application Help page (served from the help tree, <code>&lt;WEB_<wbr>DIR&gt;&lt;HELP_<wbr>BASE_<wbr>URL&gt;</code>).</td></tr>
+<tr><td><code class="ibm-nb">README.md</code>, <code class="ibm-nb">README.html</code>, <code class="ibm-nb">README</code></td><td>Full reference documentation (Markdown master, with generated HTML and plain text).</td></tr>
+<tr><td><code class="ibm-nb">INSTALL.md</code>, <code class="ibm-nb">INSTALL.html</code>, <code class="ibm-nb">INSTALL</code></td><td>This guide (Markdown master, with generated HTML and plain text).</td></tr>
+<tr><td><code class="ibm-nb">DEVELOPER.md</code>, <code class="ibm-nb">DEVELOPER.html</code>, <code class="ibm-nb">DEVELOPER</code></td><td>Developer/architecture documentation (Markdown master, with generated HTML and plain text).</td></tr>
+<tr><td><code class="ibm-nb">CHANGES.md</code>, <code class="ibm-nb">CHANGES</code>, <code class="ibm-nb">CHANGES.html</code></td><td>Change log (Markdown master; the plain-text and HTML are generated by <code class="ibm-nb">render-doc.py</code>).</td></tr>
+<tr><td><code class="ibm-nb">render-doc.py</code>, <code class="ibm-nb">render-doc.md</code></td><td>Build tool: renders each Markdown document to styled HTML and a plain-text (ASCII) version (Python 2.7/3).</td></tr>
+<tr><td><code class="ibm-nb">fetchconfig-web.css</code></td><td><strong>Required</strong> stylesheet. Must be installed at <code>&lt;WEB_<wbr>DIR&gt;&lt;CSS_<wbr>BASE_<wbr>URL&gt;/<wbr>fetchconfig-<wbr>web.<wbr>css</code> (Step 4) or every page is unstyled and a red banner is shown.</td></tr>
+<tr><td><code class="ibm-nb">js/mermaid.min.js</code></td><td>Bundled Mermaid renderer (UMD, self-contained, offline). Draws the Template viewer's state-machine diagram. Copy the <code class="ibm-nb">js/</code> directory into <code class="ibm-nb">WEB_DIR</code> (Step 4); served at <code>&lt;WEB_<wbr>DIR&gt;&lt;JS_<wbr>BASE_<wbr>URL&gt;/<wbr>mermaid.<wbr>min.<wbr>js</code>.</td></tr>
+<tr><td><code>fonts/<wbr>IBMPlexSans-<wbr>*.<wbr>woff2</code>, <code>fonts/<wbr>IBMPlexMono-<wbr>*.<wbr>woff2</code></td><td>IBM Plex Sans (UI font, Regular + SemiBold) and IBM Plex Mono (config / diff / log views, Regular + SemiBold). Copy the <code class="ibm-nb">fonts/</code> directory into <code class="ibm-nb">WEB_DIR</code> (Step 4); served under <code>&lt;WEB_<wbr>DIR&gt;&lt;FONT_<wbr>BASE_<wbr>URL&gt;</code>. The app references them via <code class="ibm-nb">@font-face</code> with <code class="ibm-nb">font-display: swap</code> and a system-font fallback, so if the files are absent the pages render in the platform's own fonts -- no error, only a less consistent look.</td></tr>
+<tr><td><code class="ibm-nb">LICENSE</code>, <code class="ibm-nb">LICENSE.md</code>, <code class="ibm-nb">LICENSE.html</code></td><td>GPL-3.0-or-later licence (the plain-text master plus the generated Markdown and HTML). Build the <code class="ibm-nb">.md</code>/<code class="ibm-nb">.html</code> with <code>render-<wbr>doc.<wbr>py LICENSE</code> -- the <strong>plain</strong> master, not <code class="ibm-nb">LICENSE.md</code>.</td></tr>
+<tr><td><code class="ibm-nb">COPYING.md</code>, <code class="ibm-nb">COPYING.html</code>, <code class="ibm-nb">COPYING</code></td><td>Third-party licences for the bundled components: Mermaid (MIT) and IBM Plex Sans / IBM Plex Mono (SIL OFL 1.1). Markdown master, with generated HTML and plain text.</td></tr>
+<tr><td><code class="ibm-nb">Makefile.PL</code>, <code class="ibm-nb">cpanfile</code></td><td>A <code class="ibm-nb">prove</code>-based test harness, and the Perl dependency manifest used by <code>cpanm --<wbr>installdeps .</code>.</td></tr>
+<tr><td><code class="ibm-nb">t/</code></td><td>The regression test suite.</td></tr>
+</tbody>
+</table></div>
+<h3 id="requirements">Requirements</h3>
+<ul>
+<li><strong>fetchconfig 9.80 or newer</strong> already installed and working. fetchconfig-web
+calls <code>fetchconfig.pl</code> and reads its device table, repository and template
+directories; it does not replace fetchconfig.</li>
+<li><strong>Perl 5.10 or newer.</strong> Tested on Linux and AIX.</li>
+<li><strong>PostgreSQL 9.2 or newer</strong> reachable from the web server. (The database
+upgrade script is written to be PostgreSQL 8.2-compatible, but 9.2+ is the
+supported baseline.)</li>
+<li>A <strong>web server that runs CGI scripts</strong> -- Apache with <code>mod_cgi</code> /
+<code>ScriptAlias</code>, or an equivalent. <strong>FastCGI (<code>mod_fcgid</code>) is the preferred way
+to run fetchconfig-web</strong> -- the process is kept alive between requests, which
+is markedly faster; plain CGI is the fallback and needs no extra modules (see
+<em>Step 7 -- Web server configuration</em>).</li>
+<li><strong>Read access</strong> for the web-server user to the fetchconfig device table and
+repository, and <strong>execute access</strong> to <code>fetchconfig.pl</code>.</li>
+<li>Optionally <strong>sudo</strong>, if you want the <em>Backup Now</em> button to run live backups
+(see Step 6).</li>
+<li>Optionally <strong><code>&lt;FETCHCONFIG_PATH&gt;/tools/generate_template.pl</code></strong> (ships with
+fetchconfig), readable and executable by the web-server user, if you want the
+Templates page's <em>Upload HEX capture</em> button to build a draft template from a
+<code>record-session.pl</code> capture. It is run directly (no sudo); without it, the rest
+of the template tools are unaffected.</li>
+</ul>
+<aside class="ibm-note ibm-note--caution" role="note">
+  <span class="ibm-note-label">Caution:</span>
+  <span class="ibm-note-text"><strong>Long backups and web server timeouts.</strong> While <em>Backup Now</em> or the <em>Empty
+Backup Cleanup</em> scan runs, fetchconfig-web sends a keepalive (an HTML
+comment) every 10 s, so the web server's inactivity timeout (Apache
+<code>Timeout</code>, default 300 s) only needs to be longer than 10 s, and
+<code>BACKUP_TIMEOUT</code> may exceed it. <code>BACKUP_TIMEOUT</code> (default 120 s) must be
+higher than the longest backup run of any device in the device table
+(bounded by its <code>timeout</code>, <code>fetch_timeout</code> and <code>banner_timeout</code> options).
+A reverse proxy or load balancer in front of the web server must not buffer
+the response, otherwise its own timeout applies. Under <strong>mod_fcgid</strong>,
+<code>FcgidBusyTimeout</code> (default 300 s) caps the total request time and so must
+also exceed <code>BACKUP_TIMEOUT</code>; <code>FcgidIOTimeout</code> is covered by the keepalive.</span>
+</aside>
+<aside class="ibm-note ibm-note--important" role="note">
+  <span class="ibm-note-label">Important:</span>
+  <div class="ibm-note-text"><p><strong>Under mod_fcgid you must also raise <code>FcgidMaxRequestLen</code>.</strong> Its default is
+131072 bytes (128 KB), which is smaller than the uploads this application
+accepts: a 100 KB logo or template arrives as roughly 137 KB once multipart
+framing is added, and a HEX capture may be up to 1 MB. mod_fcgid rejects the
+request <em>before the script runs</em>, so the browser gets a bare <strong>500 Internal
+Server Error</strong> -- the application cannot report anything, because it never
+sees the request. The error log shows
+<code>mod_fcgid: HTTP request length ... (so far) exceeds MaxRequestLen (131072)</code>.
+Set <code>FcgidMaxRequestLen 2097152</code> to match <code>$CGI::POST_MAX</code> -- see
+<em>Step 7.3 -- Request size limits</em>, which lists every limit in one place.
+Plain CGI (<code>mod_cgi</code>) is not affected.</p>
+<p>The upload forms also refuse an over-sized file in the browser before the
+request starts, so with <code>FcgidMaxRequestLen</code> set correctly an operator sees a
+clear message rather than a server error. That check is a convenience only --
+the server enforces every cap regardless -- and it cannot help if
+<code>FcgidMaxRequestLen</code> is left below the application's limits, because then
+even an accepted file may exceed what mod_fcgid will carry.
+Closing the browser tab during a run terminates it (audited as <code>ABORTED</code>).</p></div>
+</aside>
+<h3 id="perl-modules">Perl modules</h3>
+<p>Most of what the two scripts need ships with Perl itself. The table lists
+<strong>every</strong> module used, so you can check an unfamiliar system in one pass.</p>
+<p><strong>Core modules</strong> (present on a standard Perl install on Linux and AIX):
+<code>CGI::Cookie</code>, <code>Digest::MD5</code>, <code>Time::HiRes</code>, <code>MIME::Base64</code>, <code>Fcntl</code>, <code>File::Path</code>,
+<code>File::Temp</code>, <code>File::Copy</code>, <code>IPC::Open3</code>, <code>IO::Select</code>, <code>Symbol</code>, <code>Errno</code>,
+<code>Text::ParseWords</code>, <code>POSIX</code>, <code>Time::Local</code>. The helper scripts additionally use
+<code>File::Basename</code> and <code>Getopt::Long</code>, and the test suite uses <code>Test::More</code>,
+<code>FindBin</code>, <code>File::Spec</code> and <code>Cwd</code> -- all core.</p>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <span class="ibm-note-text">"Core" means <em>shipped with Perl</em>, not <em>already installed</em>. RHEL and SLES split
+core Perl into many sub-packages, so on those systems <code>POSIX</code>, <code>Time::Local</code>,
+<code>Digest::SHA</code> and <code>Net::SMTP</code> come from <code>perl-POSIX</code>, <code>perl-Time-Local</code>,
+<code>perl-Digest-SHA</code> and <code>perl-libnet</code> -- present if you installed <code>perl</code> rather
+than only <code>perl-interpreter</code>.</span>
+</aside>
+<p><strong>Modules that may need installing.</strong> The minimum versions below are the versions
+the code actually needs, chosen so that the <strong>stock packages of RHEL 9, SLES 15,
+Ubuntu LTS and Debian all satisfy them</strong> -- no CPAN is required on a supported
+distribution. See <em>Installing newer modules from CPAN</em> at the end of this section
+if you nevertheless need a newer build.</p>
+<div class="ibm-table-wrap"><table class="ibm-table ibm-table--dense">
+<thead>
+<tr><th>Module</th><th>Minimum version</th><th>Why</th><th>Debian / Ubuntu</th><th>RHEL 9 / Rocky 9</th><th>SLES 15</th><th>CPAN</th></tr>
+</thead>
+<tbody>
+<tr><td><code class="ibm-nb">CGI</code></td><td>4.31</td><td>Request/response handling. Removed from Perl core in 5.22, so modern distributions no longer include it. 4.31 is the floor for the <code class="ibm-nb">-samesite</code> cookie attribute the session cookie uses.</td><td><code class="ibm-nb">libcgi-pm-perl</code> (main)</td><td><code class="ibm-nb">perl-CGI</code> (<strong>AppStream</strong>)</td><td><code class="ibm-nb">perl-CGI</code> (<strong>Desktop Applications Module</strong>)</td><td><code class="ibm-nb">cpan CGI</code></td></tr>
+<tr><td><code class="ibm-nb">DBI</code></td><td>1.614</td><td>Database access layer. Only the standard DBI API is used; 1.614 is what <code class="ibm-nb">DBD::Pg</code> itself requires.</td><td><code class="ibm-nb">libdbi-perl</code> (main)</td><td><code class="ibm-nb">perl-DBI</code> (AppStream)</td><td><code class="ibm-nb">perl-DBI</code> (<strong>Basesystem Module</strong>)</td><td><code class="ibm-nb">cpan DBI</code></td></tr>
+<tr><td><code class="ibm-nb">DBD::Pg</code></td><td>3.0.0</td><td>PostgreSQL driver for DBI (loaded at runtime via the <code class="ibm-nb">dbi:Pg:</code> DSN). No <code class="ibm-nb">pg_*</code> driver attributes are used, so any 3.x works.</td><td><code class="ibm-nb">libdbd-pg-perl</code> (<strong>universe</strong>)</td><td><code class="ibm-nb">perl-DBD-Pg</code> (AppStream)</td><td><code class="ibm-nb">perl-DBD-Pg</code> (<strong>Development Tools Module</strong>)</td><td><code class="ibm-nb">cpan DBD::Pg</code></td></tr>
+<tr><td><code class="ibm-nb">Algorithm::Diff</code></td><td>any</td><td>Side-by-side and unified config diffs.</td><td><code>libalgorithm-<wbr>diff-<wbr>perl</code> (main)</td><td><code class="ibm-nb">perl-Algorithm-Diff</code> (AppStream)</td><td><code class="ibm-nb">perl-Algorithm-Diff</code> (SLE base)</td><td><code class="ibm-nb">cpan Algorithm::Diff</code></td></tr>
+<tr><td><code class="ibm-nb">Filesys::Df</code></td><td>any</td><td><strong>Optional</strong> -- only for the <em>Tools -&gt; Disk space</em> page (free-space figures). Loaded lazily; without it the app runs normally and that one tool shows an install hint.</td><td><code class="ibm-nb">libfilesys-df-perl</code> (main)</td><td><code class="ibm-nb">perl-Filesys-Df</code> (<strong>EPEL 9 only</strong>)</td><td><code class="ibm-nb">perl-Filesys-Df</code> (<strong>PackageHub</strong>)</td><td><code class="ibm-nb">cpan Filesys::Df</code></td></tr>
+<tr><td><code class="ibm-nb">FCGI</code></td><td>0.67 (tested 0.82)</td><td><strong>Optional</strong> -- only to run under FastCGI / mod_fcgid (see <em>Running under mod_fcgid</em>). Loaded lazily; without it the script runs as plain CGI. <code class="ibm-nb">CGI::Fast</code> is <strong>not</strong> used and must not be installed in its place.</td><td><code class="ibm-nb">libfcgi-perl</code> (main)</td><td><code class="ibm-nb">perl-FCGI</code> (AppStream)</td><td><strong>not packaged</strong> -- use <code class="ibm-nb">cpan FCGI</code></td><td><code class="ibm-nb">cpan FCGI</code></td></tr>
+<tr><td><code class="ibm-nb">Crypt::Bcrypt</code></td><td>any</td><td><strong>Required by default</strong> (<code class="ibm-nb">REQUIRE_BCRYPT=1</code>) -- bcrypt (<code class="ibm-nb">$2b$</code>) password hashing; new/changed passwords are stored as bcrypt and legacy <code class="ibm-nb">$apr1$</code> hashes upgrade on the owner's next login. <strong>If it is missing, login is disabled</strong> with a notice; set <code class="ibm-nb">REQUIRE_BCRYPT=0</code> to allow the legacy <code class="ibm-nb">$apr1$</code> fallback on a stack without it.</td><td><code class="ibm-nb">libcrypt-bcrypt-perl</code> (<strong>universe</strong>)</td><td><strong>not packaged</strong> -- use CPAN</td><td><strong>not packaged</strong> -- use CPAN</td><td><code class="ibm-nb">cpan Crypt::Bcrypt</code></td></tr>
+<tr><td><code class="ibm-nb">IO::Socket::SSL</code></td><td>any</td><td><strong>Optional</strong> -- gives <code class="ibm-nb">Net::SMTP</code> (core) STARTTLS/SSL for the password-reset email (<code class="ibm-nb">EMAIL = 1</code>) <strong>and</strong> the TLS layer for LDAPS/STARTTLS logins (<code class="ibm-nb">ENABLE_LDAP &gt; 0</code>). Without either feature nothing here is loaded. <strong><code class="ibm-nb">Net::SMTP::SSL</code> is not used</strong> -- do not install it in place of this.</td><td><code>libio-<wbr>socket-<wbr>ssl-<wbr>perl</code> (main)</td><td><code class="ibm-nb">perl-IO-Socket-SSL</code> (AppStream)</td><td><code class="ibm-nb">perl-IO-Socket-SSL</code> (SLE base)</td><td><code class="ibm-nb">cpan IO::Socket::SSL</code></td></tr>
+<tr><td><code class="ibm-nb">Net::LDAP</code> (<code class="ibm-nb">perl-ldap</code>)</td><td>any</td><td><strong>Optional</strong> -- required only when <code class="ibm-nb">ENABLE_LDAP &gt; 0</code> (LDAP authentication): provides <code class="ibm-nb">Net::LDAP</code>/<code class="ibm-nb">Net::LDAPS</code> for the directory bind and the <em>User -&gt; LDAP</em> test tool. Loaded lazily; with LDAP off it is never touched.</td><td><code class="ibm-nb">libnet-ldap-perl</code> (main)</td><td><code class="ibm-nb">perl-LDAP</code> (AppStream)</td><td><code class="ibm-nb">perl-ldap</code> (SLE base)</td><td><code class="ibm-nb">cpan Net::LDAP</code></td></tr>
+<tr><td><code class="ibm-nb">Crypt::OpenSSL::X509</code></td><td>any</td><td><strong>Optional</strong> -- only decodes an uploaded LDAP root CA for display (subject/issuer/validity/SHA-256) under <em>User -&gt; LDAP</em>. Without it the CA is still stored and used for TLS; only the readable details are hidden.</td><td><code>libcrypt-<wbr>openssl-<wbr>x509-<wbr>perl</code> (<strong>universe</strong>)</td><td><code>perl-<wbr>Crypt-<wbr>OpenSSL-<wbr>X509</code> (<strong>EPEL</strong>)</td><td><strong>not packaged</strong> -- use CPAN</td><td><code>cpan Crypt::<wbr>OpenSSL::<wbr>X509</code></td></tr>
+</tbody>
+</table></div>
+<aside class="ibm-note ibm-note--important" role="note">
+  <span class="ibm-note-label">Important:</span>
+  <div class="ibm-note-text"><p><strong>SLES 15:</strong> <code>perl-CGI</code> lives in the <em>Desktop Applications Module</em> and
+<code>perl-DBD-Pg</code> in the <em>Development Tools Module</em>. Neither module is enabled on a
+default SLES install, so <code>zypper install perl-CGI perl-DBD-Pg</code> fails until you
+activate them, e.g. <code>SUSEConnect -p sle-module-desktop-applications/15.6/x86_64</code>
+and <code>SUSEConnect -p sle-module-development-tools/15.6/x86_64</code> (adjust the SP and
+architecture). <code>perl-Filesys-Df</code> additionally needs PackageHub.</p>
+<p><strong>RHEL 9:</strong> every Perl package above is in <strong>AppStream</strong> (BaseOS ships none, and
+CRB has none of these). <code>perl-Filesys-Df</code> is in <strong>EPEL 9</strong> only, so it needs
+<code>dnf install epel-release</code> first.</p>
+<p><strong>Ubuntu:</strong> <code>libdbd-pg-perl</code> and <code>libcrypt-bcrypt-perl</code> are in <strong>universe</strong>, not
+main -- relevant if your policy requires main-only packages.</p></div>
+</aside>
+<p><strong><code>Digest::SHA</code> is not needed by the core app.</strong> This is worth knowing if you
+audit dependencies: password hashes are pure-Perl Apache MD5 (<code>$apr1$</code>) computed
+with <code>Digest::MD5</code>, SHA-256/512 (<code>$5$</code>/<code>$6$</code>) hashes are verified through the
+system <code>crypt()</code>, and the device-table change-detection digest also uses
+<code>Digest::MD5</code> (a change detector, not a security primitive) -- so the script runs
+on older Perls such as the one shipped with AIX. <code>Digest::SHA</code> (core since Perl
+5.9.3) is loaded <strong>lazily, only</strong> by two optional paths: the self-service
+password-reset feature (<code>EMAIL = 1</code>) hashes its tokens with it (required if you
+enable that feature), and the session-recorder download shows a SHA-256 beside
+each file <strong>only if</strong> the module is available (the checksum is simply omitted
+otherwise). Neither affects the rest of the app on a Perl without it.</p>
+<p class="ibm-lead">Check what is already present, <strong>with the versions</strong>, in one command:</p>
+<pre class="ibm-screen" data-lang="sh"><code>perl -MCGI\ 4.31 -MDBI\ 1.614 -MDBD::Pg\ 3.0.0 -MAlgorithm::Diff \
+     -MDigest::MD5 -MTime::HiRes -MPOSIX -e 'print "all modules found\n"'</code></pre>
+<p class="ibm-lead">Any module that is missing -- or too old -- is named in the error. To see what you
+actually have:</p>
+<pre class="ibm-screen ibm-screen--fit" data-lang="sh" style="--fs:7.5pt"><code>perl -MCGI -MDBI -MDBD::Pg -e \
+  'printf "CGI %s\nDBI %s\nDBD::Pg %s\n", $CGI::VERSION, $DBI::VERSION, $DBD::Pg::VERSION'</code></pre>
+<h4 id="keeping-modules-patched">Keeping modules patched</h4>
+<p>Two advisories are worth knowing. Neither is expressed as a minimum version in
+<code>Makefile.PL</code>, deliberately: enterprise distributions backport security fixes
+<strong>without changing the version string</strong>, so a high floor would reject a patched
+vendor package while accepting an unpatched one built from CPAN.</p>
+<ul>
+<li><strong>DBI before 1.650</strong> -- a string assigned to the <code>Profile</code> attribute is
+interpolated into a string <code>eval</code> (CVE-2026-14380, CVSS 8.8). This application
+never sets <code>Profile</code>, uses a plain <code>dbi:Pg:</code> DSN with no driver-attribute clause,
+and under mod_cgi/mod_fcgid a remote client cannot set <code>DBI_PROFILE</code> -- so it is
+not reachable here. Still, run a patched DBI: either CPAN <strong>1.650+</strong>, or a
+vendor package carrying the backport (RHEL 9 ships the fix in <code>perl-DBI</code>
+<code>1.643-9.el9_8.5</code> and later, still reporting version 1.643).</li>
+<li><strong>DBD::Pg exactly 3.21.0</strong> -- an out-of-bounds write in <code>quote_float()</code>
+(CVE-2026-78183), introduced in 3.21.0 and fixed in <strong>3.21.1</strong>. Older 3.x
+releases, including the 3.14/3.18 shipped by these distributions, are not
+affected. Avoid that single release.</li>
+</ul>
+<h4 id="installing-newer-modules-from-cpan">Installing newer modules from CPAN</h4>
+<p>Only needed if your distribution's package is genuinely too old or you want a
+patched build it does not carry yet. <code>CGI</code> and <code>Algorithm::Diff</code> are pure Perl;
+<code>DBI</code> and <code>DBD::Pg</code> are XS and need a compiler plus the PostgreSQL client headers.</p>
+<p class="ibm-lead">Build prerequisites:</p>
+<pre class="ibm-screen ibm-screen--fit" data-lang="sh" style="--fs:7.5pt"><code># RHEL 9 / Rocky 9 / Alma 9
+dnf install -y gcc make perl-devel perl-ExtUtils-MakeMaker libpq-devel
+dnf install -y epel-release &amp;&amp; dnf install -y perl-App-cpanminus perl-local-lib
+
+# SLES 15 / openSUSE Leap 15   (cpanminus and local::lib come from PackageHub)
+zypper install -y gcc make perl perl-ExtUtils-MakeMaker postgresql-server-devel
+zypper search --provides /usr/include/libpq-fe.h    # confirm which pkg owns the header
+SUSEConnect -p PackageHub/15.6/x86_64
+zypper install -y perl-App-cpanminus perl-local-lib
+
+# Debian / Ubuntu
+apt-get install -y build-essential libpq-dev cpanminus liblocal-lib-perl</code></pre>
+<p class="ibm-lead">If <code>cpanm</code> is not packaged, bootstrap it (needs nothing but Perl):</p>
+<pre class="ibm-screen ibm-screen--fit" data-lang="sh" style="--fs:8pt"><code>curl -L https://cpanmin.us -o /usr/local/bin/cpanm &amp;&amp; chmod +x /usr/local/bin/cpanm</code></pre>
+<p class="ibm-lead"><strong>Option A -- private prefix (recommended).</strong> Leaves the vendor Perl untouched, so
+a distribution update can never fight with your modules:</p>
+<pre class="ibm-screen ibm-screen--fit" data-lang="sh" style="--fs:8.5pt"><code>PREFIX=/opt/fetchconfig-web/perl5
+cpanm -l "$PREFIX" --notest CGI DBI DBD::Pg Algorithm::Diff FCGI Crypt::Bcrypt</code></pre>
+<p>Use <code>-l</code> (<code>--local-lib</code>), <strong>not</strong> <code>-L</code> (<code>--local-lib-contained</code>): <code>-l</code> reuses the
+vendor modules that are already good enough and installs only what is missing,
+while <code>-L</code> ignores everything outside the prefix and rebuilds the whole tree.</p>
+<p class="ibm-lead">Then point the application at the prefix. <strong>No code change is required</strong> -- the
+script does not run under taint mode, so <code>PERL5LIB</code> from the web-server config is
+enough:</p>
+<pre class="ibm-screen" data-lang="apache"><code># mod_fcgid
+FcgidInitialEnv PERL5LIB /opt/fetchconfig-web/perl5/lib/perl5
+# mod_cgi / mod_cgid
+SetEnv PERL5LIB /opt/fetchconfig-web/perl5/lib/perl5</code></pre>
+<p>Alternatively uncomment and adjust the <code>use lib</code> line near the top of
+<code>fetchconfig-web.cgi</code> (just above <code>use CGI;</code>). That form is the more robust one:
+it survives suexec and environment stripping, and it is the <strong>only</strong> one that
+keeps working if taint mode (<code>-T</code>) is ever enabled, since taint mode ignores
+<code>PERL5LIB</code>.</p>
+<p class="ibm-lead"><strong>Option B -- install globally.</strong> Simpler, and fine on a host dedicated to this
+application, but the modules land in the system Perl's <code>site_perl</code> and the
+distribution's package manager does not know about them -- a later vendor update
+of the same module can shadow or conflict with what you installed, and you own the
+security updates for anything installed this way:</p>
+<pre class="ibm-screen" data-lang="sh"><code>cpanm --notest CGI DBI DBD::Pg Algorithm::Diff FCGI Crypt::Bcrypt
+# or, without cpanm:
+cpan -i CGI DBI DBD::Pg Algorithm::Diff FCGI Crypt::Bcrypt</code></pre>
+<p>Nothing further is needed: <code>site_perl</code> is already on the default <code>@INC</code>, so the
+CGI picks the modules up with no configuration and no code change.</p>
+<p class="ibm-lead">If <code>pg_config</code> is not on <code>PATH</code> (for example with PGDG packages on RHEL), point
+the build at it before installing <code>DBD::Pg</code>:</p>
+<pre class="ibm-screen ibm-screen--fit" data-lang="sh" style="--fs:8.5pt"><code>export PATH=/usr/pgsql-16/bin:$PATH      # or: export POSTGRES_HOME=/usr/pgsql-16</code></pre>
+<p class="ibm-lead">Verify which copy is actually being loaded:</p>
+<pre class="ibm-screen ibm-screen--fit" data-lang="sh" style="--fs:7.5pt"><code>PERL5LIB=/opt/fetchconfig-web/perl5/lib/perl5 perl -MCGI -MDBI -MDBD::Pg -e \
+  'printf "CGI %s\nDBI %s\nDBD::Pg %s\n", $CGI::VERSION, $DBI::VERSION, $DBD::Pg::VERSION'</code></pre>
+<h3 id="planning-the-layout">Planning the layout</h3>
+<p>Decide these paths before you start; they go into <code>/etc/fetchconfig-web.cfg</code>
+in Step 3. The defaults match a typical fetchconfig install.</p>
+<div class="ibm-table-wrap"><table class="ibm-table">
+<thead>
+<tr><th>Setting</th><th>Default</th><th>What it is</th></tr>
+</thead>
+<tbody>
+<tr><td><code class="ibm-nb">FETCHCONFIG_PATH</code></td><td><code>/<wbr>usr/<wbr>local/<wbr>fetchconfig</code></td><td>Where <code class="ibm-nb">fetchconfig.pl</code> lives.</td></tr>
+<tr><td><code class="ibm-nb">DEVICE_TABLE</code></td><td><code>/<wbr>usr/<wbr>local/<wbr>fetchconfig/<wbr>device_<wbr>table</code></td><td>fetchconfig's device table (read, and written by the editor).</td></tr>
+<tr><td><code class="ibm-nb">BACKUP_DEVICE_TABLE</code></td><td><code>/<wbr>usr/<wbr>local/<wbr>fetchconfig/<wbr>backup</code></td><td>Where the editor keeps timestamped <code class="ibm-nb">.bak</code> copies of the device table. Must be writable by the web user.</td></tr>
+<tr><td><code class="ibm-nb">SESSION_DIR</code></td><td><code>/<wbr>var/<wbr>lib/<wbr>fetchconfig-<wbr>web/<wbr>sessions</code></td><td>Login sessions (mode 0700, files 0600). Must be writable by the web user.</td></tr>
+<tr><td><code class="ibm-nb">BACKUP_TMP_DIR</code></td><td>same as <code class="ibm-nb">SESSION_DIR</code></td><td>Scratch space for <em>Backup Now</em> and the device-table writer lock. Must be writable by the web user.</td></tr>
+<tr><td><code class="ibm-nb">WEB_DIR</code></td><td><code>/<wbr>www/<wbr>virtual/<wbr>fetchconfig/<wbr>htdocs</code></td><td><strong>Filesystem</strong> directory holding the static assets (css, fonts, images, help tree); used for on-disk presence checks.</td></tr>
+<tr><td><code class="ibm-nb">BASE_URL</code>, <code class="ibm-nb">CSS_BASE_URL</code>, <code class="ibm-nb">FONT_BASE_URL</code>, <code class="ibm-nb">IMAGE_BASE_URL</code>, <code class="ibm-nb">JS_BASE_URL</code>, <code class="ibm-nb">HELP_BASE_URL</code></td><td><code class="ibm-nb">/</code>, <code class="ibm-nb">/css</code>, <code class="ibm-nb">/fonts</code>, <code class="ibm-nb">/images</code>, <code class="ibm-nb">/js</code>, <code class="ibm-nb">/help</code></td><td><strong>URL paths</strong> under which the web server serves <code class="ibm-nb">WEB_DIR</code> and its sub-directories. <code class="ibm-nb">FONT_BASE_URL</code> holds the IBM Plex Sans and IBM Plex Mono webfonts used across the UI; <code class="ibm-nb">JS_BASE_URL</code> holds <code class="ibm-nb">mermaid.min.js</code> for the Template viewer's state-machine diagram (which reuses the Plex Sans webfont). <code class="ibm-nb">HELP_BASE_URL</code> is the help tree (<code class="ibm-nb">help.html</code> plus the scanned <code class="ibm-nb">fetchconfig-web/</code> and <code class="ibm-nb">fetchconfig/</code> menus).</td></tr>
+</tbody>
+</table></div>
+<p>You also need the identity of the <strong>web-server user</strong> (Apache's <code>User</code>
+directive, or <code>ps -ef</code> while a request is running). On the reference
+deployment it is <code>nobody</code>; on Debian/Ubuntu it is usually <code>www-data</code>, on RHEL
+<code>apache</code>. It is referred to as <code>&lt;webuser&gt;</code> below.</p>
+</section>
+<section class="ibm-section">
+<h2 id="part-2----fresh-installation">Part 2 -- Fresh installation</h2>
+<h3 id="step-1----install-the-perl-modules">Step 1 -- Install the Perl modules</h3>
+<p class="ibm-lead">Install the four non-core modules for your platform (see the table above),
+then re-run the one-line check:</p>
+<pre class="ibm-screen ibm-screen--fit" data-lang="sh" style="--fs:8.5pt"><code># Debian / Ubuntu
+apt install libcgi-pm-perl libdbi-perl libdbd-pg-perl libalgorithm-diff-perl
+
+# RHEL / Rocky / Alma
+dnf install perl-CGI perl-DBI perl-DBD-Pg perl-Algorithm-Diff
+
+# SLES
+zypper install perl-CGI perl-DBI perl-DBD-Pg perl-Algorithm-Diff
+
+# Any platform, from CPAN
+cpan CGI DBI DBD::Pg Algorithm::Diff
+
+perl -MCGI -MDBI -MDBD::Pg -MAlgorithm::Diff -e 'print "ok\n"'</code></pre>
+<p>On AIX, prefer the IBM AIX Toolbox RPMs (<code>perl-DBI</code>, <code>perl-DBD-Pg</code>,
+<code>perl-Algorithm-Diff</code>) where available; otherwise build from CPAN against
+the system Perl.</p>
+<h3 id="step-2----create-the-user-database">Step 2 -- Create the user database</h3>
+<p class="ibm-lead">fetchconfig-web keeps its own accounts in PostgreSQL. The setup script
+creates everything. Run it on a host that can reach the database server, as
+a user allowed to connect as the PostgreSQL superuser (typically run it as
+<code>postgres</code>, or pass connection details interactively):</p>
+<pre class="ibm-screen" data-lang="sh"><code>perl fetchconfig-web-dbsetup.pl</code></pre>
+<p class="ibm-lead">It walks through these steps, asking before each:</p>
+<ol>
+<li><strong>Create the role</strong> -- the database user the CGI connects as (default
+<code>fetchconfig</code>) and its password.</li>
+<li><strong>Create the database</strong> (default <code>fetchconfig</code>) owned by that role.</li>
+<li><strong>Create the tables</strong> -- <code>users</code>, <code>audit_log</code>, <code>app_state</code>, <code>login_attempts</code>,
+<code>password_resets</code>, <code>device_notes</code>, plus the 1.50 <code>sites</code> and <code>user_sites</code>
+tables for per-site device access, with the needed grants.</li>
+<li><strong>Import an existing <code>htpasswd</code> file</strong> (optional) -- hashes are copied
+verbatim, so existing passwords keep working. Imported users start with
+no edit or admin rights.</li>
+<li><strong>Bootstrap <code>admin</code></strong> -- if no <code>admin</code> account exists it is created with
+the password <code>fetchconfig</code>. <strong>Change this immediately after first login</strong>
+(Step 8).</li>
+<li><strong>Write <code>/etc/fetchconfig-web.cfg</code></strong> (optional) -- writes a complete
+configuration file with the database credentials filled in. Say yes
+unless you prefer to write it by hand in Step 3.</li>
+</ol>
+<p>The database connection parameters you choose here (<code>DBhost</code>, <code>DBinst</code>,
+<code>DBuser</code>, <code>DBpass</code>) must match the configuration file.</p>
+<h3 id="step-3----write-the-configuration-file">Step 3 -- Write the configuration file</h3>
+<p>The CGI reads <code>/etc/fetchconfig-web.cfg</code> once per request (the path is fixed
+in the script). If the setup script wrote it for you, review it; otherwise
+create it. The format is one <code>KEY = value</code> per line, <code>#</code> comments allowed.</p>
+<p class="ibm-lead">A complete example with the defaults:</p>
+<pre class="ibm-screen ibm-screen--fit ibm-screen--long" style="--fs:8pt"><code># --- fetchconfig ---
+FETCHCONFIG_PATH        = /usr/local/fetchconfig
+FETCHCONFIG_BIN         = fetchconfig.pl
+DEVICE_TABLE            = /usr/local/fetchconfig/device_table
+BACKUP_DEVICE_TABLE     = /usr/local/fetchconfig/backup
+FETCHCONFIG_LOG         = /usr/local/fetchconfig/fetchconfig.log
+
+# --- database ---
+DBhost                  = localhost
+DBinst                  = fetchconfig
+DBuser                  = fetchconfig
+DBpass                  = &lt;the role password from Step 2&gt;
+
+# --- sessions and scratch ---
+SESSION_DIR             = /var/lib/fetchconfig-web/sessions
+SESSION_TTL             = 28800
+SESSION_MAX_LIFETIME    = 86400
+BACKUP_TMP_DIR          = /var/lib/fetchconfig-web/sessions
+
+# --- Backup Now via sudo (see Step 6) ---
+USE_SUDO_FOR_BACKUP_NOW = 1
+SUDO_BIN                = /usr/bin/sudo
+# BACKUP_TIMEOUT must exceed the longest backup run of any device
+BACKUP_TIMEOUT          = 120
+# Cap on combined stdout+stderr captured from one subprocess (50 MiB; 0 = none)
+CAPTURE_MAX_BYTES       = 52428800
+
+# Cap on how many per-device sections the run-log viewer renders (0 = no cap)
+LOG_MAX_DEVICES         = 1000
+TEMPLATE_HELPER         = /usr/local/fetchconfig/fetchconfig-web-install-template.pl
+# The user whose crontab holds the scheduled fetchconfig run. Set it to enable
+# Tools -&gt; Show schedule (read-only). Put the cron entry in THIS user's crontab,
+# not root's; the viewer reads it through TEMPLATE_HELPER + sudo (below).
+#CRON_USER              = fetchconfig
+
+# --- accounts ---
+PROTECTED_USER          = admin
+MIN_PASSWORD_LENGTH     = 8
+MAX_PASSWORD_LENGTH     = 64
+# Optional password composition rules (0 = off). PASSWORD_MIN_CLASSES is the
+# number of the four character classes (upper, lower, digit, special) that must
+# be present. A new password must also differ from DEFAULT_PASSWORD and the
+# username.
+PASSWORD_MIN_UPPER      = 0
+PASSWORD_MIN_LOWER      = 0
+PASSWORD_MIN_DIGIT      = 0
+PASSWORD_MIN_SPECIAL    = 0
+PASSWORD_MIN_CLASSES    = 0
+DEFAULT_PASSWORD        = fetchconfig
+
+# --- email / password reset (optional) ---
+# EMAIL = 1 turns on the self-service "Forgot password?" flow (needs Net::SMTP
+# and the SMTP_* settings below). EMAIL = 0 (default) just tells users to
+# contact the admin. SMTP_SECURITY is starttls (default), ssl or none.
+# SMTP AUTH is used only when EMAIL_AUTH = 1.
+EMAIL                   = 0
+SMTP_HOST               = mail.example.com
+SMTP_PORT               = 587
+SMTP_SECURITY           = starttls
+EMAIL_AUTH              = 0
+#SMTP_USER              = fetchconfig-web
+#SMTP_PASS              = secret
+EMAIL_FROM              = fetchconfig-web@example.com
+# Public base URL (scheme + host[:port], no path) used to build the reset link.
+# REQUIRED when EMAIL = 1: the link is never derived from the request's Host
+# header (that would let an attacker redirect reset links to their own server),
+# so without SITE_URL no reset email is sent.
+SITE_URL                = https://fetchconfig.example.com
+
+# --- security ---
+# Secure by default. Set HTTPS_ENABLED=0 ONLY for an HTTP-only deployment.
+HTTPS_ENABLED           = 1
+TRUST_FORWARDED_PROTO   = 0
+REQUIRE_BCRYPT          = 1
+
+# --- dashboard (optional; see the Backup Dashboard section) ---
+# 1 shows the Backup Dashboard; needs the history schema (--upgrade) and the
+# engine's db: option. Default 0.
+ENABLE_DASHBOARD        = 0
+
+# --- LDAP(S) authentication (optional; see the LDAP section in README) ---
+# 0 off (default) | 1 encrypted directories only (LDAPS/STARTTLS, CA-verified) |
+# 2 also permit plain unencrypted LDAP (lab only). With &gt;0, configure servers
+# under User -&gt; LDAP and mark accounts LDAP on their edit page. Needs Net::LDAP.
+ENABLE_LDAP             = 0
+
+# --- credential aliases (device_table pw:) ---
+# On save, fold a verbatim credential value that matches a defined pw: alias's
+# value back into the "$Alias". off (default) | secrets (pass-kind fields only) |
+# users (user-kind fields only) | all. Comparison is in memory only; never logged.
+ALIAS_REPLACE_ON_SAVE   = off
+
+# --- misc ---
+SHOW_RENDER_TIME        = 0
+# Syntax highlighting for template-backed ("generic") devices whose template
+# does not declare a syntax_style. auto = detect from content (default);
+# none = plain text; or a scheme name (cisco-ios, json, xml, generic, ...).
+GENERIC_SYNTAX          = auto
+WEB_DIR                 = /www/virtual/fetchconfig/htdocs
+BASE_URL                = /
+CSS_BASE_URL            = /css
+IMAGE_BASE_URL          = /images
+FONT_BASE_URL           = /fonts
+JS_BASE_URL             = /js
+HELP_BASE_URL           = /help
+# Overrides the version shown in the footer and About dialog. Omit it to show
+# the version the script ships as; the About dialog always shows that one too.
+#APP_VERSION            = 2.19
+COPYRIGHT               = 2026 (c) Your Organisation</code></pre>
+<p>Protect it: it contains the database password.</p>
+<pre class="ibm-screen" data-lang="sh"><code>chown &lt;webuser&gt; /etc/fetchconfig-web.cfg   # the httpd run-time user
+chmod 0600 /etc/fetchconfig-web.cfg</code></pre>
+<p>It must be readable by the web-server user and nobody else: the application
+checks the mode on every request and shows a persistent warning while any group
+or other permission bit is set, so a group-readable <code>640</code> will keep the banner
+up. Every key is documented in the Configuration section of <code>README.md</code>.</p>
+<p class="ibm-lead"><strong>Protect the configuration file.</strong> It contains <code>DBpass</code> and <code>SMTP_PASS</code> in
+cleartext. It must be readable by the web-server user only (the application
+shows a warning on every page until it is):</p>
+<pre class="ibm-screen ibm-screen--fit" data-lang="sh" style="--fs:8pt"><code>chown nobody /etc/fetchconfig-web.cfg      # the httpd run-time user (User directive)
+chmod 0600   /etc/fetchconfig-web.cfg</code></pre>
+<h3 id="step-4----install-the-cgi-and-static-files">Step 4 -- Install the CGI and static files</h3>
+<p class="ibm-lead">Copy the script into your CGI directory and make it executable:</p>
+<pre class="ibm-screen" data-lang="sh"><code>cp fetchconfig-web.cgi /www/cgi-bin/
+chmod 755 /www/cgi-bin/fetchconfig-web.cgi</code></pre>
+<p class="ibm-lead">Install the static files into <code>WEB_DIR</code> (the filesystem directory the web
+server serves at <code>BASE_URL</code>). <strong>The stylesheet is required</strong> -- it must exist at
+<code>&lt;WEB_DIR&gt;&lt;CSS_BASE_URL&gt;/fetchconfig-web.css</code>, or every page is unstyled and a
+red "directories not configured" banner is shown:</p>
+<pre class="ibm-screen ibm-screen--fit" data-lang="sh" style="--fs:7pt"><code>WEB=/www/virtual/fetchconfig/htdocs
+mkdir -p $WEB/css $WEB/images $WEB/js $WEB/fonts
+cp fetchconfig-web.css $WEB/css/           # REQUIRED stylesheet
+cp images/back.jpg     $WEB/images/        # optional login backdrop
+cp js/mermaid.min.js   $WEB/js/            # Template viewer state-machine diagram
+cp fonts/*.woff2       $WEB/fonts/         # IBM Plex Sans (UI) + IBM Plex Mono (config views)</code></pre>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <div class="ibm-note-text"><p><strong>Webfonts (recommended).</strong> The release ships a <code>fonts/</code> directory with IBM
+Plex Sans (the UI font) and IBM Plex Mono (the config / diff / log view font),
+Regular + SemiBold each. Copy it into <code>WEB_DIR</code> as shown above -- it installs to
+<code>&lt;WEB_DIR&gt;&lt;FONT_BASE_URL&gt;</code> (default <code>.../htdocs/fonts</code>). The app loads them via
+<code>@font-face</code> with <code>font-display: swap</code>; the CSS font stacks fall back to the
+platform's own fonts, so if the files are absent the pages simply render in the
+system fonts -- no error, only a less consistent look across platforms. Any
+fonts already present in <code>&lt;WEB_DIR&gt;&lt;FONT_BASE_URL&gt;</code> are left untouched.</p>
+<p><strong>Template viewer diagram (optional but recommended).</strong> The release also ships
+a <code>js/</code> directory (<code>mermaid.min.js</code>, the self-contained Mermaid renderer).
+Copy it into <code>WEB_DIR</code> too -- it installs to <code>&lt;WEB_DIR&gt;&lt;JS_BASE_URL&gt;</code> (default
+<code>.../htdocs/js</code>). With it in place, the Template viewer draws each template's
+login/collect state machine below the template text (it reuses the IBM Plex
+Sans webfont above for the labels); if <code>js/</code> is missing the viewer shows a
+short note instead. <code>mermaid.min.js</code> is ~5 MB, so enabling <code>mod_deflate</code>/gzip
+for <code>*.js</code> (it compresses to ~1 MB) is worthwhile.</p></div>
+</aside>
+<p class="ibm-lead"><strong>The help tree.</strong> The Help menu is served from the help tree,
+<code>&lt;WEB_DIR&gt;&lt;HELP_BASE_URL&gt;</code> (default <code>.../htdocs/help</code>). It holds <code>help.html</code>
+(the Help page) directly, plus two sub-directories whose <code>*.html</code> files become
+the two "additional help" menus:</p>
+<pre class="ibm-screen ibm-screen--fit" data-lang="sh" style="--fs:8.5pt"><code>mkdir -p $WEB/help/fetchconfig-web $WEB/help/fetchconfig
+cp help.html $WEB/help/                     # the Help page
+
+# "fetchconfig-web - additional help": copy whichever documents you want listed.
+cp README.html INSTALL.html CHANGES.html DEVELOPER.html \
+   LICENSE.html LICENSE-ADDITIONS.html PRIVACY.html COPYING.html \
+   $WEB/help/fetchconfig-web/
+
+# "fetchconfig - additional help": the fetchconfig (CLI) manuals, if you have
+# them rendered as HTML.
+cp fetchconfig-documentation.html How-To-add-a-model.html \
+   README.generic-model.html README.record-session.html \
+   README.template_engine.html \
+   $WEB/help/fetchconfig/</code></pre>
+<p>Each menu entry's label comes from the file's <code>&lt;title&gt;</code>; entries are sorted by
+label and open in a new tab. <strong>You curate each menu by file placement</strong> -- copy
+in only the documents you want exposed. The two sub-directories are read-only to
+the application (it lists and links the files, never writes them), so they need
+no web-server write access. A sub-directory that is missing or holds no <code>*.html</code>
+shows a muted "No additional helpfiles available - see INSTALL.md"; a
+sub-directory with more than fifteen <code>*.html</code> files is treated as a
+misconfiguration and shows a single "too many help documents in &lt;dir&gt;"
+placeholder.</p>
+<aside class="ibm-note ibm-note--attention" role="note">
+  <span class="ibm-note-label">Attention:</span>
+  <span class="ibm-note-text">The scan lists <strong>every</strong> <code>*.html</code> currently in a sub-directory --
+it never removes or overwrites files. When you refresh the fetchconfig manuals
+(or your own help documents), <strong>delete the old/renamed HTML files from
+<code>$WEB/help/fetchconfig/</code> (and <code>$WEB/help/fetchconfig-web/</code>) by hand first</strong>;
+copying in new versions does not clear the previous ones, so any stale file
+left behind keeps appearing in the Help menu.</span>
+</aside>
+<p>The web server must serve <code>$WEB</code> at <code>BASE_URL</code> (e.g. the vhost DocumentRoot at
+<code>/</code>). The backdrop image is optional (the login page shows a plain background
+without it).</p>
+<p class="ibm-lead"><strong>Session recorder download (optional).</strong> The <em>Upload HEX capture</em> block shows
+download buttons for the session recorder <strong>only if the files are present in
+<code>WEB_DIR</code></strong> -- they are not shipped with fetchconfig-web. Build the Windows
+executable from fetchconfig's <code>contrib/windows</code> directory and drop both it and
+the Python source into <code>WEB_DIR</code> (served at <code>BASE_URL</code>):</p>
+<pre class="ibm-screen ibm-screen--fit" data-lang="sh" style="--fs:8pt"><code>cp record_session.exe record_session.py $WEB/      # from fetchconfig contrib/windows</code></pre>
+<p>Each button appears only when its file exists; the whole row is hidden when
+neither is present. The app shows a <strong>SHA-256</strong> beside each download (computed
+once and cached in <code>SESSION_DIR</code>, re-hashed only when the file's mtime/size
+changes -- no sidecar needed). <code>record_session.py</code> requires Python 3.12. The
+<code>.exe</code> is an <strong>unsigned</strong> PyInstaller build, so Windows
+SmartScreen or antivirus may warn on first run; the SHA-256 lets users verify it,
+and you can sign the executable if you have a code-signing certificate.</p>
+<p class="ibm-lead"><strong>Favicon (optional).</strong> <code>favicon.ico</code> is the icon browsers show on the tab and
+in bookmarks. Browsers request it from the <strong>document root</strong> of the host
+(<code>/favicon.ico</code>), so when fetchconfig-web runs on its own <strong>vhost or a dedicated
+web server</strong>, copy it there:</p>
+<pre class="ibm-screen ibm-screen--fit" data-lang="sh" style="--fs:8.5pt"><code>cp favicon.ico /www/virtual/fetchconfig/htdocs/   # the vhost's DocumentRoot</code></pre>
+<p>If the application is instead served from a sub-path of a shared server, place
+<code>favicon.ico</code> at that server's document root (or leave it out -- a missing
+favicon only means the browser shows its default tab icon). The Help page
+(<code>help.html</code>) is read from the help tree (<code>&lt;WEB_DIR&gt;&lt;HELP_BASE_URL&gt;</code>) on the
+filesystem and linked at <code>&lt;BASE_URL&gt;&lt;HELP_BASE_URL&gt;</code>. The two "additional help"
+menus list whatever <code>*.html</code> documents you place in the <code>fetchconfig-web/</code> and
+<code>fetchconfig/</code> sub-directories of the help tree, so a page you do not copy simply
+does not appear.</p>
+<p class="ibm-lead">Install the root-side template helper next to fetchconfig so the template
+editor can save files it cannot write directly (only needed if you use the
+template editor):</p>
+<pre class="ibm-screen" data-lang="sh"><code>cp fetchconfig-web-install-template.pl /usr/local/fetchconfig/
+chmod 755 /usr/local/fetchconfig/fetchconfig-web-install-template.pl</code></pre>
+<p>The helper is <strong>v1.7</strong>. Besides <code>install</code> and <code>revert</code> (v1.1) it supports
+<code>install-new</code>, <code>delete</code> and <code>rename</code> for templates (v1.2), <code>read-debug</code> and
+<code>delete-debug</code> for the device-debug-log viewer (v1.5, fetchconfig-web 2.08),
+and <code>list-cron</code> for the <strong>Show schedule</strong> viewer (v1.6, 2.08) -- a read-only
+<code>crontab -l</code> for <code>CRON_USER</code>, needed because the cron spool directory is
+root-owned. v1.7 makes <code>list-cron</code> robust on Linux regardless of the host
+locale: it forces <code>LC_ALL=C</code> (so the "no crontab" message is recognised on a
+German/other-locale host) and resolves <code>crontab</code> by absolute path. The single
+sudoers entry below (the script path) already covers every subcommand -- <strong>no
+sudoers change is needed for any of these, just redeploy the script.</strong></p>
+<p>The web server must be configured to execute <code>.cgi</code> in that directory and to
+serve the static assets from <code>WEB_DIR</code>. That is <strong>Step 7</strong>, which gives the
+complete virtual host in one place -- including the FastCGI setup and the
+request size limits.</p>
+<h3 id="step-5----directories-and-permissions">Step 5 -- Directories and permissions</h3>
+<p>The web-server user needs to <strong>write</strong> to three places and <strong>read</strong> two
+more. Create the writable directories by hand rather than letting the
+application do it -- the application can only create a directory if its
+parent is web-writable, which the <code>fetchconfig</code> tree should <strong>not</strong> be.</p>
+<pre class="ibm-screen ibm-screen--fit" data-lang="sh" style="--fs:8.5pt"><code># sessions + scratch (lock file, Backup Now temp tables)
+mkdir -p /var/lib/fetchconfig-web/sessions
+chown &lt;webuser&gt; /var/lib/fetchconfig-web/sessions
+chmod 700 /var/lib/fetchconfig-web/sessions
+
+# device-table backups written by the editor
+mkdir -p /usr/local/fetchconfig/backup
+chown &lt;webuser&gt; /usr/local/fetchconfig/backup
+chmod 700 /usr/local/fetchconfig/backup
+
+# the editor overwrites the device table IN PLACE, so the file itself must be
+# web-writable (the directory need not be)
+chown &lt;fetchconfig_owner&gt;:&lt;webgroup&gt; /usr/local/fetchconfig/device_table
+chmod 664 /usr/local/fetchconfig/device_table</code></pre>
+<p>Read access is needed to the repositories (every <code>repository=</code> in the device
+table), the template
+directories and <code>fetchconfig.pl</code> itself; those keep their normal ownership.</p>
+<p>Why in place: the editor cannot use the usual atomic write-temp-then-rename,
+because that would require creating files in the <code>fetchconfig</code> directory. It
+therefore takes a timestamped <code>.bak</code> copy into <code>BACKUP_DEVICE_TABLE</code> <strong>before</strong>
+every write, so a failed write is always recoverable from the backup.</p>
+<p>Writes are serialised: every save, bulk edit, restore and site-code rename
+takes an exclusive lock on <code>device_table.lock</code> in <code>BACKUP_TMP_DIR</code> and
+re-checks that the table has not changed (sub-second modification time, size
+and a content digest) before writing. Two users saving at once can therefore
+not overwrite each other; the second is told the table changed and nothing is
+written.</p>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <span class="ibm-note-text"><strong>A single empty <code>device_table.lock</code> file</strong> appears in <code>BACKUP_TMP_DIR</code> (or
+<code>SESSION_DIR</code> if that is unset). This is expected: it is a 0-byte <code>flock</code>
+target, created once and reused, mode <code>0600</code>. <strong>Do not delete it while the
+application is running</strong> -- unlinking a lock file in use breaks the mutual
+exclusion. It is harmless to leave in place.</span>
+</aside>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <span class="ibm-note-text"><strong>Device-table backups are not pruned automatically.</strong> Every save, bulk edit,
+restore and site-code rename writes one timestamped <code>.bak</code> into
+<code>BACKUP_DEVICE_TABLE</code>, so that directory grows over time. Prune it
+periodically -- either from the web UI (<em>Tools -&gt; Restore device table</em> has a
+"delete old backups" control) or on the server with a cron job, e.g.
+<code>find /usr/local/fetchconfig/backup -name '*.bak' -mtime +90 -delete</code>.
+(These are the editor's own table backups, separate from fetchconfig's
+per-device config repository.)</span>
+</aside>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <span class="ibm-note-text"><strong>The report directory must be web-writable for logo upload.</strong> <em>Tools -&gt;
+Upload report logo</em> writes image files into the <code>report_dir</code> configured on the
+<code>email:</code> line. Reports are already written there, so it is normally writable
+by the web-server user; if it is not, uploads/deletes fail with a clear
+message (no sudo is added for this).</span>
+</aside>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <span class="ibm-note-text"><strong>Session files are cleaned up automatically.</strong> Files in <code>SESSION_DIR</code> are
+expired on access, and a login runs a throttled sweep (at most once per
+<code>SESSION_TTL</code>) that removes any session past its idle timeout
+(<code>SESSION_TTL</code>) or its absolute cap (<code>SESSION_MAX_LIFETIME</code> after login), so
+they do not accumulate. No cron is needed for these.</span>
+</aside>
+<h3 id="step-6----backup-now-and-sudo">Step 6 -- Backup Now and sudo</h3>
+<p class="ibm-lead">The <em>Backup Now</em> button runs <code>fetchconfig.pl</code> for one device and writes the
+result into the repository. Because the repository is normally owned by a
+privileged account and not writable by the web user, the recommended setup
+is a <strong>narrow sudo rule</strong> that lets only the web-server user run only
+<code>fetchconfig.pl</code>, as root, without a password:</p>
+<pre class="ibm-screen ibm-screen--fit" style="--fs:7.5pt"><code># /etc/sudoers.d/fetchconfig-web   (install with visudo -f)
+&lt;webuser&gt; ALL=(root) NOPASSWD: /usr/local/fetchconfig/fetchconfig.pl
+&lt;webuser&gt; ALL=(root) NOPASSWD: /usr/local/fetchconfig/fetchconfig-web-install-template.pl</code></pre>
+<aside class="ibm-note ibm-note--important" role="note">
+  <span class="ibm-note-label">Important:</span>
+  <div class="ibm-note-text"><p><strong>Both</strong> lines are needed if you use the template tools. The first is for
+<em>Backup Now</em>; the second lets the template editor and the Templates page write
+into the template directories through the privileged helper (<code>TEMPLATE_HELPER</code>,
+Step 4). Granting only the first leaves every template <strong>Save / Revert / Upload
+/ Generate from HEX / Delete / Rename</strong> failing with a sudo error. Each rule
+names one script path and therefore covers all of that script's subcommands --
+no sudoers change is needed when the helper gains one.</p>
+<p>Both are also gated on <code>USE_SUDO_FOR_BACKUP_NOW = 1</code>. That setting is not only
+about Backup Now: setting it to <code>0</code> <strong>also disables the template helper</strong>, after
+which template writes only work if the template directories are writable by the
+web user directly.</p></div>
+</aside>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <span class="ibm-note-text"><strong>SELinux / AppArmor (RHEL, SLES, Debian).</strong> The sudo rules above grant the
+privilege, but a mandatory-access-control policy can still block the web server
+from <em>using</em> it. On RHEL/SLES with SELinux enforcing, the <code>httpd_t</code> domain is
+not normally allowed to execute <code>sudo</code>, the helper, <code>fetchconfig.pl</code> or
+<code>crontab</code>; symptoms are "Permission denied" despite correct sudoers, with the
+real cause in the audit log. Check with <code>ausearch -m avc -ts recent</code> (or
+<code>sealert</code>) and, if you accept the exposure, allow it with a local policy module
+rather than disabling SELinux. (A common lever is the <code>httpd_execmem</code> /
+<code>httpd_unified</code>-style booleans plus a module for the sudo/crontab transitions;
+the audit entry names what to allow.) On Debian/Ubuntu, the stock <code>apache2</code>
+AppArmor profile is usually permissive enough; if you confined it, extend the
+profile similarly. The schedule viewer's <code>list-cron</code> is the newest path that
+needs this, since it runs <code>crontab</code> as root via the helper.</span>
+</aside>
+<p>and keep <code>USE_SUDO_FOR_BACKUP_NOW = 1</code> (the default). Backup Now then runs
+<code>sudo -n /usr/local/fetchconfig/fetchconfig.pl -devices=&lt;tempfile&gt;</code>; <code>-n</code>
+means it fails fast with sudo's own message rather than hanging if the rule
+does not match. New backups are created with root ownership, consistent with
+cron-made ones.</p>
+<p><strong>Setup devices -&gt; Rename device-id</strong> (and its <em>Replay DB change</em>) run through the
+same sudo path -- <code>sudo -n /usr/local/fetchconfig/fetchconfig.pl --rename-device-id --old=... --new=...</code>. This is required: the rename creates the device-table lock
+and moves the backup tree, which the unprivileged web user cannot do (the symptom
+without sudo is <code>cannot create the lock ... refusing to rename without a lock</code>).
+Because the sudoers rule below is the <strong>script path</strong> with no argument restriction,
+<strong>no sudoers change is needed</strong> -- the same rule already permits these subcommands.
+With <code>USE_SUDO_FOR_BACKUP_NOW = 0</code>, the rename instead needs the fetchconfig
+directories (device table, its lock, and the backup tree) to be web-writable.</p>
+<p class="ibm-lead">Two things to weigh before granting this:</p>
+<ul>
+<li>It is passwordless root execution of that one binary for whatever runs as
+<code>&lt;webuser&gt;</code> -- in practice only this script, but it deserves your normal
+privilege-grant sign-off.</li>
+<li><code>nobody</code> (and sometimes <code>www-data</code>) is a shared low-privilege account used
+by other daemons too. The rule applies to every process running as that
+user, not just this CGI. If that is broader than you like, run the web
+server under a dedicated user.</li>
+</ul>
+<p>If you do not want sudo at all, set <code>USE_SUDO_FOR_BACKUP_NOW = 0</code>; Backup Now
+then runs as the web user and needs the repository to be web-writable (see
+"Backup Now and repository write permissions" in <code>README.md</code> for that
+option).</p>
+<h3 id="step-7----web-server-configuration">Step 7 -- Web server configuration</h3>
+<p>This step covers TLS, the choice between FastCGI and plain CGI, the request
+size limits, and the virtual host that ties them together. <strong>The complete
+configuration appears once</strong>, written for Apache 2.4; the handful of lines that
+differ on Apache 2.2 are listed straight after it.</p>
+<h4 id="71-serve-over-https">7.1 Serve over HTTPS</h4>
+<p>Login sends a password and the session cookie is a bearer token; both should
+travel encrypted. Terminate TLS in the web server in front of the CGI -- the
+script does not do TLS itself -- and redirect HTTP to HTTPS so the login form
+is never served in clear.</p>
+<p class="ibm-lead">Then set in <code>/etc/fetchconfig-web.cfg</code>:</p>
+<pre class="ibm-screen"><code>HTTPS_ENABLED = 1</code></pre>
+<p><code>HTTPS_ENABLED</code> is <strong><code>1</code> by default</strong>, so this is already in effect: the session
+cookie gets the <code>Secure</code> flag (the browser never sends it over plain HTTP) and the
+application sends a <code>Strict-Transport-Security</code> header. The app also treats a
+request as TLS when the web server's environment says so (<code>HTTPS=on</code> /
+<code>REQUEST_SCHEME=https</code>), and -- with <code>TRUST_FORWARDED_PROTO = 1</code> -- when a reverse
+proxy sets <code>X-Forwarded-Proto: https</code>. <strong>On an HTTP-only deployment set
+<code>HTTPS_ENABLED = 0</code></strong>, or the browser withholds the <code>Secure</code> cookie and login
+appears to fail.</p>
+<h4 id="72-fastcgi-or-plain-cgi">7.2 FastCGI or plain CGI</h4>
+<p>As a plain CGI, Apache compiles the ~21,800-line script and opens fresh
+PostgreSQL connections on <strong>every</strong> request. Under FastCGI the process is kept
+alive between requests, so the script is compiled once per worker and
+connections are reused -- noticeably faster on a busy server, and especially on
+AIX where process start-up is costly. <strong>FastCGI is the recommended
+deployment.</strong></p>
+<p>The same script runs both ways with no code change: at start-up it does
+<code>require FCGI</code>, and if the module is present and Apache started it through a
+FastCGI process manager it runs a persistent accept loop, otherwise it serves
+one request and exits. Check which mode is live in <em>Help -&gt; About</em>
+(<strong>Run mode</strong>).</p>
+<p class="ibm-lead">For FastCGI you need two things beyond the vhost:</p>
+<ol>
+<li><p class="ibm-lead"><strong>The <code>FCGI</code> module</strong> (web-server Perl). <code>CGI::Fast</code> is <strong>not</strong> used:</p>
+<pre class="ibm-screen ibm-screen--fit" data-lang="sh" style="--fs:7pt"><code>perl -MFCGI -e 'print "$FCGI::VERSION\n"'   # install libfcgi-perl / perl-FCGI if this fails</code></pre></li>
+<li><p class="ibm-lead"><strong>A socket directory.</strong> mod_fcgid keeps a Unix-domain socket per worker
+here. It must be on a <strong>local</strong> filesystem (never NFS -- sockets on NFS
+fail) and owned by the user Apache runs its children as (the <code>User</code>
+directive; often <code>nobody</code>, <code>apache</code>, <code>www</code> or <code>daemon</code> -- check with
+<code>grep '^User' &lt;httpd.conf&gt;</code>). On a persistent local filesystem it survives
+reboot, so it does not need recreating at boot -- unlike a volatile path
+such as <code>/var/run</code>, which does not exist on AIX in the Linux sense anyway:</p>
+<pre class="ibm-screen ibm-screen--fit" data-lang="sh" style="--fs:8.5pt"><code>mkdir -p /www/mod_fcgid
+chown nobody /www/mod_fcgid      # the owner of the httpd child processes
+chmod 755  /www/mod_fcgid</code></pre>
+<p>Sockets appear here while a worker is alive and are removed when it exits,
+so an idle server may show none.</p></li>
+</ol>
+<h4 id="73-request-size-limits">7.3 Request size limits</h4>
+<p>Three limits apply to every POST, in this order. <strong>They must be set so the
+application's own limit is the smallest</strong>, otherwise a request is killed before
+the script runs and the browser gets a bare <strong>500 Internal Server Error</strong> with
+no explanation -- the application never sees it and cannot report anything.</p>
+<div class="ibm-table-wrap"><table class="ibm-table">
+<thead>
+<tr><th>Limit</th><th>Where</th><th>Set to</th><th>Applies to</th></tr>
+</thead>
+<tbody>
+<tr><td><code class="ibm-nb">FcgidMaxRequestLen</code></td><td>the vhost, in <code>&lt;IfModule mod_<wbr>fcgid.<wbr>c&gt;</code></td><td><code class="ibm-nb">2097152</code></td><td>mod_fcgid only</td></tr>
+<tr><td><code class="ibm-nb">LimitRequestBody</code></td><td>Apache vhost or <code class="ibm-nb">&lt;Directory&gt;</code></td><td>leave unset (optional)</td><td>mod_cgi <strong>and</strong> mod_fcgid</td></tr>
+<tr><td><code class="ibm-nb">$CGI::POST_MAX</code></td><td><code class="ibm-nb">fetchconfig-web.cgi</code>, near the top</td><td><code class="ibm-nb">2 * 1024 * 1024</code> (shipped)</td><td>always</td></tr>
+</tbody>
+</table></div>
+<p>In practice only <code>FcgidMaxRequestLen</code> needs setting -- its default, 131072
+(128 KB), is <em>below</em> <code>$CGI::POST_MAX</code>. It is in the vhost below.
+<code>LimitRequestBody</code>'s default is already far above (1 GiB on httpd 2.4.54+;
+unlimited -- the literal default <code>0</code> -- on 2.4.53 and on the whole 2.2 branch),
+so it never fires here; set it only if you want the web server to refuse
+earlier, and then keep it at or above <code>$CGI::POST_MAX</code>.</p>
+<p class="ibm-lead">It is not only uploads that need the headroom:</p>
+<div class="ibm-table-wrap"><table class="ibm-table">
+<thead>
+<tr><th>Request</th><th>Typical size</th></tr>
+</thead>
+<tbody>
+<tr><td>Logo / template upload (100 KB cap)</td><td>~137 KB with multipart framing</td></tr>
+<tr><td>HEX capture upload (1 MB cap)</td><td>~1.05 MB</td></tr>
+<tr><td>Device-table save, 1000 devices collapsed</td><td>~34 KB</td></tr>
+<tr><td>Device-table save, 1000 devices expanded</td><td>~286 KB</td></tr>
+<tr><td>Device-table save, 5000 devices collapsed</td><td>~178 KB</td></tr>
+</tbody>
+</table></div>
+<p>The device-table figures assume 2.07 or newer, where the editor and bulk-edit
+forms are url-encoded. Before 2.07 they were multipart, roughly 4-6x larger, so
+a table of more than about 670 devices could not be saved at all under the
+128 KB default.</p>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <span class="ibm-note-text">The editor estimates the size of a device-table save in the browser and
+refuses to send one that would exceed <code>$CGI::POST_MAX</code>, so an operator gets a
+clear message instead of losing their edits. That check cannot help if
+<code>FcgidMaxRequestLen</code> is left below <code>$CGI::POST_MAX</code>, because then mod_fcgid
+rejects requests the application considers perfectly legal.</span>
+</aside>
+<h4 id="74-the-virtual-host">7.4 The virtual host</h4>
+<p>One complete vhost, <strong>Apache 2.4 syntax</strong>. It assumes the defaults used
+throughout this guide: <code>WEB_DIR</code> <code>/www/virtual/fetchconfig/htdocs</code> serving
+<code>/css</code>, <code>/fonts</code>, <code>/images</code> and <code>/help</code>, and the script at
+<code>/cgi-bin/fetchconfig-fcgi/fetchconfig-web.cgi</code>. Adjust paths, <code>ServerName</code> and
+certificate files.</p>
+<pre class="ibm-screen ibm-screen--fit ibm-screen--long" data-lang="apache" style="--fs:8.5pt"><code># Without this LoadModule the whole &lt;IfModule mod_fcgid.c&gt; block is silently
+# skipped -- that guard is why a missing module raises no error.
+LoadModule fcgid_module modules/mod_fcgid.so
+
+&lt;VirtualHost *:80&gt;
+    ServerName fetchconfig.example.com
+    Redirect permanent / https://fetchconfig.example.com/
+&lt;/VirtualHost&gt;
+
+&lt;VirtualHost *:443&gt;
+    ServerName   fetchconfig.example.com
+    DocumentRoot "/www/virtual/fetchconfig/htdocs"
+
+    SSLEngine on
+    SSLProtocol           -all +TLSv1.2 +TLSv1.3
+    SSLCertificateFile    /etc/ssl/certs/fetchconfig-fullchain.crt
+    SSLCertificateKeyFile /etc/ssl/private/fetchconfig.key
+
+    # Static assets: css, fonts, images and the help tree live under WEB_DIR.
+    &lt;Directory "/www/virtual/fetchconfig/htdocs"&gt;
+        Options -Indexes
+        AllowOverride None
+        Require all granted
+    &lt;/Directory&gt;
+
+    &lt;IfModule mod_fcgid.c&gt;
+        # Socket directory from 7.2 (local disk, owned by the httpd user).
+        FcgidIPCDir             /www/mod_fcgid
+
+        # Shared process table. Set this EXPLICITLY (a file inside the IPC dir
+        # is fine). On AIX especially, leaving it unset can make mod_fcgid fall
+        # back to a SysV-semaphore lock the kernel rejects at startup with
+        # "(22)Invalid argument: mod_fcgid: can't lock process table" (APR on a
+        # 32-bit AIX build defaults to APR_USE_SYSVSEM_SERIALIZE); pointing it
+        # at a real file on local disk uses a file lock instead.
+        FcgidProcessTableFile   /www/mod_fcgid/fcgid_shm
+
+        # Process pool. FcgidMaxProcessesPerClass MUST be &gt;= MAX_PARALLEL_SCAN:
+        # the scan tools open up to that many concurrent per-device requests,
+        # and if the worker class is smaller they queue behind busy workers and
+        # the progress bar appears stuck at 0. 8 covers the default
+        # MAX_PARALLEL_SCAN (&lt;= 5) plus the browser's own per-host connection
+        # limit, with headroom.
+        FcgidMaxProcesses         32
+        FcgidMinProcessesPerClass  2
+        FcgidMaxProcessesPerClass  8
+        FcgidIdleTimeout         300
+        FcgidProcessLifeTime    3600
+
+        # Both MUST exceed BACKUP_TIMEOUT. FcgidBusyTimeout caps TOTAL request
+        # time, so a long Backup Now is killed if it is lower than
+        # BACKUP_TIMEOUT; FcgidIOTimeout is an inactivity timeout, covered by
+        # the keepalive (every 10 s), but keep it above BACKUP_TIMEOUT too.
+        FcgidBusyTimeout         650
+        FcgidIOTimeout           650
+
+        # REQUIRED -- the 131072 default is below what the application accepts
+        # (uploads AND large device-table saves); see 7.3.
+        FcgidMaxRequestLen   2097152
+
+        # Only if the Perl modules are not in the httpd user's @INC:
+        # FcgidInitialEnv PERL5LIB /usr/local/perl_lib
+        # FcgidInitialEnv TZ       CET-1CEST,M3.5.0,M10.5.0/3
+    &lt;/IfModule&gt;
+
+    # Alias, not ScriptAlias: with Alias nothing in the directory executes
+    # unless the &lt;Files&gt; block says so, so a stray script is served static
+    # rather than run. ScriptAlias would make EVERY file there a CGI.
+    Alias /cgi-bin/fetchconfig-fcgi/ "/www/cgi-bin/fetchconfig-fcgi/"
+    &lt;Directory "/www/cgi-bin/fetchconfig-fcgi"&gt;
+        AllowOverride None
+        Options +ExecCGI
+        Require all granted
+        &lt;Files "fetchconfig-web.cgi"&gt;
+            SetHandler fcgid-script
+        &lt;/Files&gt;
+    &lt;/Directory&gt;
+
+    # Password-reset links carry a one-time token in the query string; keep it
+    # out of the access log (it would otherwise be readable by anyone who can
+    # read the log, for up to 30 minutes).
+    SetEnvIf Request_URI "action=reset_token" dontlog
+    ErrorLog  /var/log/apache2/fetchconfig_error.log
+    CustomLog /var/log/apache2/fetchconfig_access.log combined env=!dontlog
+&lt;/VirtualHost&gt;</code></pre>
+<p><code>SetHandler fcgid-script</code> makes only the named file run under FastCGI; add a
+further <code>&lt;Files "name.cgi"&gt;</code> block for each additional FastCGI responder. Only
+a script that runs a FastCGI accept loop belongs in such a block -- a plain CGI
+handed to <code>fcgid-script</code> hangs until <code>FcgidBusyTimeout</code>.</p>
+<p class="ibm-lead">Two directives belong in the <strong>server</strong> configuration, outside any vhost:</p>
+<pre class="ibm-screen" data-lang="apache"><code># Do not advertise exact component versions.
+ServerTokens Prod
+ServerSignature Off</code></pre>
+<h4 id="75-apache-22-what-changes">7.5 Apache 2.2: what changes</h4>
+<p>Everything above is valid on Apache 2.2 <strong>except</strong> these lines. Nothing else
+differs -- do not keep a second copy of the vhost.</p>
+<div class="ibm-table-wrap"><table class="ibm-table">
+<thead>
+<tr><th>In the vhost</th><th>Apache 2.4 (above)</th><th>Apache 2.2 instead</th></tr>
+</thead>
+<tbody>
+<tr><td>Access control, in <strong>both</strong> <code class="ibm-nb">&lt;Directory&gt;</code> blocks</td><td><code class="ibm-nb">Require all granted</code></td><td><code class="ibm-nb">Order allow,deny</code><br><code class="ibm-nb">Allow from all</code></td></tr>
+<tr><td>TLS versions</td><td><code>SSLProtocol -<wbr>all +TLSv1.<wbr>2 +TLSv1.<wbr>3</code></td><td><code>SSLProtocol all -<wbr>SSLv2 -<wbr>SSLv3</code></td></tr>
+<tr><td>Certificate chain</td><td>chain included in <code class="ibm-nb">SSLCertificateFile</code></td><td>add <code class="ibm-brk">SSLCertificateChainFile /<wbr>etc/<wbr>ssl/<wbr>certs/<wbr>intermediate.<wbr>crt</code></td></tr>
+</tbody>
+</table></div>
+<p><code>Require all granted</code> is 2.4-only: on 2.2 Apache refuses to start with
+<code>Invalid command 'Require'</code>. The 2.2 form still works on 2.4 <strong>only</strong> if
+<code>mod_access_compat</code> is loaded, and is deprecated there -- so use the form that
+matches your server rather than trying to write one that suits both.</p>
+<h4 id="76-plain-cgi-instead-of-fastcgi">7.6 Plain CGI instead of FastCGI</h4>
+<p class="ibm-lead">Drop the <code>LoadModule</code>, the <code>&lt;IfModule mod_fcgid.c&gt;</code> block and the <code>&lt;Files&gt;</code>
+block, and replace the <code>Alias</code> with a <code>ScriptAlias</code>:</p>
+<pre class="ibm-screen" data-lang="apache"><code>ScriptAlias /cgi-bin/ "/www/cgi-bin/"
+&lt;Directory "/www/cgi-bin"&gt;
+    Options +ExecCGI
+    AddHandler cgi-script .cgi
+    Require all granted
+&lt;/Directory&gt;</code></pre>
+<p>Nothing in the application changes -- it detects the mode at start-up. But
+<code>FcgidMaxRequestLen</code> no longer applies, so <code>$CGI::POST_MAX</code> becomes the only
+request-size limit, and the socket directory from 7.2 is not needed.</p>
+<h4 id="77-activate-and-verify">7.7 Activate and verify</h4>
+<pre class="ibm-screen" data-lang="sh"><code>apachectl configtest &amp;&amp; apachectl restart</code></pre>
+<p class="ibm-lead">Then load a page, reload it a few times, and confirm the worker keeps the same
+PID across requests:</p>
+<pre class="ibm-screen" data-lang="sh"><code>ps -ef | grep '[f]etchconfig-web.cgi'</code></pre>
+<p>A <strong>changing</strong> PID means it is still running as plain CGI -- the handler did not
+take effect. <em>Help -&gt; About</em> shows <strong>Run mode: FCGI</strong> when FastCGI is live.</p>
+<p class="ibm-lead"><strong>Reloading after an upgrade.</strong> Under FastCGI the workers are long-lived and
+hold the compiled script in memory, so after copying a new
+<code>fetchconfig-web.cgi</code> the running workers keep serving the OLD code until they
+are recycled. mod_fcgid does <strong>not</strong> watch the file's modification time, so
+<code>touch</code>-ing the script does nothing. Reload with a graceful restart, which lets
+in-flight requests finish and replaces the workers:</p>
+<pre class="ibm-screen" data-lang="sh"><code>apachectl graceful</code></pre>
+<p>(<code>apachectl restart</code> works too but drops in-flight requests.) Plain CGI needs
+none of this -- every request is a fresh process, so a new script file takes
+effect on the next request.</p>
+<h3 id="step-8----first-login">Step 8 -- First login</h3>
+<p>Browse to <code>https://yourhost/cgi-bin/fetchconfig-web.cgi</code> and log in as
+<code>admin</code> with the password <code>fetchconfig</code> (or the one you set in Step 2).</p>
+<p class="ibm-lead">Immediately:</p>
+<ol>
+<li><strong>Change the admin password</strong> -- <em>User -&gt; Change your password</em>. Until you
+do, a warning banner is shown on every page.</li>
+<li><strong>Create your sites</strong> -- <em>User -&gt; Sites</em>. Every device must carry a
+<code>site=</code> tag before the device table can be saved, so define the site codes
+first.</li>
+<li><strong>Create users</strong> and assign their sites and rights -- <em>User -&gt; Add user</em>,
+then <em>Users -&gt; Sites</em>, or <em>Users -&gt; (click a user) -&gt; Edit site access</em>. A user needs the <em>Edit device</em> right to use
+the editor and <em>Admin functions</em> for Tools, sites and user management.</li>
+<li><strong>Tag your devices</strong> -- <em>Setup devices -&gt; Edit device table</em>. Untagged
+devices are shown with a red site placeholder; <em>Tools -&gt; Check site
+assignment</em> lists any that remain untagged.</li>
+</ol>
+</section>
+<section class="ibm-section">
+<h2 id="part-3----upgrading">Part 3 -- Upgrading</h2>
+<h3 id="upgrading-the-script">Upgrading the script</h3>
+<p class="ibm-lead">Upgrading the application itself is a file copy; no data migration is
+involved for the script:</p>
+<pre class="ibm-screen ibm-screen--fit" data-lang="sh" style="--fs:8.5pt"><code>cp /www/cgi-bin/fetchconfig-web.cgi /www/cgi-bin/fetchconfig-web.cgi.old
+cp fetchconfig-web.cgi /www/cgi-bin/
+chmod 755 /www/cgi-bin/fetchconfig-web.cgi
+cp fetchconfig-web.css /www/pub/fetchconfig-web/css/     # refresh the stylesheet
+cp help.html /www/pub/fetchconfig-web/help/
+# Refresh the Help-menu documentation pages as well (see Step 4):
+cp README.html DEVELOPER.html CHANGES.html INSTALL.html \
+   LICENSE.html LICENSE-ADDITIONS.html PRIVACY.html COPYING.html \
+   /www/pub/fetchconfig-web/help/fetchconfig-web/</code></pre>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <span class="ibm-note-text"><strong>Upgrading from 2.02 or earlier:</strong> 2.03 moves the help files into a help tree.
+Add <code>HELP_BASE_URL = /help</code> to <code>/etc/fetchconfig-web.cfg</code> (it defaults to
+<code>/help</code> if omitted), create <code>&lt;WEB_DIR&gt;/help/fetchconfig-web/</code> and
+<code>&lt;WEB_DIR&gt;/help/fetchconfig/</code>, move <code>help.html</code> into <code>&lt;WEB_DIR&gt;/help/</code>, and copy
+the documentation pages into those two sub-directories (see Step 4). The old
+flat Help-menu list (fixed document names in <code>WEB_DIR</code>) is gone; the menu now
+lists whatever you place in the two sub-directories.</span>
+</aside>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <span class="ibm-note-text"><strong>Upgrading to 2.05 (template upload/delete):</strong> redeploy
+<code>fetchconfig-web-install-template.pl</code> (now v1.2 -- adds <code>install-new</code>,
+<code>delete</code> and <code>rename</code>). No sudoers change is needed (the existing entry is the script path).
+Template upload/delete use the same <code>TEMPLATE_HELPER</code> as Save/Revert, or write
+directly when the template directory is web-writable. No config or database
+change is required.</span>
+</aside>
+<p>Then hard-reload the browser (Ctrl-F5) so cached JavaScript and CSS are
+refreshed -- several 1.50 changes are client-side, and a stale cache is the
+usual reason a fix "does not appear".</p>
+<p><strong>Running under FastCGI?</strong> Copying the new script is not enough -- the
+long-lived <code>mod_fcgid</code> workers keep running the old code until recycled, and
+<code>touch</code> does not trigger a reload. Run <code>apachectl graceful</code> after the copy
+(see <em>Step 7 -- Web server configuration</em>). Plain CGI needs no such step.</p>
+<h3 id="upgrading-to-219">Upgrading to 2.19</h3>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <span class="ibm-note-text"><strong>Schema change (LDAP authentication).</strong> Copy the new <code>fetchconfig-web.cgi</code> <strong>and</strong>
+<code>fetchconfig-web.css</code> into <code>WEB_DIR</code> as in <a href="#upgrading-the-script">Upgrading the script</a> (under
+FastCGI, <code>graceful</code> the server; hard-reload / Ctrl-F5 so the new CSS loads). Then run
+<code>fetchconfig-web-dbsetup.pl --upgrade</code>, which applies <code>fetchconfig-web-dbupdate-2.19.sql</code>: it
+creates the <code>ldap_servers</code> table and adds <code>users.ldap_auth</code> / <code>users.ldap_server</code>, and <code>--upgrade</code>
+also grants the writer role DML on <code>ldap_servers</code> and its sequence. Additive, idempotent and
+PostgreSQL 8.2-safe. LDAP stays <strong>off</strong> until you set <code>ENABLE_LDAP</code> (<code>1</code> encrypted directories
+only, <code>2</code> also plain LDAP) and add a directory under <em>User -&gt; LDAP</em>; with it unset nothing changes.
+One web build runs against a 2.17/2.18 and a 2.19 database.</span>
+</aside>
+<h3 id="upgrading-to-218">Upgrading to 2.18</h3>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <span class="ibm-note-text"><strong>Code only, no database step.</strong> Copy the new <code>fetchconfig-web.cgi</code> <strong>and</strong> <code>fetchconfig-web.css</code>
+into <code>WEB_DIR</code> as in <a href="#upgrading-the-script">Upgrading the script</a> (under FastCGI, <code>graceful</code> the
+server; hard-reload / Ctrl-F5 so the new CSS loads). Orphaned dashboard/DB entries now show a red
+<strong>Orphan DB</strong> pill and route to <strong>Orphan dashboard cleanup</strong> (the renamed <em>Cleanup dashboard</em>),
+which also clears the inventory tables. No schema or grant change: the writer role already owns the
+inventory tables, so it can delete their rows.</span>
+</aside>
+<h3 id="upgrading-to-21716">Upgrading to 2.17.16</h3>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <span class="ibm-note-text"><strong>Code only, no database step.</strong> Copy the new <code>fetchconfig-web.cgi</code> into <code>WEB_DIR</code> as in
+<a href="#upgrading-the-script">Upgrading the script</a> (under FastCGI, <code>graceful</code> the server). Display fix:
+the device-backups page shows an engine error (e.g. for an orphan device) in the standard dark
+tool-output box with the model-registration preamble collapsed.</span>
+</aside>
+<h3 id="upgrading-to-21715">Upgrading to 2.17.15</h3>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <span class="ibm-note-text"><strong>Code only, no database step.</strong> Copy the new <code>fetchconfig-web.cgi</code> into <code>WEB_DIR</code> as in
+<a href="#upgrading-the-script">Upgrading the script</a> (under FastCGI, <code>graceful</code> the server). Editor fix:
+deleting an option restores it to the "+ add option" menu. Hard-reload (Ctrl-F5) so the updated
+JavaScript loads.</span>
+</aside>
+<h3 id="upgrading-to-21714">Upgrading to 2.17.14</h3>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <div class="ibm-note-text"><p><strong>Code upgrade.</strong> Copy the new <code>fetchconfig-web.cgi</code> into <code>WEB_DIR</code> as in
+<a href="#upgrading-the-script">Upgrading the script</a> (under FastCGI, <code>graceful</code> the server). Caches the
+<code>--list-allowed-dirs</code> engine fork across requests (large win on a busy editor). No schema change.</p>
+<p class="ibm-lead"><strong>Also includes a <code>fetchconfig-web-dbsetup.pl</code> fix</strong> for PostgreSQL 8.2: inventory sequence
+ownership now uses <code>ALTER TABLE &lt;seq&gt; OWNER TO</code> (the old <code>ALTER SEQUENCE ... OWNER TO</code> is 8.3+ and
+errored on 8.2). New installs get it automatically. For an <strong>existing</strong> install whose setup logged
+that error, set the two sequences' owner directly, as the DB superuser (replace the writer role if
+different):</p>
+<pre class="ibm-screen ibm-screen--fit" data-lang="sql" style="--fs:8pt"><code>ALTER TABLE public.device_inventory_component_id_seq OWNER TO "fetchconfig_dashboard";
+ALTER TABLE public.device_inventory_history_id_seq   OWNER TO "fetchconfig_dashboard";</code></pre>
+<p>This is cleanup only -- the writer already holds <code>USAGE, UPDATE</code> on the sequences, so collection
+was never broken.</p></div>
+</aside>
+<h3 id="upgrading-to-21713">Upgrading to 2.17.13</h3>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <span class="ibm-note-text"><strong>Code only, no database step.</strong> Copy the new <code>fetchconfig-web.cgi</code> into <code>WEB_DIR</code> as in
+<a href="#upgrading-the-script">Upgrading the script</a> (under FastCGI, <code>graceful</code> the server). Performance
+fix: existence probes use <code>pg_catalog</code> instead of the slow <code>information_schema</code> views (a large win
+on PostgreSQL 8.2). No behaviour or schema change.</span>
+</aside>
+<h3 id="upgrading-to-21712">Upgrading to 2.17.12</h3>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <span class="ibm-note-text"><strong>Code only, no database step.</strong> Copy the new <code>fetchconfig-web.cgi</code> into <code>WEB_DIR</code> as in
+<a href="#upgrading-the-script">Upgrading the script</a> (under FastCGI, <code>graceful</code> the server). Adds a
+diagnostic: with <code>SHOW_RENDER_TIME = 1</code> in the config, the editor appends an HTML comment
+breaking the server render into phases (view page source). No change when the flag is off.</span>
+</aside>
+<h3 id="upgrading-to-21711">Upgrading to 2.17.11</h3>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <span class="ibm-note-text"><strong>Code only, no database step.</strong> Copy the new <code>fetchconfig-web.cgi</code> into <code>WEB_DIR</code> as in
+<a href="#upgrading-the-script">Upgrading the script</a> (under FastCGI, <code>graceful</code> the server). A
+performance fix only -- under FastCGI the editor no longer re-runs <code>fetchconfig.pl -t</code> on every
+load (cached for up to 60s, invalidated at once by any device-table change). No behaviour change.</span>
+</aside>
+<h3 id="upgrading-to-21710">Upgrading to 2.17.10</h3>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <span class="ibm-note-text"><strong>Code only, no database step.</strong> Copy the new <code>fetchconfig-web.cgi</code> into <code>WEB_DIR</code> as in
+<a href="#upgrading-the-script">Upgrading the script</a> (under FastCGI, <code>graceful</code> the server). A
+performance fix only -- the device-table editor renders large fleets much faster. No behaviour
+change, no cache or CSS impact.</span>
+</aside>
+<h3 id="upgrading-to-2179">Upgrading to 2.17.9</h3>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <span class="ibm-note-text"><strong>Code only, no database step.</strong> Copy the new <code>fetchconfig-web.cgi</code> into <code>WEB_DIR</code> as in
+<a href="#upgrading-the-script">Upgrading the script</a> (under FastCGI, <code>graceful</code> the server). The
+device-table editor's "Save changes" button now stays greyed out until there are changes; hard-reload
+(Ctrl-F5) so the updated JavaScript is picked up.</span>
+</aside>
+<h3 id="upgrading-to-2178">Upgrading to 2.17.8</h3>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <span class="ibm-note-text"><strong>Code only, no database step.</strong> Copy the new <code>fetchconfig-web.cgi</code> into <code>WEB_DIR</code> as in
+<a href="#upgrading-the-script">Upgrading the script</a> (under FastCGI, <code>graceful</code> the server). Corrects the
+Needs-attention empty-state wording so it does not claim full success while devices are pending.</span>
+</aside>
+<h3 id="upgrading-to-2177">Upgrading to 2.17.7</h3>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <span class="ibm-note-text"><strong>Code only, no database step.</strong> Copy the new <code>fetchconfig-web.cgi</code> into <code>WEB_DIR</code> as in
+<a href="#upgrading-the-script">Upgrading the script</a> (under FastCGI, <code>graceful</code> the server). The Inventory
+dashboard now tells <strong>Pending</strong> (SNMP inventory configured but not collected yet) apart from <strong>Not
+configured</strong>, read from the device table. Reads the existing <code>device_table</code>; no DB change.</span>
+</aside>
+<h3 id="upgrading-to-2176">Upgrading to 2.17.6</h3>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <span class="ibm-note-text"><strong>Code + CSS, no database step.</strong> Copy the new <code>fetchconfig-web.cgi</code> <strong>and</strong> <code>fetchconfig-web.css</code>
+into <code>WEB_DIR</code> as in <a href="#upgrading-the-script">Upgrading the script</a> (under FastCGI, <code>graceful</code> the
+server). Adds a per-panel <strong>Show N</strong> selector to the Inventory dashboard (vendor / models / OS and
+needs-attention), remembered in the <code>fcweb_invshow</code> cookie. No DB change.</span>
+</aside>
+<h3 id="upgrading-to-2175">Upgrading to 2.17.5</h3>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <span class="ibm-note-text"><strong>Code + CSS, no database step.</strong> Copy the new <code>fetchconfig-web.cgi</code> <strong>and</strong> <code>fetchconfig-web.css</code>
+into <code>WEB_DIR</code> as in <a href="#upgrading-the-script">Upgrading the script</a> (under FastCGI, <code>graceful</code> the
+server). Fixes the Inventory dashboard's collection-status counts (uses the real
+<code>successful</code>/<code>failed</code>/<code>disabled</code> values), the firmware tile (counts
+<code>device_inventory_component.fw_version</code>), and the needs-attention list (failed or disabled only);
+adds vendor prefixes on the model/OS bars and vertical spacing between the panel rows.</span>
+</aside>
+<h3 id="upgrading-to-2174">Upgrading to 2.17.4</h3>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <span class="ibm-note-text"><strong>Code + CSS, no database step.</strong> Copy the new <code>fetchconfig-web.cgi</code> <strong>and</strong> <code>fetchconfig-web.css</code>
+into <code>WEB_DIR</code> as in <a href="#upgrading-the-script">Upgrading the script</a> (under FastCGI, <code>graceful</code> the
+server). Adds <strong>Dashboard -&gt; Inventory</strong> (a read-only roll-up of the existing <code>device_inventory</code>
+tables); it appears only when <code>ENABLE_DASHBOARD = 1</code> and the inventory schema is present. No new
+tables or grants -- it reads what is already there.</span>
+</aside>
+<h3 id="upgrading-to-2173">Upgrading to 2.17.3</h3>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <span class="ibm-note-text"><strong>Code only, no database step, no CSS change.</strong> Copy the new <code>fetchconfig-web.cgi</code> into <code>WEB_DIR</code>
+as in <a href="#upgrading-the-script">Upgrading the script</a> (under FastCGI, <code>graceful</code> the server).
+Reorders the <strong>Devices -&gt; Devices</strong> list columns (Model | Device-ID | Hostname | Vendor | HW Model
+| Site | Comment | Note) and the matching filter row -- purely cosmetic -- and adds a README
+"Secret masking" section. No behaviour change.</span>
+</aside>
+<h3 id="upgrading-to-2172">Upgrading to 2.17.2</h3>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <span class="ibm-note-text"><strong>Code only, no database step, no CSS change.</strong> Copy the new <code>fetchconfig-web.cgi</code> into <code>WEB_DIR</code>
+as in <a href="#upgrading-the-script">Upgrading the script</a> (under FastCGI, <code>graceful</code> the server). Masks
+the planet-ssh <code>snmp community</code> form in the config viewer and fixes the rendered <code>LICENSE.html</code>.</span>
+</aside>
+<h3 id="upgrading-to-2171">Upgrading to 2.17.1</h3>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <span class="ibm-note-text"><strong>Code + CSS, no database step.</strong> Copy the new <code>fetchconfig-web.cgi</code> <strong>and</strong>
+<code>fetchconfig-web.css</code> into <code>WEB_DIR</code> (under FastCGI, <code>graceful</code> the server). The Devices-list
+<strong>HW Model</strong> column now wraps long values instead of truncating them.</span>
+</aside>
+<h3 id="upgrading-to-2170">Upgrading to 2.17.0</h3>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <span class="ibm-note-text"><strong>Schema change (three new nullable columns).</strong> Copy the new <code>fetchconfig-web.cgi</code> <strong>and</strong>
+<code>fetchconfig-web.css</code> into <code>WEB_DIR</code> as in <a href="#upgrading-the-script">Upgrading the script</a> (under
+FastCGI, <code>graceful</code> the server). Then run <code>fetchconfig-web-dbsetup.pl --upgrade</code>, which applies
+<code>fetchconfig-web-dbupdate-2.17.sql</code> -- <code>ALTER TABLE device_inventory ADD COLUMN sysname / syslocation / syscontact</code> (SNMPv2-MIB system-group values). Additive and idempotent; <strong>no grant
+change</strong> (the columns inherit the table's whole-table privileges). The columns stay NULL until an
+engine build that collects them is deployed, and one web build runs against both a 2.16 and a 2.17
+database. (This folds in the code/CSS-only 2.16.3-2.16.6 changes if you are coming from 2.16.2.)</span>
+</aside>
+<h3 id="upgrading-to-2162">Upgrading to 2.16.2</h3>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <span class="ibm-note-text"><strong>Code only.</strong> Copy the new <code>fetchconfig-web.cgi</code> into <code>WEB_DIR</code> as in <a href="#upgrading-the-script">Upgrading the
+script</a> (under FastCGI, <code>graceful</code> the server). <strong>No database step, no CSS
+change.</strong> Fixes the 2.16.1 <strong>Dismiss</strong> button (its inline script was malformed and threw a JS
+error). If you deployed 2.16.1, replace it with this.</span>
+</aside>
+<h3 id="upgrading-to-2161">Upgrading to 2.16.1</h3>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <span class="ibm-note-text"><strong>Code only.</strong> Copy the new <code>fetchconfig-web.cgi</code> into <code>WEB_DIR</code> as in <a href="#upgrading-the-script">Upgrading the
+script</a> (under FastCGI, <code>graceful</code> the server). <strong>No database step, no CSS
+change.</strong> Adds a <strong>Dismiss</strong> button to the external device-table change warning banner.</span>
+</aside>
+<h3 id="upgrading-to-216">Upgrading to 2.16</h3>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <div class="ibm-note-text"><p><strong>Schema change (one new column).</strong> Copy the new <code>fetchconfig-web.cgi</code> into <code>WEB_DIR</code> as in
+<a href="#upgrading-the-script">Upgrading the script</a> (under FastCGI, <code>graceful</code> the server; the CSS
+is unchanged this release, but the version bump re-fetches it once). Then run
+<code>fetchconfig-web-dbsetup.pl --upgrade</code> (as root), which applies
+<code>fetchconfig-web-dbupdate-2.16.sql</code> -- a single <code>ALTER TABLE device_inventory_component ADD COLUMN fw_version TEXT</code> (firmware / ROMMON version), or apply that <code>.sql</code> by hand. The
+migration is <strong>additive and idempotent</strong>: no data change, and <strong>no grant change</strong> (the new
+column inherits the table's existing whole-table privileges). Requires schema 2.15 first.</p>
+<p>The new column is written by the fetchconfig engine's SNMP inventory collector at
+<strong>9.80 or newer</strong>; it stays NULL until such an engine runs. The web viewer shows the new
+<strong>FW version</strong> column only once the column exists, so copying the <code>.cgi</code> before running
+<code>--upgrade</code> is harmless (the column is simply not shown yet).</p></div>
+</aside>
+<h3 id="upgrading-to-2153">Upgrading to 2.15.3</h3>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <span class="ibm-note-text"><strong>Code + CSS (<code>pw:</code> credential allow-list preserved).</strong> Copy the new
+<code>fetchconfig-web.cgi</code> <strong>and <code>fetchconfig-web.css</code></strong> into <code>WEB_DIR</code> as in
+<a href="#upgrading-the-script">Upgrading the script</a> (under FastCGI, <code>graceful</code> the
+server). <strong>No database step.</strong> The device table's <code>pw:</code> credential allow-list
+(engine 9.79+) is now preserved verbatim through an editor save -- armored with
+its <code># credential allow list - must be directly edited on the server</code> comment
+lines, like the <code>directory:</code> list -- and the raw <strong>Device table</strong> view masks all
+credentials (including the <code>pw: pass</code> secrets). The CSS adds a narrow-wrap for
+the inventory viewer's long <strong>Hardware set</strong> row. The <code>pw:</code> list must be edited
+directly on the server.</span>
+</aside>
+<h3 id="upgrading-to-2152">Upgrading to 2.15.2</h3>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <span class="ibm-note-text"><strong>Code + CSS only (Devices-editor columns + one new SNMP option).</strong> Copy the new
+<code>fetchconfig-web.cgi</code> <strong>and <code>fetchconfig-web.css</code></strong> into <code>WEB_DIR</code> as in <a href="#upgrading-the-script">Upgrading the
+script</a> (under FastCGI, <code>graceful</code> the server). <strong>No database
+step.</strong> The CSS carries the new Devices-tab columns' layout and the version bump
+re-fetches it once, so copy it alongside the script. The <strong>Devices</strong> list and the
+device-table editor now show read-only <strong>Vendor</strong> and <strong>HW Model</strong> columns (from the 2.15
+<code>device_inventory</code> table, when present and readable) and the editor offers the new optional
+<code>snmp_max_repetitions</code> option; both are inert without inventory data / an engine at <strong>9.79</strong>.</span>
+</aside>
+<h3 id="upgrading-to-2151">Upgrading to 2.15.1</h3>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <span class="ibm-note-text"><strong>Code + docs only (SNMP inventory device-table options).</strong> Copy the new
+<code>fetchconfig-web.cgi</code> into <code>WEB_DIR</code> as in <a href="#upgrading-the-script">Upgrading the
+script</a> (under FastCGI, <code>graceful</code> the server). <strong>No
+database step</strong> -- the inventory schema shipped in 2.15 and is unchanged. The new
+optional <code>snmp_*</code> device-table options are inert until the fetchconfig engine is at
+<strong>9.79</strong> (older engines ignore them), so this upgrade is safe to apply any time.</span>
+</aside>
+<h3 id="upgrading-to-215">Upgrading to 2.15</h3>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <div class="ibm-note-text"><p><strong>New database schema in 2.15</strong> (the Device Inventory tables, for the engine's
+optional SNMP inventory collector). Copy the new <code>fetchconfig-web.cgi</code> into
+<code>WEB_DIR</code> as in <a href="#upgrading-the-script">Upgrading the script</a> (under FastCGI,
+<code>graceful</code> the server; the CSS is unchanged this release, but the version bump
+re-fetches it once). Then run <code>fetchconfig-web-dbsetup.pl --upgrade</code> (as root),
+which applies <code>fetchconfig-web-dbupdate-2.15.sql</code>, owns the three inventory
+tables to the writer role and grants the web user <code>SELECT</code> -- or apply that
+<code>.sql</code> by hand and grant as in its header. The migration is <strong>additive</strong>: no
+existing table or column changes, so a dashboard / rename install keeps working.</p>
+<p>The inventory tables stay <strong>empty and inert</strong> until a fetchconfig engine with
+SNMP inventory (<strong>9.79 or newer</strong>) is configured to write them; there is no web
+UI for inventory in this release. If you do not use the history database at all,
+you may skip the database step -- 2.15 changes nothing else.</p></div>
+</aside>
+<h3 id="upgrading-to-214">Upgrading to 2.14</h3>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <div class="ibm-note-text"><p><strong>Database privilege change in 2.14</strong> (for the device-id rename). Copy the new
+<code>fetchconfig-web.cgi</code> and <code>fetchconfig-web.css</code> into <code>WEB_DIR</code> as in
+<a href="#upgrading-the-script">Upgrading the script</a> (under FastCGI, <code>graceful</code> the
+server; hard-reload once for the CSS). Then, if the Backup Dashboard history
+database is in use, grant the writer role UPDATE on <code>dev_id</code> in the history tables:
+run <code>fetchconfig-web-dbsetup.pl --upgrade</code> (as root), which applies
+<code>fetchconfig-web-dbupdate-2.14.sql</code> and refreshes the grants, or apply that <code>.sql</code>
+by hand. It is privilege-only -- no table or column is changed. On PostgreSQL 8.4+
+the grant is column-scoped to <code>dev_id</code>; below 8.4 (which has no column-level GRANT)
+a whole-table UPDATE is granted instead. If the dashboard database is <strong>not</strong>
+configured, no database step is needed.</p>
+<p>The <strong>Rename device-id</strong> feature (Setup devices menu) additionally requires the
+<strong>fetchconfig engine at 9.78 or newer</strong>; the menu item stays hidden on older
+engines. <code>MIN_FETCHCONFIG_VERSION</code> was 9.78 as of 2.14 (it is 9.80 in the
+current release), so an older engine also raises the usual non-blocking header
+warning. The rename runs through the
+<strong>sudo helper</strong> (like Backup Now, gated on <code>USE_SUDO_FOR_BACKUP_NOW = 1</code>) so it
+can create the device-table lock and move the backup tree -- the existing
+script-path sudoers rule already covers it, so <strong>no sudoers change is needed</strong>.</p></div>
+</aside>
+<h3 id="upgrading-to-211">Upgrading to 2.11</h3>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <span class="ibm-note-text"><strong>No mandatory database change in 2.11.</strong> Upgrading from 2.10 is the file copy
+above; the app behaves as before. The new <strong>Backup Dashboard</strong> is optional and
+off by default (<code>ENABLE_DASHBOARD = 0</code>). To enable it, follow the
+<a href="#backup-dashboard-optional">Backup Dashboard</a> section: run
+<code>fetchconfig-web-dbsetup.pl --upgrade</code> (as root) to add the history schema, set
+<code>ENABLE_DASHBOARD = 1</code>, and point the engine (fetchconfig 9.75+) at the database
+with the <code>db:</code> option.</span>
+</aside>
+<h3 id="upgrading-to-210">Upgrading to 2.10</h3>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <span class="ibm-note-text"><strong>No database change in 2.10.</strong> It is a security-hardening release; upgrading
+from 2.09 is the new <code>fetchconfig-web.cgi</code> plus two <strong>secure-by-default</strong>
+changes you must be aware of.</span>
+</aside>
+<ol>
+<li><strong><code>HTTPS_ENABLED</code> now defaults to <code>1</code>.</strong> If you serve over HTTPS, nothing to
+do (the session cookie gains <code>Secure</code> and HSTS). <strong>If you run HTTP-only, add
+<code>HTTPS_ENABLED=0</code> to the config before deploying</strong> -- otherwise the browser
+withholds the <code>Secure</code> cookie over plain HTTP and login appears to fail.
+Behind a TLS-terminating reverse proxy, keep <code>HTTPS_ENABLED=1</code> (or set
+<code>TRUST_FORWARDED_PROTO=1</code>).</li>
+<li><strong><code>REQUIRE_BCRYPT</code> now defaults to <code>1</code>.</strong> Ensure <code>Crypt::Bcrypt</code> is installed
+in the CGI's Perl (<code>perl -MCrypt::Bcrypt -e1</code>). If it is missing, login is
+disabled with a notice; set <code>REQUIRE_BCRYPT=0</code> only on a stack without it.</li>
+<li>Copy the new <code>fetchconfig-web.cgi</code> into place. Under FastCGI, follow with
+<code>apachectl graceful</code>; hard-reload the browser for the new CSS.</li>
+<li>Optional: <code>CAPTURE_MAX_BYTES</code> (default 50 MiB) now bounds subprocess output;
+raise it if a legitimate backup transcript is larger.</li>
+</ol>
+<p>Then review the new <strong>Security hardening checklist</strong> in Part 4.</p>
+<h3 id="upgrading-to-209">Upgrading to 2.09</h3>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <span class="ibm-note-text"><strong>No database change in 2.09.</strong> Upgrading from 2.08 is code and static assets
+only.</span>
+</aside>
+<ol>
+<li>Copy the new <code>fetchconfig-web.cgi</code> (and <code>fetchconfig-web.css</code>, <code>help.html</code> if
+changed) into place. Under FastCGI, follow with <code>apachectl graceful</code>; hard-reload
+the browser so the new CSS is picked up.</li>
+<li><strong>Copy the new <code>fonts/</code> and <code>js/</code> directories into <code>WEB_DIR</code>.</strong> <code>fonts/</code> now
+carries IBM Plex Sans (UI) and IBM Plex Mono (config views); the whole app
+uses them via <code>@font-face</code>, falling back to the platform fonts if absent (so
+this is recommended, not required). <code>js/mermaid.min.js</code> enables the Template
+viewer's state-machine diagram. See <em>Step 4 -- Static files</em>. Without the
+fonts the pages render in the system fonts; without <code>js/</code> the viewer shows a
+short note instead of the diagram. The rest of the application is unaffected.</li>
+</ol>
+<p>Upgrading from 2.07 or earlier: do the 2.08 database upgrade below first, then the
+steps above.</p>
+<h3 id="upgrading-to-208">Upgrading to 2.08</h3>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <div class="ibm-note-text"><p><strong>Order matters: run the database upgrade BEFORE copying the new
+<code>fetchconfig-web.cgi</code> into place.</strong></p>
+<p>2.08 reads the new <code>users.read_debug</code> column by name in every user lookup,
+including the one that authenticates a login. Deploy the <code>.cgi</code> against a
+database that still lacks the column and <em>no one can log in</em> -- not even the
+built-in <code>admin</code> account -- until the SQL is run. The reverse order is
+harmless: the column is simply unused by 2.07, so the database may be
+upgraded minutes or days ahead of the code.</p>
+<p>The same applies to the other upgrade scripts: schema first, then the code.</p></div>
+</aside>
+<p class="ibm-lead">So, in order:</p>
+<ol>
+<li><p class="ibm-lead"><strong>Run the database upgrade</strong> (adds <code>users.read_debug</code>). Idempotent,
+PostgreSQL 8.2-compatible:</p>
+<pre class="ibm-screen" data-lang="sh"><code>psql -U fetchconfig -d fetchconfig -f fetchconfig-web-dbupdate-2.08.sql</code></pre></li>
+<li><p>Copy the new <code>fetchconfig-web.cgi</code>, <code>fetchconfig-web.css</code> and <code>help.html</code>
+into place. Under FastCGI, follow with <code>apachectl graceful</code> as described at
+the top of <em>Part 3 -- Upgrading</em>, and hard-reload the browser so the new
+CSS is picked up.</p></li>
+</ol>
+<p class="ibm-lead">Then:</p>
+<ul>
+<li><strong>Redeploy the privileged helper</strong> (<code>fetchconfig-web-install-template.pl</code>,
+now v1.5). It gains the <code>read-debug</code> and <code>delete-debug</code> subcommands, which
+is how the viewer reaches a debug log that <code>root</code> created mode <code>0600</code>. The
+sudoers rule is unchanged -- the one you already have for the template
+editor covers it. Set <code>TEMPLATE_HELPER</code> in <code>fetchconfig-web.cfg</code> if it is
+not set yet.</li>
+<li>Grant the new <strong>View device debug logs</strong> right (User -&gt; Users) only where it
+is genuinely needed: a debug log is a full session transcript and can
+contain the device password in clear text, so the right is closer in weight
+to handing out device credentials than to a read-only view. Unlike the other
+per-user rights it is <strong>not</strong> implied by being site-unrestricted -- it must
+be granted explicitly, or the user must be an administrator. Downloading and
+deleting debug logs stay administrator-only.</li>
+</ul>
+<h3 id="upgrading-to-162">Upgrading to 1.62</h3>
+<ul>
+<li><p class="ibm-lead"><strong>Run the database upgrade</strong> (adds <code>users.download_full_config</code> and the
+<code>device_notes</code> table). Idempotent, PostgreSQL 8.2-compatible:</p>
+<pre class="ibm-screen" data-lang="sh"><code>psql -U fetchconfig -d fetchconfig -f fetchconfig-web-dbupdate-1.62.sql</code></pre></li>
+<li><p>Grant the new <strong>Full config</strong> right (User -&gt; Users) to any site-limited user
+who should be able to download a device config or copy it unmasked;
+unrestricted users always may. Without it the config view, and its Copy
+button, are masked and there is no Download button.</p></li>
+<li><p>Device notes need no configuration; all users can add them (honouring site
+access) via the paper-note icon, Device -&gt; Notes, and Tools -&gt; Orphaned notes
+cleanup.</p></li>
+</ul>
+<h3 id="upgrading-to-161">Upgrading to 1.61</h3>
+<ul>
+<li><code>chmod 0600 /etc/fetchconfig-web.cfg</code> (owned by the web-server user); the
+application warns on every page until the mode is correct.</li>
+<li>If you use the email password reset (<code>EMAIL = 1</code>): add <code>SITE_URL</code> to the
+config file. Reset links are no longer built from the request's <code>Host</code>
+header; without <code>SITE_URL</code> no reset email is sent.</li>
+<li>Reset tokens are now stored as SHA-256; any token issued before the upgrade
+becomes invalid (they expire within 30 minutes anyway).</li>
+<li>Add the access-log exclusion and <code>ServerTokens Prod</code> from Step 7.</li>
+<li>No database change.</li>
+</ul>
+<h3 id="upgrading-to-160">Upgrading to 1.60</h3>
+<ul>
+<li><p><strong>Remove <code>REPOSITORY</code></strong> from <code>/etc/fetchconfig-web.cfg</code>. The repository now
+always comes from the device table (device <code>repository=</code> or the model's
+<code>default:</code> line), exactly as for <code>fetchconfig.pl</code> itself. A leftover
+<code>REPOSITORY</code> line is ignored and shown as <code>invalid</code> in <em>Tools -&gt; Show
+fetchconfig-web.cfg</em>.</p></li>
+<li><p>If the device table sets no <code>repository=</code> at all, every page shows
+<code>FATAL ERROR: No repository found ...</code> -- add a <code>default:</code> line with
+<code>repository=</code> for each model.</p></li>
+<li><p>Before 1.60, <em>Backup Now</em> stored backups of devices whose repository comes
+from a model <code>default:</code> line in <code>REPOSITORY</code> instead, if the two differed.
+Check <code>REPOSITORY</code> for such device directories and move them into the
+device's real repository.</p></li>
+<li><p class="ibm-lead"><strong>Run the database upgrade</strong> (adds <code>users.email</code>, <code>login_attempts</code> and
+<code>password_resets</code>). It is idempotent and PostgreSQL 8.2-compatible:</p>
+<pre class="ibm-screen" data-lang="sh"><code>psql -U fetchconfig -d fetchconfig -f fetchconfig-web-dbupdate-1.60.sql</code></pre></li>
+<li><p><strong>Optional modules.</strong> Install <code>Crypt::Bcrypt</code> to have passwords stored as
+bcrypt and legacy <code>$apr1$</code> hashes upgraded on next login. Install <code>Net::SMTP</code>
+(3.x, with <code>IO::Socket::SSL</code>) only if you enable the password-reset email.</p></li>
+<li><p><strong>Optional email reset.</strong> To let users reset their own password, set
+<code>EMAIL = 1</code> and the <code>SMTP_*</code> / <code>EMAIL_FROM</code> keys in
+<code>/etc/fetchconfig-web.cfg</code> (see the email section of the sample config), and
+set each user's email address in <em>User -&gt; Users</em>. With <code>EMAIL = 0</code> the
+"Forgot password?" link simply tells users to contact an administrator, who
+resets the password from <em>User -&gt; Users</em>.</p></li>
+<li><p><strong>Housekeeping.</strong> Prune spent reset tokens and stale throttle rows
+periodically (e.g. from cron) with <code>fetchconfig-web-clean-resets.pl</code> (run
+<code>-s</code> to print the minimal DB role it needs; <code>-h</code> for options).</p></li>
+</ul>
+<h3 id="upgrading-the-database-to-151-audit-log">Upgrading the database to 1.51 (audit log)</h3>
+<p class="ibm-lead">Version 1.51 adds an append-only <code>audit_log</code> table (plus a small
+<code>app_state</code> table). Run the idempotent, PostgreSQL 8.2-compatible
+script once:</p>
+<pre class="ibm-screen" data-lang="sh"><code>psql -U fetchconfig -d fetchconfig -f fetchconfig-web-dbupdate-1.51.sql</code></pre>
+<p>It is safe to re-run, and the same changes are also included in
+<code>fetchconfig-web-dbupdate-1.50.sql</code>. The web user is granted INSERT + SELECT
+on <code>audit_log</code> only (it can never alter or erase the log); a DBA
+handles any retention/pruning.</p>
+<h3 id="upgrading-the-database-to-150">Upgrading the database to 1.50</h3>
+<p class="ibm-lead">Version 1.50 adds per-site device access, which needs two new tables
+(<code>sites</code>, <code>user_sites</code>) and one new column (<code>users.download_full_report</code>).
+Run the idempotent upgrade script <strong>once</strong> against the fetchconfig-web
+database:</p>
+<pre class="ibm-screen" data-lang="sh"><code>psql -U fetchconfig -d fetchconfig -f fetchconfig-web-dbupdate-1.50.sql</code></pre>
+<p class="ibm-lead">It is safe to re-run. It:</p>
+<ul>
+<li>creates <code>sites</code> and <code>user_sites</code> and the <code>download_full_report</code> column if
+missing;</li>
+<li>seeds the reserved <code>*</code> "All sites" entry (id 0);</li>
+<li>gives every existing user site 0, so <strong>everyone starts unrestricted</strong> and
+nothing changes for them until you narrow their sites;</li>
+<li>grants the web database user the privileges it needs on the new tables
+(this matters if you run the script as <code>postgres</code> rather than as the web
+user).</li>
+</ul>
+<p>Upgrading from a version <strong>before 1.15</strong> also needs the <code>admin_function</code>
+column; see "The user database" in <code>README.md</code>.</p>
+<h3 id="new-configuration-keys-in-150">New configuration keys in 1.50</h3>
+<p class="ibm-lead">Both are optional and default off; add them if you want the behaviour:</p>
+<div class="ibm-table-wrap"><table class="ibm-table">
+<thead>
+<tr><th>Key</th><th>Default</th><th>Effect</th></tr>
+</thead>
+<tbody>
+<tr><td><code class="ibm-nb">HTTPS_ENABLED</code></td><td><code class="ibm-nb">1</code></td><td>Secure by default: <code class="ibm-nb">1</code> adds the <code class="ibm-nb">Secure</code> cookie flag + HSTS (also auto-detected from the server's TLS env). <strong>Set <code class="ibm-nb">0</code> for an HTTP-only site</strong>, or the browser withholds the cookie and login fails.</td></tr>
+<tr><td><code>TRUST_<wbr>FORWARDED_<wbr>PROTO</code></td><td><code class="ibm-nb">0</code></td><td><code class="ibm-nb">1</code> trusts a reverse proxy's <code class="ibm-nb">X-Forwarded-Proto</code> when deciding HTTPS. Enable only behind a proxy you control; not needed when <code class="ibm-nb">HTTPS_ENABLED=1</code>.</td></tr>
+<tr><td><code class="ibm-nb">REQUIRE_BCRYPT</code></td><td><code class="ibm-nb">1</code></td><td><code class="ibm-nb">1</code> requires <code class="ibm-nb">Crypt::Bcrypt</code>: never store the weaker <code class="ibm-nb">$apr1$</code> hash, and disable login with a notice if the module is missing. Set <code class="ibm-nb">0</code> only on a stack without it (e.g. AIX dev).</td></tr>
+<tr><td><code class="ibm-nb">CAPTURE_MAX_BYTES</code></td><td><code class="ibm-nb">52428800</code></td><td>Max combined stdout+stderr bytes captured from one subprocess (50 MiB; <code class="ibm-nb">0</code> = no limit). Guards worker memory against a runaway child.</td></tr>
+<tr><td><code class="ibm-nb">SHOW_RENDER_TIME</code></td><td><code class="ibm-nb">0</code></td><td><code class="ibm-nb">1</code> shows the page load/render-time lines (device list, status, log, template list, editor render and per-card AJAX times). A diagnostic aid.</td></tr>
+</tbody>
+</table></div>
+</section>
+<section class="ibm-section">
+<h2 id="part-4----verification-and-troubleshooting">Part 4 -- Verification and troubleshooting</h2>
+<h3 id="checklist">Checklist</h3>
+<p class="ibm-lead">Work through this after a fresh install or an upgrade:</p>
+<ul class="ibm-tasks">
+<li class="ibm-task"><span class="ibm-box"></span><code>perl -c /www/cgi-bin/fetchconfig-web.cgi</code> reports <em>syntax OK</em> (proves
+the Perl modules are present).</li>
+<li class="ibm-task"><span class="ibm-box"></span>The login page loads over HTTPS and shows the backdrop image.</li>
+<li class="ibm-task"><span class="ibm-box"></span>You can log in as <code>admin</code> and the default-password warning disappears
+after you change it.</li>
+<li class="ibm-task"><span class="ibm-box"></span><em>Devices</em> lists your devices with the correct <strong>Site</strong> column.</li>
+<li class="ibm-task"><span class="ibm-box"></span><em>Devices -&gt; Device backup status</em> and <em>Backup reports</em> open.</li>
+<li class="ibm-task"><span class="ibm-box"></span><em>Setup devices -&gt; Edit device table</em> opens, a device expands on <em>Edit</em>,
+and <em>Save changes</em> writes a <code>.bak</code> into <code>BACKUP_DEVICE_TABLE</code>.</li>
+<li class="ibm-task"><span class="ibm-box"></span><em>Tools -&gt; Check site assignment</em> reports no untagged devices (or lists
+the ones to fix).</li>
+<li class="ibm-task"><span class="ibm-box"></span><em>Backup Now</em> on one device completes and the new backup appears in the
+repository.</li>
+<li class="ibm-task"><span class="ibm-box"></span><strong>Under mod_fcgid:</strong> <em>Tools -&gt; Report logo</em> accepts a logo close to the
+100 KB cap, and <em>Templates -&gt; Upload HEX capture</em> accepts a capture of a
+few hundred KB. A bare <strong>500</strong> with
+<code>exceeds MaxRequestLen</code> in the error log means <code>FcgidMaxRequestLen</code> is
+still at its 128 KB default -- see Step 7.3.</li>
+<li class="ibm-task"><span class="ibm-box"></span>The footer shows the expected version: <em>fetchconfig-web v2.17.3 using
+fetchconfig v9.80</em>.</li>
+</ul>
+<h3 id="security-hardening-checklist">Security hardening checklist</h3>
+<p class="ibm-lead">Beyond the functional checklist above, confirm the deployment is locked down.
+Most of these are operating-system and web-server settings, not application
+config:</p>
+<ul class="ibm-tasks">
+<li class="ibm-task"><span class="ibm-box"></span><strong>The CGI does not run as root.</strong> It runs as the web-server user (or a
+dedicated service account), never <code>root</code>.</li>
+<li class="ibm-task"><span class="ibm-box"></span><strong>HTTPS is enforced.</strong> Serve only over TLS, redirect HTTP-&gt;HTTPS at the
+web server, and keep <code>HTTPS_ENABLED=1</code> (the default). Behind a
+TLS-terminating proxy, either keep <code>HTTPS_ENABLED=1</code> or set
+<code>TRUST_FORWARDED_PROTO=1</code>. Confirm <code>Set-Cookie</code> carries <code>Secure</code>,
+<code>HttpOnly</code> and <code>SameSite=Lax</code>, and that the HSTS header is present.</li>
+<li class="ibm-task"><span class="ibm-box"></span><strong>bcrypt is in force.</strong> <code>perl -MCrypt::Bcrypt -e1</code> succeeds in the CGI's
+Perl, and <code>REQUIRE_BCRYPT=1</code> (the default). The login page shows no
+"Crypt::Bcrypt is not installed" notice.</li>
+<li class="ibm-task"><span class="ibm-box"></span><strong>Config file permissions.</strong> <code>fetchconfig-web.cfg</code> is readable only by the
+web/service account (e.g. <code>0640 root:www</code>) -- it holds <code>DBpass</code> and may
+hold <code>SMTP_PASS</code>.</li>
+<li class="ibm-task"><span class="ibm-box"></span><strong>Session directory.</strong> <code>SESSION_DIR</code> (and <code>BACKUP_TMP_DIR</code>) are private to
+the web user and not under a web-served document root.</li>
+<li class="ibm-task"><span class="ibm-box"></span><strong>Web root is not writable by the app</strong> and contains no world-readable
+secrets; writable directories (<code>SESSION_DIR</code>, backup temp) are outside any
+executable/served path.</li>
+<li class="ibm-task"><span class="ibm-box"></span><strong>sudo is scoped.</strong> The sudoers grant is limited to the two helpers
+(<code>fetchconfig-web-install-template.pl</code> and, if used, <code>fetchconfig.pl</code> for
+<em>Backup Now</em>), with <code>NOPASSWD</code> only for those exact commands -- never a
+blanket grant.</li>
+<li class="ibm-task"><span class="ibm-box"></span><strong>Backup repository and device table permissions</strong> are narrow: the device
+table and <code>BACKUP_DEVICE_TABLE</code> can carry credentials, so restrict them to
+the accounts that need them.</li>
+<li class="ibm-task"><span class="ibm-box"></span><strong><code>SITE_URL</code> is <code>https://</code></strong> when <code>EMAIL=1</code>, so reset tokens are never
+sent over cleartext.</li>
+<li class="ibm-task"><span class="ibm-box"></span><strong>Dependencies are patched.</strong> Scan the deployed Perl modules and the OS
+packages (Perl, web server, PostgreSQL) for known advisories; see
+<em>DEVELOPER.md -&gt; Dependencies and scanning</em>.</li>
+</ul>
+<h3 id="common-problems">Common problems</h3>
+<p><strong>"Internal Server Error" on first request.</strong> Almost always a missing Perl
+module or a non-executable script. Run <code>perl -c fetchconfig-web.cgi</code> as the
+web user, check <code>chmod 755</code>, and read the web server's error log.</p>
+<p><strong>Login succeeds but immediately returns to the login page.</strong> The session
+cookie is not being accepted. Either <code>SESSION_DIR</code> is not writable by the web
+user, or <code>HTTPS_ENABLED = 1</code> is set on an HTTP-only site (the browser then
+discards the <code>Secure</code> cookie). Check <code>SESSION_DIR</code> permissions and the
+<code>HTTPS_ENABLED</code> value.</p>
+<p><strong>"Configuration error" on the login page.</strong> One of the URL-path keys
+(<code>BASE_URL</code>, <code>CSS_BASE_URL</code>, <code>FONT_BASE_URL</code>, <code>IMAGE_BASE_URL</code>, <code>JS_BASE_URL</code>, <code>HELP_BASE_URL</code>) is not an absolute URL
+path, or a required key is missing. The message names the key.</p>
+<p><strong>The editor opens but Save fails with "could not open ... for writing".</strong>
+The device table file is not writable by the web user (Step 5). Only the
+file needs to be writable, not its directory.</p>
+<p><strong>Save fails with "The device table changed on disk since you opened the
+editor".</strong> Someone else saved, or a cron job rewrote the table, between your
+open and your save. Nothing was written. Reload the editor and redo the
+change -- this guard is what stops two people overwriting each other.</p>
+<p><strong>Backup Now ends with a blank or truncated page; the Apache error log shows
+<code>(70007)The timeout specified has expired: ap_content_length_filter: apr_bucket_read() failed</code>.</strong> The web server saw no output for its <code>Timeout</code>.
+Since 1.60 the keepalive (every 10 s) prevents this; on older releases raise
+<code>Timeout</code> above <code>BACKUP_TIMEOUT</code>. If it still occurs, a reverse proxy or load
+balancer in front is buffering the response (see the warning under
+Requirements).</p>
+<p><strong>Backup Now shows "a password is required" or similar sudo text.</strong> The
+sudoers rule from Step 6 is not matching: check the exact web-server user
+and the exact path to <code>fetchconfig.pl</code>, and that the file in
+<code>/etc/sudoers.d/</code> has mode 0440.</p>
+<p><strong>Everything looks right but a recent fix is "not there".</strong> Hard-reload the
+browser (Ctrl-F5); the editor's JavaScript is cached.</p>
+<p><strong>Every page is unstyled and a red "directories not configured" banner
+appears.</strong> <code>fetchconfig-web.css</code> is not installed at
+<code>&lt;WEB_DIR&gt;&lt;CSS_BASE_URL&gt;/fetchconfig-web.css</code>, or <code>WEB_DIR</code> / <code>CSS_BASE_URL</code> are
+wrong. Copy the stylesheet into <code>WEB_DIR/css</code> (Step 4) and re-check the two keys.</p>
+<p><strong>The login page reports that password hashing is unavailable and login is
+disabled.</strong> <code>REQUIRE_BCRYPT = 1</code> (the default) but <code>Crypt::Bcrypt</code> is not
+installed. Install it (Step 1), or set <code>REQUIRE_BCRYPT = 0</code> to allow the legacy
+<code>$apr1$</code> fallback on a stack without the module.</p>
+<p><strong>"Forgot password?" never sends an email.</strong> With <code>EMAIL = 1</code>, <code>SITE_URL</code> must be
+set -- the reset link is never built from the request <code>Host</code> header, so without
+<code>SITE_URL</code> no mail is sent. Every forgot-password outcome is audited, so the
+audit log names the reason (no <code>SITE_URL</code>, throttled, unknown user, or no address
+on file). Also confirm <code>Net::SMTP</code> and the <code>SMTP_*</code> settings.</p>
+<p><strong>Saving, uploading, renaming or reverting a template fails.</strong> The template tools
+write through <code>TEMPLATE_HELPER</code> under sudo; the second sudoers rule (Step 6) for
+<code>fetchconfig-web-install-template.pl</code> is missing, or <code>TEMPLATE_HELPER</code> is unset.
+Add the rule and redeploy the helper.</p>
+<p><strong>An upload (logo, template, or HEX capture) fails with a bare 500 and
+<code>exceeds MaxRequestLen</code> in the error log.</strong> Under mod_fcgid, <code>FcgidMaxRequestLen</code>
+is still at its 128 KB default. Set it to <code>2097152</code> to match <code>$CGI::POST_MAX</code>
+(Step 7). Plain CGI is unaffected.</p>
+<p><strong>The Template viewer shows a note instead of the state-machine diagram.</strong>
+<code>js/mermaid.min.js</code> (or the IBM Plex fonts) is not in <code>WEB_DIR</code>, or fetchconfig's
+template parser is not found under <code>FETCHCONFIG_PATH</code>. Copy the <code>js/</code> and <code>fonts/</code>
+directories into <code>WEB_DIR</code> (Step 4).</p>
+<p><strong>The dashboard shows setup guidance instead of data.</strong> <code>ENABLE_DASHBOARD = 1</code>
+but the history schema is missing or empty, or the web DB user lacks <code>SELECT</code>.
+Run <code>fetchconfig-web-dbsetup.pl --upgrade</code> and add the engine's <code>db:</code> option (see
+<em>Backup Dashboard</em>); the page prints the exact <code>db:</code> line to paste.</p>
+</section>
+<section class="ibm-section">
+<h2 id="running-the-test-suite">Running the test suite</h2>
+<p class="ibm-lead">The package ships its regression tests. They run without a database or web
+server (the test harness stubs both) and take under a minute:</p>
+<pre class="ibm-screen" data-lang="sh"><code>cd fetchconfig-web-&lt;version&gt;
+prove -I t/lib t/</code></pre>
+<p class="ibm-lead">or, via the included <code>Makefile.PL</code>:</p>
+<pre class="ibm-screen" data-lang="sh"><code>perl Makefile.PL &amp;&amp; make test</code></pre>
+<p>All tests should pass. Failures almost always mean a missing Perl module
+on the build host.</p>
+</section>
+<section class="ibm-section">
+<h2 id="backup-dashboard-optional">Backup Dashboard (optional)</h2>
+<p class="ibm-lead">The Backup Dashboard shows fleet backup health (Overview graphics + an
+All-devices table). It reads history tables that the <strong>fetchconfig engine
+(9.75+)</strong> writes through its optional <code>db:</code> option; without that, the dashboard
+has nothing to show. Enabling it is three steps:</p>
+<ol>
+<li><p class="ibm-lead"><strong>Create the history schema and the writer role.</strong> Run the setup tool in
+upgrade mode <strong>as root</strong> -- it reads the DB connection from the <code>0600</code>
+<code>/etc/fetchconfig-web.cfg</code> (which root owns), then connects to PostgreSQL as
+the <strong>DB superuser it prompts for</strong> (name + password, with a re-enter/abort
+retry if the login fails) to apply the schema and grants. The database work
+is done entirely through Perl DBI (<code>DBD::Pg</code>); <strong>no <code>psql</code> or other external
+binary is required.</strong> It applies any pending <code>fetchconfig-web-dbupdate-*.sql</code>
+(the 2.11 history schema included), tracked in a <code>schema_migrations</code> ledger so
+each runs once, creates the writer role, sets the three history tables'
+owner to that writer role (so the engine can maintain its own data without a
+superuser; <code>schema_migrations</code> stays superuser-owned), and grants <code>SELECT</code> to
+the web DB user and <code>SELECT</code>+<code>INSERT</code>+<code>UPDATE</code> to the writer:</p>
+<pre class="ibm-screen"><code>perl fetchconfig-web-dbsetup.pl --upgrade</code></pre>
+<p>It asks for the writer user name once (default <code>fetchconfig_dashboard</code>) and
+records it, so later runs are non-interactive. A role name with unusual
+characters is warned about; reusing the web DB user as the writer is warned
+about (it loses least-privilege separation).</p></li>
+<li><p><strong>Turn the dashboard on.</strong> Set <code>ENABLE_DASHBOARD = 1</code> in
+<code>/etc/fetchconfig-web.cfg</code>. A <strong>Dashboard</strong> menu then appears: <strong>Overview</strong>
+("Backup health") for every user -- a site-limited user sees only their own
+sites -- and <strong>All devices</strong> for administrators. <strong>Tools -&gt; Orphan dashboard cleanup</strong>
+(admin) removes statistics for devices no longer in the device table. While the
+dashboard is enabled, users also land on the Overview after login.</p></li>
+<li><p class="ibm-lead"><strong>Point the engine at the database.</strong> On the <code>device_table</code> <code>default:</code> line,
+add the engine's <code>db:</code> option. While the tables are still empty, the dashboard
+prints the exact line to paste (password masked), e.g.:</p>
+<pre class="ibm-screen ibm-screen--fit" style="--fs:6.5pt"><code>db: db_inst=fetchconfig,db_user=fetchconfig_dashboard,db_pass=&lt;writer password&gt;,db_host=localhost</code></pre>
+<p><code>db_host</code> is <code>host[:port]</code>, IPv6-capable (<code>[addr]:port</code>). The <code>db:</code> option also
+accepts <code>db_connect_timeout</code>, <code>db_sslmode</code> and <code>db_max_outbox_days</code>; all seven
+keys can be edited from the device-table editor's <strong>General parameters</strong> tab
+(admin-only; <code>db_pass</code> masked). Once the engine runs and writes the first rows,
+the dashboard shows live data.</p></li>
+</ol>
+<p>The dashboard is DB-only: with <code>ENABLE_DASHBOARD = 1</code> but the schema missing,
+unreadable (web user lacks <code>SELECT</code>), or empty, the pages show guidance (and the
+command above) instead of failing.</p>
+<p>Once history exists, the <strong>Backups</strong> page (per device) shows a small <strong>SHA1</strong>
+button beside each backup whose integrity checksum is on file; it copies the hash
+(a change/corruption check, not a cryptographic signature).</p>
+</section>
+</main>
+</body>
+</html>

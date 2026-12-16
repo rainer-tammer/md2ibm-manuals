@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>decode_cer in a container (Podman): decode_cer Version 1.4.3</title>
+<meta name="author" content="Rainer Tammer">
+<meta name="generator" content="md2ibm.py">
+<style>
+:root {
+  --ibm-blue: #0056b3;
+  --ibm-ink: #000000;
+  --ibm-bg: #ffffff;
+  --ibm-screen-bg: #f4f4f4;
+  --ibm-border: #888888;
+  --font-sans: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Times New Roman", Times, Georgia, serif;
+  --font-mono: "Courier New", Courier, monospace;
+  --margin-left-col: 13rem;
+}
+
+@page {
+  size: letter;
+  margin: 0.9in 0.8in 0.9in 1.75in;
+  @top-left {
+    content: string(chapter-title);
+    font-family: var(--font-sans);
+    font-size: 8.5pt;
+    border-bottom: 0.5pt solid #000;
+    width: 100%;
+  }
+  @bottom-left {
+    content: "© Copyright Rainer Tammer 2021, 2026";
+    font-family: var(--font-sans);
+    font-size: 8pt;
+  }
+  @bottom-right {
+    content: counter(page);
+    font-family: var(--font-sans);
+    font-weight: bold;
+    font-size: 9pt;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--ibm-bg);
+  color: var(--ibm-ink);
+  font-family: var(--font-serif);
+  font-size: 10.5pt;
+  line-height: 1.45;
+  margin: 0 auto;
+  max-width: 56rem;
+  padding: 2rem 2rem 4rem calc(var(--margin-left-col) + 2rem);
+}
+
+/* Cover Header */
+.ibm-cover {
+  margin-left: calc(-1 * var(--margin-left-col));
+  border-top: 6pt solid var(--ibm-blue);
+  border-bottom: 2pt solid var(--ibm-ink);
+  padding: 1.5rem 0 1.25rem 0;
+  margin-bottom: 2.5rem;
+}
+
+.ibm-brand {
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-size: 20pt;
+  letter-spacing: 0.12em;
+  color: var(--ibm-blue);
+  margin-bottom: 0.25rem;
+}
+
+.ibm-doc-type {
+  font-family: var(--font-sans);
+  font-size: 9pt;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1.5rem;
+}
+
+.ibm-title {
+  font-family: var(--font-sans);
+  font-size: 22pt;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 0.5rem 0;
+}
+
+.ibm-subtitle {
+  font-family: var(--font-sans);
+  font-size: 12pt;
+  font-weight: 400;
+  margin: 0 0 1.5rem 0;
+}
+
+.ibm-pub-number {
+  font-family: var(--font-mono);
+  font-size: 9.5pt;
+  font-weight: bold;
+}
+
+/* Outdented Headings & Rules */
+h2 {
+  string-set: chapter-title content();
+  font-family: var(--font-sans);
+  font-size: 14pt;
+  font-weight: 700;
+  margin: 2.25rem 0 0.75rem calc(-1 * var(--margin-left-col));
+  padding-top: 0.4rem;
+  border-top: 1.25pt solid var(--ibm-ink);
+  page-break-after: avoid;
+}
+
+h3 {
+  font-family: var(--font-sans);
+  font-size: 11.5pt;
+  font-weight: 700;
+  margin: 1.5rem 0 0.5rem calc(-1 * var(--margin-left-col));
+  page-break-after: avoid;
+}
+
+h4 {
+  font-family: var(--font-sans);
+  font-size: 10.5pt;
+  font-weight: 700;
+  margin: 1.1rem 0 0.35rem 0;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 0.75rem 0;
+}
+
+/* Inline Code & UI Elements */
+code, .ibm-cmd {
+  font-family: var(--font-mono);
+  font-size: 9.5pt;
+}
+
+.ibm-ui {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 9.5pt;
+}
+
+/* Screen & Railroad Syntax Blocks */
+.ibm-screen {
+  background: var(--ibm-screen-bg);
+  border: 0.75pt solid var(--ibm-border);
+  font-family: var(--font-mono);
+  font-size: 9pt;
+  line-height: 1.35;
+  padding: 0.65rem 0.85rem;
+  margin: 0.9rem 0;
+  overflow-x: auto;
+  page-break-inside: avoid;
+}
+
+.ibm-syntax {
+  background: transparent;
+  border-left: 2pt solid var(--ibm-ink);
+  font-family: var(--font-mono);
+  font-size: 9pt;
+  line-height: 1.25;
+  padding: 0.4rem 0 0.4rem 0.75rem;
+  margin: 0.9rem 0;
+  overflow-x: auto;
+  page-break-inside: avoid;
+}
+
+/* Admonitions (Note, Attention, Caution, Danger) */
+.ibm-note {
+  border-top: 1pt solid var(--ibm-ink);
+  border-bottom: 1pt solid var(--ibm-ink);
+  padding: 0.55rem 0;
+  margin: 1rem 0;
+  page-break-inside: avoid;
+}
+
+.ibm-note--danger,
+.ibm-note--caution {
+  border: 1.5pt solid var(--ibm-ink);
+  padding: 0.65rem 0.8rem;
+}
+
+.ibm-note-label {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 9.5pt;
+  margin-right: 0.4rem;
+}
+
+/* Parameter Lists */
+.ibm-parml {
+  margin: 0.75rem 0;
+}
+
+.ibm-pt {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 9.5pt;
+  margin-top: 0.5rem;
+}
+
+.ibm-pd {
+  margin: 0.15rem 0 0.5rem 1.5rem;
+}
+
+/* Tables */
+.ibm-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 9.5pt;
+  page-break-inside: avoid;
+}
+
+.ibm-table th {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  text-align: left;
+  border-top: 1.5pt solid var(--ibm-ink);
+  border-bottom: 1pt solid var(--ibm-ink);
+  padding: 0.4rem 0.5rem;
+}
+
+.ibm-table td {
+  vertical-align: top;
+  border-bottom: 0.5pt solid #cccccc;
+  padding: 0.4rem 0.5rem;
+}
+
+.ibm-table tbody tr:last-child td {
+  border-bottom: 1.5pt solid var(--ibm-ink);
+}
+
+/* Responsive fallback for narrow screens */
+@media screen and (max-width: 768px) {
+  body {
+    padding: 1.25rem;
+  }
+  .ibm-cover, h2, h3 {
+    margin-left: 0;
+  }
+}
+
+@media print {
+  body {
+    max-width: none;
+    padding: 0;
+  }
+  .ibm-cover, h2, h3 {
+    margin-left: -1.15in;
+  }
+}
+
+/* ==========================================================================
+   Extensions (not part of the reference sheet): contents, figures, lists,
+   long-block pagination, screen sizes from the type rules, link colours.
+   ========================================================================== */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+h1, h2, h3, h4, .ibm-table th, .ibm-note-label { letter-spacing: -0.01em; }
+h1 code, h2 code, h3 code, h4 code { font-size: 0.92em; font-weight: 700; }
+
+a { color: var(--ibm-blue); }
+hr { border: 0; border-top: 0.5pt solid var(--ibm-ink); margin: 1.5rem 0; }
+ul, ol { margin: 0 0 0.75rem 0; padding-left: 1.35rem; }
+li { margin: 0 0 0.3rem 0; }
+li > ul, li > ol { margin: 0.3rem 0 0.3rem 0; }
+ul ul { list-style: "\2013\00a0\00a0"; }
+li > p { margin-bottom: 0.35rem; }
+blockquote { margin: 0.9rem 0 0.9rem 1.5rem; }
+img { max-width: 100%; height: auto; }
+p, li, dd { orphans: 2; widows: 2; }
+.ibm-lead { page-break-after: avoid; }
+
+/* Cover extras */
+.ibm-logo-bar { line-height: 1.1; }
+.ibm-logo { float: right; margin: 0 0 0.5rem 1.5rem; }
+.ibm-title { color: var(--ibm-blue); }
+
+/* Open title page (default): label and logo on top, large title, no frame */
+.ibm-cover.ibm-cover--open {
+  border-top: 0; border-bottom: 0.5pt solid var(--ibm-ink); padding: 0.5rem 0 1.25rem 0;
+}
+.ibm-cover--open .ibm-logo-bar { min-height: 0.8in; margin-bottom: 2.25rem; }
+.ibm-cover--open .ibm-doc-type { margin: 0; padding-top: 0.24in; }
+.ibm-cover--open .ibm-brand { font-size: 12pt; margin: 0; padding-top: 0.1in; }
+.ibm-cover--open .ibm-brand + .ibm-doc-type { padding-top: 0.05in; }
+.ibm-cover--open .ibm-title { font-size: 30pt; margin-bottom: 0.9rem; }
+.ibm-cover--open .ibm-subtitle { font-size: 13pt; max-width: 34rem; margin-bottom: 2.5rem; }
+.ibm-cover-foot { display: flex; justify-content: space-between; align-items: flex-end; }
+.ibm-cover-foot .ibm-edition { margin: 0 2rem 0 0; }
+.ibm-cover-foot .ibm-pub-number { font-size: 8.5pt; font-weight: normal; white-space: nowrap; margin-left: auto; }
+.ibm-edition {
+  font-family: var(--font-sans);
+  font-size: 8.5pt;
+  margin: 0.9rem 0 0 0;
+  max-width: 34rem;
+}
+
+/* Contents */
+.ibm-toc ol { list-style: none; margin: 0 0 2rem 0; padding: 0; }
+.ibm-toc li { margin: 0; font-family: var(--font-sans); font-size: 9.5pt; line-height: 1.5; }
+.ibm-toc li.ibm-toc-l1 { font-weight: 700; margin-top: 0.3rem; }
+.ibm-toc li.ibm-toc-l2 { padding-left: 1.25rem; }
+.ibm-toc li.ibm-toc-part {
+  font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+  border-bottom: 0.5pt solid var(--ibm-ink); margin: 0.9rem 0 0.2rem 0; page-break-after: avoid;
+}
+.ibm-toc li.ibm-toc-part:first-child { margin-top: 0; }
+.ibm-toc a { color: inherit; text-decoration: none; }
+.ibm-toc a:hover { text-decoration: underline; }
+
+/* Notices: block variant, and the remaining notice types */
+.ibm-note-text > p:first-child { display: inline; }
+div.ibm-note-text { display: contents; }
+div.ibm-note-text > :last-child { margin-bottom: 0; }
+div.ibm-note-text > p:first-child + * { margin-top: 0.5rem; }
+.ibm-note--danger .ibm-note-label,
+.ibm-note--caution .ibm-note-label { text-transform: uppercase; }
+
+/* Parameter lists: glossary-style (non-code) terms are set in sans */
+.ibm-pt code { font-weight: 700; }
+.ibm-pt--term { font-family: var(--font-sans); }
+.ibm-pt { page-break-after: avoid; }
+.ibm-pq { font-family: var(--font-sans); font-weight: 400; font-size: 8.5pt; margin-left: 0.6em; }
+.ibm-pq code { font-size: 8.5pt; font-weight: 400; }
+.ibm-flags > .ibm-pt { margin-top: 0.9rem; }
+
+/* Numbered notes ("[^N]: text" definitions) and their references */
+.ibm-fnref { font-family: var(--font-sans); font-size: 0.7em; line-height: 0; }
+.ibm-fnref a { text-decoration: none; }
+.ibm-fn { margin: 0.75rem 0 1rem 0; font-size: 9.5pt; }
+.ibm-fn-label { font-family: var(--font-sans); font-weight: 700; font-size: 9.5pt; margin: 0 0 0.3rem 0; }
+.ibm-fn ol { margin: 0; padding-left: 1.6rem; }
+.ibm-fn li { margin-bottom: 0.3rem; }
+.ibm-fn code { font-size: 8.5pt; }
+
+/* Check-box lists */
+ul.ibm-tasks { list-style: none; padding-left: 0.2rem; }
+li.ibm-task { list-style: none; }
+.ibm-box {
+  display: inline-block; width: 8pt; height: 8pt; border: 0.75pt solid var(--ibm-ink);
+  margin-right: 5pt; vertical-align: -1pt; text-align: center;
+  font: 700 7pt/7pt Helvetica, Arial, sans-serif;
+}
+
+/* Exit / return code lists */
+.ibm-exit { border-collapse: collapse; margin: 0.35rem 0 0.75rem 0; }
+.ibm-exit th {
+  font-family: var(--font-mono); font-weight: 700; font-size: 9.5pt;
+  text-align: right; vertical-align: top; white-space: nowrap; padding: 0.1rem 0.8rem 0.1rem 0;
+}
+.ibm-exit td { vertical-align: top; padding: 0.1rem 0; }
+.ibm-exit tr { page-break-inside: avoid; }
+.ibm-pd > :last-child { margin-bottom: 0; }
+
+/* Tables */
+.ibm-table-wrap { overflow-x: auto; margin: 1rem 0; }
+.ibm-table-wrap > .ibm-table { margin: 0; }
+.ibm-table td code, .ibm-table th code { font-size: 8.5pt; }
+.ibm-table code.ibm-brk { overflow-wrap: anywhere; }
+.ibm-table code.ibm-nb { white-space: nowrap; }
+.ibm-table tr { page-break-inside: avoid; }
+.ibm-table--long { page-break-inside: auto; }
+.ibm-table--dense th, .ibm-table--dense td { padding-left: 0.3rem; padding-right: 0.3rem; }
+.ibm-table--dense th code { font-size: 8pt; }
+.ibm-table--facts { width: auto; min-width: 60%; }
+.ibm-table--facts th {
+  border-top: 0; border-bottom: 0.5pt solid #cccccc; white-space: nowrap; padding-right: 1.5rem;
+}
+.ibm-table--facts tr:first-child > * { border-top: 1.5pt solid var(--ibm-ink); }
+.ibm-table--facts tbody tr:last-child > th { border-bottom: 1.5pt solid var(--ibm-ink); }
+
+/* Screen blocks */
+.ibm-screen code, .ibm-syntax code { font-size: inherit; }
+.ibm-screen--long { page-break-inside: auto; }
+.ibm-wrap { display: none; }                 /* print-only line break inside an overlong line */
+
+/* Figures (line art rendered from diagram source) */
+.ibm-figure { margin: 1.1rem 0 1.25rem 0; page-break-inside: avoid; }
+.ibm-figure-art { overflow-x: auto; }
+.ibm-figure svg { display: block; height: auto; }
+.ibm-figure figcaption {
+  font-family: var(--font-sans);
+  font-size: 9pt;
+  margin-top: 0.5rem;
+}
+.ibm-figure-label { font-weight: 700; }
+figure.ibm-syntax { margin-left: 0; margin-right: 0; }
+figure.ibm-syntax figcaption code { font-size: 8.5pt; }
+.ibm-print-only { display: none; }
+
+@media screen {
+  body { font-size: 15px; }
+  code, .ibm-cmd, .ibm-pt, .ibm-ui { font-size: 13.5px; }
+  .ibm-screen, .ibm-syntax { font-size: 13px; }
+  .ibm-table { font-size: 13.5px; }
+  .ibm-table td code, .ibm-table th code { font-size: 12.5px; }
+  p code, li code, dd code, .ibm-note code { overflow-wrap: anywhere; }
+  .ibm-figure svg { width: var(--sw); min-width: min(var(--smin), var(--sw)); max-width: 100%; }
+}
+@media screen and (min-width: 769px) {
+  .ibm-section > p, .ibm-section > ul, .ibm-section > ol,
+  .ibm-section > dl, .ibm-section > blockquote, .ibm-section > .ibm-note { max-width: 65ch; }
+  .ibm-toc { margin-bottom: 3rem; }
+}
+@media screen and (max-width: 768px) {
+  .ibm-pd { margin-left: 1rem; }
+  .ibm-brand { font-size: 15pt; }
+  .ibm-cover--open .ibm-title { font-size: 22pt; }
+  .ibm-cover-foot { display: block; }
+  .ibm-cover-foot .ibm-pub-number { margin-top: 0.6rem; }
+  .ibm-title { font-size: 19pt; }
+}
+
+@page :first {
+  @top-left { content: none; border-bottom: none; }
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+@page {
+  @top-left { vertical-align: bottom; padding-bottom: 3pt; margin-bottom: 0.3in;
+              margin-left: -1.15in; width: 7.10in; }
+  @bottom-left { vertical-align: top; padding-top: 0.25in; }
+  @bottom-right { vertical-align: top; padding-top: 0.25in; }
+}
+@page ibm-landscape {
+  size: letter landscape;
+  margin: 0.9in 0.8in 0.9in 0.8in;
+  @top-left { margin-left: 0; width: 100%; }
+}
+
+@media print {
+  a { color: inherit; text-decoration: none; }
+  .ibm-screen-only { display: none; }
+  .ibm-print-only { display: block; }
+
+  /* Cover on a page of its own, contents on the next */
+  .ibm-cover { margin-top: 1.6in; page-break-after: always; }
+  .ibm-cover.ibm-cover--open {
+    border-bottom: 0; margin-top: 0.35in; padding: 0; position: relative; height: 8.70in;
+  }
+  .ibm-cover--open .ibm-logo-bar { margin-bottom: 1.05in; }
+  .ibm-cover--open .ibm-title { font-size: 32pt; }
+  .ibm-cover--open .ibm-cover-foot { position: absolute; left: 0; right: 0; bottom: 0; }
+  .ibm-toc { page-break-after: always; }
+  .ibm-toc--short { page-break-after: auto; margin-bottom: 0.4in; }
+  .ibm-toc h2 { margin-top: 0; }
+  .ibm-toc li { font-size: 9pt; line-height: 1.38; }
+  .ibm-toc li.ibm-toc-l1 { margin-top: 0.12rem; }
+  .ibm-toc a { display: block; }
+  .ibm-toc a::after { content: leader(dotted) target-counter(attr(href url), page); font-weight: 400; }
+  .ibm-section:first-child > :first-child { margin-top: 0; }
+
+  /* Long lines wrap instead of running off the sheet */
+  .ibm-screen { white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; }
+  .ibm-screen--fit { font-size: var(--fs, 8pt); padding-left: 0.5rem; padding-right: 0.5rem; }
+  .ibm-wrap { display: inline; }
+  .ibm-table-wrap, .ibm-figure-art { overflow: visible; }
+  .ibm-table thead { display: table-header-group; }
+
+  .ibm-figure svg { width: var(--pw); height: var(--ph); }
+  .ibm-figure--wide { margin-left: -1.15in; }
+  /* Wide figure on a portrait page: art and caption turned 90 degrees counter-clockwise
+     (top of the figure at the left edge). Header and footer are page margin boxes and stay. */
+  .ibm-figure--rotated { position: relative; height: var(--rs); }
+  .ibm-figure--rotated.ibm-figure--alone { page-break-before: always; }
+  .ibm-figure--rotated .ibm-figure-turn {
+    position: absolute; left: 0; top: 0; width: var(--rl);
+    transform-origin: 0 0; transform: translate(0, var(--rl)) rotate(-90deg);
+  }
+  .ibm-figure--landscape, .ibm-lead--landscape { page: ibm-landscape; }
+  .ibm-figure--landscape svg { margin-left: var(--pml); }
+}
+</style>
+</head>
+<body>
+<header class="ibm-cover ibm-cover--open">
+  <div class="ibm-logo-bar"><svg xmlns="http://www.w3.org/2000/svg" class="ibm-logo" role="img" aria-label="Logo" viewBox="3.40 3.40 83.20 58.20" style="width:1.072in;height:0.750in">
+    
+    <rect width="90" height="65" fill="white" />
+    
+    
+    <g transform="translate(45, 30)" fill="#0056b3">
+        
+        <circle cx="0" cy="0" r="8" />
+        
+        <line x1="0" y1="0" x2="-25" y2="-20" stroke="#0056b3" stroke-width="2" />
+        <circle cx="-25" cy="-20" r="5" />
+        
+        <line x1="0" y1="0" x2="25" y2="-20" stroke="#0056b3" stroke-width="2" />
+        <circle cx="25" cy="-20" r="5" />
+        
+        <line x1="0" y1="0" x2="-35" y2="10" stroke="#0056b3" stroke-width="2" />
+        <circle cx="-35" cy="10" r="5" />
+        
+        <line x1="0" y1="0" x2="35" y2="10" stroke="#0056b3" stroke-width="2" />
+        <circle cx="35" cy="10" r="5" />
+        
+        <line x1="0" y1="0" x2="0" y2="25" stroke="#0056b3" stroke-width="2" />
+        <circle cx="0" cy="25" r="5" />
+    </g>
+
+</svg><div class="ibm-doc-type">Documentation</div></div>
+  <h1 class="ibm-title">decode_cer in a container (Podman)</h1>
+  <p class="ibm-subtitle">decode_cer Version 1.4.3</p>
+  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.3 of decode_cer. Generated from container/README.container.md, commit ba02990 (2026-12-16).</p><div class="ibm-pub-number">DCER-0143-09</div></div>
+</header>
+<nav class="ibm-toc ibm-toc--short" aria-label="Contents">
+<h2 id="ibm-contents">Contents</h2>
+<ol>
+<li class="ibm-toc-l1"><a href="#build">Build</a></li>
+<li class="ibm-toc-l2"><a href="#where-the-build-gets-its-packages">Where the build gets its packages</a></li>
+<li class="ibm-toc-l1"><a href="#provision-host-side-read-only-to-the-container">Provision (host side, read-only to the container)</a></li>
+<li class="ibm-toc-l1"><a href="#run">Run</a></li>
+<li class="ibm-toc-l2"><a href="#a-systemd">A. systemd</a></li>
+<li class="ibm-toc-l2"><a href="#b-podman-kube-play">B. podman kube play</a></li>
+<li class="ibm-toc-l2"><a href="#c-control-script-no-systemd">C. Control script, no systemd</a></li>
+<li class="ibm-toc-l1"><a href="#periodic-trust-store-download">Periodic trust-store download</a></li>
+<li class="ibm-toc-l1"><a href="#adding-files-to-the-trust-stores">Adding files to the trust stores</a></li>
+<li class="ibm-toc-l1"><a href="#notes">Notes</a></li>
+</ol>
+</nav>
+<main class="ibm-manual-body">
+<section class="ibm-section">
+<blockquote>
+<p>Quick reference. The full guide — build, config editing, trust files, the
+download schedule, systemd unit installation, ports — is <code>CONTAINER.install.md</code> /
+<code>CONTAINER.install.html</code> in the package root.</p>
+</blockquote>
+<p>An <strong>optional, additive</strong> way to run decode_cer. The tool still installs and runs
+unmodified under AIX/Linux with Apache/mod_perl or plain CGI; nothing here changes
+that. This directory builds an OCI image that runs the tool as a plain CGI (no
+mod_perl) behind httpd+TLS, with the OpenSSL 3.5.9 CLI and its legacy provider
+baked in.</p>
+<p>The image is UBI9-based and runs under Podman on any modern host — the host
+distro only decides which Podman runs it, not the image base.</p>
+<p><strong>Verified-compatible hosts:</strong> RHEL 9, Rocky 10, SLES 15 SP7 (and anything with a
+comparable Podman + kernel). The build itself runs <code>dnf</code>/<code>cpanm</code> <em>inside</em> the
+UBI9 container, so the build host's distro doesn't matter. One host difference is
+handled for you: Rocky/RHEL use <strong>SELinux</strong> (bind mounts get a <code>:Z</code> relabel),
+SLES uses <strong>AppArmor</strong> (no <code>:Z</code>, no <code>chcon</code>). <code>decode_cer-ctl.sh</code> detects which
+and adjusts; on SLES, skip the <code>chcon</code> lines shown below.</p>
+</section>
+<section class="ibm-section">
+<h2 id="build">Build</h2>
+<pre class="ibm-screen ibm-screen--fit" style="--fs:8pt"><code>make container                 # from the package root; builds decode_cer:&lt;version&gt;
+# or directly:
+cd container &amp;&amp; ./build.sh
+WITH_JAVA=1 ./build.sh         # add a JRE so JKS keystores can be read
+OPENSSL_SHA256=&lt;hex&gt; ./build.sh   # verify the OpenSSL source checksum</code></pre>
+<p>Everything generated (staged app files, the OpenSSL source, cpanm, the build
+context) lands under <code>./container/build</code>, which is safe to delete.</p>
+<h3 id="where-the-build-gets-its-packages">Where the build gets its packages</h3>
+<p class="ibm-lead">The build pulls from four places over the network (on the build host):</p>
+<div class="ibm-table-wrap"><table class="ibm-table">
+<thead>
+<tr><th>What</th><th>From</th><th>Fetched by</th></tr>
+</thead>
+<tbody>
+<tr><td>Base image <code class="ibm-nb">ubi9/ubi</code></td><td>registry.access.redhat.com (public, no subscription)</td><td>podman</td></tr>
+<tr><td>OS packages — gcc, make, perl, perl-devel, httpd, mod_ssl, openssl-devel, zlib-devel, …</td><td>the UBI repos baked into the base image (public Red Hat CDN)</td><td><code class="ibm-nb">dnf</code> inside the build</td></tr>
+<tr><td>Perl modules — Crypt::X509, Crypt::OpenSSL::X509/PKCS12, Crypt::PKCS10, CryptX, CGI, IO::Socket::SSL, LWP, …</td><td>CPAN</td><td><code class="ibm-nb">cpanm</code> inside the build</td></tr>
+<tr><td>OpenSSL 3.5.9 source + cpanm</td><td>github.com / cpanmin.us</td><td><code class="ibm-nb">build.sh</code> (or drop them in locally)</td></tr>
+</tbody>
+</table></div>
+<p>No Red Hat subscription is needed — UBI repositories are public.</p>
+<p class="ibm-lead"><strong>Behind a proxy (your case):</strong> export the proxy before building and Podman
+forwards it into the build automatically, where <code>dnf</code>, <code>curl</code> and <code>cpanm</code> all
+honor it:</p>
+<pre class="ibm-screen ibm-screen--fit" style="--fs:8pt"><code>export HTTPS_PROXY=http://proxy.acme.com:3128 HTTP_PROXY=http://proxy.acme.com:3128
+export NO_PROXY=localhost,127.0.0.1,.acme.com
+make container</code></pre>
+<p><strong>Air-gapped build:</strong> drop <code>openssl-3.5.9.tar.gz</code> and <code>cpanm</code> into <code>./container</code>
+(used as-is, no download), and point <code>dnf</code>/<code>cpanm</code> at your internal RPM mirror
+and CPAN mirror. The two downloads <code>build.sh</code> would otherwise do are then skipped.</p>
+</section>
+<section class="ibm-section">
+<h2 id="provision-host-side-read-only-to-the-container">Provision (host side, read-only to the container)</h2>
+<pre class="ibm-screen ibm-screen--fit" style="--fs:8pt"><code>mkdir -p /etc/decode_cer/tls /etc/decode_cer/customer-trusted-ca.d
+cp decode_cer.cfg.container        /etc/decode_cer/decode_cer.cfg   # edit it
+cp server.crt server.key           /etc/decode_cer/tls/             # your internal CA
+cp acme-root-ca1.pem               /etc/decode_cer/customer-trusted-ca.d/
+# RHEL/SLES with SELinux:
+chcon -Rt container_file_t /etc/decode_cer</code></pre>
+<p class="ibm-lead">Three stores, three different homes — this matters (see below):</p>
+<div class="ibm-table-wrap"><table class="ibm-table">
+<thead>
+<tr><th>Store</th><th>Where</th><th>Writable by app?</th></tr>
+</thead>
+<tbody>
+<tr><td>CA completion cache + downloaded public bundles</td><td>persistent <strong>volume</strong> <code class="ibm-nb">/www/certcache</code></td><td>yes</td></tr>
+<tr><td>Internal CA <strong>trust anchors</strong></td><td>read-only mount <code>/<wbr>etc/<wbr>decode_<wbr>cer/<wbr>customer-<wbr>trusted-<wbr>ca.<wbr>d</code></td><td>no (admin only)</td></tr>
+<tr><td>Config, TLS cert/key</td><td>read-only mounts</td><td>no</td></tr>
+</tbody>
+</table></div>
+</section>
+<section class="ibm-section">
+<h2 id="run">Run</h2>
+<p>httpd listens on 8443; front it with 443 at your reverse proxy or firewall.</p>
+<h3 id="a-systemd">A. systemd</h3>
+<p>Two interchangeable ways — pick one:</p>
+<p class="ibm-lead"><strong>Quadlet</strong> (Podman &gt;= 4.4, declarative):</p>
+<pre class="ibm-screen ibm-screen--fit" style="--fs:8.5pt"><code>cp decode_cer.container decode_cer-cache.volume ~/.config/containers/systemd/
+systemctl --user daemon-reload
+systemctl --user start decode_cer</code></pre>
+<p class="ibm-lead"><strong>Classic service</strong> (any Podman; same on SLES 15 SP7 and Rocky 10):</p>
+<pre class="ibm-screen ibm-screen--fit" style="--fs:8.5pt"><code>install -m 0755 decode_cer-ctl.sh /usr/local/bin/decode_cer-ctl.sh
+install -m 0644 decode_cer.service /etc/systemd/system/decode_cer.service
+systemctl daemon-reload
+systemctl enable --now decode_cer
+systemctl status decode_cer         # start | stop | restart | reload likewise</code></pre>
+<p>Settings (image tag, <code>SERVER_NAME</code>, port, mount paths, <code>PRIME_SCHEDULE</code>) come from
+<code>/etc/decode_cer/decode_cer.env</code>; see <code>decode_cer-ctl.sh</code> for the variable names.</p>
+<h3 id="b-podman-kube-play">B. podman kube play</h3>
+<pre class="ibm-screen ibm-screen--fit" style="--fs:8.5pt"><code>podman kube play decode_cer-kube.yaml      # edit cfg + schedule inline first
+podman kube down decode_cer-kube.yaml</code></pre>
+<h3 id="c-control-script-no-systemd">C. Control script, no systemd</h3>
+<pre class="ibm-screen"><code>./decode_cer-ctl.sh start      # detached, auto-restart
+./decode_cer-ctl.sh status
+./decode_cer-ctl.sh logs
+./decode_cer-ctl.sh stop
+./decode_cer-ctl.sh prime       # refresh the trust stores now</code></pre>
+<p>It creates the cache volume if missing and applies <code>:Z</code> only on SELinux hosts.</p>
+</section>
+<section class="ibm-section">
+<h2 id="periodic-trust-store-download">Periodic trust-store download</h2>
+<p class="ibm-lead">The public trust stores (Mozilla/Chrome/Microsoft/Apple) are refreshed by
+<code>prime_trust.pl</code>. Two ways to schedule it, both with a <strong>configurable time</strong>:</p>
+<ul>
+<li><strong>In-container:</strong> set <code>PRIME_SCHEDULE=HH:MM</code> (container <code>TZ</code>) in the kube YAML,
+the Quadlet unit, or the run command. <code>PRIME_ON_START=1</code> also runs it at start.</li>
+<li><strong>Host-scheduled:</strong> use <code>decode_cer-prime.container</code> + <code>decode_cer-prime.timer</code>
+(the time is <code>OnCalendar</code> in the <code>.timer</code>), and leave <code>PRIME_SCHEDULE</code> unset.</li>
+</ul>
+<p>Either way the downloader runs as the web user and reads <code>CA_CACHE</code> and the proxy
+straight from the mounted <code>decode_cer.cfg</code> (via <code>prime_trust.pl --config</code>), so the
+downloader and the web app can never drift onto a different cache dir or proxy.
+It writes only into the persistent cache volume and never touches your internal
+trust anchors.</p>
+</section>
+<section class="ibm-section">
+<h2 id="adding-files-to-the-trust-stores">Adding files to the trust stores</h2>
+<p><strong>To TRUST an internal CA root</strong> (so your internal certs validate as trusted):
+drop its PEM into the internal-CA trust directory —</p>
+<pre class="ibm-screen ibm-screen--fit" style="--fs:8pt"><code>cp acme-root-ca1.pem /etc/decode_cer/customer-trusted-ca.d/     # one root per file
+chcon -t container_file_t /etc/decode_cer/customer-trusted-ca.d/acme-root-ca1.pem</code></pre>
+<p>This is the admin-owned, <strong>read-only</strong> store (<code>CUSTOMER_TRUSTED_CA_DIR</code>). Keeping
+it read-only to the web user is a security requirement: anyone who could write
+here could have their own root trusted. To untrust a root, remove its file. No
+rebuild or restart needed.</p>
+<p class="ibm-lead"><strong>To help chain completion with an internal intermediate</strong> (fill a "dashed"
+node): this is usually automatic — decode any cert that carries the intermediate
+and it is harvested into the cache. To seed one manually into the writable cache
+volume:</p>
+<pre class="ibm-screen ibm-screen--fit" style="--fs:8pt"><code>podman cp intermediate.pem decode_cer:/www/certcache/     # any name but *_trust.pem</code></pre>
+<p>The completion cache grants <strong>no trust</strong> — it only lets a chain be drawn;
+trust is always decided against the trust-anchor stores above.</p>
+</section>
+<section class="ibm-section">
+<h2 id="notes">Notes</h2>
+<ul>
+<li><strong>No app auth by design</strong> — nothing is stored server-side beyond the cached
+public intermediates/roots. Put the container behind your network ACL / reverse
+proxy; do not expose it to untrusted networks.</li>
+<li><strong>JKS</strong> support needs <code>WITH_JAVA=1</code> at build time (pulls a headless JRE).
+Everything else works without Java.</li>
+<li><strong>Two OpenSSLs on purpose:</strong> httpd TLS and the Perl modules use the system
+OpenSSL; the app's CLI operations (PFX/PKCS12, s_client, CSR) use the 3.5.9
+build at <code>/usr/local/openssl</code> with the legacy provider. Mirrors the AIX layout.</li>
+<li><strong>Slimming:</strong> the image is single-stage and keeps its build toolchain. A
+multi-stage split (compile OpenSSL + CPAN in a builder, copy into a runtime
+base) roughly halves the size; left out of v1 for build reliability.</li>
+</ul>
+</section>
+</main>
+</body>
+</html>

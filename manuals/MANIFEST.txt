@@ -1,0 +1,66 @@
+project	document	title	pages_a4	pages_letter
+-------	--------	-----	-----	-----
+decode_cer	README.md	decode_cer	87	91
+decode_cer	CHANGELOG.md	Changelog	32	33
+decode_cer	CONTAINER.install.md	decode_cer in a container	21	23
+decode_cer	container/README.container.md	decode_cer in a container (Podman)	6	6
+decode_cer	ct-logs/README.md	CT log-list signing key (for SCT signature verification)	3	3
+decode_cer	DEVELOPER.md	decode_cer internals (DEVELOPER.md)	18	19
+decode_cer	Features.md	decode_cer — Feature Overview	13	14
+decode_cer	help-pdf.md	Printable A3 diagrams (`./help/*.pdf`)	4	4
+decode_cer	INSTALL-additional-Perl-modules-SLES15-SP7.md	Installing the Perl prerequisites on SLES 15 SP7 from a repository	7	8
+decode_cer	SECURITY.md	Security policy	2	3
+decode_cer	style.md	decode_cer — comment style	5	5
+fetchconfig	README.md	fetchconfig -- README / Documentation	75	79
+fetchconfig	CHANGES.md	fetchconfig -- Changes	25	27
+fetchconfig	contrib/windows/README.windows.md	fetchconfig -- Windows Ports	3	3
+fetchconfig	DEPENDENCIES.md	fetchconfig -- Dependencies	11	11
+fetchconfig	DEVELOPER-GUIDE.md	fetchconfig -- Developer Guide	31	33
+fetchconfig	How-To-add-a-model.md	fetchconfig -- How to Add a Device Model	16	16
+fetchconfig	LICENSE-ADDITIONS.md	fetchconfig -- Supplemental Disclaimer	3	3
+fetchconfig	LICENSE.md	fetchconfig -- GNU General Public License, Version 2	7	7
+fetchconfig	QUICK-INSTALL.md	fetchconfig -- Quick Install	4	4
+fetchconfig	README.fc-snmp-inventory.md	fetchconfig -- SNMP Inventory Probe (`fc-snmp-inventory.pl`)	9	9
+fetchconfig	README.generic-model.md	fetchconfig -- Generic Model & Template Engine	16	16
+fetchconfig	README.record-session.md	fetchconfig -- Session Capture Tool (record-session.pl)	4	5
+fetchconfig	README.template_engine.md	fetchconfig -- Template Engine	13	13
+fetchconfig	templates/3com-msr.md	3com-msr template -- state machine	6	6
+fetchconfig	templates/acme.md	acme template -- state machine	4	5
+fetchconfig	templates/aruba-cx-ssh.md	aruba-cx-ssh template -- state machine	4	4
+fetchconfig	templates/cisco-asa.md	cisco-asa template -- state machine	5	5
+fetchconfig	templates/cisco-cat.md	cisco-cat template -- state machine	5	5
+fetchconfig	templates/cisco-ios.md	cisco-ios template -- state machine	5	6
+fetchconfig	templates/cisco-iosxr.md	cisco-iosxr template -- state machine	5	5
+fetchconfig	templates/cisco-pix.md	cisco-pix template -- state machine	5	5
+fetchconfig	templates/cisco-sg300.md	cisco-sg300 template -- state machine	5	5
+fetchconfig	templates/comware-ssh.md	comware-ssh template -- state machine	4	4
+fetchconfig	templates/coriant-8600.md	coriant-8600 template -- state machine	5	5
+fetchconfig	templates/dell.md	dell template -- state machine	5	5
+fetchconfig	templates/dmswitch.md	dmswitch template -- state machine	5	5
+fetchconfig	templates/fortigate.md	fortigate template -- state machine	5	5
+fetchconfig	templates/hirschmann.md	hirschmann template -- state machine	5	5
+fetchconfig	templates/junos.md	junos template -- state machine	5	5
+fetchconfig	templates/mediant.md	mediant template -- state machine	4	5
+fetchconfig	templates/mikrotik.md	mikrotik template -- state machine	4	5
+fetchconfig	templates/nec-univerge-ix.md	nec-univerge-ix template -- state machine	5	5
+fetchconfig	templates/nexus-ssh.md	nexus-ssh template -- state machine	4	4
+fetchconfig	templates/parks.md	parks template -- state machine	5	5
+fetchconfig	templates/planet-ssh.md	planet-ssh template -- state machine	5	5
+fetchconfig	templates/procurve.md	procurve template -- state machine	6	5
+fetchconfig	templates/riverstone.md	riverstone template -- state machine	5	5
+fetchconfig	templates/tellabs-msr.md	tellabs-msr template -- state machine	5	5
+fetchconfig	templates/terayon-os.md	terayon-os template -- state machine	5	5
+fetchconfig	templates/zyxel.md	zyxel template -- state machine	5	5
+fetchconfig-web	README.md	fetchconfig-web -- README / Documentation	67	69
+fetchconfig-web	CHANGES.md	fetchconfig-web -- Change Log	32	34
+fetchconfig-web	COPYING.md	fetchconfig-web -- Third-Party Licenses	4	5
+fetchconfig-web	DEVELOPER.md	fetchconfig-web -- Technical / Developer Documentation	41	44
+fetchconfig-web	INSTALL.md	fetchconfig-web -- Installation	45	49
+fetchconfig-web	LICENSE-ADDITIONS.md	fetchconfig-web -- Additional Terms	3	3
+fetchconfig-web	LICENSE.md	GNU General Public License, Version 3	11	11
+fetchconfig-web	PRIVACY.md	fetchconfig-web -- Data Privacy (GDPR)	6	6
+fetchconfig-web	QUICK-INSTALL.md	fetchconfig-web -- Quick install	4	4
+fetchconfig-web	README.imageconvert.md	imageconvert.pl -- encode an image as a base64 blob for embedding in Perl	4	4
+fetchconfig-web	render-doc.md	render-doc.py	4	5
+fetchconfig-web	SECURITY.md	Security Policy	2	2
+md2ibm	md2ibm.md	md2ibm -- Markdown to technical-manual HTML and PDF	18	20

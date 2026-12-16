@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>decode_cer — Feature Overview: decode_cer Version 1.4.3</title>
+<meta name="author" content="Rainer Tammer">
+<meta name="generator" content="md2ibm.py">
+<style>
+:root {
+  --ibm-blue: #0056b3;
+  --ibm-ink: #000000;
+  --ibm-bg: #ffffff;
+  --ibm-screen-bg: #f4f4f4;
+  --ibm-border: #888888;
+  --font-sans: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Times New Roman", Times, Georgia, serif;
+  --font-mono: "Courier New", Courier, monospace;
+  --margin-left-col: 13rem;
+}
+
+@page {
+  size: letter;
+  margin: 0.9in 0.8in 0.9in 1.75in;
+  @top-left {
+    content: string(chapter-title);
+    font-family: var(--font-sans);
+    font-size: 8.5pt;
+    border-bottom: 0.5pt solid #000;
+    width: 100%;
+  }
+  @bottom-left {
+    content: "© Copyright Rainer Tammer 2021, 2026";
+    font-family: var(--font-sans);
+    font-size: 8pt;
+  }
+  @bottom-right {
+    content: counter(page);
+    font-family: var(--font-sans);
+    font-weight: bold;
+    font-size: 9pt;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--ibm-bg);
+  color: var(--ibm-ink);
+  font-family: var(--font-serif);
+  font-size: 10.5pt;
+  line-height: 1.45;
+  margin: 0 auto;
+  max-width: 56rem;
+  padding: 2rem 2rem 4rem calc(var(--margin-left-col) + 2rem);
+}
+
+/* Cover Header */
+.ibm-cover {
+  margin-left: calc(-1 * var(--margin-left-col));
+  border-top: 6pt solid var(--ibm-blue);
+  border-bottom: 2pt solid var(--ibm-ink);
+  padding: 1.5rem 0 1.25rem 0;
+  margin-bottom: 2.5rem;
+}
+
+.ibm-brand {
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-size: 20pt;
+  letter-spacing: 0.12em;
+  color: var(--ibm-blue);
+  margin-bottom: 0.25rem;
+}
+
+.ibm-doc-type {
+  font-family: var(--font-sans);
+  font-size: 9pt;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1.5rem;
+}
+
+.ibm-title {
+  font-family: var(--font-sans);
+  font-size: 22pt;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 0.5rem 0;
+}
+
+.ibm-subtitle {
+  font-family: var(--font-sans);
+  font-size: 12pt;
+  font-weight: 400;
+  margin: 0 0 1.5rem 0;
+}
+
+.ibm-pub-number {
+  font-family: var(--font-mono);
+  font-size: 9.5pt;
+  font-weight: bold;
+}
+
+/* Outdented Headings & Rules */
+h2 {
+  string-set: chapter-title content();
+  font-family: var(--font-sans);
+  font-size: 14pt;
+  font-weight: 700;
+  margin: 2.25rem 0 0.75rem calc(-1 * var(--margin-left-col));
+  padding-top: 0.4rem;
+  border-top: 1.25pt solid var(--ibm-ink);
+  page-break-after: avoid;
+}
+
+h3 {
+  font-family: var(--font-sans);
+  font-size: 11.5pt;
+  font-weight: 700;
+  margin: 1.5rem 0 0.5rem calc(-1 * var(--margin-left-col));
+  page-break-after: avoid;
+}
+
+h4 {
+  font-family: var(--font-sans);
+  font-size: 10.5pt;
+  font-weight: 700;
+  margin: 1.1rem 0 0.35rem 0;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 0.75rem 0;
+}
+
+/* Inline Code & UI Elements */
+code, .ibm-cmd {
+  font-family: var(--font-mono);
+  font-size: 9.5pt;
+}
+
+.ibm-ui {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 9.5pt;
+}
+
+/* Screen & Railroad Syntax Blocks */
+.ibm-screen {
+  background: var(--ibm-screen-bg);
+  border: 0.75pt solid var(--ibm-border);
+  font-family: var(--font-mono);
+  font-size: 9pt;
+  line-height: 1.35;
+  padding: 0.65rem 0.85rem;
+  margin: 0.9rem 0;
+  overflow-x: auto;
+  page-break-inside: avoid;
+}
+
+.ibm-syntax {
+  background: transparent;
+  border-left: 2pt solid var(--ibm-ink);
+  font-family: var(--font-mono);
+  font-size: 9pt;
+  line-height: 1.25;
+  padding: 0.4rem 0 0.4rem 0.75rem;
+  margin: 0.9rem 0;
+  overflow-x: auto;
+  page-break-inside: avoid;
+}
+
+/* Admonitions (Note, Attention, Caution, Danger) */
+.ibm-note {
+  border-top: 1pt solid var(--ibm-ink);
+  border-bottom: 1pt solid var(--ibm-ink);
+  padding: 0.55rem 0;
+  margin: 1rem 0;
+  page-break-inside: avoid;
+}
+
+.ibm-note--danger,
+.ibm-note--caution {
+  border: 1.5pt solid var(--ibm-ink);
+  padding: 0.65rem 0.8rem;
+}
+
+.ibm-note-label {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 9.5pt;
+  margin-right: 0.4rem;
+}
+
+/* Parameter Lists */
+.ibm-parml {
+  margin: 0.75rem 0;
+}
+
+.ibm-pt {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 9.5pt;
+  margin-top: 0.5rem;
+}
+
+.ibm-pd {
+  margin: 0.15rem 0 0.5rem 1.5rem;
+}
+
+/* Tables */
+.ibm-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 9.5pt;
+  page-break-inside: avoid;
+}
+
+.ibm-table th {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  text-align: left;
+  border-top: 1.5pt solid var(--ibm-ink);
+  border-bottom: 1pt solid var(--ibm-ink);
+  padding: 0.4rem 0.5rem;
+}
+
+.ibm-table td {
+  vertical-align: top;
+  border-bottom: 0.5pt solid #cccccc;
+  padding: 0.4rem 0.5rem;
+}
+
+.ibm-table tbody tr:last-child td {
+  border-bottom: 1.5pt solid var(--ibm-ink);
+}
+
+/* Responsive fallback for narrow screens */
+@media screen and (max-width: 768px) {
+  body {
+    padding: 1.25rem;
+  }
+  .ibm-cover, h2, h3 {
+    margin-left: 0;
+  }
+}
+
+@media print {
+  body {
+    max-width: none;
+    padding: 0;
+  }
+  .ibm-cover, h2, h3 {
+    margin-left: -1.15in;
+  }
+}
+
+/* ==========================================================================
+   Extensions (not part of the reference sheet): contents, figures, lists,
+   long-block pagination, screen sizes from the type rules, link colours.
+   ========================================================================== */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+h1, h2, h3, h4, .ibm-table th, .ibm-note-label { letter-spacing: -0.01em; }
+h1 code, h2 code, h3 code, h4 code { font-size: 0.92em; font-weight: 700; }
+
+a { color: var(--ibm-blue); }
+hr { border: 0; border-top: 0.5pt solid var(--ibm-ink); margin: 1.5rem 0; }
+ul, ol { margin: 0 0 0.75rem 0; padding-left: 1.35rem; }
+li { margin: 0 0 0.3rem 0; }
+li > ul, li > ol { margin: 0.3rem 0 0.3rem 0; }
+ul ul { list-style: "\2013\00a0\00a0"; }
+li > p { margin-bottom: 0.35rem; }
+blockquote { margin: 0.9rem 0 0.9rem 1.5rem; }
+img { max-width: 100%; height: auto; }
+p, li, dd { orphans: 2; widows: 2; }
+.ibm-lead { page-break-after: avoid; }
+
+/* Cover extras */
+.ibm-logo-bar { line-height: 1.1; }
+.ibm-logo { float: right; margin: 0 0 0.5rem 1.5rem; }
+.ibm-title { color: var(--ibm-blue); }
+
+/* Open title page (default): label and logo on top, large title, no frame */
+.ibm-cover.ibm-cover--open {
+  border-top: 0; border-bottom: 0.5pt solid var(--ibm-ink); padding: 0.5rem 0 1.25rem 0;
+}
+.ibm-cover--open .ibm-logo-bar { min-height: 0.8in; margin-bottom: 2.25rem; }
+.ibm-cover--open .ibm-doc-type { margin: 0; padding-top: 0.24in; }
+.ibm-cover--open .ibm-brand { font-size: 12pt; margin: 0; padding-top: 0.1in; }
+.ibm-cover--open .ibm-brand + .ibm-doc-type { padding-top: 0.05in; }
+.ibm-cover--open .ibm-title { font-size: 30pt; margin-bottom: 0.9rem; }
+.ibm-cover--open .ibm-subtitle { font-size: 13pt; max-width: 34rem; margin-bottom: 2.5rem; }
+.ibm-cover-foot { display: flex; justify-content: space-between; align-items: flex-end; }
+.ibm-cover-foot .ibm-edition { margin: 0 2rem 0 0; }
+.ibm-cover-foot .ibm-pub-number { font-size: 8.5pt; font-weight: normal; white-space: nowrap; margin-left: auto; }
+.ibm-edition {
+  font-family: var(--font-sans);
+  font-size: 8.5pt;
+  margin: 0.9rem 0 0 0;
+  max-width: 34rem;
+}
+
+/* Contents */
+.ibm-toc ol { list-style: none; margin: 0 0 2rem 0; padding: 0; }
+.ibm-toc li { margin: 0; font-family: var(--font-sans); font-size: 9.5pt; line-height: 1.5; }
+.ibm-toc li.ibm-toc-l1 { font-weight: 700; margin-top: 0.3rem; }
+.ibm-toc li.ibm-toc-l2 { padding-left: 1.25rem; }
+.ibm-toc li.ibm-toc-part {
+  font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+  border-bottom: 0.5pt solid var(--ibm-ink); margin: 0.9rem 0 0.2rem 0; page-break-after: avoid;
+}
+.ibm-toc li.ibm-toc-part:first-child { margin-top: 0; }
+.ibm-toc a { color: inherit; text-decoration: none; }
+.ibm-toc a:hover { text-decoration: underline; }
+
+/* Notices: block variant, and the remaining notice types */
+.ibm-note-text > p:first-child { display: inline; }
+div.ibm-note-text { display: contents; }
+div.ibm-note-text > :last-child { margin-bottom: 0; }
+div.ibm-note-text > p:first-child + * { margin-top: 0.5rem; }
+.ibm-note--danger .ibm-note-label,
+.ibm-note--caution .ibm-note-label { text-transform: uppercase; }
+
+/* Parameter lists: glossary-style (non-code) terms are set in sans */
+.ibm-pt code { font-weight: 700; }
+.ibm-pt--term { font-family: var(--font-sans); }
+.ibm-pt { page-break-after: avoid; }
+.ibm-pq { font-family: var(--font-sans); font-weight: 400; font-size: 8.5pt; margin-left: 0.6em; }
+.ibm-pq code { font-size: 8.5pt; font-weight: 400; }
+.ibm-flags > .ibm-pt { margin-top: 0.9rem; }
+
+/* Numbered notes ("[^N]: text" definitions) and their references */
+.ibm-fnref { font-family: var(--font-sans); font-size: 0.7em; line-height: 0; }
+.ibm-fnref a { text-decoration: none; }
+.ibm-fn { margin: 0.75rem 0 1rem 0; font-size: 9.5pt; }
+.ibm-fn-label { font-family: var(--font-sans); font-weight: 700; font-size: 9.5pt; margin: 0 0 0.3rem 0; }
+.ibm-fn ol { margin: 0; padding-left: 1.6rem; }
+.ibm-fn li { margin-bottom: 0.3rem; }
+.ibm-fn code { font-size: 8.5pt; }
+
+/* Check-box lists */
+ul.ibm-tasks { list-style: none; padding-left: 0.2rem; }
+li.ibm-task { list-style: none; }
+.ibm-box {
+  display: inline-block; width: 8pt; height: 8pt; border: 0.75pt solid var(--ibm-ink);
+  margin-right: 5pt; vertical-align: -1pt; text-align: center;
+  font: 700 7pt/7pt Helvetica, Arial, sans-serif;
+}
+
+/* Exit / return code lists */
+.ibm-exit { border-collapse: collapse; margin: 0.35rem 0 0.75rem 0; }
+.ibm-exit th {
+  font-family: var(--font-mono); font-weight: 700; font-size: 9.5pt;
+  text-align: right; vertical-align: top; white-space: nowrap; padding: 0.1rem 0.8rem 0.1rem 0;
+}
+.ibm-exit td { vertical-align: top; padding: 0.1rem 0; }
+.ibm-exit tr { page-break-inside: avoid; }
+.ibm-pd > :last-child { margin-bottom: 0; }
+
+/* Tables */
+.ibm-table-wrap { overflow-x: auto; margin: 1rem 0; }
+.ibm-table-wrap > .ibm-table { margin: 0; }
+.ibm-table td code, .ibm-table th code { font-size: 8.5pt; }
+.ibm-table code.ibm-brk { overflow-wrap: anywhere; }
+.ibm-table code.ibm-nb { white-space: nowrap; }
+.ibm-table tr { page-break-inside: avoid; }
+.ibm-table--long { page-break-inside: auto; }
+.ibm-table--dense th, .ibm-table--dense td { padding-left: 0.3rem; padding-right: 0.3rem; }
+.ibm-table--dense th code { font-size: 8pt; }
+.ibm-table--facts { width: auto; min-width: 60%; }
+.ibm-table--facts th {
+  border-top: 0; border-bottom: 0.5pt solid #cccccc; white-space: nowrap; padding-right: 1.5rem;
+}
+.ibm-table--facts tr:first-child > * { border-top: 1.5pt solid var(--ibm-ink); }
+.ibm-table--facts tbody tr:last-child > th { border-bottom: 1.5pt solid var(--ibm-ink); }
+
+/* Screen blocks */
+.ibm-screen code, .ibm-syntax code { font-size: inherit; }
+.ibm-screen--long { page-break-inside: auto; }
+.ibm-wrap { display: none; }                 /* print-only line break inside an overlong line */
+
+/* Figures (line art rendered from diagram source) */
+.ibm-figure { margin: 1.1rem 0 1.25rem 0; page-break-inside: avoid; }
+.ibm-figure-art { overflow-x: auto; }
+.ibm-figure svg { display: block; height: auto; }
+.ibm-figure figcaption {
+  font-family: var(--font-sans);
+  font-size: 9pt;
+  margin-top: 0.5rem;
+}
+.ibm-figure-label { font-weight: 700; }
+figure.ibm-syntax { margin-left: 0; margin-right: 0; }
+figure.ibm-syntax figcaption code { font-size: 8.5pt; }
+.ibm-print-only { display: none; }
+
+@media screen {
+  body { font-size: 15px; }
+  code, .ibm-cmd, .ibm-pt, .ibm-ui { font-size: 13.5px; }
+  .ibm-screen, .ibm-syntax { font-size: 13px; }
+  .ibm-table { font-size: 13.5px; }
+  .ibm-table td code, .ibm-table th code { font-size: 12.5px; }
+  p code, li code, dd code, .ibm-note code { overflow-wrap: anywhere; }
+  .ibm-figure svg { width: var(--sw); min-width: min(var(--smin), var(--sw)); max-width: 100%; }
+}
+@media screen and (min-width: 769px) {
+  .ibm-section > p, .ibm-section > ul, .ibm-section > ol,
+  .ibm-section > dl, .ibm-section > blockquote, .ibm-section > .ibm-note { max-width: 65ch; }
+  .ibm-toc { margin-bottom: 3rem; }
+}
+@media screen and (max-width: 768px) {
+  .ibm-pd { margin-left: 1rem; }
+  .ibm-brand { font-size: 15pt; }
+  .ibm-cover--open .ibm-title { font-size: 22pt; }
+  .ibm-cover-foot { display: block; }
+  .ibm-cover-foot .ibm-pub-number { margin-top: 0.6rem; }
+  .ibm-title { font-size: 19pt; }
+}
+
+@page :first {
+  @top-left { content: none; border-bottom: none; }
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+@page {
+  @top-left { vertical-align: bottom; padding-bottom: 3pt; margin-bottom: 0.3in;
+              margin-left: -1.15in; width: 7.10in; }
+  @bottom-left { vertical-align: top; padding-top: 0.25in; }
+  @bottom-right { vertical-align: top; padding-top: 0.25in; }
+}
+@page ibm-landscape {
+  size: letter landscape;
+  margin: 0.9in 0.8in 0.9in 0.8in;
+  @top-left { margin-left: 0; width: 100%; }
+}
+
+@media print {
+  a { color: inherit; text-decoration: none; }
+  .ibm-screen-only { display: none; }
+  .ibm-print-only { display: block; }
+
+  /* Cover on a page of its own, contents on the next */
+  .ibm-cover { margin-top: 1.6in; page-break-after: always; }
+  .ibm-cover.ibm-cover--open {
+    border-bottom: 0; margin-top: 0.35in; padding: 0; position: relative; height: 8.70in;
+  }
+  .ibm-cover--open .ibm-logo-bar { margin-bottom: 1.05in; }
+  .ibm-cover--open .ibm-title { font-size: 32pt; }
+  .ibm-cover--open .ibm-cover-foot { position: absolute; left: 0; right: 0; bottom: 0; }
+  .ibm-toc { page-break-after: always; }
+  .ibm-toc--short { page-break-after: auto; margin-bottom: 0.4in; }
+  .ibm-toc h2 { margin-top: 0; }
+  .ibm-toc li { font-size: 9pt; line-height: 1.38; }
+  .ibm-toc li.ibm-toc-l1 { margin-top: 0.12rem; }
+  .ibm-toc a { display: block; }
+  .ibm-toc a::after { content: leader(dotted) target-counter(attr(href url), page); font-weight: 400; }
+  .ibm-section:first-child > :first-child { margin-top: 0; }
+
+  /* Long lines wrap instead of running off the sheet */
+  .ibm-screen { white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; }
+  .ibm-screen--fit { font-size: var(--fs, 8pt); padding-left: 0.5rem; padding-right: 0.5rem; }
+  .ibm-wrap { display: inline; }
+  .ibm-table-wrap, .ibm-figure-art { overflow: visible; }
+  .ibm-table thead { display: table-header-group; }
+
+  .ibm-figure svg { width: var(--pw); height: var(--ph); }
+  .ibm-figure--wide { margin-left: -1.15in; }
+  /* Wide figure on a portrait page: art and caption turned 90 degrees counter-clockwise
+     (top of the figure at the left edge). Header and footer are page margin boxes and stay. */
+  .ibm-figure--rotated { position: relative; height: var(--rs); }
+  .ibm-figure--rotated.ibm-figure--alone { page-break-before: always; }
+  .ibm-figure--rotated .ibm-figure-turn {
+    position: absolute; left: 0; top: 0; width: var(--rl);
+    transform-origin: 0 0; transform: translate(0, var(--rl)) rotate(-90deg);
+  }
+  .ibm-figure--landscape, .ibm-lead--landscape { page: ibm-landscape; }
+  .ibm-figure--landscape svg { margin-left: var(--pml); }
+}
+</style>
+</head>
+<body>
+<header class="ibm-cover ibm-cover--open">
+  <div class="ibm-logo-bar"><svg xmlns="http://www.w3.org/2000/svg" class="ibm-logo" role="img" aria-label="Logo" viewBox="3.40 3.40 83.20 58.20" style="width:1.072in;height:0.750in">
+    
+    <rect width="90" height="65" fill="white" />
+    
+    
+    <g transform="translate(45, 30)" fill="#0056b3">
+        
+        <circle cx="0" cy="0" r="8" />
+        
+        <line x1="0" y1="0" x2="-25" y2="-20" stroke="#0056b3" stroke-width="2" />
+        <circle cx="-25" cy="-20" r="5" />
+        
+        <line x1="0" y1="0" x2="25" y2="-20" stroke="#0056b3" stroke-width="2" />
+        <circle cx="25" cy="-20" r="5" />
+        
+        <line x1="0" y1="0" x2="-35" y2="10" stroke="#0056b3" stroke-width="2" />
+        <circle cx="-35" cy="10" r="5" />
+        
+        <line x1="0" y1="0" x2="35" y2="10" stroke="#0056b3" stroke-width="2" />
+        <circle cx="35" cy="10" r="5" />
+        
+        <line x1="0" y1="0" x2="0" y2="25" stroke="#0056b3" stroke-width="2" />
+        <circle cx="0" cy="25" r="5" />
+    </g>
+
+</svg><div class="ibm-doc-type">Documentation</div></div>
+  <h1 class="ibm-title">decode_cer — Feature Overview</h1>
+  <p class="ibm-subtitle">decode_cer Version 1.4.3</p>
+  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.3 of decode_cer. Generated from Features.md, commit ba02990 (2026-12-16).</p><div class="ibm-pub-number">DCER-0143-04</div></div>
+</header>
+<nav class="ibm-toc" aria-label="Contents">
+<h2 id="ibm-contents">Contents</h2>
+<ol>
+<li class="ibm-toc-l1"><a href="#the-tools">The tools</a></li>
+<li class="ibm-toc-l1"><a href="#input--formats">Input &amp; formats</a></li>
+<li class="ibm-toc-l1"><a href="#what-it-decodes">What it decodes</a></li>
+<li class="ibm-toc-l1"><a href="#validation--checks">Validation &amp; checks</a></li>
+<li class="ibm-toc-l2"><a href="#revocation">Revocation</a></li>
+<li class="ibm-toc-l1"><a href="#chain-handling">Chain handling</a></li>
+<li class="ibm-toc-l1"><a href="#jwk--jwks-viewer">JWK / JWKS viewer</a></li>
+<li class="ibm-toc-l1"><a href="#live-server-check-tls-inspector">Live server check (TLS inspector)</a></li>
+<li class="ibm-toc-l1"><a href="#cms--pkcs7-decoder">CMS / PKCS#7 decoder</a></li>
+<li class="ibm-toc-l1"><a href="#trust-store--cache-browsing">Trust store &amp; cache browsing</a></li>
+<li class="ibm-toc-l1"><a href="#conversion--download">Conversion &amp; download</a></li>
+<li class="ibm-toc-l1"><a href="#email-a-request-opt-in">Email a request <em>(opt-in)</em></a></li>
+<li class="ibm-toc-l1"><a href="#deployment">Deployment</a></li>
+<li class="ibm-toc-l1"><a href="#security-highlights">Security highlights</a></li>
+<li class="ibm-toc-l1"><a href="#helper-scripts">Helper scripts</a></li>
+</ol>
+</nav>
+<main class="ibm-manual-body">
+<section class="ibm-section">
+<p><strong>decode_cer</strong> (the <em>Certificate Toolbox</em>) is a self-hosted, web-based X.509
+toolbox written in Perl (CGI or mod_perl). It decodes and validates certificates,
+keys, CSRs, CRLs, PKCS#12/PFX and Java keystores, inspects live TLS servers,
+reads JSON Web Keys, and converts between formats — all server-side, with no
+external service calls and no client-side crypto. It runs natively on AIX and
+Linux, or as a Podman container.</p>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <span class="ibm-note-text"><strong>Scope.</strong> decode_cer is an <em>inspection</em> toolbox — not a certificate authority
+and not a browser. Its trust verdict is <strong>store membership + a signature-verified
+chain + a defined subset of RFC 5280 path validation</strong>; it deliberately does not
+implement browser-specific acceptance policy or full Certificate-Transparency
+enforcement. See the <code>README</code> <em>Scope and trust model</em> section for the exact
+boundary.</span>
+</aside>
+<blockquote>
+<p>This page lists what the tool can do. For installation, configuration keys and
+security internals, see the <code>README</code> and <code>CONTAINER.install</code> docs that ship with
+the package. Reflects <strong>v1.4.3</strong>.</p>
+</blockquote>
+</section>
+<section class="ibm-section">
+<h2 id="the-tools">The tools</h2>
+<p>The home page is a grid of tool tiles; only the tools your deployment supports are
+shown. Each tile is bookmarkable (<code>?tool=&lt;id&gt;</code>) and opens its own form.</p>
+<div class="ibm-table-wrap"><table class="ibm-table">
+<thead>
+<tr><th>Tile</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Decode PEM/DER</strong></td><td>Decode one or many certificates, keys, CSRs, CRLs and PKCS#7 bundles</td></tr>
+<tr><td><strong>Generate CSR</strong></td><td>Build a PKCS#10 CSR from a certificate's subject/SAN, with a new or existing key; optionally <strong>email the request</strong> (opt-in)</td></tr>
+<tr><td><strong>PKCS#12 / PFX</strong></td><td>Open a password-protected <code class="ibm-nb">.pfx</code>/<code class="ibm-nb">.p12</code>, decode its contents, export formats</td></tr>
+<tr><td><strong>Java KeyStore</strong></td><td>Read <code class="ibm-nb">.jks</code> / <code class="ibm-nb">.jceks</code> keystores via a <code class="ibm-nb">keytool</code> bridge (included by default)</td></tr>
+<tr><td><strong>Check a live server</strong></td><td>Open a TLS connection to <code class="ibm-nb">host:port</code> and inspect the chain the server actually serves; optionally <strong>enumerate supported protocols &amp; ciphers</strong> (opt-in)</td></tr>
+<tr><td><strong>CMS / PKCS#7</strong></td><td>Inspect a CMS / PKCS#7 message — type, algorithms, signers, recipients and embedded certificates (structural view only)</td></tr>
+<tr><td><strong>Trust Store Viewer</strong></td><td>Browse the public root stores (incl. distrusted) and your enterprise CAs; view any cert, download PEM</td></tr>
+<tr><td><strong>Cached CA Viewer</strong></td><td>Browse the harvested intermediates/roots used to complete chains; view any cert, download PEM</td></tr>
+<tr><td><strong>JWK / JWKS</strong></td><td>Inspect a JSON Web Key or key set — type, curve/RSA size, exponent, <code class="ibm-nb">use</code>/<code class="ibm-nb">alg</code>/<code class="ibm-nb">kid</code>/<code class="ibm-nb">key_ops</code>, <strong>RFC 7638 thumbprint</strong>, private/secret detection, and any embedded <strong><code class="ibm-nb">x5c</code></strong> chain decoded + trust-checked with an <strong>exact-SPKI certificate binding</strong> and <code class="ibm-nb">x5t</code>/<code class="ibm-nb">x5t#S256</code> verification (needs <code class="ibm-nb">JSON::PP</code>)</td></tr>
+<tr><td><strong>Glossary</strong></td><td>In-app, letter-grouped definitions of the abbreviations the tool uses and the wider PKI/TLS terms</td></tr>
+</tbody>
+</table></div>
+<p>An <strong>About</strong> dialog (click the title-bar logo) shows the tool version, OpenSSL
+version, run mode (CGI or mod_perl) and deployment environment (native vs.
+container), plus licence.</p>
+</section>
+<section class="ibm-section">
+<h2 id="input--formats">Input &amp; formats</h2>
+<ul>
+<li><strong>Paste and/or upload</strong>, combined into one decode: paste PEM text and/or select
+one or more files (<code>.pem</code>, <code>.crt</code>, <code>.cer</code>, <code>.der</code>, <code>.key</code>, <code>.p7</code>, <code>.p7b</code>, <code>.p7c</code>,
+<code>.crl</code>, …).</li>
+<li><strong>PEM, binary DER and PKCS#7</strong> are all accepted; binary DER and PKCS#7 bundles
+are converted to PEM automatically (binary must be uploaded as a file, not
+pasted).</li>
+<li><strong>Many blocks at once</strong> — any number of PEM blocks pasted together; text outside
+the <code>BEGIN/END</code> markers is ignored.</li>
+<li><strong>Wrong-ecosystem hints</strong> — pasting an <strong>OpenSSH</strong> key (an <code>OPENSSH PRIVATE KEY</code>
+block or an <code>authorized_keys</code> public line) or a <strong>JWK/JWKS</strong> into the main
+decoder returns a tailored pointer ("this is an SSH key, not X.509" / "use the
+JWK tile") instead of a bare "no PEM block" message.</li>
+<li><strong>Upload size shown and enforced</strong> — every upload form states the maximum size
+(<code>MAX_POST</code>) and a client-side guard blocks an oversize file before it is sent,
+with an inline message instead of the web server's bare <em>413</em> page.</li>
+<li>Encrypted PKCS#8 DER private keys are accepted (decoded with the passphrase
+field, over HTTPS).</li>
+<li>One request body, capped at a configurable size (default 4 MiB).</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="what-it-decodes">What it decodes</h2>
+<ul>
+<li><strong>Certificates</strong> — full subject/issuer DN and components, version, serial
+(hex + decimal), validity window and status, public-key algorithm and size,
+signature algorithm, SAN, key usage / extended key usage (named, with the raw
+OID on hover), basic constraints, CRL distribution points, certificate policies,
+subject/authority key identifiers, and MD5/SHA-1/SHA-256 fingerprints. Non-ASCII
+DN fields (UTF-8) render correctly.</li>
+<li><strong>More v3 extensions</strong> (decoded straight from the DER, no external parsing):
+<strong>Name Constraints</strong> (permitted/excluded DNS, email, URI, IP-as-CIDR and
+directoryName subtrees), <strong>Policy Constraints</strong>, <strong>inhibit-anyPolicy</strong>,
+<strong>Policy Mappings</strong>, and <strong>Qualified-Certificate Statements</strong> (eIDAS QC types
+named). Critical extensions are flagged <code>(critical)</code>.</li>
+<li><strong>Authority information access</strong> — the AIA block (OID <code>1.3.6.1.5.5.7.1.1</code>),
+listing the <strong>OCSP</strong> responder URL(s) and the <strong>CA Issuers</strong> URL(s), parsed from
+the DER. The OCSP check reuses this URL; CA Issuers drives the opt-in AIA fetch
+(below).</li>
+<li><strong>Role markers</strong> — <em>Root-CA</em> / <em>Intermediate-CA</em> pills (read from
+<code>basicConstraints</code>), a grey <em>Cached</em> pill for certs pulled from the CA cache, and
+a violet <em>Fetched via AIA</em> pill for an issuer retrieved from its caIssuers URL to
+complete a chain.</li>
+<li><strong>CSRs (PKCS#10)</strong> — subject, key algorithm/size, signature algorithm, requested
+extensions, and a self-signature check.</li>
+<li><strong>Private keys</strong> — type, size/curve and <strong>public parameters only</strong> (the private
+scalar is never shown); processed over <strong>HTTPS only</strong>.</li>
+<li><strong>CRLs</strong> — issuer, this/next-update, current-or-superseded status, revoked count,
+a sample of revoked serials and their reason codes. Binary DER and PEM CRLs are
+both accepted (upload a <code>.crl</code>/<code>.der</code> file; the picker lists <code>.crl</code>). The on-page
+table shows the first 50 revoked serials; a <strong>Download CSV (N entries)</strong> link
+exports the <em>full</em> list (<code>serial_hex, serial_dec, revocation_date_utc, reason</code>).</li>
+<li><strong>SPKI pin</strong> (<code>pin-sha256</code>) shown per certificate alongside the fingerprints,
+each with a copy-to-clipboard button.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="validation--checks">Validation &amp; checks</h2>
+<ul>
+<li><strong>Trust verification</strong> — a pure-Perl chain-and-dates <em>membership</em> check (no
+<code>openssl verify</code>) against <strong>every</strong> available trust store, reporting
+<em>trusted / untrusted / distrusted / expired / rejected</em>. Controlled by a
+<strong>Validate trust</strong> checkbox.</li>
+<li><strong>RFC 5280 path validation</strong> — the trust walk runs a top-down validation pass
+over the built chain as the acceptance test inside its backtracking climb: a path
+that reaches an anchor but fails a <em>hard</em> check is <strong>REJECTED</strong> (vs <strong>UNTRUSTED</strong>
+= no anchor), and another path is tried (a leaf whose <em>alternate</em> path is valid
+still passes). A <strong>"Path validation (RFC 5280)"</strong> panel lists every check with a
+one-line reason:
+<ul>
+<li><strong>Name constraints</strong> — permitted/excluded dNSName, iPAddress, rfc822Name, URI,
+directoryName, accumulated down the chain; a violation names the offending SAN,
+the subtree and the CA that imposed it. <em>(hard)</em></li>
+<li><strong>Path length</strong> — <code>pathLenConstraint</code>. <em>(hard)</em></li>
+<li><strong>CA certificate</strong> — every issuer asserts <code>basicConstraints cA:TRUE</code> (and
+<code>keyCertSign</code> where KeyUsage is present). <em>(hard)</em></li>
+<li><strong>Critical extensions</strong> (§6.1.3(f)) — a leaf/intermediate carrying a <em>critical</em>
+extension the validator cannot process — an unknown OID, <strong>or</strong> a known one
+whose value will not parse (e.g. a malformed critical <code>nameConstraints</code> or
+<code>keyUsage</code>, never silently treated as "no constraint" / "KeyUsage absent") — is
+flagged. <strong>Caution</strong> by default; set <code>STRICT_CRITICAL_EXT = 1</code> to make it
+<strong>REJECTED</strong>.</li>
+<li><strong>Extended Key Usage</strong> — EKU <em>nesting</em> (the Microsoft / CA-Browser-Forum rule,
+not core RFC 5280), applied to the standard PKIX <code>id-kp</code> purposes
+(<code>1.3.6.1.5.5.7.3.*</code>). A leaf left with <strong>no</strong> usable standard purpose — every
+one forbidden by a CA above it — is <strong>REJECTED</strong> by default (<code>ENFORCE_EKU = 1</code>;
+set <code>0</code> for a caution). A leaf that keeps a usable purpose (e.g. <code>serverAuth</code>)
+while carrying an <em>extra</em> standard one its issuer omits stays valid for the
+survivors — a <strong>CAUTION</strong>, never a reject. <strong>Vendor/application EKUs</strong> outside
+the <code>id-kp</code> arc (Microsoft, Intel AMT, …) are validated by their own ecosystem,
+so they are <strong>exempt</strong> from nesting and shown as informational — e.g. an Intel
+AMT remote-configuration cert (<code>2.16.840.1.113741.1.2.3</code>) under a public
+serverAuth/clientAuth CA passes cleanly.</li>
+<li><strong>Certificate policies</strong> — <em>informational</em>: shows which policy OIDs run
+contiguously leaf→root (anyPolicy as a wildcard; well-known CA/B policies
+labelled DV/OV/EV/IV). The full policy tree, mappings and constraints are not
+processed, so this never rejects.</li>
+<li>A finding that does not reject is shown as an amber <strong>CAUTION</strong>, so the defaults
+stay conservative — only a genuine hard-check failure (or an enabled
+EKU/strict-critical violation) changes a verdict to REJECTED.</li>
+</ul></li>
+<li><strong>Multi-store</strong> — validated against Mozilla, <strong>Chrome</strong>, <strong>Microsoft</strong> and
+<strong>Apple</strong> root stores side by side, as a per-store table; a chain can read
+TRUSTED under some stores and DISTRUSTED under another.</li>
+<li><strong>Customer / Enterprise anchors</strong> — a drop-in directory of your own internal
+roots (admin-owned, read-only) that appears as its own trust column and also
+helps complete chains. Accepts <code>.pem</code>, <code>.crt</code>, <code>.cer</code>, <code>.cert</code> and <code>.der</code> (PEM or
+binary).</li>
+<li><strong>Cross-signing aware</strong> — anchors are matched by public key (SPKI), not just
+fingerprint, so cross-signed and brand-new cross-signed roots validate correctly
+(e.g. Let's Encrypt ISRG Root YR/YE via X1/X2).</li>
+<li><strong>Browser-distrust warning</strong> — flags chains whose anchor is under a browser
+distrust constraint (e.g. Chrome <code>SCTNotAfter</code>, affected Sectigo legacy roots),
+compared against the leaf's earliest embedded SCT.</li>
+<li><strong>Embedded SCTs</strong> (Certificate Transparency, RFC 6962) — each leaf SCT shown with
+millisecond precision, and (when a CT log list is primed) its <strong>signature
+verified</strong> against the log key and the issuing CA, with a per-SCT badge
+(✓ valid / ✗ invalid / ⚠ not verified) and the log's name. Needs <code>CryptX</code>;
+<code>prime_trust.pl</code> fetches and signature-checks the list.</li>
+<li><strong>CT policy verdict</strong> (display-only) — a separate, leaf-level <strong>compliant /
+not-compliant / indeterminate</strong> verdict applying the browser CT policy: the
+signature-valid SCTs that come from a <strong>currently-qualified</strong> log
+(usable/qualified/readonly; retired/rejected excluded) must meet the Chrome
+<strong>count-by-lifetime</strong> threshold (2 for ≤180-day leaves, else 3) and span <strong>≥2
+distinct log operators</strong> (from the log list's operator column). It <strong>never</strong>
+changes the trust verdict, and degrades to <strong>indeterminate</strong> — never a false
+fail — when the list isn't primed, lacks the operator column, or the leaf carries
+no embedded SCTs (SCTs delivered via the TLS handshake or OCSP stapling, and
+inclusion-proof verification, remain out of scope). Re-run <code>prime_trust.pl</code> to
+populate the operator column. See Scope and the README.</li>
+<li><strong>Expiry countdown</strong>.</li>
+<li><strong>Service-identity match (RFC 9525 / RFC 6125)</strong> — check one or more
+comma-separated <strong>DNS names <em>or</em> IP addresses</strong> against the leaf's SAN. DNS names
+match <code>dNSName</code> SANs (single-label <code>*.</code> wildcard); <strong>IP addresses match
+<code>iPAddress</code> SANs</strong> (IPv4 and IPv6, compared by packed form so <code>::1</code> ==
+<code>0:0:…:1</code>); an IP is never matched against a DNS SAN or CN. Each result reports
+the <strong>basis</strong> of the match (DNS SAN / IP SAN / legacy CN). A <strong>Strict identity</strong>
+option disables the Common-Name fallback entirely (SAN-only, as RFC 9525
+requires); without it, a CN-only match is still shown but flagged as legacy. The
+check is pure string/byte comparison — it performs <strong>no DNS resolution</strong>.</li>
+<li><strong>Purpose-aware validation</strong> — optionally pick an application purpose
+(<code>serverAuth</code>, <code>clientAuth</code>, <code>codeSigning</code>, <code>emailProtection</code>, <code>timeStamping</code>,
+<code>OCSPSigning</code>) and get an explicit <strong>"Suitable for <em>purpose</em>"</strong> verdict for the
+leaf: the purpose must be asserted by the leaf EKU (or the leaf is EKU-
+unrestricted) <strong>and</strong> compatible with the leaf KeyUsage. This answers <em>"is this
+certificate valid for this specific use?"</em> — distinct from the EKU-nesting check
+above (does a purpose survive the chain) and from certificate-policy processing.</li>
+<li><strong>Security warnings</strong> — weak RSA (&lt; 2048), SHA-1/MD5 signature, self-signed leaf,
+expired / not-yet-valid.</li>
+<li><strong>Validity-period warning by issue date</strong> — the max leaf lifetime cap
+(825 → 398 → 200 → 100 → 47 days) is applied as a schedule keyed on the
+certificate's <code>notBefore</code>; internal (non-public) certs are exempt with a note.</li>
+<li><strong>Key / request matcher</strong> — when a cert, key and/or CSR are pasted together,
+reports whether they share a public key (cert↔key, cert↔CSR, key↔CSR).</li>
+<li><strong>Intercepting-proxy detection</strong> — flags certificates minted by a configured
+TLS-inspection proxy with a prominent banner, in every flow.</li>
+</ul>
+<h3 id="revocation">Revocation</h3>
+<ul>
+<li><strong>CRL check</strong> (opt-in) — fetched server-side, parsed once and cached as a compact
+on-disk serial index until <code>nextUpdate</code>; result <em>good / REVOKED / unknown</em> per
+certificate, with large-CRL handling.</li>
+<li><strong>CRL priming</strong> (opt-in; <code>prime_trust.pl --crl</code> / <code>PRIME_CRL</code>) — the nightly
+priming job can pre-fetch, <strong>signature-verify</strong> and index CRLs into the same
+cache, so a request never pays the cold-fetch + first-parse cost of a large list.
+URLs are harvested from the <strong>CDPs of the cached intermediates</strong>, an optional
+<strong>manifest</strong> of URLs seen on submitted certs (<code>CRL_URL_MANIFEST</code>) and a static
+<strong><code>PRIME_CRL_URLS</code></strong> list; each index's lifetime is capped at the CRL's own
+<code>nextUpdate</code> (a still-fresh index is skipped next run; <code>--force-crl</code> overrides).
+Because the primer builds the serial index, it even warms CRLs the request path
+would otherwise skip as oversized.</li>
+<li><strong>OCSP check</strong> (opt-in) — each non-root certificate queried live from its
+responder; the response signature is verified with <code>openssl</code> against the issuer's
+<strong>full chain to a trusted root</strong> (so a shared/delegated responder that chains
+above the immediate issuer still verifies), while the delegated-responder
+authorization stays enforced. An unreachable responder or a soft <code>tryLater</code> /
+<code>internalError</code> status is <strong>retried once</strong> and then shown as a warning — never a
+silent <em>good</em>.</li>
+<li><strong>Revocation timing</strong> — a one-line summary reports how long the CRL/OCSP lookups
+took and how many certs were checked, shown inside the <strong>OCSP revocation</strong> box
+when OCSP ran (otherwise on its own).</li>
+<li><strong>Proxy↔direct fallback</strong> — every revocation/issuer fetch (CRL, OCSP and AIA)
+that cannot connect on the route the config picked retries once via the other
+route, within the request budget, so a split-horizon distribution point or
+responder resolves without a manual proxy switch. Only connection-level failures
+fall back (an HTTP status is a real answer); the direct route keeps the full SSRF
+vetting.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="chain-handling">Chain handling</h2>
+<ul>
+<li><strong>Chain analysis</strong> — links matched by <em>Issuer = Subject</em> and drawn as a diagram
+(leaf → … → root), with a plain-text fallback.</li>
+<li><strong>CA cache / auto-completion</strong> — every decoded CA is cached (deduplicated by
+SHA-256) and used to fill chain gaps, but only when <strong>cryptographically verified
+to have signed</strong> the child. Completion is <em>not</em> trust. Cached certs are kept until
+they expire.</li>
+<li><strong>AIA chasing</strong> (opt-in; <code>ENABLE_AIA_FETCH</code>) — when an intermediate is still
+missing, the issuing CA certificate is fetched from the certificate's AIA
+<strong>caIssuers</strong> URL (a DER cert or a PKCS#7 <code>.p7c</code> bundle), harvested into the CA
+cache and used to complete the chain — what browsers do. Fetched certs are marked
+<em>Fetched via AIA</em>, distinct from server-delivered and cache-completed. The fetch
+reuses the CRL/OCSP network path (same SSRF vetting, proxy routing, timeout and
+size cap) with a hop cap against AIA loops. Off by default (outbound
+connections); completion is still <em>not</em> trust.</li>
+<li><strong>Incomplete-chain detection</strong> — if an intermediate had to be backfilled, the
+result names the missing intermediate(s) and warns that the server is
+misconfigured (a missing root is not flagged — clients ship roots).</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="jwk--jwks-viewer">JWK / JWKS viewer</h2>
+<p><em>(Available when <code>JSON::PP</code> is present — core Perl since 5.14.)</em></p>
+<ul>
+<li>Paste or upload a <strong>JSON Web Key</strong> or key set (RFC 7517). Per key it shows the
+type and <strong>curve / RSA size</strong>, the RSA <strong>public exponent</strong>, <code>use</code>, <code>alg</code>, <code>kid</code>
+and <code>key_ops</code>, and the <strong>RFC 7638 thumbprint</strong> (SHA-256).</li>
+<li><strong>Private/secret safety</strong> — private members (<code>d</code>, <code>p</code>, <code>q</code>, …) and a symmetric
+<code>k</code> are <strong>detected and never echoed</strong>; the key is flagged private/secret instead.</li>
+<li><strong><code>use</code> + <code>key_ops</code> advisory</strong> — flags the RFC 7517 §4.3 recommendation when both
+are present.</li>
+<li><strong>Embedded <code>x5c</code> certificate chain</strong> — each certificate is decoded and
+trust-checked through the normal certificate path (chain diagram + trust table).
+The JWK's public key is checked against the leaf as an <strong>exact
+SubjectPublicKeyInfo match</strong> (<em>certificate binding</em>), and <code>x5t</code> / <code>x5t#S256</code> are
+verified against it.</li>
+<li><strong>Precise <code>x5c</code> diagnostics</strong> — a malformed <code>x5c</code> reports the exact reason
+(base64url characters where standard base64 is required, a non-base64 character,
+or a truncated DER structure) rather than a generic error. <code>x5u</code> is shown but not
+fetched.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="live-server-check-tls-inspector">Live server check (TLS inspector)</h2>
+<p><em>(Opt-in; enabled with <code>ENABLE_ONLINE_CHECK</code>.)</em></p>
+<ul>
+<li>Opens a TLS connection to <code>host:port</code> and decodes the <strong>chain the server actually
+serves</strong>, run through the same chain analysis, trust table and optional CRL/OCSP
+checks.</li>
+<li><strong>Server panel</strong> — negotiated TLS version, cipher (with IANA code), key-exchange
+group, handshake signature, ALPN, compression, secure-renegotiation,
+extended-master-secret and OCSP-stapling status, plus the <strong>handshake + fetch</strong>
+time.</li>
+<li>Optional <strong>offered groups &amp; signature algorithms</strong> (when the local openssl has
+<code>enable-ssl-trace</code>).</li>
+<li>Optional <strong>protocol &amp; cipher inventory</strong> (opt-in checkbox) — offers every TLS
+version the local OpenSSL was <em>built</em> with (decided by a local <code>openssl ciphers -&lt;proto&gt;</code> check) and lists, per accepted version, the cipher suites the server
+will negotiate (in negotiation order — the server's own preference when it
+enforces one, otherwise the probe's offer order). Probes run under a <strong>relaxed
+policy</strong> (an <code>@SECLEVEL=0</code> cipher list, and optionally a permissive <code>OPENSSL_CONF</code>
+via <code>TLS_ENUM_OPENSSL_CONF</code>) applied to the enumeration children only, so a stock
+<code>MinProtocol</code>/<code>SECLEVEL</code> floor does not hide legacy versions the build supports. A
+version marked <em>not compiled into this build</em> was <strong>not checked</strong> (a
+build-capability note is shown), separate from one the server <em>declines</em>. It is an
+<strong>inventory only</strong> — nothing is graded or flagged — and reuses the same SSRF
+vetting and proxy routing for each probe, and reports its own <strong>scan time</strong> (and
+how many protocols/suites it found). SSLv3 needs a binary built with <code>enable-ssl3 enable-ssl3-method</code> (the container image is).</li>
+<li>Optional <strong>cipher-suite rating</strong> (opt-in checkbox, <code>RATE_CIPHERS</code>) — rates the
+enumerated suites against the <strong>Mozilla Server-Side TLS</strong> profiles
+(modern / intermediate / old): a per-suite verdict (recommended / acceptable /
+deprecated / forbidden) with the reason, plus the matched profile, verdict
+counts, a legacy-protocol warning, and the oldest compatible clients. Display
+only — never changes the trust verdict. The policy JSON is primed by
+<code>prime_trust.pl</code>; the checkbox is disabled with a warning until it is present.</li>
+<li><strong>StartTLS</strong> for <code>smtp</code> / <code>imap</code> / <code>pop3</code> / <code>ftp</code> (implicit TLS otherwise).</li>
+<li><strong>Proxy-aware</strong> — non-local targets tunnelled via a built-in Perl <code>CONNECT</code>
+forwarder (works even on OpenSSL 1.0.2u); a 3-way <strong>Proxy</strong> control
+(<em>Auto</em> / <em>Force direct</em> / <em>Force proxy</em>) overrides routing per check — <em>Force
+proxy</em> reaches a split-horizon <code>LOCAL_NETWORK</code> host via the proxy, <em>Force direct</em>
+is the old bypass (the legacy <code>p_no_proxy=1</code> still maps to it).</li>
+<li><strong>SSRF-guarded</strong> — loopback, link-local and multicast always refused; private
+ranges refused unless covered by <code>LOCAL_NETWORK</code>; the vetted IP is pinned against
+DNS rebinding.</li>
+<li>Read-only: no private keys are involved.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="cms--pkcs7-decoder">CMS / PKCS#7 decoder</h2>
+<p><em>(Available whenever the <code>openssl</code> binary is present.)</em></p>
+<ul>
+<li>Inspects a CMS / PKCS#7 message — a <code>.p7b</code>/<code>.p7c</code> certificate bundle, a signed
+<code>.p7s</code>/<code>.p7m</code>, or an enveloped message — supplied as <strong>DER or PEM</strong> (file upload
+or paste).</li>
+<li><strong>Message panel</strong> — the content type (<code>SignedData</code>, <code>EnvelopedData</code>, …), the
+digest algorithms, and for a <code>SignedData</code> whether the content is <strong>attached or
+detached</strong>; for an <code>EnvelopedData</code>, the content-encryption algorithm.</li>
+<li><strong>Per signer</strong> — issuer + serial (or subject-key-id), digest algorithm, signature
+algorithm and the <strong>signing time</strong>.</li>
+<li><strong>Per recipient</strong> — issuer + serial (or subject-key-id) and key-encryption
+algorithm.</li>
+<li><strong>Embedded certificates</strong> carried in a <code>SignedData</code> are extracted and decoded in
+full through the normal per-certificate view.</li>
+<li><strong>Signed content</strong> — when a <code>SignedData</code> has <strong>attached</strong> content, the payload is
+extracted (straight from the DER, so it works even with no embedded signer cert)
+and inspected: detected type (HTML / XML / JSON / PEM / <strong>.eml</strong> / plain text, or
+a recognised binary — PDF / PNG / ZIP / ELF / … via magic bytes), size, charset
+and SHA-256. Textual content is shown as <strong>escaped source</strong> (never rendered) up to
+<strong>128 KiB</strong>; an <code>.eml</code> shows its From / To / Subject / Date headers and a body
+preview; binary shows a short hex preview.</li>
+<li>Structure is parsed directly from the DER; <strong>nothing is verified and no content
+is decrypted</strong> — a read-only structural view (the signed content is extracted
+without validating the signature against any trust store).</li>
+<li><strong>Open in decoder</strong> — every embedded certificate (and every certificate shown by
+the live-server, PFX/JKS, cached-CA and AIA views) carries an <em>Open in decoder</em>
+button that re-posts it into the main decoder with trust validation on, for a full
+decode + trust/revocation check in one click.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="trust-store--cache-browsing">Trust store &amp; cache browsing</h2>
+<dl class="ibm-parml">
+<dt class="ibm-pt ibm-pt--term">Trust Store Viewer</dt>
+<dd class="ibm-pd">a read-only browse of the anchors the tool validates
+against. Two tabs: the primed <strong>public</strong> root stores (Mozilla / Chrome /
+Microsoft / Apple) and your <strong>enterprise</strong> roots from <code>customer-trusted-ca.d</code>.
+Each public root shows which stores carry it (per-store badges), its status
+(Trusted / Expired / a browser distrust such as <em>Chrome SCTNotAfter</em>, with
+distrusted roots behind a toggle), key, expiry and SHA-256. Filter box; click a
+row for the full decode; per-cert <strong>PEM download</strong>.</dd>
+<dt class="ibm-pt ibm-pt--term">Cached CA Viewer</dt>
+<dd class="ibm-pd">a read-only browse of the harvested intermediates and roots
+used to complete chains: role (Root / Intermediate), issuer, key, expiry, SHA-256,
+with the same filter / detail / PEM download. A clear reminder that <strong>caching is
+not trust</strong> — anchors come only from the trust stores.</dd>
+<dt class="ibm-pt ibm-pt--term">Fast lists</dt>
+<dd class="ibm-pd">a summary index (a per-process memo plus an on-disk index under
+the cache volume, keyed on the source files' state) means the lists don't
+re-decode hundreds of certificates on every view; they rebuild only when a store
+is re-primed or the cache changes.</dd>
+</dl>
+</section>
+<section class="ibm-section">
+<h2 id="conversion--download">Conversion &amp; download</h2>
+<p><em>(Opt-in "Allow conversion" checkbox, HTTPS only. Key material is streamed only to
+the requester, never stored.)</em></p>
+<ul>
+<li><strong>PEM / DER</strong> — certificate, private key (traditional or PKCS#8), encrypted
+PKCS#8, and the full chain as PKCS#7 <code>.p7b</code>.</li>
+<li><strong>PKCS#12 / PFX</strong> — build from pasted PEM (key + cert + chain) or re-export from
+an opened PFX, with or without the root; AES-256/PBKDF2 on OpenSSL 3.x (legacy
+scheme forceable for old consumers).</li>
+<li><strong>Java KeyStore</strong> — build a <code>.jks</code> (or use the PKCS#12 directly on Java 8+), via
+<code>keytool</code>; passwords are passed only through <code>0600</code> files, never argv/env.</li>
+<li>A red warning is shown whenever no root is present.</li>
+<li><strong>PDF report</strong> <em>(opt-in "Generate PDF report"; needs <code>PDF::API2</code>)</em> — the whole
+result as one PDF, on the <strong>decode</strong>, <strong>PFX</strong>, <strong>JKS</strong> and <strong>live-server</strong> pages:
+every certificate in the chain in full, the certification path, the trust table,
+revocation, private keys and the key/request match (the PFX/JKS reports note the
+source container; the live-server report adds the Server box and the protocols &amp;
+ciphers inventory with Mozilla ratings). Built from the same model the page
+renders (so it never disagrees), base-14 fonts (no font files), no private-key
+material.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="email-a-request-opt-in">Email a request <em>(opt-in)</em></h2>
+<p><em>(Off by default — <code>ALLOW_CSR_MAIL</code>. The app has no auth of its own, so keep it
+behind your network ACL.)</em></p>
+<ul>
+<li>After generating a CSR, an <strong>Email this request</strong> section offers a
+<strong>compose → preview → confirm → send</strong> flow: fill in the From/To, review the
+rendered message, then press <em>Confirm send</em>. Nothing is sent before that.</li>
+<li>The e-mail uses the <strong>same branded styling as the trust-store priming summary</strong>
+(Certificate Toolbox logo card + a decoded-details table), with a plain-text
+alternative; the raw <code>.csr</code> is <strong>attached</strong>. The <strong>To</strong> field accepts several
+comma-separated recipients. It is a plain mail composer, <strong>not</strong> a
+ticketing/automation API.</li>
+<li><strong>Envelope</strong> sender is <code>SMTP_ENVELOPE_FROM</code>; the <strong>From:</strong> header is the
+requester's address (mandatory, format-checked); the requester is always <strong>Cc'd</strong>;
+<strong>Reply-To:</strong> follows <code>SMTP_REPLY_TO</code>.</li>
+<li>Generic SMTP transport: host/<code>host:port</code>, explicit port, TLS <code>off | starttls | ssl</code> (no plaintext fallback), optional <code>AUTH LOGIN</code> with the password inline or
+from a <code>0600</code> file. Every send is logged.</li>
+<li>Header fields are stripped of CR/LF (header-injection defence) and the connection
+is per-request (never cached across mod_perl requests).</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="deployment">Deployment</h2>
+<ul>
+<li><strong>Native</strong> on <strong>AIX</strong> and <strong>Linux</strong> under Apache, as <strong>plain CGI</strong> or <strong>mod_perl</strong>
+(auto-detected).</li>
+<li><strong>Container</strong> (Podman) with systemd <strong>Quadlet</strong> units, rootful or rootless:
+one-command <code>make container</code> / <code>container_install</code> / <code>container_configure</code> /
+<code>container_uninstall</code>, an interactive configurator, a dedicated <strong>configurable
+network</strong> (no default-bridge subnet clash), bind-mounted read-only config and a
+single writable cache volume. The image is built on a <strong>digest-pinned</strong> base, runs
+with a <strong>read-only root filesystem</strong>, <code>NoNewPrivileges</code> and a dropped capability
+set, and compiles OpenSSL with a mandatory checksum.</li>
+<li><strong>Trust-store priming</strong> (<code>prime_trust.pl</code>) refreshes the Mozilla/Chrome/Microsoft/
+Apple bundles and seeds the CA cache, on demand or on a schedule, with an optional
+<strong>e-mail summary</strong>.</li>
+<li><strong>Forward-proxy support</strong> with a <code>LOCAL_NETWORK</code> exclude list for outbound
+CRL/OCSP/online checks.</li>
+<li><strong>Read-only configuration viewer</strong> (opt-in; <code>ALLOW_CONFIG_DISPLAY</code>) at <code>?config</code>,
+showing every setting with its current value, default and allowed values. Secrets
+are redacted (passwords as <code>***</code>, proxy credentials stripped), and nothing can be
+changed through it — a quick way to confirm what the running instance actually uses.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="security-highlights">Security highlights</h2>
+<ul>
+<li>Private keys handled <strong>over HTTPS only</strong>; the private scalar is never displayed,
+and PEM and PFX inputs are never mixed.</li>
+<li>Trust is decided <strong>only</strong> by the configured trust stores and your enterprise
+anchors — the completion cache is never a trust anchor.</li>
+<li>Pure-Perl trust validation (no shelling out to <code>openssl verify</code>).</li>
+<li>SSRF guard and IP-pinning on all outbound fetches.</li>
+<li>Enterprise trust-anchor directory is admin-owned and read-only to the web user.</li>
+<li>No authentication by design and nothing stored server-side beyond cached public
+intermediates/roots — intended to run behind your network ACL / reverse proxy.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="helper-scripts">Helper scripts</h2>
+<dl class="ibm-parml">
+<dt class="ibm-pt">prime_trust.pl</dt>
+<dd class="ibm-pd">download/refresh the vendor trust bundles, seed the CA
+cache, optionally e-mail a summary.</dd>
+<dt class="ibm-pt">imageconvert.pl</dt>
+<dd class="ibm-pd">embed a logo/image into the UI.</dd>
+<dt class="ibm-pt">render-doc.pl</dt>
+<dd class="ibm-pd">render the Markdown docs to HTML + plain text.</dd>
+</dl>
+</section>
+</main>
+</body>
+</html>
