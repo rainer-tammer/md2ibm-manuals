@@ -468,7 +468,7 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
   .ibm-table thead { display: table-header-group; }
 
   .ibm-figure svg { width: var(--pw); height: var(--ph); }
-  .ibm-figure--wide { margin-left: -1.15in; }
+  .ibm-figure--wide, figure.ibm-syntax.ibm-figure--wide { margin-left: -1.15in; }
   /* Wide figure on a portrait page: art and caption turned 90 degrees counter-clockwise
      (top of the figure at the left edge). Header and footer are page margin boxes and stay. */
   .ibm-figure--rotated { position: relative; height: var(--rs); }
@@ -512,7 +512,7 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
 </svg><div class="ibm-doc-type">Documentation</div></div>
   <h1 class="ibm-title">fetchconfig -- How to Add a Device Model</h1>
   <p class="ibm-subtitle">fetchconfig Version 9.80</p>
-  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 9.80 of fetchconfig. Generated from How-To-add-a-model.md, branch fetchconfig-ng, commit c3c9976 (2026-12-13).</p><div class="ibm-pub-number">FCFG-0980-04</div></div>
+  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 9.80 of fetchconfig. Generated from How-To-add-a-model.md, branch fetchconfig-ng, commit 47262cd (2026-12-21).</p><div class="ibm-pub-number">FCFG-0980-04</div></div>
 </header>
 <nav class="ibm-toc" aria-label="Contents">
 <h2 id="ibm-contents">Contents</h2>
@@ -900,13 +900,13 @@ sub ssh_extra_opts {
 <p><strong><code>find_latest($dev_id, $dev_opt_tab)</code></strong> -- method. <code>($dir, $file)</code> of the most recent backup by <strong>parsed timestamp</strong> (never string order -- the timezone token varies by platform), or <code>undef</code> if none.</p>
 <p><strong><code>config_equal($prev_dir, $prev_file, $curr_dir, $curr_file)</code></strong> -- method, overridable. Default: <code>File::Compare</code> byte equality. Returns true if equal.</p>
 <p><strong><code>config_equal_ignoring_lines($prev_dir, $prev_file, $curr_dir, $curr_file, $ignore_re)</code></strong> -- method. Compares after removing every line matching <code>$ignore_re</code> from both files. Returns false if either file cannot be read (keeps the newer version).</p>
-<p><strong><code>config_ignore_re</code></strong> / <strong><code>config_canon</code></strong> -- methods, overridable (default: none). Expose your model's volatile-line regex (and any canonicalisation pairs) here, then wire <code>config_equal</code> to them. Prefer this over an inline regex: the SAME normalized view is reused by the per-version line-delta counter (<code>lines_added</code>/<code>lines_removed</code>), so a volatile line is excluded from <em>both</em> change detection and the counts. An inline regex that bypasses <code>config_ignore_re</code> would leave the deltas counting raw lines for that model.</p>
+<p><strong><code>config_ignore_re</code></strong> / <strong><code>config_canon</code></strong> -- methods, overridable (default: none). Expose your model's volatile-line regex (and any canonicalization pairs) here, then wire <code>config_equal</code> to them. Prefer this over an inline regex: the SAME normalized view is reused by the per-version line-delta counter (<code>lines_added</code>/<code>lines_removed</code>), so a volatile line is excluded from <em>both</em> change detection and the counts. An inline regex that bypasses <code>config_ignore_re</code> would leave the deltas counting raw lines for that model.</p>
 <pre class="ibm-screen" data-lang="perl"><code>sub config_ignore_re { qr/^!Time: / }    # NX-OS example
 sub config_equal {
     my ($self, @a) = @_;
     $self-&gt;config_equal_ignoring_lines(@a, $self-&gt;config_ignore_re);
 }</code></pre>
-<p><strong><code>parse_backup_filename($dev_id, $file)</code></strong> -- function. <code>($timestamp, $tz, $suffix)</code> from a backup file name; recognises <code>+0200</code>, <code>CEST</code>/<code>CET</code>, <code>-CEST</code>, multi-word Windows zones, and none.</p>
+<p><strong><code>parse_backup_filename($dev_id, $file)</code></strong> -- function. <code>($timestamp, $tz, $suffix)</code> from a backup file name; recognizes <code>+0200</code>, <code>CEST</code>/<code>CET</code>, <code>-CEST</code>, multi-word Windows zones, and none.</p>
 <p><strong><code>sort_backups_desc($dev_id, $files_ref, $unparsed_ref)</code></strong> -- function. Sorts file names newest first by parsed timestamp; unparsable names go to <code>@$unparsed_ref</code>.</p>
 <p>The core calls <code>purge_ancient</code>, <code>config_discard</code>, <code>prune_dir_tree</code>, <code>scan_dir</code> itself; a model does not.</p>
 <h3 id="86-http-models-abstracthttp">8.6 HTTP models (<code>AbstractHTTP</code>)</h3>
@@ -920,7 +920,7 @@ sub config_equal {
 <p>A backup tool reads. It must not enter configuration mode, change a setting, or save anything on the device -- not even to make its own job easier (the AudioCodes pager could have been disabled with a configuration change; the model drives the pager instead). If a device offers a <strong>session-only</strong> command for a terminal setting at the exec level (<code>terminal length 0</code>), that is acceptable; anything under a <code>configure</code> mode is not.</p>
 <h3 id="93-credentials">9.3 Credentials</h3>
 <p>Never log a password or community string; log the device-table line only through <code>mask_secrets</code>. Any file that records a session (<code>dump_log</code>, HTTP trace, SSH debug) gets <code>secure_debug_file</code> (0600) at creation. Never retry a password over a second, weaker channel after an authentication failure (see <code>MediantSBC.pm</code>'s <code>transport=auto</code> rule: fall back to telnet only when no SSH service answered).</p>
-<p>Credential options you read with <code>dev_option</code> (<code>pass</code>, <code>enable</code>, <code>user</code>, the <code>snmp_*</code> secrets) come back <strong>fully resolved</strong>: any <code>pw:</code> <code>$alias</code> is already expanded and any leading <code>\$</code>/<code>\\</code> escape or <code>"…"</code> quoting already applied. Use the returned value as-is with <code>print_secret</code> — never interpret <code>$</code> or <code>\</code> yourself.</p>
+<p>Credential options you read with <code>dev_option</code> (<code>pass</code>, <code>enable</code>, <code>user</code>, the <code>snmp_*</code> secrets) come back <strong>fully resolved</strong>: any <code>pw:</code> <code>$alias</code> is already expanded and any leading <code>\$</code>/<code>\\</code> escape or <code>"…"</code> quoting already applied. Use the returned value as-is with <code>print_secret</code> -- never interpret <code>$</code> or <code>\</code> yourself.</p>
 <h3 id="94-volatile-lines-and-changes_only">9.4 Volatile lines and <code>changes_only</code></h3>
 <p>If the device rewrites a line on every read -- a save timestamp (<code>!!: Written by ...</code>), an uptime, <code>!Time:</code>, a re-salted password hash -- <code>changes_only</code> will never discard a backup for that model. Expose a tight regex for exactly that line as <code>config_ignore_re</code> and have <code>config_equal</code> use it (see 9.4 above); defining it there (rather than an inline regex in <code>config_equal</code>) also keeps the per-version line-delta counts (<code>lines_added</code>/<code>lines_removed</code>) ignore-aware for that model. The line is still <strong>stored</strong>; it is only ignored for the comparison and the counts. Weigh what you ignore: the maintainer chose <em>not</em> to ignore Hirschmann's re-rendered password hashes because that would also hide a real password change.</p>
 <h3 id="95-bytes-not-characters">9.5 Bytes, not characters</h3>

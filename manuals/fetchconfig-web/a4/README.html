@@ -468,7 +468,7 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
   .ibm-table thead { display: table-header-group; }
 
   .ibm-figure svg { width: var(--pw); height: var(--ph); }
-  .ibm-figure--wide { margin-left: -1.15in; }
+  .ibm-figure--wide, figure.ibm-syntax.ibm-figure--wide { margin-left: -1.15in; }
   /* Wide figure on a portrait page: art and caption turned 90 degrees counter-clockwise
      (top of the figure at the left edge). Header and footer are page margin boxes and stay. */
   .ibm-figure--rotated { position: relative; height: var(--rs); }
@@ -512,7 +512,7 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
 </svg><div class="ibm-doc-type">Documentation</div></div>
   <h1 class="ibm-title">fetchconfig-web</h1>
   <p class="ibm-subtitle">Web Front End for fetchconfig: Installation, Configuration, and Reference</p>
-  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 2.19 of fetchconfig-web. Generated from README.md, commit e71b306 (2026-12-13).</p><div class="ibm-pub-number">FCWB-0219-00</div></div>
+  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 2.19 of fetchconfig-web. Generated from README.md, commit 78361dc (2026-12-21).</p><div class="ibm-pub-number">FCWB-0219-00</div></div>
 </header>
 <nav class="ibm-toc" aria-label="Contents">
 <h2 id="ibm-contents">Contents</h2>
@@ -652,7 +652,7 @@ empty-backup cleanup, device-table backup restore/delete, the "devices
 without backups" and "consistent backup suffixes" scans, the audit log,
 login failures, disk space, the fetchconfig log viewer, templates, the
 report-logo upload, orphaned-notes cleanup, the site-assignment check, and
-the e-mail setup check.</li>
+the email setup check.</li>
 <li><strong>Help</strong> menu -&gt; a description of the application, editable without
 touching the script (see "Help page" below).</li>
 </ol>
@@ -970,7 +970,7 @@ must exist (checked with <code>getpwnam</code>), and the fetchconfig cron entry 
 <li><strong><code>SHOW_RENDER_TIME</code></strong> (<code>0</code>|<code>1</code>, default <code>0</code>): the universal switch for the
 load/render-time displays. When <code>1</code>, the device list, status, log and
 template-list pages show their "... load time" line, and the device-table
-editor shows its render time in gray at the bottom-right. A diagnostic aid;
+editor shows its render time in grey at the bottom-right. A diagnostic aid;
 off by default, so none of these appear unless enabled.</li>
 <li><strong><code>ENABLE_DASHBOARD</code></strong> (<code>0</code>|<code>1</code>, default <code>0</code>): show the <strong>Backup Dashboard</strong>
 (see <a href="#backup-dashboard">Backup Dashboard</a> under Part 3). The dashboard reads the
@@ -1176,7 +1176,7 @@ the normal way, as a model <code>default:</code> line.</li>
 particular the <code>email:</code> line must be present or fetchconfig has no
 recipient and sends no backup-summary notification. (An earlier
 version passed only <code>default:</code> lines, which silently suppressed the
-e-mail on WEB-UI backups.)
+email on WEB-UI backups.)
 <code>find_directive_lines()</code> does no per-model filtering or deduplication --
 it passes every directive through in file order and lets <code>fetchconfig.pl</code>'s
 own matching apply the right ones, exactly as loading the full table on
@@ -1621,7 +1621,7 @@ names are: <code>cisco-ios</code>, <code>procurve</code>, <code>comware</code>, 
 <code>mediant</code>, <code>json</code>, <code>xml</code>, <code>generic</code>. So a template can declare its output
 syntax once (via <code>syntax_style</code>) and every <code>generic</code> device using it is
 highlighted correctly, with the <code>GENERIC_SYNTAX</code> config and content detection
-as fallbacks. With <code>SHOW_RENDER_TIME = 1</code>, a gray line below the config shows the highlighting scheme that was actually chosen and, for a template-backed device, the template file it resolved from -- useful for verifying which scheme a device ends up with.</p>
+as fallbacks. With <code>SHOW_RENDER_TIME = 1</code>, a grey line below the config shows the highlighting scheme that was actually chosen and, for a template-backed device, the template file it resolved from -- useful for verifying which scheme a device ends up with.</p>
 <p>A Cisco IOS highlighter is registered for <code>cisco-ios</code> and <code>cisco-ios-ssh</code>.
 It's a lightweight, line-oriented colouriser (not a full grammar): comment/
 <code>!</code> lines, a leading command keyword, interface identifiers
@@ -1881,7 +1881,7 @@ port can be given three ways -- <code>smtp=host</code>, <code>smtp=host:port</co
 <code>smtp=host</code> plus a separate <code>port=&lt;n&gt;</code> -- and an explicit <code>port=</code> wins over
 a port in the host, which wins over the default (25 for <code>tls=off</code>/<code>starttls</code>,
 465 for <code>tls=ssl</code>). <code>footer</code> is the copyright /
-attribution text shown in the summary e-mail's footer (the trailing
+attribution text shown in the summary email's footer (the trailing
 " - Version &lt;n&gt;" is appended automatically; the value must not contain a
 comma, since commas separate options). <code>tls</code> is a drop-down selecting the
 SMTP transport security: <code>off</code> (default, plain SMTP), <code>starttls</code> (upgrade an
@@ -2173,7 +2173,7 @@ a fetch). <code>directory: fetch_run none</code> <strong>disables</strong> <code
 <code>directory: fetch_run $CMD1 /path</code> allows commands under that directory. Because
 <code>on_fetch_run</code> is <code>&lt;directory&gt;/&lt;command with options&gt;</code>, the editor shows it as
 <strong>two fields</strong> -- a directory drop-down (the <code>$ALIAS</code>, with the expanded path in
-gray) and a command-plus-options text field -- combined into
+grey) and a command-plus-options text field -- combined into
 <code>$CMD1/command -options</code> on save. A full path in the command is reduced to its
 alias on save, like the other directories. If no <code>fetch_run</code> line exists at all,
 <code>on_fetch_run</code> is unrestricted (free text).</p>
@@ -2215,7 +2215,7 @@ allow-listed report directory). <code>directory: report none</code> disables rep
 <code>directory: report $REP /path</code> allows a report directory. The Email-notification
 tab exposes the report options: <code>report_dir</code> (a drop-down of the allowed report
 aliases), <code>write_report</code> (on/off), <code>email_max_diff</code> (device-count threshold for
-including diffs in the e-mail; 0 = none), <code>web_report_url</code> (the URL of the
+including diffs in the email; 0 = none), <code>web_report_url</code> (the URL of the
 fetchconfig-web Report page, e.g. <code>http(s)://host/.../fetchconfig-web.cgi?action=report</code>),
 <code>report_logo</code> (a logo file name inside the report directory, embedded at
 250x50 px -- in the editor this is a <strong>drop-down</strong> of the image files
@@ -2241,7 +2241,7 @@ written back verbatim from disk. When the allow-list is present:</p>
 <code>on_fetch_run</code>'s directory part) become <strong>drop-downs of the allowed entries</strong>.
 Each option shows both its <code>$ALIAS</code> <strong>and</strong> the directory it expands to
 (e.g. <code>$TEMPLATE1 -- /usr/local/fetchconfig/templates</code>), with the selected
-directory also shown in gray beside the field. A stored value that is not on
+directory also shown in grey beside the field. A stored value that is not on
 the list is shown as a disabled <em>"(current, not allowed)"</em> option.</li>
 <li>When a device option's value equals the value from its model's <code>default:</code>
 line (<code>repository</code>, <code>on_fetch_run</code>'s directory, or <code>template_dir</code> on a
@@ -2582,7 +2582,7 @@ other comments and blank lines are skipped). The file is parsed exactly like
 the application reads it: the first <code>=</code> splits key and value, both are
 trimmed, one pair of surrounding quotes is stripped, and the last occurrence
 of a key wins. After the file's keys, a final group <em>Not in config file</em>
-lists every known key that is absent, in gray, with its default.</p>
+lists every known key that is absent, in grey, with its default.</p>
 <p class="ibm-lead">Status:</p>
 <ul>
 <li><code>valid</code> -- a known key whose value matches the range shown;</li>
@@ -2590,9 +2590,9 @@ lists every known key that is absent, in gray, with its default.</p>
 key (<code>REPOSITORY</code>), a value outside the range (e.g. <code>HTTPS_ENABLED = yes</code>,
 where the application silently uses the default), or an earlier duplicate
 ("overridden by line N"); the reason is shown under the status;</li>
-<li><code>nonexistent</code> (gray) -- not in the file; the default applies.</li>
+<li><code>nonexistent</code> (grey) -- not in the file; the default applies.</li>
 </ul>
-<p>The Default column is always gray. <code>DBpass</code>, and any unknown key that looks
+<p>The Default column is always grey. <code>DBpass</code>, and any unknown key that looks
 like a password (e.g. a mistyped <code>DBpasswd</code>), is shown as <code>****</code>; a malformed
 line containing "pass" is not shown at all. A config file with an invalid
 integer, an invalid URL path or a missing required key never gets this far --
@@ -2605,7 +2605,7 @@ read-only) showing free space for the repository directories (every distinct
 per-device/default <code>repository=</code>, resolved through the allow-list) and the <code>report_dir</code>, <strong>grouped by filesystem</strong> -- one table per
 filesystem, titled "Filesystem 1", "Filesystem 2", and so on. Because every
 directory in a table is on the same filesystem, the free/total/use% figures are
-read once and shown on the first directory (in black) and repeated in gray on the
+read once and shown on the first directory (in black) and repeated in grey on the
 rest; "unknown" is shown if a filesystem's figures cannot be read, and
 directories that do not exist are listed under an "Unavailable" table.
 A <strong>Source</strong> column marks each directory as <code>configured</code> (in use: a
