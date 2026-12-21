@@ -728,8 +728,8 @@ per document and do not fail the build.
 - Sequence and ER diagrams are not continued over several pages. They are
   scaled to one page.
 - A railroad diagram from the syntax cache is scaled to the text column plus
-  heading margin. It is neither turned nor continued, so a very wide diagram
-  prints small.
+  heading margin, and to one page when it is taller than a page. It is neither
+  turned nor continued, so a very wide or very tall diagram prints small.
 - A diagram is laid out by Chrome and printed by WeasyPrint. Different fonts
   for `Helvetica, Arial, sans-serif` on the two sides can make labels touch
   their boxes.
