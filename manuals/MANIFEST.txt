@@ -3,8 +3,6 @@ project	document	title	pages_a4	pages_letter
 decode_cer	README.md	decode_cer	90	94
 decode_cer	CHANGELOG.md	Changelog	34	35
 decode_cer	CONTAINER.install.md	decode_cer in a container	21	23
-decode_cer	container/README.container.md	decode_cer in a container (Podman)	6	6
-decode_cer	ct-logs/README.md	CT log-list signing key (for SCT signature verification)	3	3
 decode_cer	DEVELOPER.md	decode_cer internals (DEVELOPER.md)	23	24
 decode_cer	Features.md	decode_cer — Feature Overview	13	14
 decode_cer	help-pdf.md	Printable A3 diagrams (`./help/*.pdf`)	4	4
@@ -22,8 +20,6 @@ fetchconfig	LICENSE.md	fetchconfig -- GNU General Public License, Version 2	7	7
 fetchconfig	QUICK-INSTALL.md	fetchconfig -- Quick Install	4	4
 fetchconfig	README.fc-snmp-inventory.md	fetchconfig -- SNMP Inventory Probe (`fc-snmp-inventory.pl`)	9	10
 fetchconfig	README.generic-model.md	fetchconfig -- Generic Model & Template Engine	20	21
-fetchconfig	README.record-session.md	fetchconfig -- Session Capture Tool (record-session.pl)	4	5
-fetchconfig	README.template_engine.md	fetchconfig -- Template Engine	13	13
 fetchconfig	templates/3com-msr.md	3com-msr template -- state machine	6	6
 fetchconfig	templates/acme.md	acme template -- state machine	4	5
 fetchconfig	templates/aruba-cx-ssh.md	aruba-cx-ssh template -- state machine	4	4
