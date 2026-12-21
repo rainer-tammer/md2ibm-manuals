@@ -1,29 +1,25 @@
 project	document	title	pages_a4	pages_letter
 -------	--------	-----	-----	-----
-decode_cer	README.md	decode_cer	87	91
-decode_cer	CHANGELOG.md	Changelog	32	33
+decode_cer	README.md	decode_cer	90	94
+decode_cer	CHANGELOG.md	Changelog	34	35
 decode_cer	CONTAINER.install.md	decode_cer in a container	21	23
-decode_cer	container/README.container.md	decode_cer in a container (Podman)	6	6
-decode_cer	ct-logs/README.md	CT log-list signing key (for SCT signature verification)	3	3
-decode_cer	DEVELOPER.md	decode_cer internals (DEVELOPER.md)	18	19
+decode_cer	DEVELOPER.md	decode_cer internals (DEVELOPER.md)	23	24
 decode_cer	Features.md	decode_cer — Feature Overview	13	14
 decode_cer	help-pdf.md	Printable A3 diagrams (`./help/*.pdf`)	4	4
 decode_cer	INSTALL-additional-Perl-modules-SLES15-SP7.md	Installing the Perl prerequisites on SLES 15 SP7 from a repository	7	8
 decode_cer	SECURITY.md	Security policy	2	3
 decode_cer	style.md	decode_cer — comment style	5	5
-fetchconfig	README.md	fetchconfig -- README / Documentation	75	79
+fetchconfig	README.md	fetchconfig -- README / Documentation	76	80
 fetchconfig	CHANGES.md	fetchconfig -- Changes	25	27
 fetchconfig	contrib/windows/README.windows.md	fetchconfig -- Windows Ports	3	3
 fetchconfig	DEPENDENCIES.md	fetchconfig -- Dependencies	11	11
-fetchconfig	DEVELOPER-GUIDE.md	fetchconfig -- Developer Guide	31	33
+fetchconfig	DEVELOPER-GUIDE.md	fetchconfig -- Developer Guide	32	33
 fetchconfig	How-To-add-a-model.md	fetchconfig -- How to Add a Device Model	16	16
 fetchconfig	LICENSE-ADDITIONS.md	fetchconfig -- Supplemental Disclaimer	3	3
 fetchconfig	LICENSE.md	fetchconfig -- GNU General Public License, Version 2	7	7
 fetchconfig	QUICK-INSTALL.md	fetchconfig -- Quick Install	4	4
-fetchconfig	README.fc-snmp-inventory.md	fetchconfig -- SNMP Inventory Probe (`fc-snmp-inventory.pl`)	9	9
-fetchconfig	README.generic-model.md	fetchconfig -- Generic Model & Template Engine	16	16
-fetchconfig	README.record-session.md	fetchconfig -- Session Capture Tool (record-session.pl)	4	5
-fetchconfig	README.template_engine.md	fetchconfig -- Template Engine	13	13
+fetchconfig	README.fc-snmp-inventory.md	fetchconfig -- SNMP Inventory Probe (`fc-snmp-inventory.pl`)	9	10
+fetchconfig	README.generic-model.md	fetchconfig -- Generic Model & Template Engine	20	21
 fetchconfig	templates/3com-msr.md	3com-msr template -- state machine	6	6
 fetchconfig	templates/acme.md	acme template -- state machine	4	5
 fetchconfig	templates/aruba-cx-ssh.md	aruba-cx-ssh template -- state machine	4	4
@@ -63,4 +59,4 @@ fetchconfig-web	QUICK-INSTALL.md	fetchconfig-web -- Quick install	4	4
 fetchconfig-web	README.imageconvert.md	imageconvert.pl -- encode an image as a base64 blob for embedding in Perl	4	4
 fetchconfig-web	render-doc.md	render-doc.py	4	5
 fetchconfig-web	SECURITY.md	Security Policy	2	2
-md2ibm	md2ibm.md	md2ibm -- Markdown to technical-manual HTML and PDF	18	20
+md2ibm	md2ibm.md	md2ibm -- Markdown to technical-manual HTML and PDF	20	22

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Changelog: decode_cer Version 1.4.3</title>
+<title>Changelog: decode_cer Version 1.4.4</title>
 <meta name="author" content="Rainer Tammer">
 <meta name="generator" content="md2ibm.py">
 <style>
@@ -468,7 +468,7 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
   .ibm-table thead { display: table-header-group; }
 
   .ibm-figure svg { width: var(--pw); height: var(--ph); }
-  .ibm-figure--wide { margin-left: -1.15in; }
+  .ibm-figure--wide, figure.ibm-syntax.ibm-figure--wide { margin-left: -1.15in; }
   /* Wide figure on a portrait page: art and caption turned 90 degrees counter-clockwise
      (top of the figure at the left edge). Header and footer are page margin boxes and stay. */
   .ibm-figure--rotated { position: relative; height: var(--rs); }
@@ -511,12 +511,18 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
 
 </svg><div class="ibm-doc-type">Documentation</div></div>
   <h1 class="ibm-title">Changelog</h1>
-  <p class="ibm-subtitle">decode_cer Version 1.4.3</p>
-  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.3 of decode_cer. Generated from CHANGELOG.md, commit ba02990 (2026-12-16).</p><div class="ibm-pub-number">DCER-0143-01</div></div>
+  <p class="ibm-subtitle">decode_cer Version 1.4.4</p>
+  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.4 of decode_cer. Generated from CHANGELOG.md, commit 55a6c18 (2026-12-21).</p><div class="ibm-pub-number">DCER-0144-01</div></div>
 </header>
 <nav class="ibm-toc" aria-label="Contents">
 <h2 id="ibm-contents">Contents</h2>
 <ol>
+<li class="ibm-toc-l1"><a href="#144---2026-12-18">[1.4.4] - 2026-12-18</a></li>
+<li class="ibm-toc-l2"><a href="#cisco-configuration-certificate-extractor">Cisco configuration certificate extractor</a></li>
+<li class="ibm-toc-l2"><a href="#structure-view">Structure view</a></li>
+<li class="ibm-toc-l2"><a href="#merkle-tree-certificate-mtc-detection">Merkle Tree Certificate (MTC) detection</a></li>
+<li class="ibm-toc-l2"><a href="#hygiene-checks-leaf-and-ca">Hygiene checks (leaf and CA)</a></li>
+<li class="ibm-toc-l2"><a href="#fixes">Fixes</a></li>
 <li class="ibm-toc-l1"><a href="#143---2026-12-13">[1.4.3] - 2026-12-13</a></li>
 <li class="ibm-toc-l2"><a href="#pdf-report-export">PDF report export</a></li>
 <li class="ibm-toc-l2"><a href="#documentation">Documentation</a></li>
@@ -609,6 +615,101 @@ here. The format follows <a href="https://keepachangelog.com/">Keep a Changelog<
 the project aims to follow <a href="https://semver.org/">Semantic Versioning</a>.</p>
 <p>The <code>$VERSION</code> string in <code>decode_cer.mpl</code> is the authoritative build number and
 is stamped into the rendered documentation.</p>
+</section>
+<section class="ibm-section">
+<h2 id="144---2026-12-18">[1.4.4] - 2026-12-18</h2>
+<p>A new <strong>Cisco configuration certificate extractor</strong>, a <strong>Structure</strong> view for
+every certificate, and detection of <strong>Merkle Tree Certificates</strong> (MTC).</p>
+<h3 id="cisco-configuration-certificate-extractor">Cisco configuration certificate extractor</h3>
+<ul>
+<li>A new <strong>Cisco config</strong> tile (next to <em>CMS / PKCS#7</em>) extracts every certificate
+embedded in a Cisco <strong>IOS / IOS-XE / ASA</strong> configuration. Paste the config or
+upload one or more config files; each certificate stored as hex DER (the blocks
+under <code>crypto pki/ca certificate chain</code>, between a <code>certificate …</code> line and
+<code>quit</code>) is unpacked and decoded in full through the normal certificate pipeline,
+so chain building, trust verification and the hygiene <strong>Security warnings</strong> all
+apply exactly as for a pasted PEM.</li>
+<li>The hex is accepted only when it is an even number of digits and begins with a
+DER <code>SEQUENCE</code> long-form length (<code>30 81/82/83/84</code>); the serial on the
+<code>certificate</code> line is treated as metadata, not part of the DER. Certificates
+are identified by content, so the file picker is unfiltered (Cisco TFTP dumps
+are commonly extensionless, e.g. <code>router-confg</code>). If the pasted text contains
+no Cisco blocks it falls back to the normal PEM/DER handling.</li>
+<li>Each extracted certificate carries <strong>PEM</strong> and <strong>DER</strong> download buttons in its
+header. These are public certificates (no private-key material), so the
+download needs none of the HTTPS / <em>Allow conversion</em> gating the key-bearing
+conversion flow uses: the bytes are saved client-side via a <code>data:</code> URI.</li>
+</ul>
+<h3 id="structure-view">Structure view</h3>
+<ul>
+<li>Each certificate box gains a <strong>Structure</strong> button (tree icon), shown for leaf,
+intermediate and root certificates alike. It opens an About-style dialog with
+the certificate's field tree: the <code>TBSCertificate</code> fields (version, serial,
+signature algorithm, issuer, validity, subject, SPKI) and its extensions, then
+the outer <code>signatureAlgorithm</code> and <code>signatureValue</code>. The view is a read-only
+visual aid; it is browser-only and is <strong>not</strong> included in the PDF report.</li>
+</ul>
+<h3 id="merkle-tree-certificate-mtc-detection">Merkle Tree Certificate (MTC) detection</h3>
+<ul>
+<li>A certificate whose <code>signatureAlgorithm</code> is <strong><code>id-alg-mtcProof</code></strong>
+(<code>1.3.6.1.5.5.7.6.67</code>, draft-ietf-plants-merkle-tree-certs) is recognised as an
+MTC and labelled with an <strong>MTC</strong> info pill. The outer X.509 decodes as usual;
+the serial number is split into its <strong>log number</strong> and <strong>leaf index</strong>
+(<code>serial = (log &lt;&lt; 48) | index</code>) and shown inline.</li>
+<li>In the Structure view, an MTC's <code>signatureValue</code> branch expands into the
+TLS-encoded <strong>MTCProof</strong>: the subtree range, the inclusion-proof sibling
+SHA-256 hashes, and the cosignatures (or a note that it is landmark-relative).
+This is <strong>display only</strong> and never affects the trust verdict; MTCProofs are not
+cryptographically verified (that would need the cosigner/landmark trust state
+and, for ML-DSA cosignatures, OpenSSL 4.x).</li>
+<li>The detection OIDs live in one place at the top of <code>decode_cer.mpl</code>
+(<code>$MTC_PROOF_OID</code>, <code>$MTC_CA_EXT_OID</code>), so a draft reassignment is a one-line
+change.</li>
+</ul>
+<h3 id="hygiene-checks-leaf-and-ca">Hygiene checks (leaf and CA)</h3>
+<ul>
+<li>The <strong>Security warnings</strong> block on an end-entity certificate now also flags,
+for a TLS-server leaf (serverAuth, or no EKU): a <strong>KeyUsage that cannot serve
+TLS</strong> (neither <code>digitalSignature</code> nor <code>keyEncipherment</code>); the common
+<strong><code>dataEncipherment</code> without <code>keyEncipherment</code></strong> misconfiguration (RSA
+key-exchange needs <code>keyEncipherment</code>; <code>dataEncipherment</code> is unused by TLS);
+<strong><code>nonRepudiation</code></strong> on a server certificate; and <strong>internal or reserved
+identifiers in the SAN</strong> that a public CA would reject (single-label names,
+<code>.local</code> / other reserved TLDs, <code>localhost</code>, and loopback / RFC 1918 / CGNAT /
+link-local / ULA IP addresses). SAN names are shown with their original case,
+unaltered and not de-duplicated.</li>
+<li>For a <strong>CA certificate</strong> it flags: a <strong>KeyUsage without <code>keyCertSign</code></strong> (the CA
+cannot sign certificates); a <strong>root that carries application EKUs</strong>
+(serverAuth / clientAuth) — a multi-purpose root that single-purpose-root
+policies reject; and a <strong>SubjectAltName on a CA</strong> (SANs identify end-entities).</li>
+<li>All of these are display-only cautions and never change the trust verdict. The
+checks run in every tool, since each certificate is rendered through the shared
+<code>decode_one()</code>.</li>
+<li>The whole <strong>Security warnings</strong> block (the new hygiene checks plus the existing
+weak-key / MD5 / SHA-1 / over-length-validity / CT-count / must-staple /
+intercepting-proxy warnings) is now also included in the <strong>PDF report</strong>, driven
+by the same captured list so the HTML page and the PDF never disagree.</li>
+</ul>
+<h3 id="fixes">Fixes</h3>
+<ul>
+<li>Mermaid is now aligned on <strong>12.4.1</strong> across all three render paths: the
+bundled client <code>js/mermaid.min.js</code>, the static HTML docs (<code>render-doc.pl</code> now
+loads that local bundle instead of a CDN, so the help diagrams render offline),
+and the A3 PDFs (<code>mermaid-cli</code> pinned in <code>tools/gen-help-pdf.sh</code> to a release
+that bundles mermaid 12.4.x). Previously the three paths used three different
+versions and the HTML docs depended on a CDN.</li>
+<li>Header buttons on each certificate box (<strong>PEM / DER</strong>, <strong>Structure</strong>, <strong>New
+CSR</strong>, <strong>Open in decoder</strong>) now use a single, uniform left-margin, so they are
+spaced evenly whichever combination is present; previously a CA certificate,
+which has no <em>New CSR</em> button, showed a double gap between <em>Structure</em> and
+<em>Open in decoder</em>.</li>
+<li>Chain diagram: a terminal root's <strong>distrust badge</strong> is now reconciled with the
+live primed trust stores, so it can no longer contradict the <strong>Trust
+verification</strong> table. A full-distrust (<code>off</code>) claim for a root that is still a
+TLS anchor in a store's primed bundle (for example AAA Certificate Services,
+still trusted by Mozilla) no longer labels that store as distrusting it;
+Chrome SCTNotAfter (present-but-distrusted) is unaffected.</li>
+</ul>
 </section>
 <section class="ibm-section">
 <h2 id="143---2026-12-13">[1.4.3] - 2026-12-13</h2>

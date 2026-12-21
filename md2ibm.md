@@ -32,8 +32,9 @@ always written; the PDF only with `--pdf`.
 | mdit-py-plugins | definition lists (optional) | | 0.7.0 |
 | PyYAML | YAML front matter (optional) | | 6.0.3 |
 | WeasyPrint | `--pdf` (optional) | Python 3.10, Pango 1.44 | 70.0 |
-| Node.js | mermaid-cli | 18.19, or 20.0 and later | 22.23.5 |
-| @mermaid-js/mermaid-cli (`mmdc`) | diagrams (optional) | | 11.16.0 |
+| Node.js | mermaid-cli | 22.13 | 22.23.5 |
+| @mermaid-js/mermaid-cli (`mmdc`) | diagrams (optional) | | 12.2.0 |
+| Mermaid | drawn by mermaid-cli | | 12.4.1 |
 | Chrome or Chromium | mermaid-cli renders in it | | Chrome for Testing 158 |
 | Fonts | print | see [Fonts](#5-fonts) | Liberation, TeX Gyre Heros |
 
@@ -105,19 +106,36 @@ fails with `cannot load library ...`, a Pango library from step 1 is missing.
 
 ### 3. Node.js and mermaid-cli (diagrams)
 
-mermaid-cli 11.16 requires Node.js 18.19, or 20.0 and later. Distribution
-packages are often older. Check, and take a current LTS from
-<https://nodejs.org> if needed:
+mermaid-cli 12.2.0 requires Node.js 22.13 or later. Distribution packages are
+often older. Check, and take a current LTS from <https://nodejs.org> if needed:
 
 ```sh
 node --version
-npm install -g @mermaid-js/mermaid-cli
-mmdc --version
 ```
 
-A global install as a normal user needs a writable npm prefix
-(`npm config set prefix ~/.npm-global`, then add `~/.npm-global/bin` to `PATH`),
-or run the install as root.
+mermaid-cli and Mermaid are two packages. mermaid-cli 12.2.0 accepts every
+Mermaid 12 from 12.2.0 on, and `npm install -g @mermaid-js/mermaid-cli` takes
+the newest of them at install time. A directory that names both packages pins
+the pair:
+
+```sh
+mkdir -p ~/md2ibm-mermaid && cd ~/md2ibm-mermaid
+npm init -y
+npm install --save-exact @mermaid-js/mermaid-cli@12.2.0 mermaid@12.4.1
+npm ls mermaid                        # every line: mermaid@12.4.1
+export PATH="$HOME/md2ibm-mermaid/node_modules/.bin:$PATH"
+mmdc --version                        # 12.2.0
+```
+
+`mmdc --version` prints the mermaid-cli version, `npm ls mermaid` the Mermaid
+version that draws the diagrams. `md2ibm.py` and `build-all.py` take `mmdc`
+from `PATH`, so put the `export` line into the shell profile.
+`md2ibm.py --mmdc ~/md2ibm-mermaid/node_modules/.bin/mmdc` names the binary
+without `PATH`. `package.json` and `package-lock.json` in the directory record
+the versions, and `npm ci` restores them on another machine.
+
+mermaid-cli 11.16 (Mermaid 11.16.1; Node.js 18.19, or 20.0 and later) still
+works with the built-in diagram configuration.
 
 ### 4. The browser for mermaid-cli
 
@@ -126,18 +144,19 @@ provide the browser.
 
 **Puppeteer's own Chrome (default).** `npm install` downloads a Chrome build
 into `~/.cache/puppeteer` (`PUPPETEER_CACHE_DIR` moves it). Nothing else to do.
-If it was not downloaded during the install:
+If it was not downloaded during the install, run in the directory of step 3:
 
 ```sh
 npx puppeteer browsers install
 ```
 
 **An installed Chrome or Chromium.** Use this when the download is not
-possible (proxy, air gap). Skip the download at install time and name the
-binary when converting:
+possible (proxy, air gap). Skip the download at install time (step 3) and
+name the binary when converting:
 
 ```sh
-PUPPETEER_SKIP_DOWNLOAD=1 npm install -g @mermaid-js/mermaid-cli
+PUPPETEER_SKIP_DOWNLOAD=1 npm install --save-exact \
+    @mermaid-js/mermaid-cli@12.2.0 mermaid@12.4.1
 md2ibm.py README.md --chrome /usr/bin/chromium --pdf README.pdf
 ```
 
@@ -240,8 +259,11 @@ be in the same interpreter.
 
 ```sh
 zypper in nodejs22 npm22 nodejs-common
-node --version                # v22.x
+node --version                # v22.13 or later
 ```
+
+mermaid-cli 12.2.0 requires Node.js 22.13. The module carries 22.15.1 or later
+(SUSE-SU-2025:01879-1).
 
 The SUSE binaries are versioned: `node22`, `npm22`, `npx22`. `nodejs-common`
 provides `node`, `npm` and `npx` without the suffix. `mmdc` starts through
@@ -253,9 +275,17 @@ With Chromium from Package Hub, puppeteer's own download is skipped:
 
 ```sh
 zypper in chromium
-PUPPETEER_SKIP_DOWNLOAD=1 npm install -g @mermaid-js/mermaid-cli
-mmdc --version
+mkdir -p ~/md2ibm-mermaid && cd ~/md2ibm-mermaid
+npm init -y
+PUPPETEER_SKIP_DOWNLOAD=1 npm install --save-exact \
+    @mermaid-js/mermaid-cli@12.2.0 mermaid@12.4.1
+npm ls mermaid                        # every line: mermaid@12.4.1
+export PATH="$HOME/md2ibm-mermaid/node_modules/.bin:$PATH"
+mmdc --version                        # 12.2.0
 ```
+
+The directory pins mermaid-cli and Mermaid as described in
+[Node.js and mermaid-cli](#3-nodejs-and-mermaid-cli-diagrams).
 
 `md2ibm.py` finds `chromium` on `PATH` by itself. `--chrome /usr/bin/chromium`
 names it explicitly. The dependencies of the package bring the graphics
@@ -263,12 +293,12 @@ libraries a headless browser needs on a server without a desktop.
 
 If `zypper` cannot resolve the dependencies of `chromium` (the Package Hub
 report for 15 SP7 listed the build of version 139 with an unresolved
-`libffmpeg.so`), use puppeteer's Chrome instead. Install mermaid-cli without
-`PUPPETEER_SKIP_DOWNLOAD`, list the libraries the downloaded Chrome does not
-find, and install each one by its capability:
+`libffmpeg.so`), use puppeteer's Chrome instead. Download it in the same
+directory, list the libraries the downloaded Chrome does not find, and install
+each one by its capability:
 
 ```sh
-npm install -g @mermaid-js/mermaid-cli
+npx puppeteer browsers install
 ldd ~/.cache/puppeteer/chrome/*/chrome-linux64/chrome | grep 'not found'
 zypper in -C 'libgbm.so.1()(64bit)'
 ```
@@ -341,18 +371,30 @@ Install the Node.js LTS from <https://nodejs.org> (or
 
 ```cmd
 node --version
-npm install -g @mermaid-js/mermaid-cli
+mkdir "%USERPROFILE%\md2ibm-mermaid"
+cd /d "%USERPROFILE%\md2ibm-mermaid"
+npm init -y
+npm install --save-exact @mermaid-js/mermaid-cli@12.2.0 mermaid@12.4.1
+npm ls mermaid
+set PATH=%USERPROFILE%\md2ibm-mermaid\node_modules\.bin;%PATH%
 mmdc --version
 ```
+
+mermaid-cli 12.2.0 requires Node.js 22.13 or later. `npm ls mermaid` has to
+show `mermaid@12.4.1` on every line, `mmdc --version` prints 12.2.0. The
+directory pins both packages as described for Linux in
+[Node.js and mermaid-cli](#3-nodejs-and-mermaid-cli-diagrams). `set PATH`
+holds for the open Command Prompt. Add the directory to the user `Path`
+variable (System Properties, Environment Variables) to keep it.
 
 ### 5. The browser
 
 As on Linux: puppeteer downloads its own Chrome during `npm install`. To use an
-installed Chrome instead:
+installed Chrome instead, set the variable before the `npm install` of step 4:
 
 ```cmd
 set PUPPETEER_SKIP_DOWNLOAD=1
-npm install -g @mermaid-js/mermaid-cli
+npm install --save-exact @mermaid-js/mermaid-cli@12.2.0 mermaid@12.4.1
 python md2ibm.py README.md --pdf README.pdf ^
     --chrome "C:\Program Files\Google\Chrome\Application\chrome.exe"
 ```
@@ -378,8 +420,9 @@ mmdc -q -p PUPPETEER.json -c MERMAID.json -i DIAGRAM.mmd -o DIAGRAM.svg -b white
 ```
 
 - `MERMAID.json` is the built-in black-on-white configuration: theme `base`,
-  white fills, black strokes, Helvetica 13px, SVG text labels (no HTML labels,
-  which the PDF engine cannot draw), default curved edges. Print it with
+  layout `dagre`, look `classic`, white fills, black strokes, Helvetica 13px,
+  SVG text labels (no HTML labels, which the PDF engine cannot draw), curved
+  edges, no minimum node width. Print it with
   `md2ibm.py --print-mermaid-config`.
 - `PUPPETEER.json` carries the browser path (`--chrome`) and the sandbox switch.
 - Rendered SVGs are cached by content in `--cache-dir` (default: `md2ibm-cache`
@@ -398,8 +441,18 @@ mmdc -c mermaid.json -i diagram.mmd -o diagram.pdf
 As root add a puppeteer file: `echo '{"args":["--no-sandbox"]}' > p.json` and
 `mmdc -p p.json ...`.
 
+Mermaid 12 changed its defaults: ELK layout instead of dagre, the `neo` look,
+and nodes at least 120px wide. Without a configuration the same source gives a
+larger diagram with right-angled edges. The built-in configuration sets
+`layout: dagre`, `look: classic` and `minNodeWidth: 0`, and repeats the
+flowchart spacing and wrapping width in the `state` section, which Mermaid 12
+reads for state diagrams. Diagrams keep the size they had with Mermaid 11. The
+label of a curved edge can sit at a different point of the edge.
+
 Tested diagram types: `flowchart`, `stateDiagram-v2`, `sequenceDiagram`,
-`erDiagram`.
+`erDiagram`, `railroad-ebnf-beta`. In a railroad-ebnf diagram keywords
+(rounded boxes) and rule names (square boxes) are both drawn white and differ
+by shape only.
 
 How a figure is placed in print:
 
@@ -408,6 +461,7 @@ How a figure is placed in print:
 | Fits the text column | In the column, at most natural size |
 | Wider than the column | Across column and heading margin |
 | Taller than a page (flowchart, state diagram) | Continued: "Figure 5 (Part 1 of 2)", cut between two ranks |
+| Taller than a page (railroad-ebnf) | Continued in the same way, cut between two rules |
 | Much wider than tall | Turned 90 degrees on the portrait page, see [Wide figures](#wide-figures) |
 | Otherwise | Scaled to the page |
 
@@ -463,7 +517,7 @@ The caption is the bold lead-in of the nearest preceding paragraph
 | `--edition` | Edition notice on the cover |
 | `--author` | HTML/PDF author metadata |
 | `--copyright` | Footer text, bottom left of every page |
-| `--lang` | `lang` attribute. Default `en` |
+| `--lang` | Document language: `lang` attribute and the language of the labels the converter adds, see [Language](#language). Default `en` |
 | `--doc-version` | Value for `{version}` in a `<!--stats-->` block |
 | `--toc-depth 1\|2` | Contents: chapters, or chapters and sections (default 2) |
 | `--no-toc` | No generated contents |
@@ -530,6 +584,33 @@ understood as well:
 | `[^N]` and a run of `[^N]: text` lines | Numbered notes at the place of the definitions |
 | ```` ```railroad ```` naming a diagram | `<syntax-cache>/NAME.svg`, restyled black on white. Following lines are the caption |
 | `<!--MERMAID` ... `MERMAID-->` | Figure. The ` ```text ` fallback fenced directly before it is dropped when the figure renders |
+
+## Language
+
+`--lang` (or `lang` in the front matter) sets the `lang` attribute of the HTML
+and selects the labels the converter adds itself. The first two letters count,
+so `de` and `de-DE` are the same. Label sets exist for `en` and `de`; any other
+language gets the English labels.
+
+| Label | `en` | `de` |
+|---|---|---|
+| Contents heading | Contents | Inhaltsverzeichnis |
+| Figure caption | Figure 1 | Abbildung 1 |
+| Split figure | (Part 1 of 2) | (Teil 1 von 2) |
+| Notice labels | Note: Tip: Important: Attention: Restriction: Caution: Danger: | Hinweis: Tipp: Wichtig: Achtung: Einschränkung: Vorsicht: Gefahr: |
+
+The cover texts (`--doc-type`, `--subtitle`, `--edition`, `--copyright`) are not
+translated; pass them in the language of the document.
+
+A notice is recognised by an English or a German keyword at the start of its
+bold lead-in, whatever the document language: `note`, `tip`, `hint`,
+`important`, `attention`, `warning`, `restriction`, `caution`, `danger`, and
+`hinweis`, `anmerkung`, `tipp`, `wichtig`, `achtung`, `warnung`,
+`einschränkung`, `vorsicht`, `gefahr`. A hand-written section named `Inhalt`
+or `Inhaltsverzeichnis` is replaced by the generated contents in the same way
+as `Contents`.
+
+Text is not hyphenated in any language.
 
 ## Page sizes and print layout
 
@@ -646,6 +727,9 @@ per document and do not fail the build.
   the next page and leaves the space above it empty.
 - Sequence and ER diagrams are not continued over several pages. They are
   scaled to one page.
+- A railroad diagram from the syntax cache is scaled to the text column plus
+  heading margin. It is neither turned nor continued, so a very wide diagram
+  prints small.
 - A diagram is laid out by Chrome and printed by WeasyPrint. Different fonts
   for `Helvetica, Arial, sans-serif` on the two sides can make labels touch
   their boxes.
@@ -668,7 +752,7 @@ per document and do not fail the build.
 | `cannot load library ...` from WeasyPrint | Pango libraries missing (Linux step 1) or not found (Windows: `WEASYPRINT_DLL_DIRECTORIES`) |
 | Squares instead of characters in the PDF | No installed font has the character. Install a font that covers it |
 | Diagram labels are cut or overlap their boxes | Chrome and WeasyPrint use different fonts. Install the fonts from step 5 and clear the cache directory |
-| Old diagram after changing fonts or mermaid-cli | The cache is keyed by diagram source and configuration only. Delete the cache directory |
+| Old diagram after changing fonts, mermaid-cli or Mermaid | The cache is keyed by diagram source and configuration only. Delete the cache directory |
 
 ## License
 
