@@ -9,7 +9,7 @@ decode_cer	help-pdf.md	Printable A3 diagrams (`./help/*.pdf`)	4	4
 decode_cer	INSTALL-additional-Perl-modules-SLES15-SP7.md	Installing the Perl prerequisites on SLES 15 SP7 from a repository	7	8
 decode_cer	SECURITY.md	Security policy	2	3
 decode_cer	style.md	decode_cer — comment style	5	5
-fetchconfig	README.md	fetchconfig -- README / Documentation	76	80
+fetchconfig	README.md	fetchconfig -- README / Documentation	77	81
 fetchconfig	CHANGES.md	fetchconfig -- Changes	25	27
 fetchconfig	contrib/windows/README.windows.md	fetchconfig -- Windows Ports	3	3
 fetchconfig	DEPENDENCIES.md	fetchconfig -- Dependencies	11	11
@@ -18,7 +18,7 @@ fetchconfig	How-To-add-a-model.md	fetchconfig -- How to Add a Device Model	16	16
 fetchconfig	LICENSE-ADDITIONS.md	fetchconfig -- Supplemental Disclaimer	3	3
 fetchconfig	LICENSE.md	fetchconfig -- GNU General Public License, Version 2	7	7
 fetchconfig	QUICK-INSTALL.md	fetchconfig -- Quick Install	4	4
-fetchconfig	README.fc-snmp-inventory.md	fetchconfig -- SNMP Inventory Probe (`fc-snmp-inventory.pl`)	9	10
+fetchconfig	README.fc-snmp-inventory.md	fetchconfig -- SNMP Inventory Probe (`fc-snmp-inventory.pl`)	10	10
 fetchconfig	README.generic-model.md	fetchconfig -- Generic Model & Template Engine	20	21
 fetchconfig	templates/3com-msr.md	3com-msr template -- state machine	6	6
 fetchconfig	templates/acme.md	acme template -- state machine	4	5

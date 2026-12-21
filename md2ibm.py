@@ -1037,9 +1037,10 @@ class Diagrams:
                     "svg.railroad-diagram rect{stroke-width:1.25;stroke:#000000;fill:#ffffff;}"
                     "svg.railroad-diagram rect.group-box{stroke-dasharray:6 4;fill:none;}")
 
-    def syntax(self, name, caption_html):
+    def syntax(self, name, caption_html, lead_in=0):
         """A ```railroad fence that names a pre-generated diagram: embed
-        <syntax-cache>/<name>.svg restyled as black line art. None if not cached."""
+        <syntax-cache>/<name>.svg restyled as black line art. None if not cached.
+        lead_in: length (chars) of the introducing paragraph kept on the same page."""
         safe = re.sub(r"[^A-Za-z0-9_.-]", "", name or "").lstrip(".")
         path = os.path.join(self.syntax_dir, safe + ".svg")
         if not safe or not os.path.isfile(path):
@@ -1060,6 +1061,14 @@ class Diagrams:
         if fit < 0.7:                                        # use the heading outdent as well
             fit = min(1.0, (self.wide_w - inset) * PX / w)
             classes.append("ibm-figure--wide")
+        # a tall diagram is scaled to one page, with its caption and lead-in
+        cap = len(re.sub(r"<[^>]+>", "", caption_html or ""))
+        room = self.fig_h + 0.8 - 0.55 - (cap // 80 + 1) * 0.18 * bool(cap) \
+            - ((lead_in // 88 + 1) * 0.215 + 0.2) * bool(lead_in)
+        if h / PX * fit > room:
+            fit = room * PX / h
+            if "ibm-figure--wide" in classes and w / PX * fit <= self.col_w - inset:
+                classes.remove("ibm-figure--wide")
         style = "--sw:%.0fpx;--smin:%.0fpx;--pw:%.3fin;--ph:%.3fin;" % (
             w, min(w, max(320, 0.72 * w)), w / PX * fit, h / PX * fit)
         cap = "<figcaption>%s</figcaption>\n" % caption_html if caption_html else ""
@@ -1636,7 +1645,10 @@ class Converter:
                 return fig
         if info == "railroad":
             lines = body.split("\n")
-            fig = self.diagrams.syntax(lines[0].strip(), self.span(" ".join(x.strip() for x in lines[1:] if x.strip())))
+            lead_in = len(self.text(prev.children[0])) \
+                if prev is not None and prev.type == "paragraph" and self.leads(prev, n) else 0
+            fig = self.diagrams.syntax(lines[0].strip(),
+                                       self.span(" ".join(x.strip() for x in lines[1:] if x.strip())), lead_in)
             if fig:
                 return fig
         if info in ("syntax", "railroad"):
