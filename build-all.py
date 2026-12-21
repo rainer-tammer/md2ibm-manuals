@@ -40,7 +40,7 @@ SIZES = ("a4", "letter")
 
 PROJECTS = {
     "decode_cer": {
-        "version": "1.4.3", "prefix": "DCER", "author": "Rainer Tammer",
+        "version": "1.4.4", "prefix": "DCER", "author": "Rainer Tammer",
         "copyright": "© Copyright Rainer Tammer 2021, 2026",
         "base_url": "https://github.com/rainer-tammer/decode_cer/blob/%(branch)s/",
         "readme_subtitle": "Certificate Toolbox: Installation, Configuration, and Reference",

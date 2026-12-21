@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>decode_cer — Feature Overview: decode_cer Version 1.4.3</title>
+<title>decode_cer — Feature Overview: decode_cer Version 1.4.4</title>
 <meta name="author" content="Rainer Tammer">
 <meta name="generator" content="md2ibm.py">
 <style>
@@ -468,7 +468,7 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
   .ibm-table thead { display: table-header-group; }
 
   .ibm-figure svg { width: var(--pw); height: var(--ph); }
-  .ibm-figure--wide { margin-left: -1.15in; }
+  .ibm-figure--wide, figure.ibm-syntax.ibm-figure--wide { margin-left: -1.15in; }
   /* Wide figure on a portrait page: art and caption turned 90 degrees counter-clockwise
      (top of the figure at the left edge). Header and footer are page margin boxes and stay. */
   .ibm-figure--rotated { position: relative; height: var(--rs); }
@@ -511,8 +511,8 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
 
 </svg><div class="ibm-doc-type">Documentation</div></div>
   <h1 class="ibm-title">decode_cer — Feature Overview</h1>
-  <p class="ibm-subtitle">decode_cer Version 1.4.3</p>
-  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.3 of decode_cer. Generated from Features.md, commit ba02990 (2026-12-16).</p><div class="ibm-pub-number">DCER-0143-04</div></div>
+  <p class="ibm-subtitle">decode_cer Version 1.4.4</p>
+  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.4 of decode_cer. Generated from Features.md, commit d6b4289 (2026-12-21).</p><div class="ibm-pub-number">DCER-0144-04</div></div>
 </header>
 <nav class="ibm-toc" aria-label="Contents">
 <h2 id="ibm-contents">Contents</h2>
@@ -554,7 +554,7 @@ boundary.</span>
 <blockquote>
 <p>This page lists what the tool can do. For installation, configuration keys and
 security internals, see the <code>README</code> and <code>CONTAINER.install</code> docs that ship with
-the package. Reflects <strong>v1.4.3</strong>.</p>
+the package. Reflects <strong>v1.4.4</strong>.</p>
 </blockquote>
 </section>
 <section class="ibm-section">
@@ -572,6 +572,7 @@ shown. Each tile is bookmarkable (<code>?tool=&lt;id&gt;</code>) and opens its o
 <tr><td><strong>Java KeyStore</strong></td><td>Read <code class="ibm-nb">.jks</code> / <code class="ibm-nb">.jceks</code> keystores via a <code class="ibm-nb">keytool</code> bridge (included by default)</td></tr>
 <tr><td><strong>Check a live server</strong></td><td>Open a TLS connection to <code class="ibm-nb">host:port</code> and inspect the chain the server actually serves; optionally <strong>enumerate supported protocols &amp; ciphers</strong> (opt-in)</td></tr>
 <tr><td><strong>CMS / PKCS#7</strong></td><td>Inspect a CMS / PKCS#7 message — type, algorithms, signers, recipients and embedded certificates (structural view only)</td></tr>
+<tr><td><strong>Cisco config</strong></td><td>Extract the certificates embedded as hex DER in a Cisco IOS / IOS-XE / ASA configuration (paste or upload) and decode them like any PEM, with per-certificate PEM/DER download</td></tr>
 <tr><td><strong>Trust Store Viewer</strong></td><td>Browse the public root stores (incl. distrusted) and your enterprise CAs; view any cert, download PEM</td></tr>
 <tr><td><strong>Cached CA Viewer</strong></td><td>Browse the harvested intermediates/roots used to complete chains; view any cert, download PEM</td></tr>
 <tr><td><strong>JWK / JWKS</strong></td><td>Inspect a JSON Web Key or key set — type, curve/RSA size, exponent, <code class="ibm-nb">use</code>/<code class="ibm-nb">alg</code>/<code class="ibm-nb">kid</code>/<code class="ibm-nb">key_ops</code>, <strong>RFC 7638 thumbprint</strong>, private/secret detection, and any embedded <strong><code class="ibm-nb">x5c</code></strong> chain decoded + trust-checked with an <strong>exact-SPKI certificate binding</strong> and <code class="ibm-nb">x5t</code>/<code class="ibm-nb">x5t#S256</code> verification (needs <code class="ibm-nb">JSON::PP</code>)</td></tr>
@@ -591,6 +592,11 @@ one or more files (<code>.pem</code>, <code>.crt</code>, <code>.cer</code>, <cod
 <li><strong>PEM, binary DER and PKCS#7</strong> are all accepted; binary DER and PKCS#7 bundles
 are converted to PEM automatically (binary must be uploaded as a file, not
 pasted).</li>
+<li><strong>Cisco configurations</strong> — the <em>Cisco config</em> tile unpacks certificates stored
+as hex DER in a Cisco IOS / IOS-XE / ASA configuration (the blocks under
+<code>crypto pki/ca certificate chain</code>, ending at <code>quit</code>) and feeds them through the
+same decode pipeline; the file picker is unfiltered since Cisco TFTP dumps are
+often extensionless (<code>router-confg</code>).</li>
 <li><strong>Many blocks at once</strong> — any number of PEM blocks pasted together; text outside
 the <code>BEGIN/END</code> markers is ignored.</li>
 <li><strong>Wrong-ecosystem hints</strong> — pasting an <strong>OpenSSH</strong> key (an <code>OPENSSH PRIVATE KEY</code>
@@ -614,6 +620,12 @@ signature algorithm, SAN, key usage / extended key usage (named, with the raw
 OID on hover), basic constraints, CRL distribution points, certificate policies,
 subject/authority key identifiers, and MD5/SHA-1/SHA-256 fingerprints. Non-ASCII
 DN fields (UTF-8) render correctly.</li>
+<li><strong>Structure view</strong> — a per-certificate <strong>Structure</strong> button opens a read-only
+field tree of the whole ASN.1 structure (TBSCertificate fields, extensions,
+the outer signatureAlgorithm and signatureValue). <strong>Merkle Tree Certificates</strong>
+(signatureAlgorithm <code>id-alg-mtcProof</code>) are detected and marked with an <strong>MTC</strong>
+pill, the serial split into log number / leaf index, and the TLS-encoded
+MTCProof expanded in the tree. Display-only; never a trust verdict.</li>
 <li><strong>More v3 extensions</strong> (decoded straight from the DER, no external parsing):
 <strong>Name Constraints</strong> (permitted/excluded DNS, email, URI, IP-as-CIDR and
 directoryName subtrees), <strong>Policy Constraints</strong>, <strong>inhibit-anyPolicy</strong>,
@@ -647,6 +659,12 @@ each with a copy-to-clipboard button.</li>
 <code>openssl verify</code>) against <strong>every</strong> available trust store, reporting
 <em>trusted / untrusted / distrusted / expired / rejected</em>. Controlled by a
 <strong>Validate trust</strong> checkbox.</li>
+<li><strong>Certificate hygiene warnings</strong> — display-only cautions in the <strong>Security
+warnings</strong> row (page and PDF). For a TLS-server leaf: a KeyUsage that cannot
+serve TLS, <code>dataEncipherment</code> without <code>keyEncipherment</code>, <code>nonRepudiation</code>, and
+internal / reserved SAN identifiers (single-label names, <code>.local</code>, <code>localhost</code>,
+loopback / RFC 1918 / CGNAT / link-local / ULA IPs). For a CA: no <code>keyCertSign</code>,
+a multi-purpose root (application EKUs on a self-signed root), and a SAN on a CA.</li>
 <li><strong>RFC 5280 path validation</strong> — the trust walk runs a top-down validation pass
 over the built chain as the acceptance test inside its backtracking climb: a path
 that reaches an anchor but fails a <em>hard</em> check is <strong>REJECTED</strong> (vs <strong>UNTRUSTED</strong>
