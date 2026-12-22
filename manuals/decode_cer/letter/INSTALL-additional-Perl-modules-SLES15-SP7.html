@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Installing the Perl prerequisites on SLES 15 SP7 from a repository: decode_cer Version 1.4.4</title>
+<title>Installing the Perl prerequisites on SLES 15 SP7 from a repository: decode_cer Version 1.4.5</title>
 <meta name="author" content="Rainer Tammer">
 <meta name="generator" content="md2ibm.py">
 <style>
@@ -511,8 +511,8 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
 
 </svg><div class="ibm-doc-type">Documentation</div></div>
   <h1 class="ibm-title">Installing the Perl prerequisites on SLES 15 SP7 from a repository</h1>
-  <p class="ibm-subtitle">decode_cer Version 1.4.4</p>
-  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.4 of decode_cer. Generated from INSTALL-additional-Perl-modules-SLES15-SP7.md, commit df2a94e (2026-12-21).</p><div class="ibm-pub-number">DCER-0144-06</div></div>
+  <p class="ibm-subtitle">decode_cer Version 1.4.5</p>
+  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.5 of decode_cer. Generated from INSTALL-additional-Perl-modules-SLES15-SP7.md, commit 8e9f898 (2026-12-22).</p><div class="ibm-pub-number">DCER-0145-06</div></div>
 </header>
 <nav class="ibm-toc" aria-label="Contents">
 <h2 id="ibm-contents">Contents</h2>
@@ -531,6 +531,9 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
 <li class="ibm-toc-l1"><a href="#removing-everything-again">Removing everything again</a></li>
 <li class="ibm-toc-l1"><a href="#other-sles-15-service-packs">Other SLES 15 service packs</a></li>
 <li class="ibm-toc-l1"><a href="#alternative-without-the-ignored-dependency">Alternative without the ignored dependency</a></li>
+<li class="ibm-toc-l1"><a href="#optional-cryptargon2-ssh-key-tools-putty-ppk-v3">Optional: Crypt::Argon2 (SSH Key-tools, PuTTY PPK v3)</a></li>
+<li class="ibm-toc-l2"><a href="#sles-15-sp7">SLES 15 SP7</a></li>
+<li class="ibm-toc-l2"><a href="#rocky--rhel-and-other-el-clones">Rocky / RHEL (and other EL clones)</a></li>
 </ol>
 </nav>
 <main class="ibm-manual-body">
@@ -541,7 +544,11 @@ Warning: prerequisite Crypt::X509 0 not found.</code></pre>
 <p>This document describes how to install both as RPM packages from the openSUSE
 Build Service (OBS) project <code>devel:languages:perl</code> instead of building them
 with <code>cpan</code>.</p>
-<p>Tested on 2026-12-05 with SLES 15 SP7, x86_64, <code>decode_cer</code> 1.4.4.</p>
+<p>One further module, <code>Crypt::Argon2</code>, is needed <strong>only</strong> for the optional SSH
+Key-tools (PuTTY PPK v3 encryption). It needs no repository workaround — a plain
+<code>cpanm Crypt::Argon2</code> builds it — and is covered in its own section at the end
+(<em>Optional: Crypt::Argon2</em>), with Rocky/RHEL notes.</p>
+<p>Tested on 2026-12-05 with SLES 15 SP7, x86_64, <code>decode_cer</code> 1.4.5.</p>
 <aside class="ibm-note ibm-note--note" role="note">
   <span class="ibm-note-label">Note:</span>
   <span class="ibm-note-text"><strong>These specifics are a snapshot.</strong> The RPM versions, the repository
@@ -728,6 +735,39 @@ with the already-installed <code>libopenssl-1_1-devel</code>. Accept the removal
 1.1 runtime libraries stay, and the XS module then builds against the 3.x
 headers that match the system OpenSSL. The same prerequisite covers the
 optional XS module <code>Crypt::OpenSSL::PKCS12</code>; see the SLES notes in <code>README.md</code>.</p>
+</section>
+<section class="ibm-section">
+<h2 id="optional-cryptargon2-ssh-key-tools-putty-ppk-v3">Optional: Crypt::Argon2 (SSH Key-tools, PuTTY PPK v3)</h2>
+<p><code>Crypt::Argon2</code> is needed <strong>only</strong> for the optional <strong>SSH Key-tools</strong>
+(<code>ENABLE_SSH_KEY = 1</code>) when writing a <strong>PuTTY PPK v3</strong> file with a passphrase
+(the Argon2id KDF). Without it the tool still runs and an encrypted v3 request
+degrades to a v2-encrypted <code>.ppk</code>, so you only need this if you enable that
+feature and want PPK v3 encryption.</p>
+<p>Unlike the two modules above, it needs <strong>no OBS repository and no system Argon2
+package</strong>: the CPAN distribution <strong>bundles its own copy of libargon2</strong> and
+compiles it privately, so it builds with nothing more than a C toolchain. No
+<code>libargon2</code>/<code>libargon2-devel</code> has to be installed.</p>
+<h3 id="sles-15-sp7">SLES 15 SP7</h3>
+<p class="ibm-lead">Confirmed to build and install straight from CPAN:</p>
+<pre class="ibm-screen"><code>zypper in gcc make            # C toolchain, if not already present
+cpanm Crypt::Argon2</code></pre>
+<p><code>cpanm</code> pulls the build-time prerequisite (<code>Dist::Build</code>) in automatically. If
+<code>cpanm</code> itself is missing, SUSE ships <code>perl-App-cpanminus</code> in the same
+<code>devel:languages:perl</code> OBS repository used above (see <code>README.md</code>).</p>
+<p class="ibm-lead">Verify:</p>
+<pre class="ibm-screen ibm-screen--fit" style="--fs:8.5pt"><code>perl -MCrypt::Argon2 -e 'print "Crypt::Argon2 $Crypt::Argon2::VERSION OK\n"'</code></pre>
+<h3 id="rocky--rhel-and-other-el-clones">Rocky / RHEL (and other EL clones)</h3>
+<p class="ibm-lead">The same CPAN build works there too:</p>
+<pre class="ibm-screen ibm-screen--fit" style="--fs:8pt"><code>dnf install gcc make perl-devel perl-App-cpanminus   # perl-App-cpanminus is in EPEL
+cpanm Crypt::Argon2</code></pre>
+<p class="ibm-lead">If you prefer a distribution RPM over a CPAN build, enable EPEL and check
+whether it carries the module for your release — it is packaged for Fedora and
+EPEL, though the exact availability varies by EL version:</p>
+<pre class="ibm-screen ibm-screen--fit" style="--fs:8.5pt"><code>dnf install epel-release
+dnf install perl-Crypt-Argon2        # name/availability may vary by EL release</code></pre>
+<p>Either route installs the same module; the <code>cpanm</code> build is the portable
+fallback when no RPM is available. Because the distribution bundles libargon2,
+neither route needs a separate system Argon2 library.</p>
 </section>
 </main>
 </body>

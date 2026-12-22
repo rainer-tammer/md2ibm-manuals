@@ -512,7 +512,7 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
 </svg><div class="ibm-doc-type">Documentation</div></div>
   <h1 class="ibm-title">fetchconfig -- Developer Guide</h1>
   <p class="ibm-subtitle">fetchconfig Version 9.80</p>
-  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 9.80 of fetchconfig. Generated from DEVELOPER-GUIDE.md, branch fetchconfig-ng, commit 8b2e82a (2026-12-21).</p><div class="ibm-pub-number">FCFG-0980-03</div></div>
+  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 9.80 of fetchconfig. Generated from DEVELOPER-GUIDE.md, branch fetchconfig-ng, commit 2476906 (2026-12-22).</p><div class="ibm-pub-number">FCFG-0980-03</div></div>
 </header>
 <nav class="ibm-toc" aria-label="Contents">
 <h2 id="ibm-contents">Contents</h2>
@@ -1653,8 +1653,14 @@ pruning uses real elapsed time, independent of this display convention.)</p>
   <span class="ibm-note-text"><strong>Diagrams.</strong> The two diagrams in this guide are ASCII in the Markdown (readable on
 GitHub and offline) and rendered Mermaid in the generated HTML. The HTML
 loads Mermaid from a pinned CDN (<code>mermaid@12.4.1</code>, matching fetchconfig-web);
-a committed fallback SVG renders the diagram offline, and Mermaid upgrades it
-live when the CDN is reachable. The surrounding text needs no network.</span>
+a committed SVG (<code>tools/gen-mermaid-svg.py</code> via <code>mmdc</code>) is shown immediately
+and renders the diagram offline, and Mermaid upgrades it live when the CDN is
+reachable. After rendering, the page re-fits each diagram's <code>viewBox</code> to its
+true content bounds (<code>getBBox</code>): Mermaid's <code>railroad-ebnf</code> lays out
+responsively and, in a wide column, can place the rule-name labels outside the
+<code>viewBox</code> it writes, clipping them on the left -- the re-fit (the same crop
+<code>mermaid-cli</code> applies to the committed SVG) grows the box to include them. The
+surrounding text needs no network.</span>
 </aside>
 </section>
 </main>

@@ -512,7 +512,7 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
 </svg><div class="ibm-doc-type">Documentation</div></div>
   <h1 class="ibm-title">fetchconfig -- Changes</h1>
   <p class="ibm-subtitle">fetchconfig Version 9.80</p>
-  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 9.80 of fetchconfig. Generated from CHANGES.md, branch fetchconfig-ng, commit 8b2e82a (2026-12-21).</p><div class="ibm-pub-number">FCFG-0980-01</div></div>
+  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 9.80 of fetchconfig. Generated from CHANGES.md, branch fetchconfig-ng, commit 2476906 (2026-12-22).</p><div class="ibm-pub-number">FCFG-0980-01</div></div>
 </header>
 <nav class="ibm-toc" aria-label="Contents">
 <h2 id="ibm-contents">Contents</h2>
@@ -644,7 +644,18 @@ options -- fetchconfig.pl (README), fc-snmp-inventory.pl, and the template
 tools record-session.pl / generate_template.pl (README.generic-model). The
 generic-model template grammar also gained an EBNF listing and a Mermaid
 railroad-ebnf diagram; the doc renderer's Mermaid pin moved to 12.4.1 (matching
-fetchconfig-web). Punctuation across the docs was normalized to ASCII (no
+fetchconfig-web), with a committed mmdc SVG shown as an instant/offline
+fallback. Fixed the railroad-ebnf clipping its left-hand rule-name labels:
+(a) mermaid's railroad-ebnf SVG carries class="railroad-diagram", the same
+class the static (Python) CLI railroad SVGs use, and those embed a global
+<code>svg.railroad-diagram text{text-anchor:middle}</code> -- on a page with both, it
+centred the ebnf rule names on x=0 so they fell outside the viewBox; the
+rule-name anchor is now pinned to start (id-scoped in the committed SVG, and in
+the page CSS for the live render); (b) mmdc gave every embedded SVG the same
+id="my-svg", so two on one page cross-styled -- each committed SVG now gets a
+unique id; (c) after rendering, the page re-fits each Mermaid diagram's viewBox
+to its true content bounds (getBBox), the same crop mermaid-cli applies to the
+committed SVG. Punctuation across the docs was normalized to ASCII (no
 em-dashes) and spelling to one convention.</li>
 <li>-P parallel fetch: fixed the work distribution. Workers shared one pipe and read
 it buffered, so one worker's stdio buffer could slurp a chunk (starving the rest)
