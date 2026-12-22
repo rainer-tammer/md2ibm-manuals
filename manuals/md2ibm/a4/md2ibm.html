@@ -468,7 +468,7 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
   .ibm-table thead { display: table-header-group; }
 
   .ibm-figure svg { width: var(--pw); height: var(--ph); }
-  .ibm-figure--wide { margin-left: -1.15in; }
+  .ibm-figure--wide, figure.ibm-syntax.ibm-figure--wide { margin-left: -1.15in; }
   /* Wide figure on a portrait page: art and caption turned 90 degrees counter-clockwise
      (top of the figure at the left edge). Header and footer are page margin boxes and stay. */
   .ibm-figure--rotated { position: relative; height: var(--rs); }
@@ -545,6 +545,7 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
 <li class="ibm-toc-l1"><a href="#options">Options</a></li>
 <li class="ibm-toc-l1"><a href="#input-reference">Input reference</a></li>
 <li class="ibm-toc-l2"><a href="#render-doc-directives">render-doc directives</a></li>
+<li class="ibm-toc-l1"><a href="#language">Language</a></li>
 <li class="ibm-toc-l1"><a href="#page-sizes-and-print-layout">Page sizes and print layout</a></li>
 <li class="ibm-toc-l2"><a href="#title-page">Title page</a></li>
 <li class="ibm-toc-l2"><a href="#code-blocks">Code blocks</a></li>
@@ -587,8 +588,9 @@ always written; the PDF only with <code>--pdf</code>.</p>
 <tr><td>mdit-py-plugins</td><td>definition lists (optional)</td><td></td><td>0.7.0</td></tr>
 <tr><td>PyYAML</td><td>YAML front matter (optional)</td><td></td><td>6.0.3</td></tr>
 <tr><td>WeasyPrint</td><td><code class="ibm-nb">--pdf</code> (optional)</td><td>Python 3.10, Pango 1.44</td><td>70.0</td></tr>
-<tr><td>Node.js</td><td>mermaid-cli</td><td>18.19, or 20.0 and later</td><td>22.23.5</td></tr>
-<tr><td>@mermaid-js/mermaid-cli (<code class="ibm-nb">mmdc</code>)</td><td>diagrams (optional)</td><td></td><td>11.16.0</td></tr>
+<tr><td>Node.js</td><td>mermaid-cli</td><td>22.13</td><td>22.23.5</td></tr>
+<tr><td>@mermaid-js/mermaid-cli (<code class="ibm-nb">mmdc</code>)</td><td>diagrams (optional)</td><td></td><td>12.2.0</td></tr>
+<tr><td>Mermaid</td><td>drawn by mermaid-cli</td><td></td><td>12.4.1</td></tr>
 <tr><td>Chrome or Chromium</td><td>mermaid-cli renders in it</td><td></td><td>Chrome for Testing 158</td></tr>
 <tr><td>Fonts</td><td>print</td><td>see <a href="#5-fonts">Fonts</a></td><td>Liberation, TeX Gyre Heros</td></tr>
 </tbody>
@@ -631,26 +633,39 @@ weasyprint --info</code></pre>
 <p><code>weasyprint --info</code> prints the WeasyPrint, Python and Pango versions. If it
 fails with <code>cannot load library ...</code>, a Pango library from step 1 is missing.</p>
 <h3 id="3-nodejs-and-mermaid-cli-diagrams">3. Node.js and mermaid-cli (diagrams)</h3>
-<p class="ibm-lead">mermaid-cli 11.16 requires Node.js 18.19, or 20.0 and later. Distribution
-packages are often older. Check, and take a current LTS from
-<a href="https://nodejs.org">https://nodejs.org</a> if needed:</p>
-<pre class="ibm-screen" data-lang="sh"><code>node --version
-npm install -g @mermaid-js/mermaid-cli
-mmdc --version</code></pre>
-<p>A global install as a normal user needs a writable npm prefix
-(<code>npm config set prefix ~/.npm-global</code>, then add <code>~/.npm-global/bin</code> to <code>PATH</code>),
-or run the install as root.</p>
+<p class="ibm-lead">mermaid-cli 12.2.0 requires Node.js 22.13 or later. Distribution packages are
+often older. Check, and take a current LTS from <a href="https://nodejs.org">https://nodejs.org</a> if needed:</p>
+<pre class="ibm-screen" data-lang="sh"><code>node --version</code></pre>
+<p class="ibm-lead">mermaid-cli and Mermaid are two packages. mermaid-cli 12.2.0 accepts every
+Mermaid 12 from 12.2.0 on, and <code>npm install -g @mermaid-js/mermaid-cli</code> takes
+the newest of them at install time. A directory that names both packages pins
+the pair:</p>
+<pre class="ibm-screen" data-lang="sh"><code>mkdir -p ~/md2ibm-mermaid &amp;&amp; cd ~/md2ibm-mermaid
+npm init -y
+npm install --save-exact @mermaid-js/mermaid-cli@12.2.0 mermaid@12.4.1
+npm ls mermaid                        # every line: mermaid@12.4.1
+export PATH="$HOME/md2ibm-mermaid/node_modules/.bin:$PATH"
+mmdc --version                        # 12.2.0</code></pre>
+<p><code>mmdc --version</code> prints the mermaid-cli version, <code>npm ls mermaid</code> the Mermaid
+version that draws the diagrams. <code>md2ibm.py</code> and <code>build-all.py</code> take <code>mmdc</code>
+from <code>PATH</code>, so put the <code>export</code> line into the shell profile.
+<code>md2ibm.py --mmdc ~/md2ibm-mermaid/node_modules/.bin/mmdc</code> names the binary
+without <code>PATH</code>. <code>package.json</code> and <code>package-lock.json</code> in the directory record
+the versions, and <code>npm ci</code> restores them on another machine.</p>
+<p>mermaid-cli 11.16 (Mermaid 11.16.1; Node.js 18.19, or 20.0 and later) still
+works with the built-in diagram configuration.</p>
 <h3 id="4-the-browser-for-mermaid-cli">4. The browser for mermaid-cli</h3>
 <p>mermaid-cli drives a headless Chrome through puppeteer. There are two ways to
 provide the browser.</p>
 <p class="ibm-lead"><strong>Puppeteer's own Chrome (default).</strong> <code>npm install</code> downloads a Chrome build
 into <code>~/.cache/puppeteer</code> (<code>PUPPETEER_CACHE_DIR</code> moves it). Nothing else to do.
-If it was not downloaded during the install:</p>
+If it was not downloaded during the install, run in the directory of step 3:</p>
 <pre class="ibm-screen" data-lang="sh"><code>npx puppeteer browsers install</code></pre>
 <p class="ibm-lead"><strong>An installed Chrome or Chromium.</strong> Use this when the download is not
-possible (proxy, air gap). Skip the download at install time and name the
-binary when converting:</p>
-<pre class="ibm-screen" data-lang="sh"><code>PUPPETEER_SKIP_DOWNLOAD=1 npm install -g @mermaid-js/mermaid-cli
+possible (proxy, air gap). Skip the download at install time (step 3) and
+name the binary when converting:</p>
+<pre class="ibm-screen" data-lang="sh"><code>PUPPETEER_SKIP_DOWNLOAD=1 npm install --save-exact \
+    @mermaid-js/mermaid-cli@12.2.0 mermaid@12.4.1
 md2ibm.py README.md --chrome /usr/bin/chromium --pdf README.pdf</code></pre>
 <p>Without <code>--chrome</code>, <code>md2ibm.py</code> takes the first of <code>google-chrome</code>,
 <code>chromium</code>, <code>chromium-browser</code> found on <code>PATH</code>, else puppeteer's own.
@@ -723,24 +738,33 @@ converter is tested with WeasyPrint 70, and the other Python packages have to
 be in the same interpreter.</p>
 <h3 id="3-nodejs">3. Node.js</h3>
 <pre class="ibm-screen" data-lang="sh"><code>zypper in nodejs22 npm22 nodejs-common
-node --version                # v22.x</code></pre>
+node --version                # v22.13 or later</code></pre>
+<p>mermaid-cli 12.2.0 requires Node.js 22.13. The module carries 22.15.1 or later
+(SUSE-SU-2025:01879-1).</p>
 <p>The SUSE binaries are versioned: <code>node22</code>, <code>npm22</code>, <code>npx22</code>. <code>nodejs-common</code>
 provides <code>node</code>, <code>npm</code> and <code>npx</code> without the suffix. <code>mmdc</code> starts through
 <code>node</code>, so the unversioned name is required.</p>
 <h3 id="4-the-browser-and-mermaid-cli">4. The browser and mermaid-cli</h3>
 <p class="ibm-lead">With Chromium from Package Hub, puppeteer's own download is skipped:</p>
 <pre class="ibm-screen" data-lang="sh"><code>zypper in chromium
-PUPPETEER_SKIP_DOWNLOAD=1 npm install -g @mermaid-js/mermaid-cli
-mmdc --version</code></pre>
+mkdir -p ~/md2ibm-mermaid &amp;&amp; cd ~/md2ibm-mermaid
+npm init -y
+PUPPETEER_SKIP_DOWNLOAD=1 npm install --save-exact \
+    @mermaid-js/mermaid-cli@12.2.0 mermaid@12.4.1
+npm ls mermaid                        # every line: mermaid@12.4.1
+export PATH="$HOME/md2ibm-mermaid/node_modules/.bin:$PATH"
+mmdc --version                        # 12.2.0</code></pre>
+<p>The directory pins mermaid-cli and Mermaid as described in
+<a href="#3-nodejs-and-mermaid-cli-diagrams">Node.js and mermaid-cli</a>.</p>
 <p><code>md2ibm.py</code> finds <code>chromium</code> on <code>PATH</code> by itself. <code>--chrome /usr/bin/chromium</code>
 names it explicitly. The dependencies of the package bring the graphics
 libraries a headless browser needs on a server without a desktop.</p>
 <p class="ibm-lead">If <code>zypper</code> cannot resolve the dependencies of <code>chromium</code> (the Package Hub
 report for 15 SP7 listed the build of version 139 with an unresolved
-<code>libffmpeg.so</code>), use puppeteer's Chrome instead. Install mermaid-cli without
-<code>PUPPETEER_SKIP_DOWNLOAD</code>, list the libraries the downloaded Chrome does not
-find, and install each one by its capability:</p>
-<pre class="ibm-screen" data-lang="sh"><code>npm install -g @mermaid-js/mermaid-cli
+<code>libffmpeg.so</code>), use puppeteer's Chrome instead. Download it in the same
+directory, list the libraries the downloaded Chrome does not find, and install
+each one by its capability:</p>
+<pre class="ibm-screen" data-lang="sh"><code>npx puppeteer browsers install
 ldd ~/.cache/puppeteer/chrome/*/chrome-linux64/chrome | grep 'not found'
 zypper in -C 'libgbm.so.1()(64bit)'</code></pre>
 <p><code>libgbm.so.1</code> is an example. Repeat the last command with every name the <code>ldd</code>
@@ -782,13 +806,24 @@ not serve <code>--pdf</code>. It can convert the HTML that <code>md2ibm.py</code
 <p class="ibm-lead">Install the Node.js LTS from <a href="https://nodejs.org">https://nodejs.org</a> (or
 <code>winget install OpenJS.NodeJS.LTS</code>), open a new Command Prompt, then:</p>
 <pre class="ibm-screen" data-lang="cmd"><code>node --version
-npm install -g @mermaid-js/mermaid-cli
+mkdir "%USERPROFILE%\md2ibm-mermaid"
+cd /d "%USERPROFILE%\md2ibm-mermaid"
+npm init -y
+npm install --save-exact @mermaid-js/mermaid-cli@12.2.0 mermaid@12.4.1
+npm ls mermaid
+set PATH=%USERPROFILE%\md2ibm-mermaid\node_modules\.bin;%PATH%
 mmdc --version</code></pre>
+<p>mermaid-cli 12.2.0 requires Node.js 22.13 or later. <code>npm ls mermaid</code> has to
+show <code>mermaid@12.4.1</code> on every line, <code>mmdc --version</code> prints 12.2.0. The
+directory pins both packages as described for Linux in
+<a href="#3-nodejs-and-mermaid-cli-diagrams">Node.js and mermaid-cli</a>. <code>set PATH</code>
+holds for the open Command Prompt. Add the directory to the user <code>Path</code>
+variable (System Properties, Environment Variables) to keep it.</p>
 <h3 id="5-the-browser">5. The browser</h3>
 <p class="ibm-lead">As on Linux: puppeteer downloads its own Chrome during <code>npm install</code>. To use an
-installed Chrome instead:</p>
+installed Chrome instead, set the variable before the <code>npm install</code> of step 4:</p>
 <pre class="ibm-screen" data-lang="cmd"><code>set PUPPETEER_SKIP_DOWNLOAD=1
-npm install -g @mermaid-js/mermaid-cli
+npm install --save-exact @mermaid-js/mermaid-cli@12.2.0 mermaid@12.4.1
 python md2ibm.py README.md --pdf README.pdf ^
     --chrome "C:\Program Files\Google\Chrome\Application\chrome.exe"</code></pre>
 <h3 id="6-fonts-and-test">6. Fonts and test</h3>
@@ -804,8 +839,9 @@ in the HTML. No script and no network access is needed to view the result.</p>
 <pre class="ibm-screen ibm-screen--fit" data-lang="sh" style="--fs:7pt"><code>mmdc -q -p PUPPETEER.json -c MERMAID.json -i DIAGRAM.mmd -o DIAGRAM.svg -b white --svgId ID</code></pre>
 <ul>
 <li><code>MERMAID.json</code> is the built-in black-on-white configuration: theme <code>base</code>,
-white fills, black strokes, Helvetica 13px, SVG text labels (no HTML labels,
-which the PDF engine cannot draw), default curved edges. Print it with
+layout <code>dagre</code>, look <code>classic</code>, white fills, black strokes, Helvetica 13px,
+SVG text labels (no HTML labels, which the PDF engine cannot draw), curved
+edges, no minimum node width. Print it with
 <code>md2ibm.py --print-mermaid-config</code>.</li>
 <li><code>PUPPETEER.json</code> carries the browser path (<code>--chrome</code>) and the sandbox switch.</li>
 <li>Rendered SVGs are cached by content in <code>--cache-dir</code> (default: <code>md2ibm-cache</code>
@@ -819,8 +855,17 @@ mmdc -c mermaid.json -i diagram.mmd -o diagram.png -b white
 mmdc -c mermaid.json -i diagram.mmd -o diagram.pdf</code></pre>
 <p>As root add a puppeteer file: <code>echo '{"args":["--no-sandbox"]}' &gt; p.json</code> and
 <code>mmdc -p p.json ...</code>.</p>
+<p>Mermaid 12 changed its defaults: ELK layout instead of dagre, the <code>neo</code> look,
+and nodes at least 120px wide. Without a configuration the same source gives a
+larger diagram with right-angled edges. The built-in configuration sets
+<code>layout: dagre</code>, <code>look: classic</code> and <code>minNodeWidth: 0</code>, and repeats the
+flowchart spacing and wrapping width in the <code>state</code> section, which Mermaid 12
+reads for state diagrams. Diagrams keep the size they had with Mermaid 11. The
+label of a curved edge can sit at a different point of the edge.</p>
 <p>Tested diagram types: <code>flowchart</code>, <code>stateDiagram-v2</code>, <code>sequenceDiagram</code>,
-<code>erDiagram</code>.</p>
+<code>erDiagram</code>, <code>railroad-ebnf-beta</code>. In a railroad-ebnf diagram keywords
+(rounded boxes) and rule names (square boxes) are both drawn white and differ
+by shape only.</p>
 <p class="ibm-lead">How a figure is placed in print:</p>
 <div class="ibm-table-wrap"><table class="ibm-table">
 <thead>
@@ -830,12 +875,17 @@ mmdc -c mermaid.json -i diagram.mmd -o diagram.pdf</code></pre>
 <tr><td>Fits the text column</td><td>In the column, at most natural size</td></tr>
 <tr><td>Wider than the column</td><td>Across column and heading margin</td></tr>
 <tr><td>Taller than a page (flowchart, state diagram)</td><td>Continued: "Figure 5 (Part 1 of 2)", cut between two ranks</td></tr>
+<tr><td>Taller than a page (railroad-ebnf)</td><td>Continued in the same way, cut between two rules</td></tr>
 <tr><td>Much wider than tall</td><td>Turned 90 degrees on the portrait page, see <a href="#wide-figures">Wide figures</a></td></tr>
 <tr><td>Otherwise</td><td>Scaled to the page</td></tr>
 </tbody>
 </table></div>
 <p>Diagram text is not printed below about 6pt unless the diagram cannot be split
 (sequence and ER diagrams). Large ER diagrams therefore print small.</p>
+<p>A paragraph that opens with bold text and stands directly before a diagram is
+its lead-in and stays on the page of the figure. The figure is sized to leave
+room for it. A figure that needs the whole page releases the lead-in: the
+paragraph ends on the page before, and the figure starts the next page.</p>
 <h3 id="wide-figures">Wide figures</h3>
 <p><code>--wide-figures rotate</code> (default): a diagram that is much wider than tall stays
 on a portrait page. The diagram and its caption are turned 90 degrees
@@ -888,7 +938,7 @@ along the long edge. The PDF then mixes portrait and landscape pages.</p>
 <tr><td><code class="ibm-nb">--edition</code></td><td>Edition notice on the cover</td></tr>
 <tr><td><code class="ibm-nb">--author</code></td><td>HTML/PDF author metadata</td></tr>
 <tr><td><code class="ibm-nb">--copyright</code></td><td>Footer text, bottom left of every page</td></tr>
-<tr><td><code class="ibm-nb">--lang</code></td><td><code class="ibm-nb">lang</code> attribute. Default <code class="ibm-nb">en</code></td></tr>
+<tr><td><code class="ibm-nb">--lang</code></td><td>Document language: <code class="ibm-nb">lang</code> attribute and the language of the labels the converter adds, see <a href="#language">Language</a>. Default <code class="ibm-nb">en</code></td></tr>
 <tr><td><code class="ibm-nb">--doc-version</code></td><td>Value for <code class="ibm-nb">{version}</code> in a <code class="ibm-nb">&lt;!--stats--&gt;</code> block</td></tr>
 <tr><td><code class="ibm-nb">--toc-depth 1|2</code></td><td>Contents: chapters, or chapters and sections (default 2)</td></tr>
 <tr><td><code class="ibm-nb">--no-toc</code></td><td>No generated contents</td></tr>
@@ -961,6 +1011,34 @@ understood as well:</p>
 <tr><td><code class="ibm-nb">&lt;!--MERMAID</code> ... <code class="ibm-nb">MERMAID--&gt;</code></td><td>Figure. The <code class="ibm-nb">```text</code> fallback fenced directly before it is dropped when the figure renders</td></tr>
 </tbody>
 </table></div>
+</section>
+<section class="ibm-section">
+<h2 id="language">Language</h2>
+<p><code>--lang</code> (or <code>lang</code> in the front matter) sets the <code>lang</code> attribute of the HTML
+and selects the labels the converter adds itself. The first two letters count,
+so <code>de</code> and <code>de-DE</code> are the same. Label sets exist for <code>en</code> and <code>de</code>; any other
+language gets the English labels.</p>
+<div class="ibm-table-wrap"><table class="ibm-table">
+<thead>
+<tr><th>Label</th><th><code class="ibm-nb">en</code></th><th><code class="ibm-nb">de</code></th></tr>
+</thead>
+<tbody>
+<tr><td>Contents heading</td><td>Contents</td><td>Inhaltsverzeichnis</td></tr>
+<tr><td>Figure caption</td><td>Figure 1</td><td>Abbildung 1</td></tr>
+<tr><td>Split figure</td><td>(Part 1 of 2)</td><td>(Teil 1 von 2)</td></tr>
+<tr><td>Notice labels</td><td>Note: Tip: Important: Attention: Restriction: Caution: Danger:</td><td>Hinweis: Tipp: Wichtig: Achtung: Einschränkung: Vorsicht: Gefahr:</td></tr>
+</tbody>
+</table></div>
+<p>The cover texts (<code>--doc-type</code>, <code>--subtitle</code>, <code>--edition</code>, <code>--copyright</code>) are not
+translated; pass them in the language of the document.</p>
+<p>A notice is recognised by an English or a German keyword at the start of its
+bold lead-in, whatever the document language: <code>note</code>, <code>tip</code>, <code>hint</code>,
+<code>important</code>, <code>attention</code>, <code>warning</code>, <code>restriction</code>, <code>caution</code>, <code>danger</code>, and
+<code>hinweis</code>, <code>anmerkung</code>, <code>tipp</code>, <code>wichtig</code>, <code>achtung</code>, <code>warnung</code>,
+<code>einschränkung</code>, <code>vorsicht</code>, <code>gefahr</code>. A hand-written section named <code>Inhalt</code>
+or <code>Inhaltsverzeichnis</code> is replaced by the generated contents in the same way
+as <code>Contents</code>.</p>
+<p>Text is not hyphenated in any language.</p>
 </section>
 <section class="ibm-section">
 <h2 id="page-sizes-and-print-layout">Page sizes and print layout</h2>
@@ -1064,6 +1142,9 @@ header stays empty there.</li>
 the next page and leaves the space above it empty.</li>
 <li>Sequence and ER diagrams are not continued over several pages. They are
 scaled to one page.</li>
+<li>A railroad diagram from the syntax cache is scaled to the text column plus
+heading margin, and to one page when it is taller than a page. It is neither
+turned nor continued, so a very wide or very tall diagram prints small.</li>
 <li>A diagram is laid out by Chrome and printed by WeasyPrint. Different fonts
 for <code>Helvetica, Arial, sans-serif</code> on the two sides can make labels touch
 their boxes.</li>
@@ -1090,7 +1171,7 @@ Convert only documents you trust.</li>
 <tr><td><code>cannot load library ...</code> from WeasyPrint</td><td>Pango libraries missing (Linux step 1) or not found (Windows: <code>WEASYPRINT_<wbr>DLL_<wbr>DIRECTORIES</code>)</td></tr>
 <tr><td>Squares instead of characters in the PDF</td><td>No installed font has the character. Install a font that covers it</td></tr>
 <tr><td>Diagram labels are cut or overlap their boxes</td><td>Chrome and WeasyPrint use different fonts. Install the fonts from step 5 and clear the cache directory</td></tr>
-<tr><td>Old diagram after changing fonts or mermaid-cli</td><td>The cache is keyed by diagram source and configuration only. Delete the cache directory</td></tr>
+<tr><td>Old diagram after changing fonts, mermaid-cli or Mermaid</td><td>The cache is keyed by diagram source and configuration only. Delete the cache directory</td></tr>
 </tbody>
 </table></div>
 </section>

@@ -550,7 +550,7 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
   .ibm-table thead { display: table-header-group; }
 
   .ibm-figure svg { width: var(--pw); height: var(--ph); }
-  .ibm-figure--wide { margin-left: -1.15in; }
+  .ibm-figure--wide, figure.ibm-syntax.ibm-figure--wide { margin-left: -1.15in; }
   /* Wide figure on a portrait page: art and caption turned 90 degrees counter-clockwise
      (top of the figure at the left edge). Header and footer are page margin boxes and stay. */
   .ibm-figure--rotated { position: relative; height: var(--rs); }
@@ -567,6 +567,26 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
 # -----------------------------------------------------------------------------
 # Notices
 # -----------------------------------------------------------------------------
+# Text the converter adds itself, by document language (--lang / front matter "lang").
+# The first two letters select the set; an unknown language gets the English one.
+LABELS = {
+    "en": {"contents": "Contents", "figure": "Figure", "part": "Part %d of %d", "syntax": "Syntax diagram",
+           "note": "Note:", "tip": "Tip:", "important": "Important:", "attention": "Attention:",
+           "restriction": "Restriction:", "caution": "Caution:", "danger": "Danger:"},
+    "de": {"contents": "Inhaltsverzeichnis", "figure": "Abbildung", "part": "Teil %d von %d",
+           "syntax": "Syntaxdiagramm",
+           "note": "Hinweis:", "tip": "Tipp:", "important": "Wichtig:", "attention": "Achtung:",
+           "restriction": "Einschr\u00e4nkung:", "caution": "Vorsicht:", "danger": "Gefahr:"},
+}
+TEXT = dict(LABELS["en"])                    # labels of the document being converted, set by convert()
+
+
+def set_language(lang):
+    """Select the label set for a document language such as "de" or "de-DE"."""
+    TEXT.clear()
+    TEXT.update(LABELS.get(str(lang or "en")[:2].lower(), LABELS["en"]))
+
+
 NOTE_TYPES = {
     # source keyword -> (css modifier, printed label)
     "note": ("note", "Note:"),
@@ -578,6 +598,16 @@ NOTE_TYPES = {
     "restriction": ("restriction", "Restriction:"),
     "caution": ("caution", "Caution:"),
     "danger": ("danger", "Danger:"),
+    # German source keywords
+    "hinweis": ("note", "Note:"),
+    "anmerkung": ("note", "Note:"),
+    "tipp": ("tip", "Tip:"),
+    "wichtig": ("important", "Important:"),
+    "achtung": ("attention", "Attention:"),
+    "warnung": ("attention", "Attention:"),
+    "einschr\u00e4nkung": ("restriction", "Restriction:"),
+    "vorsicht": ("caution", "Caution:"),
+    "gefahr": ("danger", "Danger:"),
 }
 NOTE_KEYS = "|".join(NOTE_TYPES)
 # "> [!type]" markers accept a few more spellings; "plain" is a box without a label
@@ -741,6 +771,10 @@ def normalise_notices(text):
 # -----------------------------------------------------------------------------
 MERMAID_CONFIG = {
     "theme": "base",
+    # Mermaid 12 defaults to the ELK layout and the "neo" look; dagre and
+    # "classic" keep the compact line art (and the output of Mermaid 11)
+    "layout": "dagre",
+    "look": "classic",
     "htmlLabels": False,
     # black line art for every diagram type (flowchart, state, sequence, ER)
     "themeVariables": {
@@ -797,11 +831,18 @@ MERMAID_CONFIG = {
         "rowOdd": "#ffffff",
         "rowEven": "#f2f2f2"
     },
+    # minNodeWidth: Mermaid 12 widens every node to 120px unless told otherwise
     "flowchart": {"htmlLabels": False, "curve": "basis", "nodeSpacing": 28,
                   "rankSpacing": 34, "padding": 8, "useMaxWidth": False,
-                  "wrappingWidth": 270},
-    "state": {"useMaxWidth": False},
+                  "wrappingWidth": 270, "minNodeWidth": 0},
+    # Mermaid 12 reads the spacing of state diagrams from this section (Mermaid 11:
+    # from "flowchart") and wraps their labels at 120px unless told otherwise
+    "state": {"useMaxWidth": False, "nodeSpacing": 28, "rankSpacing": 34,
+              "wrappingWidth": 270, "minNodeWidth": 0},
     "er": {"useMaxWidth": False},
+    # railroad-ebnf: keywords (rounded) and rule names (square) differ by shape only
+    "railroad": {"terminalFill": "#ffffff", "nonTerminalFill": "#ffffff",
+                 "commentFill": "#ffffff", "specialFill": "#ffffff", "strokeWidth": 1.25},
     "sequence": {"useMaxWidth": False, "mirrorActors": False,
                  "actorFontFamily": "Helvetica, Arial, sans-serif", "actorFontSize": 13,
                  "noteFontFamily": "Helvetica, Arial, sans-serif", "noteFontSize": 13,
@@ -901,8 +942,22 @@ class Diagrams:
         return tuple(float(v) for v in m.groups())
 
     @staticmethod
+    def path_ys(d):
+        """y coordinates of an SVG path made of absolute commands (M L H V C S Q T A Z)."""
+        ys, step = [], {"M": 2, "L": 2, "T": 2, "H": 1, "V": 1, "C": 6, "S": 4, "Q": 4, "A": 7}
+        for cmd, args in re.findall(r"([MLHVCSQTAZ])([^MLHVCSQTAZ]*)", d or ""):
+            nums = [float(v) for v in re.findall(r"-?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?", args)]
+            n = step.get(cmd)
+            if not n or cmd == "H":
+                continue
+            for i in range(0, len(nums) - n + 1, n):
+                ys += [nums[i]] if cmd == "V" else nums[i + 1:i + n:2] if cmd != "A" else [nums[i + 6]]
+        return ys
+
+    @staticmethod
     def blocked_bands(svg):
-        """y-intervals occupied by node shapes and edge labels (cuts must avoid them)."""
+        """y-intervals occupied by node shapes and edge labels (cuts must avoid them).
+        In a railroad-ebnf diagram every rule is one interval."""
         bands = []
         root = ET.fromstring(svg)
 
@@ -919,6 +974,8 @@ class Diagrams:
             if tag == "g":
                 if re.search(r"\b(node|edgeLabel|cluster-label)\b", cls):
                     inside = True
+                elif re.search(r"\brailroad-rule\b", cls):
+                    inside = "rule"
             elif inside:
                 try:
                     if tag == "rect" and el.get("height"):
@@ -934,7 +991,8 @@ class Diagrams:
                         cy = float(el.get("cy") or 0)
                         bands.append((oy + cy - r, oy + cy + r))
                     elif tag == "path":
-                        ys = [float(p) for p in re.findall(r"[-\d.eE]+", el.get("d") or "")][1::2]
+                        ys = Diagrams.path_ys(el.get("d")) if inside == "rule" else \
+                            [float(p) for p in re.findall(r"[-\d.eE]+", el.get("d") or "")][1::2]
                         if ys:
                             bands.append((oy + min(ys), oy + max(ys)))
                 except ValueError:
@@ -979,9 +1037,10 @@ class Diagrams:
                     "svg.railroad-diagram rect{stroke-width:1.25;stroke:#000000;fill:#ffffff;}"
                     "svg.railroad-diagram rect.group-box{stroke-dasharray:6 4;fill:none;}")
 
-    def syntax(self, name, caption_html):
+    def syntax(self, name, caption_html, lead_in=0):
         """A ```railroad fence that names a pre-generated diagram: embed
-        <syntax-cache>/<name>.svg restyled as black line art. None if not cached."""
+        <syntax-cache>/<name>.svg restyled as black line art. None if not cached.
+        lead_in: length (chars) of the introducing paragraph kept on the same page."""
         safe = re.sub(r"[^A-Za-z0-9_.-]", "", name or "").lstrip(".")
         path = os.path.join(self.syntax_dir, safe + ".svg")
         if not safe or not os.path.isfile(path):
@@ -996,16 +1055,26 @@ class Diagrams:
             w, h = self.geometry(svg)[2:]
         except AttributeError:
             return None
-        fit = min(1.0, self.col_w * PX / w)
+        inset = (0.75 * REM + 2.0) / 72.0                    # left padding and rule of .ibm-syntax
+        fit = min(1.0, (self.col_w - inset) * PX / w)
         classes = ["ibm-figure", "ibm-syntax"]
         if fit < 0.7:                                        # use the heading outdent as well
-            fit = min(1.0, self.wide_w * PX / w)
+            fit = min(1.0, (self.wide_w - inset) * PX / w)
             classes.append("ibm-figure--wide")
+        # a tall diagram is scaled to one page, with its caption and lead-in
+        cap = len(re.sub(r"<[^>]+>", "", caption_html or ""))
+        room = self.fig_h + 0.8 - 0.55 - (cap // 80 + 1) * 0.18 * bool(cap) \
+            - ((lead_in // 88 + 1) * 0.215 + 0.2) * bool(lead_in)
+        if h / PX * fit > room:
+            fit = room * PX / h
+            if "ibm-figure--wide" in classes and w / PX * fit <= self.col_w - inset:
+                classes.remove("ibm-figure--wide")
         style = "--sw:%.0fpx;--smin:%.0fpx;--pw:%.3fin;--ph:%.3fin;" % (
             w, min(w, max(320, 0.72 * w)), w / PX * fit, h / PX * fit)
         cap = "<figcaption>%s</figcaption>\n" % caption_html if caption_html else ""
-        return ('<figure class="%s" aria-label="Syntax diagram" style="%s">\n'
-                '<div class="ibm-figure-art">%s</div>\n%s</figure>\n' % (" ".join(classes), style, svg.strip(), cap))
+        return ('<figure class="%s" aria-label="%s" style="%s">\n'
+                '<div class="ibm-figure-art">%s</div>\n%s</figure>\n'
+                % (" ".join(classes), esc(TEXT["syntax"]), style, svg.strip(), cap))
 
     def figure(self, source, caption, lead_in=0.0):
         """Return HTML for one diagram, or None when it cannot be rendered.
@@ -1023,7 +1092,7 @@ class Diagrams:
             return None
         vx, vy, w, h = self.geometry(svg)
         win, hin = w / PX, h / PX
-        label = "Figure %d" % num
+        label = "%s %d" % (TEXT["figure"], num)
         cap = (". " + caption) if caption else "."
         screen = "--sw:%.0fpx;--smin:%.0fpx;" % (w, min(w, max(320, 0.72 * w)))
 
@@ -1032,7 +1101,7 @@ class Diagrams:
             style = screen + "--pw:%.3fin;--ph:%.3fin;" % (pw_in, self.geometry(svg_text)[3] / PX * scale)
             if "ibm-figure--landscape" in classes:
                 style += "--pml:%.3fin;" % max(0.0, (self.land_w - pw_in) / 2)
-            suffix = (" (Part %d of %d)" % part) if part else ""
+            suffix = (" (" + TEXT["part"] % part + ")") if part else ""
             body = ('<div class="ibm-figure-art">%s</div>\n'
                     '<figcaption><span class="ibm-figure-label">%s%s</span>%s</figcaption>\n'
                     % (svg_text, label, suffix, esc(cap) if part is None or part[0] == 1 or caption else "."))
@@ -1048,14 +1117,16 @@ class Diagrams:
 
         fid = "figure-%d" % num
         fig_h = self.fig_h - lead_in
+        solo = []                                            # set: the lead-in cannot share the page
         if min(1.0, self.wide_w / win, fig_h / hin) < MIN_SCALE:
             fig_h = self.fig_h                               # needs the whole page
+            solo = ["ibm-figure--alone"] if lead_in else []
         fit_col = min(1.0, self.col_w / win, fig_h / hin)
         fit_wide = min(1.0, self.wide_w / win, fig_h / hin)
         if fit_col >= MIN_SCALE:
-            return one(svg, ["ibm-figure"], fit_col, fid=fid)
+            return one(svg, ["ibm-figure"] + solo, fit_col, fid=fid)
         if fit_wide >= MIN_SCALE:
-            return one(svg, ["ibm-figure", "ibm-figure--wide"], fit_wide, fid=fid)
+            return one(svg, ["ibm-figure", "ibm-figure--wide"] + solo, fit_wide, fid=fid)
         width_scale = min(1.0, self.wide_w / win)
         if width_scale >= MIN_SCALE and len(self.blocked_bands(svg)) > 2:   # too tall: continue over pages
             wide = self.col_w / win < MIN_SCALE
@@ -1095,7 +1166,7 @@ class Diagrams:
                 classes.append("ibm-figure--wide")
             if fit_turn > fit_wide:
                 return one(svg, classes, fit_turn, fid=fid)
-            return one(svg, ["ibm-figure", "ibm-figure--wide"], fit_wide, fid=fid)
+            return one(svg, ["ibm-figure", "ibm-figure--wide"] + solo, fit_wide, fid=fid)
         alone = min(1.0, self.land_w / win, self.land_h / hin)
         fit_land = min(1.0, self.land_w / win, (self.land_h - height(self.land_w)) / hin)
         if fit_land < 0.8 * alone:                           # lead-in would cost too much size
@@ -1105,7 +1176,7 @@ class Diagrams:
             classes = ["ibm-figure", "ibm-figure--landscape"]
         if fit_land > fit_wide:
             return one(svg, classes, fit_land, fid=fid)
-        return one(svg, ["ibm-figure", "ibm-figure--wide"], fit_wide, fid=fid)
+        return one(svg, ["ibm-figure", "ibm-figure--wide"] + solo, fit_wide, fid=fid)
 
 
 # -----------------------------------------------------------------------------
@@ -1363,10 +1434,17 @@ class Converter:
 
     @staticmethod
     def lead_follows(out):
-        """A figure set on a landscape page takes its lead-in paragraph along."""
-        if len(out) > 1 and out[-1].startswith('<figure class="ibm-figure ibm-figure--landscape"') \
-                and out[-2].startswith('<p class="ibm-lead">'):
+        """A figure set on a landscape page takes its lead-in paragraph along. A portrait
+        figure that takes a page of its own releases it: kept together, the last lines of
+        the paragraph would move to a page of their own."""
+        if len(out) < 2 or not out[-2].startswith('<p class="ibm-lead">'):
+            return
+        cls = re.match(r'<figure class="([^"]*)"', out[-1])
+        cls = cls.group(1).split() if cls else []
+        if "ibm-figure--landscape" in cls:
             out[-2] = out[-2].replace('class="ibm-lead"', 'class="ibm-lead ibm-lead--landscape"', 1)
+        elif "ibm-figure--alone" in cls:
+            out[-2] = out[-2].replace('<p class="ibm-lead">', "<p>", 1)
 
     @staticmethod
     def is_diagram(n):
@@ -1547,6 +1625,8 @@ class Converter:
         if kind is None:
             return "<blockquote>\n%s</blockquote>\n" % self.within("blockquote", kids)
         mod, label = ALERT_TYPES[kind]
+        if label is not None:
+            label = TEXT[mod]                            # printed in the document language
         head = self.inline(lead).strip()
         if title and label is None:
             label, title = title.rstrip(":") + ":", ""           # plain box: the title is the label
@@ -1574,12 +1654,15 @@ class Converter:
                 return fig
         if info == "railroad":
             lines = body.split("\n")
-            fig = self.diagrams.syntax(lines[0].strip(), self.span(" ".join(x.strip() for x in lines[1:] if x.strip())))
+            lead_in = len(self.text(prev.children[0])) \
+                if prev is not None and prev.type == "paragraph" and self.leads(prev, n) else 0
+            fig = self.diagrams.syntax(lines[0].strip(),
+                                       self.span(" ".join(x.strip() for x in lines[1:] if x.strip())), lead_in)
             if fig:
                 return fig
         if info in ("syntax", "railroad"):
-            return ('<pre class="ibm-syntax" aria-label="Syntax diagram"><code>%s</code></pre>\n'
-                    % esc(body, quote=False))
+            return ('<pre class="ibm-syntax" aria-label="%s"><code>%s</code></pre>\n'
+                    % (esc(TEXT["syntax"]), esc(body, quote=False)))
         lang = ' data-lang="%s"' % esc(info) if info else ""
         avail = self.diagrams.col_w * 72 - self.inset        # width of the block in print, pt
         return screen_html(body, avail, lang, body.count("\n") >= 34, min_size=self.args.code_min_size)
@@ -1628,7 +1711,8 @@ class Converter:
         if not self.args.no_toc and not self.args.keep_contents:
             for i, n in enumerate(nodes):                # an H2 "Contents" holding only link lists
                 if n.type == "heading" and n.tag == major and re.match(
-                        r"(?i)^(table of )?contents\s*(\{[^{}]*\}\s*)*$", self.text(n.children[0]).strip()):
+                        r"(?i)^((table of )?contents|inhalt(sverzeichnis)?)\s*(\{[^{}]*\}\s*)*$",
+                        self.text(n.children[0]).strip()):
                     j = i + 1
                     while j < len(nodes) and not (nodes[j].type == "heading" and nodes[j].tag == major):
                         j += 1
@@ -1691,8 +1775,8 @@ class Converter:
                        '<li class="ibm-toc-l%d"><a href="#%s">%s</a></li>\n' % (lv, esc(i), t)
                        for lv, i, t in self.toc)
         short = " ibm-toc--short" if len(self.toc) <= 10 else ""
-        return ('<nav class="ibm-toc%s" aria-label="Contents">\n<h2 id="ibm-contents">Contents</h2>\n'
-                "<ol>\n%s</ol>\n</nav>\n" % (short, rows))
+        return ('<nav class="ibm-toc%s" aria-label="%s">\n<h2 id="ibm-contents">%s</h2>\n'
+                "<ol>\n%s</ol>\n</nav>\n" % (short, esc(TEXT["contents"]), esc(TEXT["contents"], quote=False), rows))
 
 
 # ---- code blocks in print ---------------------------------------------------
@@ -1962,6 +2046,7 @@ class _Text:
 
 def convert(src_text, args, srcpath):
     meta, text = split_front_matter(src_text)
+    set_language(getattr(args, "lang", None) or meta.get("lang"))
     text = normalise_directives(text, args.doc_version or meta.get("version"))
     text = normalise_notices(text)
     md = MarkdownIt("commonmark", {"html": True}).enable(["table", "strikethrough"])
