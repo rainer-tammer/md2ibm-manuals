@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>decode_cer in a container: decode_cer Version 1.4.4</title>
+<title>decode_cer in a container: decode_cer Version 1.4.5</title>
 <meta name="author" content="Rainer Tammer">
 <meta name="generator" content="md2ibm.py">
 <style>
@@ -511,8 +511,8 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
 
 </svg><div class="ibm-doc-type">Documentation</div></div>
   <h1 class="ibm-title">decode_cer in a container</h1>
-  <p class="ibm-subtitle">decode_cer Version 1.4.4</p>
-  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.4 of decode_cer. Generated from CONTAINER.install.md, commit df2a94e (2026-12-21).</p><div class="ibm-pub-number">DCER-0144-02</div></div>
+  <p class="ibm-subtitle">decode_cer Version 1.4.5</p>
+  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.5 of decode_cer. Generated from CONTAINER.install.md, commit 8e9f898 (2026-12-22).</p><div class="ibm-pub-number">DCER-0145-02</div></div>
 </header>
 <nav class="ibm-toc" aria-label="Contents">
 <h2 id="ibm-contents">Contents</h2>
@@ -661,7 +661,7 @@ build context.</p>
 <tbody>
 <tr><td>Base image <code class="ibm-nb">ubi9/ubi</code></td><td>registry.access.redhat.com (public, no subscription)</td><td>podman</td></tr>
 <tr><td>OS packages, gcc, perl-devel, httpd, mod_ssl, openssl-devel, …</td><td>public UBI repos in the base image</td><td><code class="ibm-nb">dnf</code></td></tr>
-<tr><td>Perl modules, Crypt::X509, Crypt::OpenSSL::X509/PKCS12, Crypt::PKCS10, CryptX, CGI, IO::Socket::SSL, LWP, …</td><td>CPAN</td><td><code class="ibm-nb">cpanm</code></td></tr>
+<tr><td>Perl modules, Crypt::X509, Crypt::OpenSSL::X509/PKCS12, Crypt::PKCS10, CryptX, Crypt::Argon2 (SSH PPK v3), CGI, IO::Socket::SSL, LWP, …</td><td>CPAN</td><td><code class="ibm-nb">cpanm</code></td></tr>
 <tr><td>OpenSSL 3.5.9 source + cpanm</td><td>github.com / cpanmin.us</td><td><code class="ibm-nb">build.sh</code></td></tr>
 </tbody>
 </table></div>
@@ -721,6 +721,7 @@ be set here.</p>
 <tbody>
 <tr><td><code class="ibm-nb">PFX_EXPORT_LEGACY</code></td><td>optional</td><td><code class="ibm-nb">1</code> allows legacy-encrypted PFX export</td></tr>
 <tr><td><code class="ibm-nb">ENABLE_ONLINE_CHECK</code></td><td>optional</td><td><code class="ibm-nb">1</code> shows the <strong>"Check a live server"</strong> tab (live TLS inspector). Off by default - it makes the container open outbound TLS connections; egress uses the proxy above</td></tr>
+<tr><td><code class="ibm-nb">ENABLE_SSH_KEY</code></td><td>optional</td><td>The <strong>"SSH Key-tools"</strong> tab (generate/convert SSH keys, OpenSSH + PuTTY <code class="ibm-nb">.ppk</code>). <strong>On by default</strong>; set <code class="ibm-nb">0</code> to hide. Entirely local (no outbound), HTTPS-only. PPK v3 encryption uses <code class="ibm-nb">Crypt::Argon2</code> (installed in the image)</td></tr>
 <tr><td><code class="ibm-nb">ENABLE_AIA_FETCH</code></td><td>optional</td><td><code class="ibm-nb">1</code> offers AIA caIssuers fetch of a missing issuer. Off by default (outbound)</td></tr>
 <tr><td><code class="ibm-nb">AIA_MAX_URLS</code>, <code class="ibm-nb">AIA_MAX_FETCHES</code>, <code class="ibm-nb">REQ_BUDGET</code></td><td>optional</td><td>bounds on AIA chasing and on one request's total outbound wall-clock time (defaults 3 / 10 / 90 s)</td></tr>
 <tr><td><code class="ibm-nb">ENABLE_PROXY</code>, <code class="ibm-nb">PROXY</code></td><td><strong>edit</strong></td><td>your egress proxy, or <code class="ibm-nb">ENABLE_PROXY = 0</code> for a direct route</td></tr>

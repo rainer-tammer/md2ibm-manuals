@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>decode_cer internals (DEVELOPER.md): decode_cer Version 1.4.4</title>
+<title>decode_cer internals (DEVELOPER.md): decode_cer Version 1.4.5</title>
 <meta name="author" content="Rainer Tammer">
 <meta name="generator" content="md2ibm.py">
 <style>
@@ -511,8 +511,8 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
 
 </svg><div class="ibm-doc-type">Documentation</div></div>
   <h1 class="ibm-title">decode_cer internals (DEVELOPER.md)</h1>
-  <p class="ibm-subtitle">decode_cer Version 1.4.4</p>
-  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.4 of decode_cer. Generated from DEVELOPER.md, commit df2a94e (2026-12-21).</p><div class="ibm-pub-number">DCER-0144-03</div></div>
+  <p class="ibm-subtitle">decode_cer Version 1.4.5</p>
+  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.5 of decode_cer. Generated from DEVELOPER.md, commit 8e9f898 (2026-12-22).</p><div class="ibm-pub-number">DCER-0145-03</div></div>
 </header>
 <nav class="ibm-toc" aria-label="Contents">
 <h2 id="ibm-contents">Contents</h2>
@@ -695,7 +695,12 @@ the <code>$SMTP_*</code> set, and so on).</li>
 (<code>Crypt::X509::CRL</code>), <code>$HAVE_PKCS12</code>, <code>$HAVE_JSON</code>, <code>$HAVE_OPENSSL</code> and
 <code>$OPENSSL_VER</code>, <code>$HAVE_KEYTOOL</code>, <code>$HAVE_PDF</code> (<code>PDF::API2</code>, for the PDF report
 export). Features gate on these so a missing dependency hides a tool instead
-of crashing it.</li>
+of crashing it. The <strong>SSH Key-tools</strong> add two <em>lazy</em> probes used only when
+<code>$ENABLE_SSH_KEY</code> is set — <code>_ssh_have()</code> (the CryptX key classes +
+<code>Crypt::Mode::CBC</code>/<code>Crypt::Mac::HMAC</code>/<code>Crypt::PRNG</code>) and <code>_ssh_have_argon2()</code>
+(<code>Crypt::Argon2</code>, required for PuTTY PPK v3 <em>encryption</em>; without it an
+encrypted v3 request degrades to v2). Both are memoised (<code>$_SSH_HAVE</code>,
+<code>$_SSH_ARGON2</code>).</li>
 <li><strong>Request-scoped globals</strong>, marked with a comment "request-scoped" at their
 declaration: <code>$CHECK_HOST</code>, <code>$IDENTITY_STRICT</code>, <code>$CHECK_PURPOSE</code>,
 <code>$VALIDATE_TRUST</code>, <code>$REQ_TOOL</code>, <code>$REQ_WRITE_OK</code>, <code>%OCSP_MEM</code>,
@@ -1272,6 +1277,7 @@ this index is the map. Grouped by area, numeric order within a group.</p>
 <tr><td><code class="ibm-nb">95-email-config</code></td><td><code>prime_<wbr>trust.<wbr>pl --<wbr>email</code> config fallback (<code class="ibm-nb">_merge_smtp_cfg</code>)</td></tr>
 <tr><td><code class="ibm-nb">89-e2e-cgi</code></td><td>end-to-end: run the real CGI with a pasted cert, assert the HTML</td></tr>
 <tr><td><code class="ibm-nb">96-pdf-report</code></td><td>end-to-end PDF report export (<code class="ibm-nb">cert_fields</code> -&gt; <code class="ibm-nb">report_pdf</code> -&gt; <code class="ibm-nb">?pdf=</code>)</td></tr>
+<tr><td><code class="ibm-nb">97-sshkey</code></td><td>SSH Key-tools engine: generate/convert RSA/ECDSA/Ed25519 in OpenSSH + PuTTY <code class="ibm-nb">.ppk</code> (v2/v3), MAC self-check, round-trips (<code class="ibm-nb">_ssh_*</code>)</td></tr>
 </tbody>
 </table></div>
 </section>
