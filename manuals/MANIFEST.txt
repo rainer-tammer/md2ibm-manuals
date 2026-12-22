@@ -1,6 +1,6 @@
 project	document	title	pages_a4	pages_letter
 -------	--------	-----	-----	-----
-decode_cer	README.md	decode_cer	92	95
+decode_cer	README.md	decode_cer	91	94
 decode_cer	CHANGELOG.md	Changelog	36	37
 decode_cer	CONTAINER.install.md	decode_cer in a container	22	23
 decode_cer	DEVELOPER.md	decode_cer internals (DEVELOPER.md)	24	24
