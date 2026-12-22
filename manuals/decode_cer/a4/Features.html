@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>decode_cer — Feature Overview: decode_cer Version 1.4.4</title>
+<title>decode_cer — Feature Overview: decode_cer Version 1.4.5</title>
 <meta name="author" content="Rainer Tammer">
 <meta name="generator" content="md2ibm.py">
 <style>
@@ -511,8 +511,8 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
 
 </svg><div class="ibm-doc-type">Documentation</div></div>
   <h1 class="ibm-title">decode_cer — Feature Overview</h1>
-  <p class="ibm-subtitle">decode_cer Version 1.4.4</p>
-  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.4 of decode_cer. Generated from Features.md, commit df2a94e (2026-12-21).</p><div class="ibm-pub-number">DCER-0144-04</div></div>
+  <p class="ibm-subtitle">decode_cer Version 1.4.5</p>
+  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.5 of decode_cer. Generated from Features.md, commit 8e9f898 (2026-12-22).</p><div class="ibm-pub-number">DCER-0145-04</div></div>
 </header>
 <nav class="ibm-toc" aria-label="Contents">
 <h2 id="ibm-contents">Contents</h2>
@@ -554,14 +554,14 @@ boundary.</span>
 <blockquote>
 <p>This page lists what the tool can do. For installation, configuration keys and
 security internals, see the <code>README</code> and <code>CONTAINER.install</code> docs that ship with
-the package. Reflects <strong>v1.4.4</strong>.</p>
+the package. Reflects <strong>v1.4.5</strong>.</p>
 </blockquote>
 </section>
 <section class="ibm-section">
 <h2 id="the-tools">The tools</h2>
 <p>The home page is a grid of tool tiles; only the tools your deployment supports are
 shown. Each tile is bookmarkable (<code>?tool=&lt;id&gt;</code>) and opens its own form.</p>
-<div class="ibm-table-wrap"><table class="ibm-table">
+<div class="ibm-table-wrap"><table class="ibm-table ibm-table--long">
 <thead>
 <tr><th>Tile</th><th>What it does</th></tr>
 </thead>
@@ -573,6 +573,7 @@ shown. Each tile is bookmarkable (<code>?tool=&lt;id&gt;</code>) and opens its o
 <tr><td><strong>Check a live server</strong></td><td>Open a TLS connection to <code class="ibm-nb">host:port</code> and inspect the chain the server actually serves; optionally <strong>enumerate supported protocols &amp; ciphers</strong> (opt-in)</td></tr>
 <tr><td><strong>CMS / PKCS#7</strong></td><td>Inspect a CMS / PKCS#7 message — type, algorithms, signers, recipients and embedded certificates (structural view only)</td></tr>
 <tr><td><strong>Cisco config</strong></td><td>Extract the certificates embedded as hex DER in a Cisco IOS / IOS-XE / ASA configuration (paste or upload) and decode them like any PEM, with per-certificate PEM/DER download</td></tr>
+<tr><td><strong>SSH Key-tools</strong></td><td>Generate or convert SSH keys (RSA / DSA / ECDSA / Ed25519 / Ed448) in OpenSSH and PuTTY <code class="ibm-nb">.ppk</code> (v2/v3) format with an optional passphrase — CryptX-only, no <code class="ibm-nb">ssh-keygen</code>/<code class="ibm-nb">puttygen</code>. Default type <strong>RSA 4096</strong> with a dated key-type advisory (Dec 2026 EC guidance; no type tagged "recommended"). Key-type-dependent options and deprecation warnings (DSA removed from OpenSSH 10; Ed448 is PuTTY/RFC 8709, not OpenSSH). Progress spinner during keygen/convert. On by default (<code class="ibm-nb">ENABLE_SSH_KEY</code>; set <code class="ibm-nb">0</code> to hide), HTTPS-only; PPK v3 encryption uses <code class="ibm-nb">Crypt::Argon2</code></td></tr>
 <tr><td><strong>Trust Store Viewer</strong></td><td>Browse the public root stores (incl. distrusted) and your enterprise CAs; view any cert, download PEM</td></tr>
 <tr><td><strong>Cached CA Viewer</strong></td><td>Browse the harvested intermediates/roots used to complete chains; view any cert, download PEM</td></tr>
 <tr><td><strong>JWK / JWKS</strong></td><td>Inspect a JSON Web Key or key set — type, curve/RSA size, exponent, <code class="ibm-nb">use</code>/<code class="ibm-nb">alg</code>/<code class="ibm-nb">kid</code>/<code class="ibm-nb">key_ops</code>, <strong>RFC 7638 thumbprint</strong>, private/secret detection, and any embedded <strong><code class="ibm-nb">x5c</code></strong> chain decoded + trust-checked with an <strong>exact-SPKI certificate binding</strong> and <code class="ibm-nb">x5t</code>/<code class="ibm-nb">x5t#S256</code> verification (needs <code class="ibm-nb">JSON::PP</code>)</td></tr>
