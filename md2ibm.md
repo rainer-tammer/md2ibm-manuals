@@ -468,6 +468,11 @@ How a figure is placed in print:
 Diagram text is not printed below about 6pt unless the diagram cannot be split
 (sequence and ER diagrams). Large ER diagrams therefore print small.
 
+A paragraph that opens with bold text and stands directly before a diagram is
+its lead-in and stays on the page of the figure. The figure is sized to leave
+room for it. A figure that needs the whole page releases the lead-in: the
+paragraph ends on the page before, and the figure starts the next page.
+
 ### Wide figures
 
 `--wide-figures rotate` (default): a diagram that is much wider than tall stays

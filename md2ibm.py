@@ -1117,14 +1117,16 @@ class Diagrams:
 
         fid = "figure-%d" % num
         fig_h = self.fig_h - lead_in
+        solo = []                                            # set: the lead-in cannot share the page
         if min(1.0, self.wide_w / win, fig_h / hin) < MIN_SCALE:
             fig_h = self.fig_h                               # needs the whole page
+            solo = ["ibm-figure--alone"] if lead_in else []
         fit_col = min(1.0, self.col_w / win, fig_h / hin)
         fit_wide = min(1.0, self.wide_w / win, fig_h / hin)
         if fit_col >= MIN_SCALE:
-            return one(svg, ["ibm-figure"], fit_col, fid=fid)
+            return one(svg, ["ibm-figure"] + solo, fit_col, fid=fid)
         if fit_wide >= MIN_SCALE:
-            return one(svg, ["ibm-figure", "ibm-figure--wide"], fit_wide, fid=fid)
+            return one(svg, ["ibm-figure", "ibm-figure--wide"] + solo, fit_wide, fid=fid)
         width_scale = min(1.0, self.wide_w / win)
         if width_scale >= MIN_SCALE and len(self.blocked_bands(svg)) > 2:   # too tall: continue over pages
             wide = self.col_w / win < MIN_SCALE
@@ -1164,7 +1166,7 @@ class Diagrams:
                 classes.append("ibm-figure--wide")
             if fit_turn > fit_wide:
                 return one(svg, classes, fit_turn, fid=fid)
-            return one(svg, ["ibm-figure", "ibm-figure--wide"], fit_wide, fid=fid)
+            return one(svg, ["ibm-figure", "ibm-figure--wide"] + solo, fit_wide, fid=fid)
         alone = min(1.0, self.land_w / win, self.land_h / hin)
         fit_land = min(1.0, self.land_w / win, (self.land_h - height(self.land_w)) / hin)
         if fit_land < 0.8 * alone:                           # lead-in would cost too much size
@@ -1174,7 +1176,7 @@ class Diagrams:
             classes = ["ibm-figure", "ibm-figure--landscape"]
         if fit_land > fit_wide:
             return one(svg, classes, fit_land, fid=fid)
-        return one(svg, ["ibm-figure", "ibm-figure--wide"], fit_wide, fid=fid)
+        return one(svg, ["ibm-figure", "ibm-figure--wide"] + solo, fit_wide, fid=fid)
 
 
 # -----------------------------------------------------------------------------
@@ -1432,10 +1434,17 @@ class Converter:
 
     @staticmethod
     def lead_follows(out):
-        """A figure set on a landscape page takes its lead-in paragraph along."""
-        if len(out) > 1 and out[-1].startswith('<figure class="ibm-figure ibm-figure--landscape"') \
-                and out[-2].startswith('<p class="ibm-lead">'):
+        """A figure set on a landscape page takes its lead-in paragraph along. A portrait
+        figure that takes a page of its own releases it: kept together, the last lines of
+        the paragraph would move to a page of their own."""
+        if len(out) < 2 or not out[-2].startswith('<p class="ibm-lead">'):
+            return
+        cls = re.match(r'<figure class="([^"]*)"', out[-1])
+        cls = cls.group(1).split() if cls else []
+        if "ibm-figure--landscape" in cls:
             out[-2] = out[-2].replace('class="ibm-lead"', 'class="ibm-lead ibm-lead--landscape"', 1)
+        elif "ibm-figure--alone" in cls:
+            out[-2] = out[-2].replace('<p class="ibm-lead">', "<p>", 1)
 
     @staticmethod
     def is_diagram(n):
