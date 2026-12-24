@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Installing the Perl prerequisites on SLES 15 SP7 from a repository: decode_cer Version 1.4.5</title>
+<title>Installing the Perl prerequisites on SLES 15 SP7 from a repository: decode_cer Version 1.4.6</title>
 <meta name="author" content="Rainer Tammer">
 <meta name="generator" content="md2ibm.py">
 <style>
@@ -511,8 +511,8 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
 
 </svg><div class="ibm-doc-type">Documentation</div></div>
   <h1 class="ibm-title">Installing the Perl prerequisites on SLES 15 SP7 from a repository</h1>
-  <p class="ibm-subtitle">decode_cer Version 1.4.5</p>
-  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.5 of decode_cer. Generated from INSTALL-additional-Perl-modules-SLES15-SP7.md, commit 8e9f898 (2026-12-22).</p><div class="ibm-pub-number">DCER-0145-06</div></div>
+  <p class="ibm-subtitle">decode_cer Version 1.4.6</p>
+  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.6 of decode_cer. Generated from INSTALL-additional-Perl-modules-SLES15-SP7.md, commit cb4cb80 (2026-12-24).</p><div class="ibm-pub-number">DCER-0146-08</div></div>
 </header>
 <nav class="ibm-toc" aria-label="Contents">
 <h2 id="ibm-contents">Contents</h2>
@@ -531,8 +531,10 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
 <li class="ibm-toc-l1"><a href="#removing-everything-again">Removing everything again</a></li>
 <li class="ibm-toc-l1"><a href="#other-sles-15-service-packs">Other SLES 15 service packs</a></li>
 <li class="ibm-toc-l1"><a href="#alternative-without-the-ignored-dependency">Alternative without the ignored dependency</a></li>
-<li class="ibm-toc-l1"><a href="#optional-cryptargon2-ssh-key-tools-putty-ppk-v3">Optional: Crypt::Argon2 (SSH Key-tools, PuTTY PPK v3)</a></li>
+<li class="ibm-toc-l1"><a href="#optional-a-newer-cryptx-ssh-key-tools">Optional: a newer CryptX (SSH Key-tools)</a></li>
 <li class="ibm-toc-l2"><a href="#sles-15-sp7">SLES 15 SP7</a></li>
+<li class="ibm-toc-l1"><a href="#optional-cryptargon2-ssh-key-tools-putty-ppk-v3">Optional: Crypt::Argon2 (SSH Key-tools, PuTTY PPK v3)</a></li>
+<li class="ibm-toc-l2"><a href="#sles-15-sp7-1">SLES 15 SP7</a></li>
 <li class="ibm-toc-l2"><a href="#rocky--rhel-and-other-el-clones">Rocky / RHEL (and other EL clones)</a></li>
 </ol>
 </nav>
@@ -548,7 +550,7 @@ with <code>cpan</code>.</p>
 Key-tools (PuTTY PPK v3 encryption). It needs no repository workaround — a plain
 <code>cpanm Crypt::Argon2</code> builds it — and is covered in its own section at the end
 (<em>Optional: Crypt::Argon2</em>), with Rocky/RHEL notes.</p>
-<p>Tested on 2026-12-05 with SLES 15 SP7, x86_64, <code>decode_cer</code> 1.4.5.</p>
+<p>Tested on 2026-12-05 with SLES 15 SP7, x86_64, <code>decode_cer</code> 1.4.6.</p>
 <aside class="ibm-note ibm-note--note" role="note">
   <span class="ibm-note-label">Note:</span>
   <span class="ibm-note-text"><strong>These specifics are a snapshot.</strong> The RPM versions, the repository
@@ -738,6 +740,33 @@ headers that match the system OpenSSL. The same prerequisite covers the
 optional XS module <code>Crypt::OpenSSL::PKCS12</code>; see the SLES notes in <code>README.md</code>.</p>
 </section>
 <section class="ibm-section">
+<h2 id="optional-a-newer-cryptx-ssh-key-tools">Optional: a newer CryptX (SSH Key-tools)</h2>
+<p><code>CryptX</code> (the <code>Crypt::PK::*</code>, <code>Crypt::Mode::CBC</code>, ... modules) is required for the
+optional <strong>SSH Key-tools</strong> (<code>ENABLE_SSH_KEY = 1</code>) – decoding, generating and
+converting SSH keys is done entirely with CryptX. SLES 15 SP7 already ships
+<code>perl-CryptX</code>, but the stock build is <strong>too old</strong> for the SSH Key-tools, so
+<code>make test</code> skips <code>t/97-sshkey.t</code> with <em>"CryptX (Crypt::PK::</em> / Crypt::Mode::CBC /
+...) not installed"* and the SSH tiles stay hidden. <strong>CryptX 0.093</strong> (RPM
+<code>perl-CryptX-0.93.0</code>) or newer fixes it.</p>
+<h3 id="sles-15-sp7">SLES 15 SP7</h3>
+<p class="ibm-lead">The newer build is in <strong>SUSE Package Hub</strong> / the <code>devel:languages:perl</code> OBS
+project (the same one used above). Ask zypper first – it reports the update
+candidate and its exact RPM name:</p>
+<pre class="ibm-screen"><code>zypper install perl-CryptX
+#   -&gt; 'perl-CryptX' is already installed, but an update candidate from
+#      devel:languages:perl is offered, e.g.
+#      perl-CryptX-0.93.0-150700.1.1.x86_64</code></pre>
+<p class="ibm-lead">Then install that candidate explicitly. It is a <strong>vendor change</strong>
+(<code>openSUSE</code> -&gt; <code>obs://build.opensuse.org/devel:languages:perl</code>), which zypper asks
+you to confirm:</p>
+<pre class="ibm-screen"><code>zypper install perl-CryptX-0.93.0-150700.1.1.x86_64
+#   -&gt; accept the vendor change (openSUSE -&gt; devel:languages:perl)</code></pre>
+<p class="ibm-lead">The exact RPM release (<code>-150700.1.1</code>) may differ as the repository is updated;
+take the name zypper offers. Verify:</p>
+<pre class="ibm-screen"><code>perl -MCryptX -e 'print "CryptX $CryptX::VERSION OK\n"'</code></pre>
+<p>Re-run <code>make test</code>: <code>t/97-sshkey.t</code> now runs instead of being skipped.</p>
+</section>
+<section class="ibm-section">
 <h2 id="optional-cryptargon2-ssh-key-tools-putty-ppk-v3">Optional: Crypt::Argon2 (SSH Key-tools, PuTTY PPK v3)</h2>
 <p><code>Crypt::Argon2</code> is needed <strong>only</strong> for the optional <strong>SSH Key-tools</strong>
 (<code>ENABLE_SSH_KEY = 1</code>) when writing a <strong>PuTTY PPK v3</strong> file with a passphrase
@@ -748,8 +777,11 @@ feature and want PPK v3 encryption.</p>
 package</strong>: the CPAN distribution <strong>bundles its own copy of libargon2</strong> and
 compiles it privately, so it builds with nothing more than a C toolchain. No
 <code>libargon2</code>/<code>libargon2-devel</code> has to be installed.</p>
-<h3 id="sles-15-sp7">SLES 15 SP7</h3>
-<p class="ibm-lead">Confirmed to build and install straight from CPAN:</p>
+<h3 id="sles-15-sp7-1">SLES 15 SP7</h3>
+<p class="ibm-lead">Unlike CryptX, there is <strong>no <code>perl-Crypt-Argon2</code> RPM</strong> in the SLES 15 SP7 repos
+(including SUSE Package Hub and the <code>devel:languages:perl</code> OBS project) –
+<code>zypper install perl-Crypt-Argon2</code> reports <em>"Package 'perl-Crypt-Argon2' not
+found"</em>. Install it from CPAN instead, which is confirmed to build cleanly:</p>
 <pre class="ibm-screen"><code>zypper in gcc make            # C toolchain, if not already present
 cpanm Crypt::Argon2</code></pre>
 <p><code>cpanm</code> pulls the build-time prerequisite (<code>Dist::Build</code>) in automatically. If
