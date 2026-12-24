@@ -40,7 +40,7 @@ SIZES = ("a4", "letter")
 
 PROJECTS = {
     "decode_cer": {
-        "version": "1.4.5", "prefix": "DCER", "author": "Rainer Tammer",
+        "version": "1.4.6", "prefix": "DCER", "author": "Rainer Tammer",
         "copyright": "© Copyright Rainer Tammer 2021, 2026",
         "base_url": "https://github.com/rainer-tammer/decode_cer/blob/%(branch)s/",
         "readme_subtitle": "Certificate Toolbox: Installation, Configuration, and Reference",
@@ -73,6 +73,13 @@ PATCHES = {
         ("**`decode_cer vX.Y.Z | openssl vX.Y.Z`**", "**`decode_cer vX.Y.Z \\| openssl vX.Y.Z`**"),
     ],
 }
+# decode_cer cb4cb80 (1.4.6): README.md is UTF-8 encoded twice. Every byte of a
+# non-ASCII character was read as Latin-1 and written as UTF-8 again, so an em
+# dash arrives as U+00E2 U+0080 U+0094. One replacement per affected character.
+PATCHES[("decode_cer", "README.md")] += [
+    (c.encode("utf-8").decode("latin-1"), c)
+    for c in "\u2014\u2192\u2026\u00a7\u2713\u2013\u00b7\u2194\u26a0\u2265"
+             "\u2717\u2264\u00a9\u21e5\u21d2\u00f6\u00fc\u00e4\u00df"]
 
 
 def git(repo, *args):

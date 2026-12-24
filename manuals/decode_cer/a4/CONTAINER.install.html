@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>decode_cer in a container: decode_cer Version 1.4.5</title>
+<title>decode_cer in a container: decode_cer Version 1.4.6</title>
 <meta name="author" content="Rainer Tammer">
 <meta name="generator" content="md2ibm.py">
 <style>
@@ -511,8 +511,8 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
 
 </svg><div class="ibm-doc-type">Documentation</div></div>
   <h1 class="ibm-title">decode_cer in a container</h1>
-  <p class="ibm-subtitle">decode_cer Version 1.4.5</p>
-  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.5 of decode_cer. Generated from CONTAINER.install.md, commit 8e9f898 (2026-12-22).</p><div class="ibm-pub-number">DCER-0145-02</div></div>
+  <p class="ibm-subtitle">decode_cer Version 1.4.6</p>
+  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.6 of decode_cer. Generated from CONTAINER.install.md, commit cb4cb80 (2026-12-24).</p><div class="ibm-pub-number">DCER-0146-02</div></div>
 </header>
 <nav class="ibm-toc" aria-label="Contents">
 <h2 id="ibm-contents">Contents</h2>
@@ -539,6 +539,7 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
 <li class="ibm-toc-l2"><a href="#72-running-it-on-demand">7.2 Running it on demand</a></li>
 <li class="ibm-toc-l2"><a href="#73-e-mailing-a-summary">7.3 E-mailing a summary</a></li>
 <li class="ibm-toc-l2"><a href="#74-crl-priming-revocation-lists">7.4 CRL priming (revocation lists)</a></li>
+<li class="ibm-toc-l2"><a href="#75-refreshing-the-ssh-ratings-table">7.5 Refreshing the SSH ratings table</a></li>
 <li class="ibm-toc-l1"><a href="#8-running-the-service">8. Running the service</a></li>
 <li class="ibm-toc-l2"><a href="#81-systemd-classic-unit-any-podman-identical-on-sles-and-rocky">8.1 systemd: classic unit (any Podman; identical on SLES and Rocky)</a></li>
 <li class="ibm-toc-l2"><a href="#82-systemd-quadlet-podman--44">8.2 systemd: Quadlet (Podman &gt;= 4.4)</a></li>
@@ -824,6 +825,7 @@ working dirs are owned by the in-container web user (<code>apache</code>):</p>
 <tr><td><code class="ibm-nb">crl/</code></td><td><code class="ibm-nb">apache 0700</code></td><td>web app + primer (when <code class="ibm-nb">PRIME_CRL=1</code>)</td><td>downloaded/primed CRL indexes (<code class="ibm-nb">CRL_CACHE</code>)</td></tr>
 <tr><td><code class="ibm-nb">tmp/</code></td><td><code class="ibm-nb">apache 0700</code></td><td>web app</td><td>conversion scratch</td></tr>
 <tr><td><code class="ibm-nb">trusted-ca.d/</code></td><td><code class="ibm-nb">root:root 0755</code></td><td>the primer (as root)</td><td>primed public bundles (mozilla/chrome/microsoft/apple)</td></tr>
+<tr><td><code class="ibm-nb">ssh_rating/</code></td><td><code class="ibm-nb">root:root 0755</code>, file <code class="ibm-nb">0644</code></td><td>entrypoint (seeds from the image)</td><td>SSH cipher-test ratings table (<code class="ibm-nb">SSH_AUDIT_DB</code>); refresh with <code class="ibm-nb">gen_ssh_audit_db.pl</code></td></tr>
 <tr><td><code class="ibm-nb">spool/</code></td><td><code class="ibm-nb">apache 0700</code></td><td>web app</td><td>CSR mail send log (<code class="ibm-nb">email.log</code>); a sibling of the caches, laid out by the entrypoint</td></tr>
 </tbody>
 </table></div>
@@ -1039,6 +1041,29 @@ that host is covered by <code>LOCAL_NETWORK</code>. List your internal domains/s
 <code>PRIME_ARGS=--proxy-exclude=HOST,SUBNET</code> for a one-off. Without it the fetch is
 thrown at the proxy, which usually cannot reach an internal-only host, and the
 CRL shows as <code>failed</code>.</p>
+<h3 id="75-refreshing-the-ssh-ratings-table">7.5 Refreshing the SSH ratings table</h3>
+<p>The <strong>SSH cipher test</strong> (<code>SSH_AUDIT_ENABLE=1</code>) rates a server's algorithms
+against a table seeded onto the cache volume at <code>/www/certcache/ssh_rating/</code>
+(see §6). The image refreshes it from ssh-audit's upstream source in place,
+writing as root (the dir is root-owned; the web app only reads it).</p>
+<p><strong>At startup:</strong> when <code>SSH_AUDIT_ENABLE=1</code>, the entrypoint refreshes the table
+once as the container starts, so a freshly started container serves a current
+table rather than only the image seed. It never blocks startup — a failed
+refresh keeps the seeded (or previous) table.</p>
+<p class="ibm-lead"><strong>On demand:</strong></p>
+<pre class="ibm-screen ibm-screen--fit" style="--fs:7.5pt"><code>./container/decode_cer-ctl.sh ssh-audit-db     # refresh now, in the running container</code></pre>
+<p class="ibm-lead"><strong>Scheduled</strong> (weekly by default): install the oneshot Quadlet unit + timer,
+parallel to the prime units:</p>
+<pre class="ibm-screen ibm-screen--fit" style="--fs:7pt"><code>systemctl --user daemon-reload
+systemctl --user enable --now decode_cer-ssh-audit.timer   # OnCalendar=Mon *-*-* 04:20:00</code></pre>
+<p><strong>E-mail + safety.</strong> Set <code>SSH_AUDIT_ARGS=--email</code> in <code>decode_cer.env</code> (reusing
+the same <code>SMTP_*</code> / <code>PRIMER_EMAIL_TO</code> keys and <code>CERTCACHE_SMTP_PASSWORD</code> as the
+prime mailer) to mail a summary after each refresh: the counts, the diff against
+the prior table, and the full table. If ssh-audit changes <code>ssh2_kexdb.py</code>'s
+format so the parser no longer understands it, the refresh <strong>keeps the existing
+table</strong>, mails a <strong>warning</strong> instead, and exits 2 (the Quadlet unit treats 2 as
+success, so the timer does not flap) - a good table is never overwritten by a
+half-parsed one.</p>
 </section>
 <section class="ibm-section">
 <h2 id="8-running-the-service">8. Running the service</h2>
