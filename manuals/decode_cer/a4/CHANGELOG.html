@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Changelog: decode_cer Version 1.4.5</title>
+<title>Changelog: decode_cer Version 1.4.6</title>
 <meta name="author" content="Rainer Tammer">
 <meta name="generator" content="md2ibm.py">
 <style>
@@ -511,14 +511,21 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
 
 </svg><div class="ibm-doc-type">Documentation</div></div>
   <h1 class="ibm-title">Changelog</h1>
-  <p class="ibm-subtitle">decode_cer Version 1.4.5</p>
-  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.5 of decode_cer. Generated from CHANGELOG.md, commit 8e9f898 (2026-12-22).</p><div class="ibm-pub-number">DCER-0145-01</div></div>
+  <p class="ibm-subtitle">decode_cer Version 1.4.6</p>
+  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.6 of decode_cer. Generated from CHANGELOG.md, commit cb4cb80 (2026-12-24).</p><div class="ibm-pub-number">DCER-0146-01</div></div>
 </header>
 <nav class="ibm-toc" aria-label="Contents">
 <h2 id="ibm-contents">Contents</h2>
 <ol>
-<li class="ibm-toc-l1"><a href="#145---2026-12-22">[1.4.5] - 2026-12-22</a></li>
+<li class="ibm-toc-l1"><a href="#146---2026-12-24">[1.4.6] - 2026-12-24</a></li>
+<li class="ibm-toc-l2"><a href="#ssh-cipher-test-new-server-audit-tool">SSH cipher test (new server-audit tool)</a></li>
+<li class="ibm-toc-l2"><a href="#chain--keystore-rendering">Chain / keystore rendering</a></li>
 <li class="ibm-toc-l2"><a href="#ssh-key-tools">SSH Key-tools</a></li>
+<li class="ibm-toc-l2"><a href="#java-keystore-jks--jceks">Java KeyStore (JKS / JCEKS)</a></li>
+<li class="ibm-toc-l2"><a href="#ssh-key-tools-1">SSH Key-tools</a></li>
+<li class="ibm-toc-l2"><a href="#packaging">Packaging</a></li>
+<li class="ibm-toc-l1"><a href="#145---2026-12-22">[1.4.5] - 2026-12-22</a></li>
+<li class="ibm-toc-l2"><a href="#ssh-key-tools-2">SSH Key-tools</a></li>
 <li class="ibm-toc-l2"><a href="#fixed">Fixed</a></li>
 <li class="ibm-toc-l1"><a href="#144---2026-12-18">[1.4.4] - 2026-12-18</a></li>
 <li class="ibm-toc-l2"><a href="#cisco-configuration-certificate-extractor">Cisco configuration certificate extractor</a></li>
@@ -621,8 +628,222 @@ the project aims to follow <a href="https://semver.org/">Semantic Versioning</a>
 is stamped into the rendered documentation.</p>
 </section>
 <section class="ibm-section">
-<h2 id="145---2026-12-22">[1.4.5] - 2026-12-22</h2>
+<h2 id="146---2026-12-24">[1.4.6] - 2026-12-24</h2>
+<h3 id="ssh-cipher-test-new-server-audit-tool">SSH cipher test (new server-audit tool)</h3>
+<ul>
+<li><strong>New <code>SSH cipher test</code> tile</strong> (after SSH Key-tools; <code>SSH_AUDIT_ENABLE</code>, off by
+default, HTTPS only). Connects to an SSH server and rates the algorithms it
+offers – host-key, key-exchange, cipher and MAC for <strong>SSHv2</strong>, cipher set
+for <strong>SSHv1</strong> – as good / legacy / weak. Only the cleartext handshake is
+read (banner, <code>KEXINIT</code>, or the SSHv1 <code>SMSG_PUBLIC_KEY</code>); no key exchange,
+encryption or login. Pure Perl, no <code>ssh-audit</code>/Python at run time.</li>
+<li><strong>SSHv1 is always rated weak</strong> (broken CRC-32 integrity / insertion attack,
+CVE-1999-1085; removed from modern SSH).</li>
+<li><strong>SSRF-safe targeting for an internal host:</strong> RFC1918 and IPv6 ULA are allowed
+(they are the targets); loopback, APIPA/link-local (incl. cloud metadata),
+multicast, broadcast and reserved ranges are always blocked; IPv4-mapped IPv6
+is re-checked. Hostnames are resolved first and the connection pinned to the
+validated address. Optional positive allow list (<code>SSH_AUDIT_TARGET_CIDRS</code>) and
+extra block list (<code>SSH_AUDIT_BLOCK_EXTRA</code>). Host or <strong>IP literal</strong> accepted.</li>
+<li><strong>Port allow list</strong> <code>SSH_AUDIT_PORTS</code> (exact ports + <code>N-M</code> ranges, default
+<code>22</code>) and configurable connect / read timeouts.</li>
+<li><strong>Ratings table shipped</strong> (<code>data/ssh_audit_db.txt</code>) with a generated-on /
+source-version provenance footnote on the result screen. Regenerate it with
+<strong><code>tools/gen_ssh_audit_db.pl</code></strong>, which downloads ssh-audit's <code>ssh2_kexdb.py</code>
+(proxy-aware, config-file aware, <code>--help</code>/<code>--version</code>), distils it, and adds
+the SSHv1 rows. Ratings derived from ssh-audit (MIT); credited in <code>COPYING</code>.</li>
+<li><strong>"View rating list"</strong> button shows the complete table, grouped by category.</li>
+<li>The result now shows a <strong>"Supported SSH versions"</strong> line that includes each
+version's <strong>host key</strong>, e.g. <code>SSHv2 (3072-bit RSA) and SSHv1 (1024-bit RSA)</code>.</li>
+<li><strong>SSHv2 host-key size</strong> is now shown (like SSHv1's): a minimal key exchange is
+driven just far enough for the server to send its host key in <code>KEXDH_REPLY</code>
+(like <code>ssh-keyscan</code> - no signature verified, the exchange is never completed),
+and the key type/size is read from it (RSA / DSA / ECDSA / Ed25519 / Ed448).</li>
+<li><strong>Dual-stack (<code>SSH-1.99</code>) hosts are split into SSHv2 / SSHv1 subsections</strong> in
+the output - each with its own host key and algorithm groups - so it is clear
+which belongs to which protocol (SSHv1 has its own, always-RSA host key). The
+separate SSHv1 cipher set is probed on a second connection. Single-version
+hosts keep the plain layout.</li>
+<li><strong>Generator hardened</strong> (<code>gen_ssh_audit_db.pl</code>): it <strong>structure-checks</strong> the
+download (category coverage, minimum counts, reason constants, no collapse vs
+the prior table) and, if the upstream format changed, <strong>keeps the old table</strong>,
+warns, and exits 2 - so a scheduled refresh can never overwrite a good table
+with a half-parsed one (<code>--force</code> overrides). The table is written atomically.</li>
+<li><strong><code>--email</code> summary</strong> reusing the same <code>SMTP_*</code> / <code>PRIMER_EMAIL_TO</code> config as
+<code>prime_trust.pl</code>: counts, the <strong>diff against the prior table</strong> (added / removed
+/ re-rated) and the full table - or a warning when the structure changed.
+<code>--email</code> now also accepts a <strong>following-argument</strong> spec
+(<code>--email "from=..,to=..,smtp=.."</code>), not only <code>--email=...</code>.</li>
+<li><strong><code>--run</code> / <code>--dry-run</code>, like <code>prime_trust.pl</code>:</strong> <code>--run</code> is required to do any
+work (a bare call just prints help, so an accidental run never touches the
+network or the table); <code>--dry-run</code> fetches and verifies but writes nothing, and
+with <code>--email</code> prints the HTML (and the resolved addresses) instead of sending.
+The container oneshot and timer pass <code>--run</code> for you.</li>
+<li><strong>Config auto-discovery</strong> (like <code>prime_trust.pl</code>): when <code>--config</code> is omitted,
+<code>$DECODE_CER_CFG</code> then <code>/etc/decode_cer.cfg</code> is used, so a bare
+<code>gen_ssh_audit_db.pl --run --email</code> mails off the installed config
+(<code>--config=''</code> opts out). The config parser now also strips inline <code>#</code> comments
+like the app, so annotated <code>SMTP_*</code> lines are read correctly.</li>
+<li>The <code>gen_ssh_audit_db.pl</code> <strong>summary e-mail now matches <code>prime_trust.pl</code>'s
+design</strong> - the Certificate Toolbox logo header (inline <code>cid:</code> PNG,
+multipart/related), a blue-headed zebra results table and a matching footer -
+and <strong>no longer includes the server's hostname</strong>.</li>
+<li><strong>New <code>PRIMER_EMAIL_FROM</code></strong> config var sets the <code>From:</code> <strong>header</strong> of the
+<code>prime_trust.pl</code> and <code>gen_ssh_audit_db.pl</code> summaries independently of the
+envelope sender (<code>SMTP_ENVELOPE_FROM</code>, still the <code>MAIL FROM</code>); a per-run
+<code>header_from=</code> on <code>--email</code> overrides it. README gains an <strong>E-mail options</strong>
+matrix showing which key each sender (CSR composer / primer / SSH-DB) uses.</li>
+<li><strong>Scheduling</strong>: documented a weekly cron example (native) and wired the
+container to refresh weekly - the <code>ssh-audit-db</code> oneshot mode, a
+<code>decode_cer-ctl.sh ssh-audit-db</code> subcommand, an in-container
+<code>SSH_AUDIT_SCHEDULE="DOW HH:MM"</code> loop, and a
+<code>decode_cer-ssh-audit.container</code> + <code>.timer</code> Quadlet pair. The container also
+refreshes the table <strong>once at startup</strong> when <code>SSH_AUDIT_ENABLE=1</code>, so a freshly
+started container serves a current table instead of only the image seed
+(never blocks startup; a failed refresh keeps the seeded/previous table).
+The container entrypoint passes <code>--target-dir</code> explicitly so <code>gen_ssh_audit_db.pl</code>
+always writes to the ratings volume, never falling back to <code>.</code> (the read-only
+root FS) when an older admin cfg lacks <code>SSH_AUDIT_DB</code>.</li>
+<li><strong><code>gen_ssh_audit_db.pl</code> now reads the proxy exactly like <code>prime_trust.pl</code></strong> —
+<code>ENABLE_PROXY=0/off/false/no</code> disables it and <code>PROXY_USER</code>/<code>PROXY_PASSWD</code> fold
+into the URL — so both downloaders behave identically from one config.</li>
+<li>The container <code>configure.sh</code> now <strong>handles the SSH ratings refresh like the
+trust refresh</strong>: it prompts for <code>SSH_AUDIT_ENABLE</code> and the SSH ratings
+schedule (<code>SSH_AUDIT_SCHEDULE</code>), and the one summary-mail prompt wires <strong>both</strong>
+tools (<code>PRIME_ARGS</code> and <code>SSH_AUDIT_ARGS</code>) from the same settings, so the SSH
+refresh e-mails a summary exactly as <code>prime_trust</code> does.</li>
+<li><code>configure.sh</code> also <strong>comments out image-fixed keys</strong> (set in <code>base.cfg</code>, e.g.
+a stale <code>OPENSSL_VER</code>) that an older admin cfg still carries, marking them
+<code># obsolete</code> so they stop overriding the image, and <strong>collapses duplicate keys</strong>
+it rewrites (e.g. a doubled <code>PRIME_SCHEDULE</code> left by earlier versions).</li>
+<li>Fixed <code>configure.sh</code> discarding two answers it prompted for: <strong><code>RATE_CIPHERS</code></strong>
+and <strong><code>ENABLE_AIA_FETCH</code></strong> were asked but never written to the cfg. <code>RATE_CIPHERS</code>
+is written only when a value is given, so leaving it blank keeps the built-in
+default (1) rather than reading back as off.</li>
+<li>The <strong>SSH cipher test</strong> and its generator are documented in <code>README.md</code> (the
+<em>SSH cipher test</em> and <em>Refreshing the SSH ratings table</em> sections).</li>
+<li><strong><code>?rwprobe=1</code></strong>: the SSH ratings row now probes the ratings <strong>directory</strong>, not
+the table file, so it reports READ-ONLY (like the other seeded stores) instead
+of a misleading MISSING / "no such directory" when the table is present.</li>
+</ul>
+<h3 id="chain--keystore-rendering">Chain / keystore rendering</h3>
+<ul>
+<li><strong>Independent roots are no longer forced into a chain diagram.</strong> A trust store
+(for example Java <code>cacerts</code>, ~90 self-signed roots with no links between them)
+previously rendered as an unreadable grid of disconnected nodes and, in the PDF
+report, as a staircase that ran off the page. Now:
+<ul>
+<li>The <strong>certification path in the PDF</strong> indents each certificate by its real
+depth in the issuer chain rather than its position in the list, so a set of
+independent roots lines up flush on the left instead of cascading rightwards.</li>
+<li>The <strong>on-page chain diagram</strong> is drawn only when certificates are actually
+linked (an issuer/subject relationship exists in the set). A pure trust store
+(only roots, or only roots + intermediates with no links) has nothing to
+link, so each certificate is listed on its own instead of graphed.</li>
+<li>When certificates ARE linked, <strong>each chain is now its own top-down diagram</strong>
+and the diagrams are <strong>stacked vertically</strong> down the page, rather than being
+packed side by side by one combined graph – so several chains read by
+scrolling down instead of sideways.</li>
+<li>Chain-diagram nodes now use <strong>rounded corners</strong> instead of square ones.</li>
+</ul></li>
+</ul>
 <h3 id="ssh-key-tools">SSH Key-tools</h3>
+<ul>
+<li><strong>Key strength rating</strong> on the decode view – a decoded SSH key now shows a
+colour-coded <code>Rating</code> (good / legacy / weak) with its symmetric-equivalent
+security bits (NIST SP 800-57): Ed25519/Ed448, ECDSA P-256/384/521, RSA by
+modulus size (3072+ good, 2048 legacy, below weak), DSA weak. For an RSA key an
+informational note flags that the legacy <code>ssh-rsa</code> (SHA-1) <em>signature</em> algorithm
+is deprecated in favour of <code>rsa-sha2-256</code>/<code>512</code> on the same key.</li>
+<li><strong>Decodes every pasted public key</strong> – paste several <code>authorized_keys</code> lines
+and/or RFC 4716 blocks and each is decoded into its own result box (keys may
+differ in type). Private-key inputs (OpenSSH/PEM, PuTTY <code>.ppk</code>) stay a single
+decode, as a private key carries one passphrase. The result heading is now the
+generic <strong>"SSH key decoded"</strong> in the box title bar (numbered <code>#N</code> for several
+keys); the algorithm shows on the <code>Key type</code> row rather than in the heading.</li>
+<li><strong>Portability:</strong> RSA SSH-key emission now uses <code>Math::BigInt::as_hex</code> instead of
+<code>to_hex</code> (which needs Math::BigInt ≥ 1.9993), so the SSH Key-tools work with
+the Math::BigInt that ships with older perls (e.g. SLES 15 SP7).</li>
+</ul>
+<h3 id="java-keystore-jks--jceks">Java KeyStore (JKS / JCEKS)</h3>
+<ul>
+<li><strong>Export every certificate of a keystore</strong> – the keystore import result now offers a
+<strong>"Download all certificates (PEM)"</strong> bundle (public certificates only, no private key),
+de-duplicated across chains. This covers a pure <strong>truststore</strong> (certificate entries, no
+key), which previously could be inspected but not exported at all.</li>
+<li><strong>Keystore exports now choose JKS or JCEKS</strong> (a Format selector, default JKS) – the
+pure-Perl engine writes either, and the keytool engine sets <code>-deststoretype</code> to match. The
+download file is named <code>.jks</code> or <code>.jceks</code> accordingly.</li>
+<li><strong>Single-identity store exports are now labelled</strong> – the conversion panel states which
+identity (leaf CN, and the source alias when the key came from a keystore) is written, and
+warns that a PKCS#12 or Java KeyStore built here carries <strong>only that one key + chain</strong>, not
+the other entries of a multi-entry source keystore (use the all-certificates PEM bundle to
+keep them all).</li>
+<li><strong>New pure-Perl keystore engine</strong> – JKS and JCEKS keystores can now be read <em>and</em>
+built entirely in Perl (CryptX only), with no Java <code>keytool</code> dependency. It implements
+the Sun keystore format directly: the <code>FEEDFEED</code>/<code>CECECECE</code> header, length-prefixed
+entries, the trailing SHA-1 store MAC, Sun's SHA-1 keystream for JKS private keys, and
+<code>PBEWithMD5AndTripleDES</code> for JCEKS. Validated byte-for-byte against real <code>keytool</code> both
+ways (it reads stores <code>keytool</code> writes and writes stores <code>keytool</code> reads, with the store
+MAC and the private-key decryption verified in each direction).</li>
+<li><strong>"Do not use Java <code>keytool</code>" checkbox</strong> on both the keystore <em>import</em> form and the
+keystore <em>download</em> panel – tick it to parse/build with the pure-Perl engine. The
+box is pre-ticked and sticky when no <code>keytool</code> is installed (the pure-Perl engine is then
+the only option).</li>
+<li><strong>New <code>JKS_ENGINE</code> config</strong> (<code>keytool</code> | <code>perl</code> | <code>auto</code>, default <code>keytool</code>).
+A missing <code>keytool</code> always falls back to the pure-Perl engine regardless of the setting;
+the per-request checkbox always forces it.</li>
+<li>The <strong>Java KeyStore tool now appears without <code>keytool</code></strong> (it still requires HTTPS, since
+the store password is transmitted). <code>make dist</code>/<code>make test</code> gain <code>t/98-jks.t</code>
+(codec round-trip for RSA/EC/Ed25519 across JKS and JCEKS, the decode/list contract,
+the PEM-in export path, wrong-password handling, and – where a <code>keytool</code> binary is
+present – a full keytool round-trip for RSA and EC in both store types, with the
+private key actually decrypted by Java).</li>
+</ul>
+<h3 id="ssh-key-tools-1">SSH Key-tools</h3>
+<ul>
+<li>The SSH Key-tools now render as <strong>three separate boxes</strong> – <em>Decode key</em>, <em>Generate a
+new key</em>, <em>Convert an existing key</em> – each titled <code>SSH Key-tools - &lt;tool&gt;</code>, instead of
+one combined panel.</li>
+<li><strong>New "Decode key" tool</strong> (first of the three SSH Key-tools, before <em>Generate</em> and
+<em>Convert</em>). Load an OpenSSH or PuTTY key – public or private, uploaded or pasted
+– and inspect it: format (incl. PPK version and whether it is encrypted), key type,
+algorithm and size, comment, whether it carries the private half, the encryption cipher
+and key-derivation (Argon2id parameters for PPK v3, SHA-1 for v2, bcrypt for
+<code>openssh-key-v1</code>), the PuTTY <strong>Private-MAC</strong> verdict, both <strong>SHA256 and MD5</strong>
+fingerprints, and the public key in <code>authorized_keys</code> form. Entirely CryptX; nothing is
+uploaded or stored.
+<ul>
+<li>Public parameters (type, size, fingerprints, comment, public key) are read from the
+always-cleartext public blob, so an encrypted private key or PPK v3 is still inspected
+without the passphrase; the passphrase only verifies the PuTTY MAC and unlocks the
+private half.</li>
+<li>Handles OpenSSH public lines, RFC 4716 / SSH2 public keys
+(<code>---- BEGIN SSH2 PUBLIC KEY ----</code>, as exported by puttygen and ssh.com),
+<code>openssh-key-v1</code> (shows the public parameters even of a bcrypt-encrypted key it cannot
+unlock), PEM (PKCS#8 / PKCS#1 / SEC1, encrypted or not), and PuTTY <code>.ppk</code> v2 / v3.</li>
+<li><strong>Convert this key →</strong> hands a just-decoded private key straight to the <em>Convert</em>
+tool (carried server-side as ciphertext by an opaque token, never in the page), and
+<strong>Copy public key</strong> copies the <code>authorized_keys</code> line. Both are HTTPS-only, like the
+rest of the SSH Key-tools.</li>
+</ul></li>
+</ul>
+<h3 id="packaging">Packaging</h3>
+<ul>
+<li><strong><code>openssl-tls-enum.cnf</code> now ships at the top of the tarball</strong> (was container-only),
+for native installs that run the online TLS protocol/cipher scan against a <strong>system</strong>
+OpenSSL whose <code>openssl.cnf</code> pins a floor (<code>MinProtocol=TLSv1.2</code> / <code>SECLEVEL&gt;=1</code>). Copy
+it readable by the web user and set <code>TLS_ENUM_OPENSSL_CONF</code>; it relaxes the policy for
+the enumeration probe children only. A private build with no pin and the legacy provider
+already active does not need it. The container image reuses this same file.</li>
+<li><strong><code>COPYING</code> is now authored as <code>COPYING.md</code></strong>, with <code>COPYING</code> (text) and
+<code>COPYING.html</code> generated from it by <code>render-doc.pl</code> (the <code>make doc</code> target),
+like the other docs.</li>
+</ul>
+</section>
+<section class="ibm-section">
+<h2 id="145---2026-12-22">[1.4.5] - 2026-12-22</h2>
+<h3 id="ssh-key-tools-2">SSH Key-tools</h3>
 <ul>
 <li>A new <strong>SSH Key-tools</strong> tile (after <em>Cisco config</em>) <strong>generates</strong> and <strong>converts</strong>
 SSH keys in both <strong>OpenSSH</strong> and <strong>PuTTY (<code>.ppk</code>)</strong> format, entirely with CryptX —
