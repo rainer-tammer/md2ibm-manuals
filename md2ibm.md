@@ -6,6 +6,9 @@ notices, flat screen boxes, horizontal-rule tables), and optionally into a
 paginated PDF in A4 or letter. `build-all.py` runs it over every `.md` file of
 a set of repositories.
 
+The page design is loosely modelled on IBM technical manuals of that time. The
+project is not affiliated with IBM (see [Notices](#notices)).
+
 Version 1.0. Copyright (C) 2026 Rainer Tammer. GNU General Public License,
 version 3 or later (see [License](#license)).
 
@@ -788,3 +791,23 @@ FOR A PARTICULAR PURPOSE. See <https://www.gnu.org/licenses/>.
 Third-party software used at run time keeps its own licence: markdown-it-py
 (MIT), mdit-py-plugins (MIT), PyYAML (MIT), WeasyPrint (BSD 3-Clause),
 mermaid-cli and Mermaid (MIT), Puppeteer (Apache 2.0).
+
+## Notices
+
+**No affiliation.** md2ibm is an independent project. It is not affiliated
+with, endorsed by or sponsored by International Business Machines Corporation
+(IBM).
+
+**Design.** The generated documents are loosely modelled on the page design of
+IBM technical manuals of the early 2000s: outdented headings, ruled notices,
+flat screen boxes, horizontal-rule tables. The stylesheet is written for this
+project. It uses no IBM fonts, logos, templates or texts, and the output is
+not an IBM publication. The name md2ibm and the `ibm-` prefix of the CSS
+classes refer to that design only.
+
+**Trademarks.** IBM is a trademark of International Business Machines
+Corporation, registered in many jurisdictions worldwide. Linux, Windows, SUSE,
+Python, Node.js, Mermaid, Chrome, GitHub and all other product and company
+names in this documentation are trademarks or registered trademarks of their
+respective owners. They are named to describe requirements and compatibility.
+No affiliation or endorsement is implied.
