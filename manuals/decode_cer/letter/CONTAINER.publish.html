@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Publishing decode_cer as a pre-built container image: decode_cer Version 1.4.6</title>
+<title>Publishing decode_cer as a pre-built container image: decode_cer Version 1.4.7</title>
 <meta name="author" content="Rainer Tammer">
 <meta name="generator" content="md2ibm.py">
 <style>
@@ -511,8 +511,8 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
 
 </svg><div class="ibm-doc-type">Documentation</div></div>
   <h1 class="ibm-title">Publishing <code>decode_cer</code> as a pre-built container image</h1>
-  <p class="ibm-subtitle">decode_cer Version 1.4.6</p>
-  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.6 of decode_cer. Generated from CONTAINER.publish.md, commit 2df9006 (2026-12-25).</p><div class="ibm-pub-number">DCER-0146-03</div></div>
+  <p class="ibm-subtitle">decode_cer Version 1.4.7</p>
+  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.7 of decode_cer. Generated from CONTAINER.publish.md, commit 899dd15 (2026-12-25).</p><div class="ibm-pub-number">DCER-0147-03</div></div>
 </header>
 <nav class="ibm-toc" aria-label="Contents">
 <h2 id="ibm-contents">Contents</h2>
@@ -602,7 +602,7 @@ CryptX / <code>Crypt::Argon2</code> / X.509 Perl stack, Apache, the app, and (be
 <tr><th>Tag</th><th>Meaning</th></tr>
 </thead>
 <tbody>
-<tr><td><code class="ibm-nb">:X.Y.Z</code> (e.g. <code class="ibm-nb">:1.4.6</code>)</td><td>Immutable, exact <code class="ibm-nb">$VERSION</code>. <strong>Pin production to the digest of this.</strong></td></tr>
+<tr><td><code class="ibm-nb">:X.Y.Z</code> (e.g. <code class="ibm-nb">:1.4.7</code>)</td><td>Immutable, exact <code class="ibm-nb">$VERSION</code>. <strong>Pin production to the digest of this.</strong></td></tr>
 <tr><td><code class="ibm-nb">:X.Y</code> (e.g. <code class="ibm-nb">:1.4</code>)</td><td>Moving — latest patch of that minor.</td></tr>
 <tr><td><code class="ibm-nb">:latest</code></td><td>Moving — latest release. Convenience only.</td></tr>
 <tr><td><code class="ibm-nb">@sha256:…</code></td><td>The content digest. The only reference that is truly immutable.</td></tr>
@@ -633,7 +633,7 @@ it to a mounted directory:</p>
 <pre class="ibm-screen ibm-screen--fit" data-lang="sh" style="--fs:8pt"><code># extract the deploy kit next to you, then deploy from it exactly as from a checkout
 mkdir decode_cer-deploy &amp;&amp; cd decode_cer-deploy
 podman run --rm -v "$PWD:/out:Z" \
-    ghcr.io/rainer-tammer/decode_cer:1.4.6 install-assets
+    ghcr.io/rainer-tammer/decode_cer:1.4.7 install-assets
 sudo ./install.sh          # same install.sh as the source build</code></pre>
 <p class="ibm-lead">The entrypoint stays a no-op for the normal case (Apache) and only diverts when the
 first argument is <code>install-assets</code>:</p>
@@ -659,14 +659,14 @@ cosign verify \
       </span>'^https://github.com/rainer-tammer/decode_cer/\.github/workflows/<span class="ibm-wrap">
       </span>publish\.ya?ml@refs/tags/v.*$' \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' \
-  ghcr.io/rainer-tammer/decode_cer:1.4.6
+  ghcr.io/rainer-tammer/decode_cer:1.4.7
 
 # 2. Pull (optionally by digest for reproducibility)
-podman pull ghcr.io/rainer-tammer/decode_cer:1.4.6
+podman pull ghcr.io/rainer-tammer/decode_cer:1.4.7
 
 # 3. Lay down the deploy kit from the image
 mkdir decode_cer-deploy &amp;&amp; cd decode_cer-deploy
-podman run --rm -v "$PWD:/out:Z" ghcr.io/rainer-tammer/decode_cer:1.4.6 install-assets
+podman run --rm -v "$PWD:/out:Z" ghcr.io/rainer-tammer/decode_cer:1.4.7 install-assets
 
 # 4. Install the service (creates /etc/decode_cer, installs the Quadlet units)
 sudo ./install.sh
@@ -806,7 +806,7 @@ verifiable with <code>cosign verify-attestation</code>.</li>
 <pre class="ibm-screen ibm-screen--fit" data-lang="sh" style="--fs:8.5pt"><code>cosign verify-attestation --type spdxjson \
   --certificate-identity-regexp '…publish…' \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' \
-  ghcr.io/rainer-tammer/decode_cer:1.4.6 | jq -r '.payload' | base64 -d | jq .</code></pre>
+  ghcr.io/rainer-tammer/decode_cer:1.4.7 | jq -r '.payload' | base64 -d | jq .</code></pre>
 <p>This is where the pinned OpenSSL version shows up as a verifiable claim, not just a
 build-time detail.</p>
 </section>
@@ -821,7 +821,7 @@ build-time detail.</p>
 <tr><td><code>container/<wbr>Containerfile</code></td><td><code class="ibm-nb">COPY</code> the deploy kit into <code>/<wbr>usr/<wbr>share/<wbr>decode_<wbr>cer/<wbr>deploy/</code>. Extend the <code class="ibm-nb">LABEL</code> block with <code class="ibm-nb">source</code> / <code class="ibm-nb">revision</code> / <code class="ibm-nb">licenses</code> / <code class="ibm-nb">base.*</code> (revision/base via <code class="ibm-nb">--build-arg</code>).</td></tr>
 <tr><td><code>container/<wbr>entrypoint.<wbr>sh</code></td><td>Add the <code>install-<wbr>assets [dest]</code> subcommand (copy <code>/<wbr>usr/<wbr>share/<wbr>decode_<wbr>cer/<wbr>deploy/.</code> → dest, then exit) ahead of the <code class="ibm-nb">exec httpd</code> path.</td></tr>
 <tr><td><code class="ibm-nb">container/install.sh</code></td><td>Point the image check/pull at <code class="ibm-nb">ghcr.io/…</code> (overridable), instead of assuming a local <code class="ibm-nb">localhost/decode_cer</code> build. The kit it reads is the one <code class="ibm-nb">install-assets</code> just wrote, so its <code class="ibm-nb">$HERE</code>-relative logic is unchanged.</td></tr>
-<tr><td><code>container/<wbr>decode_<wbr>cer.<wbr>container</code>, <code class="ibm-nb">…-prime.container</code></td><td><code>Image=<wbr>ghcr.<wbr>io/<wbr>rainer-<wbr>tammer/<wbr>decode_<wbr>cer:<wbr>1.<wbr>4.<wbr>6</code> (digest-pinnable). Optionally add <code class="ibm-nb">AutoUpdate=registry</code> for a moving tag. Keep a documented <code class="ibm-nb">localhost/…</code> override for source builds.</td></tr>
+<tr><td><code>container/<wbr>decode_<wbr>cer.<wbr>container</code>, <code class="ibm-nb">…-prime.container</code></td><td><code>Image=<wbr>ghcr.<wbr>io/<wbr>rainer-<wbr>tammer/<wbr>decode_<wbr>cer:<wbr>1.<wbr>4.<wbr>7</code> (digest-pinnable). Optionally add <code class="ibm-nb">AutoUpdate=registry</code> for a moving tag. Keep a documented <code class="ibm-nb">localhost/…</code> override for source builds.</td></tr>
 <tr><td><code>container/<wbr>test-<wbr>image.<wbr>sh</code> (new)</td><td>A thin smoke test used by CI (and <code class="ibm-nb">make container</code> locally): run the image, hit <code class="ibm-nb">?rwprobe=1</code> and the home page, assert HTTP 200 and the expected RW/RO paths.</td></tr>
 <tr><td><code class="ibm-nb">Makefile.PL</code></td><td>A <code class="ibm-nb">container_push</code> target wrapping <code class="ibm-nb">build.sh</code> + the push knobs.</td></tr>
 <tr><td><code>.<wbr>github/<wbr>workflows/<wbr>publish.<wbr>yml</code> (new)</td><td>The workflow in §6.</td></tr>

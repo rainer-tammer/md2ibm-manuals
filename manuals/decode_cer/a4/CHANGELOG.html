@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Changelog: decode_cer Version 1.4.6</title>
+<title>Changelog: decode_cer Version 1.4.7</title>
 <meta name="author" content="Rainer Tammer">
 <meta name="generator" content="md2ibm.py">
 <style>
@@ -511,13 +511,17 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
 
 </svg><div class="ibm-doc-type">Documentation</div></div>
   <h1 class="ibm-title">Changelog</h1>
-  <p class="ibm-subtitle">decode_cer Version 1.4.6</p>
-  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.6 of decode_cer. Generated from CHANGELOG.md, commit 2df9006 (2026-12-25).</p><div class="ibm-pub-number">DCER-0146-01</div></div>
+  <p class="ibm-subtitle">decode_cer Version 1.4.7</p>
+  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.7 of decode_cer. Generated from CHANGELOG.md, commit 899dd15 (2026-12-25).</p><div class="ibm-pub-number">DCER-0147-01</div></div>
 </header>
 <nav class="ibm-toc" aria-label="Contents">
 <h2 id="ibm-contents">Contents</h2>
 <ol>
-<li class="ibm-toc-l1"><a href="#146---2026-12-24">[1.4.6] - 2026-12-24</a></li>
+<li class="ibm-toc-l1"><a href="#147---2026-12-25">[1.4.7] - 2026-12-25</a></li>
+<li class="ibm-toc-l2"><a href="#added">Added</a></li>
+<li class="ibm-toc-l2"><a href="#fixed">Fixed</a></li>
+<li class="ibm-toc-l2"><a href="#documentation">Documentation</a></li>
+<li class="ibm-toc-l1"><a href="#146---2026-12-25">[1.4.6] - 2026-12-25</a></li>
 <li class="ibm-toc-l2"><a href="#ssh-cert-tools-new-certificate-decoder">SSH Cert-tools (new certificate decoder)</a></li>
 <li class="ibm-toc-l2"><a href="#ssh-cipher-test-new-server-audit-tool">SSH cipher test (new server-audit tool)</a></li>
 <li class="ibm-toc-l2"><a href="#chain--keystore-rendering">Chain / keystore rendering</a></li>
@@ -527,7 +531,7 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
 <li class="ibm-toc-l2"><a href="#packaging">Packaging</a></li>
 <li class="ibm-toc-l1"><a href="#145---2026-12-22">[1.4.5] - 2026-12-22</a></li>
 <li class="ibm-toc-l2"><a href="#ssh-key-tools-2">SSH Key-tools</a></li>
-<li class="ibm-toc-l2"><a href="#fixed">Fixed</a></li>
+<li class="ibm-toc-l2"><a href="#fixed-1">Fixed</a></li>
 <li class="ibm-toc-l1"><a href="#144---2026-12-18">[1.4.4] - 2026-12-18</a></li>
 <li class="ibm-toc-l2"><a href="#cisco-configuration-certificate-extractor">Cisco configuration certificate extractor</a></li>
 <li class="ibm-toc-l2"><a href="#structure-view">Structure view</a></li>
@@ -537,7 +541,7 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
 <li class="ibm-toc-l2"><a href="#fixes">Fixes</a></li>
 <li class="ibm-toc-l1"><a href="#143---2026-12-13">[1.4.3] - 2026-12-13</a></li>
 <li class="ibm-toc-l2"><a href="#pdf-report-export">PDF report export</a></li>
-<li class="ibm-toc-l2"><a href="#documentation">Documentation</a></li>
+<li class="ibm-toc-l2"><a href="#documentation-1">Documentation</a></li>
 <li class="ibm-toc-l2"><a href="#performance">Performance</a></li>
 <li class="ibm-toc-l1"><a href="#142---2026-12-10">[1.4.2] - 2026-12-10</a></li>
 <li class="ibm-toc-l2"><a href="#crl-handling">CRL handling</a></li>
@@ -549,58 +553,58 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
 <li class="ibm-toc-l2"><a href="#formats--defaults">Formats &amp; defaults</a></li>
 <li class="ibm-toc-l2"><a href="#container--build">Container &amp; build</a></li>
 <li class="ibm-toc-l1"><a href="#140---2026-12-06">[1.4.0] - 2026-12-06</a></li>
-<li class="ibm-toc-l2"><a href="#added">Added</a></li>
-<li class="ibm-toc-l2"><a href="#changed">Changed</a></li>
 <li class="ibm-toc-l2"><a href="#added-1">Added</a></li>
-<li class="ibm-toc-l2"><a href="#fixed-1">Fixed</a></li>
+<li class="ibm-toc-l2"><a href="#changed">Changed</a></li>
+<li class="ibm-toc-l2"><a href="#added-2">Added</a></li>
+<li class="ibm-toc-l2"><a href="#fixed-2">Fixed</a></li>
 <li class="ibm-toc-l2"><a href="#config">Config</a></li>
 <li class="ibm-toc-l2"><a href="#container">Container</a></li>
 <li class="ibm-toc-l1"><a href="#131---2026-12-06">[1.3.1] - 2026-12-06</a></li>
-<li class="ibm-toc-l2"><a href="#added-2">Added</a></li>
+<li class="ibm-toc-l2"><a href="#added-3">Added</a></li>
 <li class="ibm-toc-l2"><a href="#config-1">Config</a></li>
-<li class="ibm-toc-l2"><a href="#fixed-2">Fixed</a></li>
+<li class="ibm-toc-l2"><a href="#fixed-3">Fixed</a></li>
 <li class="ibm-toc-l2"><a href="#container-1">Container</a></li>
 <li class="ibm-toc-l2"><a href="#diagrams">Diagrams</a></li>
 <li class="ibm-toc-l2"><a href="#documented">Documented</a></li>
 <li class="ibm-toc-l1"><a href="#130---2026-12-05">[1.3.0] - 2026-12-05</a></li>
-<li class="ibm-toc-l2"><a href="#added-3">Added</a></li>
+<li class="ibm-toc-l2"><a href="#added-4">Added</a></li>
 <li class="ibm-toc-l2"><a href="#config-2">Config</a></li>
 <li class="ibm-toc-l1"><a href="#128---2026-12-05">[1.2.8] - 2026-12-05</a></li>
-<li class="ibm-toc-l2"><a href="#added-4">Added</a></li>
+<li class="ibm-toc-l2"><a href="#added-5">Added</a></li>
 <li class="ibm-toc-l2"><a href="#documented-1">Documented</a></li>
 <li class="ibm-toc-l1"><a href="#127---2026-12-05">[1.2.7] - 2026-12-05</a></li>
-<li class="ibm-toc-l2"><a href="#added-5">Added</a></li>
+<li class="ibm-toc-l2"><a href="#added-6">Added</a></li>
 <li class="ibm-toc-l2"><a href="#changed-1">Changed</a></li>
-<li class="ibm-toc-l2"><a href="#fixed-3">Fixed</a></li>
+<li class="ibm-toc-l2"><a href="#fixed-4">Fixed</a></li>
 <li class="ibm-toc-l2"><a href="#documented-2">Documented</a></li>
 <li class="ibm-toc-l1"><a href="#126---2026-12-05">[1.2.6] - 2026-12-05</a></li>
-<li class="ibm-toc-l2"><a href="#added-6">Added</a></li>
-<li class="ibm-toc-l2"><a href="#fixed-4">Fixed</a></li>
+<li class="ibm-toc-l2"><a href="#added-7">Added</a></li>
+<li class="ibm-toc-l2"><a href="#fixed-5">Fixed</a></li>
 <li class="ibm-toc-l2"><a href="#note">Note</a></li>
 <li class="ibm-toc-l1"><a href="#125---2026-12-05">[1.2.5] - 2026-12-05</a></li>
 <li class="ibm-toc-l2"><a href="#changed-2">Changed</a></li>
 <li class="ibm-toc-l1"><a href="#124---2026-12-04">[1.2.4] - 2026-12-04</a></li>
 <li class="ibm-toc-l2"><a href="#security">Security</a></li>
-<li class="ibm-toc-l2"><a href="#fixed-5">Fixed</a></li>
+<li class="ibm-toc-l2"><a href="#fixed-6">Fixed</a></li>
 <li class="ibm-toc-l2"><a href="#changed-3">Changed</a></li>
 <li class="ibm-toc-l1"><a href="#123---2026-12-04">[1.2.3] - 2026-12-04</a></li>
-<li class="ibm-toc-l2"><a href="#added-7">Added</a></li>
+<li class="ibm-toc-l2"><a href="#added-8">Added</a></li>
 <li class="ibm-toc-l2"><a href="#changed-4">Changed</a></li>
-<li class="ibm-toc-l2"><a href="#fixed-6">Fixed</a></li>
+<li class="ibm-toc-l2"><a href="#fixed-7">Fixed</a></li>
 <li class="ibm-toc-l2"><a href="#security-1">Security</a></li>
 <li class="ibm-toc-l1"><a href="#107---2026-12-03">[1.0.7] - 2026-12-03</a></li>
-<li class="ibm-toc-l2"><a href="#added-8">Added</a></li>
-<li class="ibm-toc-l1"><a href="#106---2026-12-01">[1.0.6] - 2026-12-01</a></li>
-<li class="ibm-toc-l2"><a href="#fixed-7">Fixed</a></li>
-<li class="ibm-toc-l2"><a href="#changed-5">Changed</a></li>
 <li class="ibm-toc-l2"><a href="#added-9">Added</a></li>
+<li class="ibm-toc-l1"><a href="#106---2026-12-01">[1.0.6] - 2026-12-01</a></li>
+<li class="ibm-toc-l2"><a href="#fixed-8">Fixed</a></li>
+<li class="ibm-toc-l2"><a href="#changed-5">Changed</a></li>
+<li class="ibm-toc-l2"><a href="#added-10">Added</a></li>
 <li class="ibm-toc-l1"><a href="#105---2026-11-29">[1.0.5] - 2026-11-29</a></li>
 <li class="ibm-toc-l2"><a href="#fixed-regressions">Fixed (regressions)</a></li>
 <li class="ibm-toc-l2"><a href="#security-2">Security</a></li>
 <li class="ibm-toc-l1"><a href="#104---2026-11-29">[1.0.4] - 2026-11-29</a></li>
-<li class="ibm-toc-l2"><a href="#added-10">Added</a></li>
+<li class="ibm-toc-l2"><a href="#added-11">Added</a></li>
 <li class="ibm-toc-l2"><a href="#changed-6">Changed</a></li>
-<li class="ibm-toc-l2"><a href="#fixed-8">Fixed</a></li>
+<li class="ibm-toc-l2"><a href="#fixed-9">Fixed</a></li>
 <li class="ibm-toc-l1"><a href="#103---2026-11-29">[1.0.3] - 2026-11-29</a></li>
 <li class="ibm-toc-l2"><a href="#security-trust-anchor-directory-model-l1">Security: trust-anchor directory model (L1)</a></li>
 <li class="ibm-toc-l2"><a href="#security-stage-1">Security: stage 1</a></li>
@@ -611,11 +615,11 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
 <li class="ibm-toc-l1"><a href="#102---2026-11-29">[1.0.2] - 2026-11-29</a></li>
 <li class="ibm-toc-l2"><a href="#changed-7">Changed</a></li>
 <li class="ibm-toc-l1"><a href="#101---2026-11-29">[1.0.1] - 2026-11-29</a></li>
-<li class="ibm-toc-l2"><a href="#added-11">Added</a></li>
-<li class="ibm-toc-l2"><a href="#changed-8">Changed</a></li>
-<li class="ibm-toc-l2"><a href="#fixed-9">Fixed</a></li>
-<li class="ibm-toc-l1"><a href="#100---2026-11-28">[1.0.0] - 2026-11-28</a></li>
 <li class="ibm-toc-l2"><a href="#added-12">Added</a></li>
+<li class="ibm-toc-l2"><a href="#changed-8">Changed</a></li>
+<li class="ibm-toc-l2"><a href="#fixed-10">Fixed</a></li>
+<li class="ibm-toc-l1"><a href="#100---2026-11-28">[1.0.0] - 2026-11-28</a></li>
+<li class="ibm-toc-l2"><a href="#added-13">Added</a></li>
 <li class="ibm-toc-l2"><a href="#security-3">Security</a></li>
 <li class="ibm-toc-l2"><a href="#notes">Notes</a></li>
 </ol>
@@ -629,7 +633,83 @@ the project aims to follow <a href="https://semver.org/">Semantic Versioning</a>
 is stamped into the rendered documentation.</p>
 </section>
 <section class="ibm-section">
-<h2 id="146---2026-12-24">[1.4.6] - 2026-12-24</h2>
+<h2 id="147---2026-12-25">[1.4.7] - 2026-12-25</h2>
+<p>Fixes from a functional-completeness review of the 1.4.6 release.</p>
+<h3 id="added">Added</h3>
+<ul>
+<li><strong>IDNA / punycode hostname matching.</strong> The optional identity check now
+converts an internationalised (U-label) hostname to its A-label (<code>xn--…</code>)
+form before comparing it against the certificate's <code>dNSName</code> SANs, which
+RFC 5280 requires to be A-labels. Pure-Perl RFC 3492 encoder, no new
+dependency; UTF-8 octet input (as a CGI field arrives) is decoded first.</li>
+<li><strong>Combined "Overall assessment" verdict.</strong> The trust-verification section now
+opens each leaf with a single aggregate verdict (VALID / VALID WITH CAUTIONS /
+NOT VALID) that folds together the chain-trust result and the leaf checks that
+actually ran — identity, purpose, revocation, CT policy and validity — so the
+separate panels no longer have to be reconciled by hand. Shown on the decode,
+PFX, JKS and live-server pages, and <strong>in the PDF report</strong> (a dedicated Overall
+assessment section; the report's cover badge now mirrors it). Display only.</li>
+<li><strong>Stapled-OCSP validation (online check).</strong> A handshake-stapled OCSP response
+is now validated rather than reported on trust: its certID serial is checked
+against the served leaf (binding) and its <code>thisUpdate</code>/<code>nextUpdate</code> window
+against the clock (freshness), in addition to the good/revoked/unknown status.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Purpose verdict is now chain-aware.</strong> The "Suitable for …" check computes the
+EKU set that survives the leaf's issuer chain (an intermediate whose EKU omits
+a purpose removes it, per the Microsoft/CA-Browser-Forum nesting rule) instead
+of testing the leaf's own EKU twice, so a purpose an intermediate excludes is
+caught here and not only in the path-validation panel.</li>
+<li><strong>CT policy completeness.</strong> When a qualifying SCT's log carries no operator
+metadata (so operator diversity cannot be proven), the CT policy verdict now
+degrades to <em>indeterminate</em> instead of silently reporting non-compliant.</li>
+<li><strong>Rendered-doc favicon.</strong> The generated help pages (<code>render-doc.pl</code> output:
+<code>README.html</code>, <code>CHANGELOG.html</code>, …) now carry the same inline data-URI icon as
+the app, so browsers stop probing <code>/favicon.ico</code> — which logged a 404 per view
+with the help page as referer. Self-contained; no asset to deploy.</li>
+<li><strong>Revocation verdict accuracy (CRL + OCSP).</strong> The Overall assessment's
+revocation dimension now folds <strong>both</strong> the CRL and the live OCSP result: a
+good OCSP answer is no longer hidden behind an absent CRL (so a modern Sectigo/
+Let's Encrypt-style leaf with no CRL DP but a good OCSP status reads <strong>VALID</strong>,
+not "VALID WITH CAUTIONS"). A certificate that simply publishes <strong>no revocation
+endpoint</strong> is now shown as <em>no revocation endpoint published</em> — informational,
+not a caution (CAs increasingly move revocation to browser-pushed sets) — and
+is distinguished from <em>could not be determined</em> (an endpoint exists but gave no
+answer), which remains a caution. RFC 7633 must-staple with no reachable status
+stays a caution. In the <strong>live-server</strong> check a <strong>validated handshake-stapled
+OCSP response</strong> is folded in too, so a good staple counts toward the verdict
+even when the OCSP box was not ticked (it arrived with the handshake; a good
+staple is adopted only once its binding and freshness pass, a revoked one is
+authoritative). The per-certificate "Revocation (CRL)" row likewise shows
+<em>not published</em> instead of an amber <em>unknown</em> when there is no distribution
+point.</li>
+</ul>
+<h3 id="documentation">Documentation</h3>
+<ul>
+<li>README/Features: replaced the unqualified "makes no third-party service calls"
+with an accurate statement — certificate decoding and trust evaluation run
+offline; only the opt-in OCSP/CRL/AIA/live-server checks make outbound calls,
+and those are SSRF-guarded.</li>
+<li>README: clarified that Certificate Transparency is <strong>assessed and displayed</strong>
+(compliant / not-compliant / indeterminate), not <strong>enforced</strong> — the CT policy
+result never changes the trust verdict.</li>
+</ul>
+<aside class="ibm-note ibm-note--note" role="note">
+  <span class="ibm-note-label">Note:</span>
+  <span class="ibm-note-text"><strong>Upgrade note.</strong> The Overall-assessment <strong>revocation verdict changed</strong> (it is a
+display/summary only — the per-store trust table is unchanged). A certificate
+that publishes <strong>no CRL distribution point</strong> no longer reads <em>status unknown</em>
+(amber): if a <code>good</code> OCSP or validated stapled response is available it reads
+<strong>not revoked</strong>, and if nothing is published it reads <strong>no revocation endpoint
+published</strong> (informational). As a result some certificates that previously
+showed <strong>VALID WITH CAUTIONS</strong> now show <strong>VALID</strong>. "Could not be determined" (an
+endpoint that gave no answer) and must-staple with no reachable status remain
+cautions. There is no config switch — this is an accuracy fix, not a toggle.</span>
+</aside>
+</section>
+<section class="ibm-section">
+<h2 id="146---2026-12-25">[1.4.6] - 2026-12-25</h2>
 <h3 id="ssh-cert-tools-new-certificate-decoder">SSH Cert-tools (new certificate decoder)</h3>
 <ul>
 <li><strong>New <code>SSH Cert-tools</code> tile</strong> (after SSH cipher test; shares the <code>ENABLE_SSH_KEY</code>
@@ -972,7 +1052,7 @@ present. It is self-contained (no outbound connections) and all key material is
 HTTPS-only and held server-side as ciphertext. To keep it hidden, set
 <strong><code>ENABLE_SSH_KEY = 0</code></strong>.</span>
 </aside>
-<h3 id="fixed">Fixed</h3>
+<h3 id="fixed-1">Fixed</h3>
 <ul>
 <li>The read-only config viewer (<code>?config</code>) now shows the <strong>← Tools</strong> back-navigation
 at the top of the page, like every other tool screen; previously it had no way back to
@@ -1107,7 +1187,7 @@ it renders identically on AIX and in the container. No private-key material is
 involved. Absent <code>PDF::API2</code>, the checkbox and button simply do not appear.</li>
 <li><code>PDF::API2</code> added to the <code>recommends</code> set and to the container image.</li>
 </ul>
-<h3 id="documentation">Documentation</h3>
+<h3 id="documentation-1">Documentation</h3>
 <ul>
 <li><strong>Railroad (syntax) diagrams</strong> for the command-line programs (<code>prime_trust.pl</code>,
 <code>imageconvert.pl</code>), generated by <code>tools/gen-syntax-diagrams.py</code> into committed
@@ -1241,7 +1321,7 @@ the private 3.x build on AIX. New <code>t/89-e2e-cgi.t</code> (end-to-end CGI sm
 <h2 id="140---2026-12-06">[1.4.0] - 2026-12-06</h2>
 <p>Adds <strong>cipher-suite rating</strong> on the online check and a <strong>Reference data</strong> page.
 Display only - nothing here changes the trust verdict.</p>
-<h3 id="added">Added</h3>
+<h3 id="added-1">Added</h3>
 <ul>
 <li><strong>Cipher-suite rating (Mozilla Server-Side TLS).</strong> The online check's protocol/
 cipher inventory can now be rated against the Mozilla SST profiles. A <strong>Rate
@@ -1288,7 +1368,7 @@ PKCS#12, JKS). Display and ordering of the result sections are unchanged.</li>
 <code>REQ_BUDGET</code> 60 s -&gt; <strong>90 s</strong> (headroom for a cold large-CRL fetch; the parsed
 CRL is cached, so later checks stay fast). <code>CRL_TIMEOUT</code> is unchanged at 30 s.</li>
 </ul>
-<h3 id="added-1">Added</h3>
+<h3 id="added-2">Added</h3>
 <ul>
 <li><strong>Single-purpose-root / multi-purpose-EKU advisory.</strong> When a TLS server leaf is
 multi-purpose - it asserts serverAuth plus clientAuth and/or a vendor EKU such as
@@ -1304,7 +1384,7 @@ primed <code>chrome_distrust.tsv</code>, so a stale fallback date can't silently
 certificate. (The curated Sectigo legacy-root SCTNotAfter dates stay at the
 Chrome-confirmed 2026-09-30, not Sectigo's earlier 2026-06-15 forecast.)</li>
 </ul>
-<h3 id="fixed-1">Fixed</h3>
+<h3 id="fixed-2">Fixed</h3>
 <ul>
 <li><strong>"Certificates served" no longer double-counts with the handshake trace.</strong>
 When the protocol/cipher trace is enabled, <code>openssl s_client -trace</code> prints
@@ -1356,7 +1436,7 @@ prompts for <code>RATE_CIPHERS</code>.</li>
 <h2 id="131---2026-12-06">[1.3.1] - 2026-12-06</h2>
 <p>Adds <strong>Certificate Transparency SCT signature verification</strong> (display only) and a
 small navigation fix. No change to the trust verdict.</p>
-<h3 id="added-2">Added</h3>
+<h3 id="added-3">Added</h3>
 <ul>
 <li><strong>SCT signature verification (RFC 6962).</strong> Each embedded SCT is now verified:
 its log is matched by log ID to a public key from the CT log list, and the
@@ -1404,7 +1484,7 @@ pin <code>rsa-sha256</code> / <code>ecdsa-sha256</code> if Google changes the ke
 is a trust anchor shipped with the package, documented in
 <code>decode_cer.cfg.sample</code> and the README <em>Certificate Transparency</em> section.</li>
 </ul>
-<h3 id="fixed-2">Fixed</h3>
+<h3 id="fixed-3">Fixed</h3>
 <ul>
 <li><strong>SCT signature verification now resolves the issuer from the submission.</strong> The
 SCT check (and the CRL issuer lookup) previously searched only the persistent CA
@@ -1465,7 +1545,7 @@ needs <code>gcc make libopenssl-devel</code> first — including the <code>libop
 chain whose leaf is left with no usable EKU purpose now reports <strong>REJECTED</strong> where
 it previously read TRUSTED (configurable). No change to decoding or to the three
 existing path checks.</p>
-<h3 id="added-3">Added</h3>
+<h3 id="added-4">Added</h3>
 <ul>
 <li><strong>Unprocessable critical-extension handling (RFC 5280 §6.1.3(f)).</strong> A leaf or
 intermediate carrying a <em>critical</em> extension the validator cannot process is
@@ -1504,7 +1584,7 @@ both documented in <code>decode_cer.cfg.sample</code> and the README.</li>
 <h2 id="128---2026-12-05">[1.2.8] - 2026-12-05</h2>
 <p>Adds a JWK / JWKS viewer and a friendlier "wrong ecosystem" hint. No change to
 the existing decode paths or the trust verdict.</p>
-<h3 id="added-4">Added</h3>
+<h3 id="added-5">Added</h3>
 <ul>
 <li><strong>JWK / JWKS viewer (new tile).</strong> Inspect a JSON Web Key or key set (RFC 7517):
 per key it shows the type, curve or RSA size, the RSA public exponent, <code>use</code>,
@@ -1531,7 +1611,7 @@ a JWK decode-flow diagram in the README.</li>
 <h2 id="127---2026-12-05">[1.2.7] - 2026-12-05</h2>
 <p>OCSP joins the revocation proxy↔direct fallback, completing the resilience work
 begun in 1.2.6. No change to certificate decoding or the trust verdict.</p>
-<h3 id="added-5">Added</h3>
+<h3 id="added-6">Added</h3>
 <ul>
 <li><strong>OpenSSH-key hint.</strong> Pasting an SSH key (OpenSSH PEM block or an
 <code>authorized_keys</code> public line) into the decoder now returns a tailored "this is
@@ -1559,7 +1639,7 @@ rather than the looser "CA key usage".</li>
 lookups (CRL / OCSP / AIA)" — issuer fetches are outbound, proxied and cached
 like revocation, so they belong in the warning.</li>
 </ul>
-<h3 id="fixed-3">Fixed</h3>
+<h3 id="fixed-4">Fixed</h3>
 <ul>
 <li><strong>Config: an inline <code># comment</code> after a value silently disabled the setting.</strong>
 The loader stripped whole-line and trailing-whitespace only, so a value such as
@@ -1590,7 +1670,7 @@ rootless, read-only-root-FS Quadlet, rather than an oversight.</li>
 <h2 id="126---2026-12-05">[1.2.6] - 2026-12-05</h2>
 <p>Online-check proxy control and revocation resilience. No change to certificate
 decoding or the trust verdict.</p>
-<h3 id="added-6">Added</h3>
+<h3 id="added-7">Added</h3>
 <ul>
 <li><strong>Online check: a 3-way proxy override</strong> (Auto / Force direct / Force proxy),
 replacing the "Disable proxy" checkbox. <em>Force proxy</em> routes a target via the
@@ -1610,7 +1690,7 @@ shows each path's <code>owner:group mode</code> and whether <em>root</em> (<code
 write it even where the web user cannot — distinguishing a root-owned dir on a
 read-write volume from a genuinely read-only mount.</li>
 </ul>
-<h3 id="fixed-4">Fixed</h3>
+<h3 id="fixed-5">Fixed</h3>
 <ul>
 <li><strong>BasicConstraints field order was non-deterministic.</strong> <code>Crypt::X509</code> returns
 the <code>cA</code> and <code>pathLenConstraint</code> components in hash-key order, which Perl
@@ -1711,7 +1791,7 @@ redundant root-run recursive <code>chown</code> over the web-writable cache was 
 pinning and a read-only root filesystem followed in 1.2.5; CPAN version pinning
 and a non-root <code>USER</code> remain recommended.)</li>
 </ul>
-<h3 id="fixed-5">Fixed</h3>
+<h3 id="fixed-6">Fixed</h3>
 <ul>
 <li><strong>subjectAltName types rendered wrong.</strong> iPAddress showed raw bytes,
 directoryName / otherName showed <code>HASH(0x..)</code>. SANs are now decoded from the
@@ -1761,7 +1841,7 @@ emitting an <code>uninitialized value in numeric gt</code> warning to the error 
 <section class="ibm-section">
 <h2 id="123---2026-12-04">[1.2.3] - 2026-12-04</h2>
 <p>Consolidated release of all work since 1.0.7.</p>
-<h3 id="added-7">Added</h3>
+<h3 id="added-8">Added</h3>
 <ul>
 <li><strong>RFC 5280 path validation</strong> in the trust check — name constraints, path
 length (<code>pathLenConstraint</code>) and CA key usage (<code>keyCertSign</code>), run as the
@@ -1810,7 +1890,7 @@ substitutes suggested), per-field length caps, and a Country dropdown of ISO
 <dd class="ibm-pd">no served <code>css/decode_cer.svg</code> to deploy
 or 404; the <code>.svg</code> remains only as the e-mail logo master.</dd>
 </dl>
-<h3 id="fixed-6">Fixed</h3>
+<h3 id="fixed-7">Fixed</h3>
 <ul>
 <li><strong>Signature hash name spelling was inconsistent.</strong> The <em>Signature hashing
 algorithm</em> row showed <code>SHA384</code> for RSA (straight from <code>Crypt::X509</code>) but
@@ -1884,7 +1964,7 @@ server-side, SMTP connection per request, and no plaintext fallback.</li>
 <h2 id="107---2026-12-03">[1.0.7] - 2026-12-03</h2>
 <p>Feature release: two new read-only browse tools, plus a summary index so their
 lists do not re-decode every certificate on each view.</p>
-<h3 id="added-8">Added</h3>
+<h3 id="added-9">Added</h3>
 <ul>
 <li><strong>Trust Store Viewer</strong> (new tool tile). Browses the primed public root stores
 (Mozilla / Chrome / Microsoft / Apple) and the enterprise CAs in
@@ -1914,7 +1994,7 @@ distrust is recomputed per view (it depends on live data), needing no parse.</li
 <p>Feature and packaging release focused on the container deployment path and on
 removing several deploy-time footguns. No security regressions; the 1.0.5
 hardening is carried forward unchanged.</p>
-<h3 id="fixed-7">Fixed</h3>
+<h3 id="fixed-8">Fixed</h3>
 <ul>
 <li><strong>About dialog could report an unsupported "FastCGI" run mode.</strong> Only plain
 CGI and mod_perl are supported, but <code>_run_mode()</code> also detected and labelled
@@ -2000,7 +2080,7 @@ keystore tab works out of the box; the image is correspondingly larger. Build
 with <code>make container WITH_JAVA=0</code> to drop the JRE for a smaller image. (The
 build still prints a note when it omits Java.)</li>
 </ul>
-<h3 id="added-9">Added</h3>
+<h3 id="added-10">Added</h3>
 <ul>
 <li><strong>Configurable container subnet.</strong> Podman's default bridge is <code>10.88.0.0/16</code>;
 on a site that routes that range the container became unreachable. A new
@@ -2112,7 +2192,7 @@ constraint checks, and HTTPS CRL/OCSP connection pinning.</p>
 </section>
 <section class="ibm-section">
 <h2 id="104---2026-11-29">[1.0.4] - 2026-11-29</h2>
-<h3 id="added-10">Added</h3>
+<h3 id="added-11">Added</h3>
 <ul>
 <li><strong>"Delivered by server" pill.</strong> In the online check, every certificate the
 host actually sent in its TLS handshake now carries a blue <em>Delivered by
@@ -2149,7 +2229,7 @@ autofill in Firefox, Chrome and Edge. The fields start empty.</li>
 with ordinary punctuation (commas, colons, semicolons), keeping em-dashes only
 in each document's hero line, for a more natural read.</li>
 </ul>
-<h3 id="fixed-8">Fixed</h3>
+<h3 id="fixed-9">Fixed</h3>
 <ul>
 <li><strong>Conversion downloads showed a raw error page.</strong> When a download session had
 expired (the server-side key bundle was already reaped), or when conversion
@@ -2302,7 +2382,7 @@ note that the same per-list names work for <code>--file</code> offline priming.<
 </section>
 <section class="ibm-section">
 <h2 id="101---2026-11-29">[1.0.1] - 2026-11-29</h2>
-<h3 id="added-11">Added</h3>
+<h3 id="added-12">Added</h3>
 <ul>
 <li><strong>Tile-based landing screen.</strong> The home page now opens on a responsive grid of
 tool tiles (Decode PEM/DER, Generate CSR, PKCS#12/PFX, Java KeyStore, Check a
@@ -2336,7 +2416,7 @@ intro moved inside the box). The <strong>Subject</strong>, <strong>Subject alter
 <strong>Key &amp; signature</strong> sections became inset light-blue sub-panels, matching the
 single-box look of the other tools while keeping their headings.</li>
 </ul>
-<h3 id="fixed-9">Fixed</h3>
+<h3 id="fixed-10">Fixed</h3>
 <ul>
 <li><strong>"Cancel" on the New CSR screen no longer dead-ends.</strong> When the CSR form was
 primed from a decoded certificate, <em>Cancel</em> used the browser's history, but the
@@ -2367,7 +2447,7 @@ at their RFC 5280 upper bounds), giving immediate feedback on over-long input.</
 <p>First public release. A Perl CGI / mod_perl web tool to decode,
 analyse, convert and request X.509 certificates, designed to run behind Apache
 on AIX or Linux with optional OpenSSL 1.0.2–3.x support.</p>
-<h3 id="added-12">Added</h3>
+<h3 id="added-13">Added</h3>
 <ul>
 <li><strong>Decoding.</strong> One or many certificates from pasted PEM and/or uploaded files,
 in PEM, binary DER or PKCS#7 (<code>.p7b</code>/<code>.p7c</code>); certificate requests (PKCS#10),
