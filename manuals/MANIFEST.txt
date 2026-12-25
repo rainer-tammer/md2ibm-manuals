@@ -62,4 +62,4 @@ fetchconfig-web	QUICK-INSTALL.md	fetchconfig-web -- Quick install	4	4
 fetchconfig-web	README.imageconvert.md	imageconvert.pl -- encode an image as a base64 blob for embedding in Perl	4	4
 fetchconfig-web	render-doc.md	render-doc.py	4	5
 fetchconfig-web	SECURITY.md	Security Policy	2	2
-md2ibm	md2ibm.md	md2ibm -- Markdown to technical-manual HTML and PDF	22	24
+md2ibm	README.md	md2ibm -- Markdown to technical-manual HTML and PDF	22	24
