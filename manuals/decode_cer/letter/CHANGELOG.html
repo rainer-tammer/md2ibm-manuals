@@ -512,12 +512,13 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
 </svg><div class="ibm-doc-type">Documentation</div></div>
   <h1 class="ibm-title">Changelog</h1>
   <p class="ibm-subtitle">decode_cer Version 1.4.6</p>
-  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.6 of decode_cer. Generated from CHANGELOG.md, commit e08ee70 (2026-12-24).</p><div class="ibm-pub-number">DCER-0146-01</div></div>
+  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.6 of decode_cer. Generated from CHANGELOG.md, commit 2df9006 (2026-12-25).</p><div class="ibm-pub-number">DCER-0146-01</div></div>
 </header>
 <nav class="ibm-toc" aria-label="Contents">
 <h2 id="ibm-contents">Contents</h2>
 <ol>
 <li class="ibm-toc-l1"><a href="#146---2026-12-24">[1.4.6] - 2026-12-24</a></li>
+<li class="ibm-toc-l2"><a href="#ssh-cert-tools-new-certificate-decoder">SSH Cert-tools (new certificate decoder)</a></li>
 <li class="ibm-toc-l2"><a href="#ssh-cipher-test-new-server-audit-tool">SSH cipher test (new server-audit tool)</a></li>
 <li class="ibm-toc-l2"><a href="#chain--keystore-rendering">Chain / keystore rendering</a></li>
 <li class="ibm-toc-l2"><a href="#ssh-key-tools">SSH Key-tools</a></li>
@@ -629,6 +630,48 @@ is stamped into the rendered documentation.</p>
 </section>
 <section class="ibm-section">
 <h2 id="146---2026-12-24">[1.4.6] - 2026-12-24</h2>
+<h3 id="ssh-cert-tools-new-certificate-decoder">SSH Cert-tools (new certificate decoder)</h3>
+<ul>
+<li><strong>New <code>SSH Cert-tools</code> tile</strong> (after SSH cipher test; shares the <code>ENABLE_SSH_KEY</code>
+config key, HTTPS only). Decodes an OpenSSH certificate
+(<code>*-cert-v01@openssh.com</code>, e.g. an <code>id_*-cert.pub</code>) from a pasted line, an
+RFC 4716 block or a bare base64 blob. Pure wire-format parse
+(<code>PROTOCOL.certkeys</code> / draft-miller-ssh-cert); nothing is uploaded or stored.</li>
+<li><strong>Every key family:</strong> RSA, DSA, ECDSA nistp256/384/521, Ed25519, Ed448, and the
+<code>sk-*</code> security-key variants, for both user and host certificates.</li>
+<li><strong>Full field decode:</strong> certificate type and role, serial (exact 64-bit),
+key id, principals, validity window (with an "always" / "forever" and a
+current-time <strong>valid / not-yet / expired</strong> status), critical options (with the
+<code>force-command</code> / <code>source-address</code> payload unwrapped) and extensions. A name
+OpenSSH does not define is flagged <strong>unknown</strong> and its raw data shown as hex
+(an unknown critical option is rejection-causing; an unknown extension is
+ignored).</li>
+<li><strong>Public-key detail</strong> for both the <strong>certified subject key</strong> and the <strong>signing
+CA key:</strong> type and size, the actual key parameters (RSA e/n, ECDSA curve and
+point x/y, Ed25519 public key A, DSA p/q/g/y), SHA256 and MD5 fingerprints, and
+the <code>authorized_keys</code> form (one click to copy, incl. the CA's
+<code>@cert-authority</code> line).</li>
+<li><strong>Security rating:</strong> the subject key and the CA key are rated (good / legacy /
+weak), and the certificate's <strong>signature algorithm</strong> is rated against the
+ssh-audit table, flagging the legacy SHA-1 <code>ssh-rsa</code> CA signature with a
+reissue hint. An overall assessment combines the three with the validity state.</li>
+<li><strong>Signature verification</strong> against the embedded CA key (Ed25519, Ed448, RSA
+with <code>ssh-rsa</code> / <code>rsa-sha2-256</code> / <code>rsa-sha2-512</code>, and ECDSA p256/384/521).
+Reported as VALID / FAILED, with a note that this proves only that the CA key
+signed the certificate, not that the CA is trusted.</li>
+<li><strong>Optional trusted-CA check.</strong> An extra, optional file / paste box takes one or
+more trusted CA <strong>public</strong> keys (an <code>authorized_keys</code> / <code>TrustedUserCAKeys</code>
+line, a known_hosts <code>@cert-authority</code> line, or an RFC 4716 block; the marker,
+host pattern and options are ignored). When given, the certificate's signing CA
+is matched against the set on the exact key blob, adding a <strong>CA trust</strong> line
+(<code>in your trusted set</code> / <code>unknown CA</code>) beside the verification result and
+flagging an unknown CA in the overall assessment. Public keys only – a
+private key is refused without being parsed or echoed. Nothing is stored. The
+provided CA key is also <strong>shown in full</strong> in a <em>CA key decoded</em> section (same
+layout as the SSH Key-tools decoder), annotated with which loaded certificate it
+signs; a CA key may be <strong>loaded on its own, with no certificate</strong>, just to
+inspect it.</li>
+</ul>
 <h3 id="ssh-cipher-test-new-server-audit-tool">SSH cipher test (new server-audit tool)</h3>
 <ul>
 <li><strong>New <code>SSH cipher test</code> tile</strong> (after SSH Key-tools; <code>SSH_AUDIT_ENABLE</code>, off by
@@ -749,6 +792,18 @@ scrolling down instead of sideways.</li>
 </ul>
 <h3 id="ssh-key-tools">SSH Key-tools</h3>
 <ul>
+<li><strong>FIDO / security-key (<code>sk-*</code>) decode</strong> – the decoder now recognises
+<code>sk-ssh-ed25519@openssh.com</code> and <code>sk-ecdsa-sha2-nistp256@openssh.com</code> public
+keys: labelled <code>Ed25519-SK</code> / <code>ECDSA-SK</code> (FIDO), rated by the underlying curve
+with a <em>hardware-backed (FIDO)</em> note, and the <strong>FIDO application</strong> string (e.g.
+<code>ssh:</code>) shown. The same helpers feed SSH Cert-tools, so an <code>sk-*</code> certificate's
+subject/CA key now gets a proper label, size and rating too.</li>
+<li><em><em>sk-</em> private files</em>* (<code>id_*_sk</code>, <code>openssh-key-v1</code>) are decoded for what they
+actually hold: a <strong>key handle and authenticator flags, not a private scalar</strong> (the
+signing secret stays on the token). The FIDO application is read from the cleartext
+public section, and the <strong>touch / user-verification flags</strong> from the private section
+when the file is unencrypted (shown as a <em>Security-key flags</em> row; hidden with a note
+when passphrase-encrypted). The <em>Contains</em> row reads "public key + key handle".</li>
 <li><strong>Key strength rating</strong> on the decode view – a decoded SSH key now shows a
 colour-coded <code>Rating</code> (good / legacy / weak) with its symmetric-equivalent
 security bits (NIST SP 800-57): Ed25519/Ed448, ECDSA P-256/384/521, RSA by
@@ -830,6 +885,11 @@ rest of the SSH Key-tools.</li>
 </ul>
 <h3 id="packaging">Packaging</h3>
 <ul>
+<li><strong>Doc HTML rendering fixes (<code>render-doc.pl</code>)</strong> – two long-standing glitches in
+the generated <code>.html</code> doc twins are fixed: an <code>&amp;ndash;</code> written in the Markdown is no
+longer double-escaped to the literal text <code>&amp;ndash;</code> (HTML entities now pass through),
+and <code>*</code> / <code>_</code> inside a <code>`code span`</code> (e.g. <code>sk-*</code>, <code>id_*_sk</code>, <code>id_*</code>, <code>*.pub</code>) is no
+longer consumed by the emphasis pass. Bold/italic spanning a code span still render.</li>
 <li><strong><code>openssl-tls-enum.cnf</code> now ships at the top of the tarball</strong> (was container-only),
 for native installs that run the online TLS protocol/cipher scan against a <strong>system</strong>
 OpenSSL whose <code>openssl.cnf</code> pins a floor (<code>MinProtocol=TLSv1.2</code> / <code>SECLEVEL&gt;=1</code>). Copy

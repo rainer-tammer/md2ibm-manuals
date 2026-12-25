@@ -512,7 +512,7 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
 </svg><div class="ibm-doc-type">Documentation</div></div>
   <h1 class="ibm-title">decode_cer internals (DEVELOPER.md)</h1>
   <p class="ibm-subtitle">decode_cer Version 1.4.6</p>
-  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.6 of decode_cer. Generated from DEVELOPER.md, commit e08ee70 (2026-12-24).</p><div class="ibm-pub-number">DCER-0146-05</div></div>
+  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.6 of decode_cer. Generated from DEVELOPER.md, commit 2df9006 (2026-12-25).</p><div class="ibm-pub-number">DCER-0146-05</div></div>
 </header>
 <nav class="ibm-toc" aria-label="Contents">
 <h2 id="ibm-contents">Contents</h2>
@@ -1278,6 +1278,7 @@ this index is the map. Grouped by area, numeric order within a group.</p>
 <tr><td><code class="ibm-nb">89-e2e-cgi</code></td><td>end-to-end: run the real CGI with a pasted cert, assert the HTML</td></tr>
 <tr><td><code class="ibm-nb">96-pdf-report</code></td><td>end-to-end PDF report export (<code class="ibm-nb">cert_fields</code> -&gt; <code class="ibm-nb">report_pdf</code> -&gt; <code class="ibm-nb">?pdf=</code>)</td></tr>
 <tr><td><code class="ibm-nb">97-sshkey</code></td><td>SSH Key-tools engine: generate/convert/<strong>decode</strong> RSA/DSA/ECDSA/Ed25519/Ed448 in OpenSSH + PuTTY <code class="ibm-nb">.ppk</code> (v2/v3), MAC self-check, round-trips, and <code class="ibm-nb">_ssh_decode_meta</code> (public-or-private introspection: type/size/comment/cipher/KDF/MAC/SHA256+MD5 fp) (<code class="ibm-nb">_ssh_*</code>)</td></tr>
+<tr><td><code class="ibm-nb">100-sshcert</code></td><td>SSH Cert-tools engine: decode an OpenSSH certificate (<code>*-<wbr>cert-<wbr>v01@openssh.<wbr>com</code>) of every key family (RSA/DSA/ECDSA/Ed25519/Ed448, <code class="ibm-nb">sk-*</code>); field parse, subject/CA key parameters, validity window, unknown critical-option/extension flagging, signature-algorithm rating, signature verification valid/tampered/cross-key, the optional trusted-CA parse + exact-blob match, and the standalone CA-key section render (<code class="ibm-nb">_ssh_cert_*</code>, <code class="ibm-nb">_sshcert_*</code>)</td></tr>
 </tbody>
 </table></div>
 </section>
