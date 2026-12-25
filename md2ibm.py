@@ -1918,6 +1918,80 @@ def refit_screens(doc, facts, advance, min_size=CODE_MIN_SIZE):
     return SCREEN_RE.sub(again, doc)
 
 
+FIGURE_RE = re.compile(r'<figure class="([^"]*)"([^>]*?) style="([^"]*)"')
+SYNTAX_MIN = 0.57         # 14px syntax-diagram text never prints below about 6pt
+FILL_FREE = 1 / 3.0       # a page counts as left open when this share of it is empty
+FILL_ABOVE = 0.22         # share of a page that heading and lead-in above the figure may take
+
+
+def measure_figures(document):
+    """Layout facts of every figure of a rendered document, in document order:
+    [{"page": n, "height": px with margins and caption, "above": px between the
+    top of the page and the figure, "free": px left empty at the end of the page
+    before, "body": px height of the text area}]."""
+    from weasyprint.formatting_structure import boxes
+    out, seen, end = [], set(), None
+    for number, page in enumerate(document.pages, 1):
+        root = page._page_box
+        top = root.content_box_y()
+        area = next((c for c in root.children if not isinstance(c, boxes.MarginBox)), None)
+        if area is None:
+            return []
+        figures, last = [], top
+        for box in area.descendants():
+            if isinstance(box, boxes.LineBox):
+                last = max(last, box.position_y + box.height)
+            elif box.element_tag == "figure" and isinstance(box, boxes.BlockBox) and box.element is not None:
+                last = max(last, box.position_y + box.margin_height())
+                if id(box.element) not in seen:
+                    seen.add(id(box.element))
+                    figures.append(box)
+        for box in sorted(figures, key=lambda b: b.position_y):
+            out.append({"page": number, "height": box.margin_height(), "above": box.position_y - top,
+                        "free": 0.0 if end is None else end, "body": root.height})
+        end = max(0.0, top + root.height - last)
+    return out
+
+
+def fill_pages(doc, pdf, render, limit=12):
+    """A figure that starts a page while the page before it is left at least one
+    third empty is scaled down until it fits there, as long as its text stays at
+    about 6pt or above. Only a heading and a lead-in may stand above the figure;
+    turned and continued figures stay as they are. One figure at a time: the
+    result is laid out again and kept only if the figure really moved up.
+    Returns (doc, pdf, number of figures scaled down)."""
+    tried, moved = set(), 0
+    for _ in range(limit):
+        facts = measure_figures(pdf)
+        tags = [m for m in FIGURE_RE.finditer(doc) if "ibm-screen-only" not in m.group(1).split()]
+        if not facts or len(facts) != len(tags):
+            break
+        for i, (fact, m) in enumerate(zip(facts, tags)):
+            cls = set(m.group(1).split())
+            size = re.search(r"--sw:([\d.]+)px;.*?--pw:([\d.]+)in;--ph:([\d.]+)in", m.group(3))
+            if i in tried or size is None or fact["free"] < FILL_FREE * fact["body"] \
+                    or fact["above"] > FILL_ABOVE * fact["body"] \
+                    or cls & {"ibm-figure--rotated", "ibm-figure--landscape", "ibm-print-only"}:
+                continue
+            natural, pw, ph = (float(v) for v in size.groups())
+            art = ph * PX
+            k = (fact["free"] - fact["above"] - (fact["height"] - art) - 14.0) / art
+            if not 0.0 < k < 1.0 or pw * PX / natural * k < (SYNTAX_MIN if "ibm-syntax" in cls else MIN_SCALE):
+                continue
+            tried.add(i)
+            style = m.group(3).replace("--pw:%sin;--ph:%sin" % size.groups()[1:],
+                                       "--pw:%.3fin;--ph:%.3fin" % (pw * k, ph * k))
+            trial = doc[:m.start(3)] + style + doc[m.end(3):]
+            laid = render(trial)
+            after = measure_figures(laid)
+            if len(after) == len(facts) and after[i]["page"] < fact["page"]:
+                doc, pdf, moved = trial, laid, moved + 1
+            break
+        else:
+            break
+    return doc, pdf, moved
+
+
 WHITE = {"white", "#fff", "#ffffff", "rgb(255,255,255)"}
 
 
@@ -2196,6 +2270,12 @@ def main():
                 doc = fitted
                 pdf = weasyprint.HTML(string=doc, base_url=base).render()
                 facts, advance = measure_screens(pdf)
+        # A figure that starts a page and leaves the page before it open is scaled
+        # down to fit there, within the 6pt limit.
+        doc, pdf, moved = fill_pages(doc, pdf, lambda d: weasyprint.HTML(string=d, base_url=base).render())
+        if moved:
+            facts, advance = measure_screens(pdf)
+        if facts:
             for f in facts:
                 if f["lines"] > f["expected"]:
                     print("md2ibm: warning: code block on page %d wraps (%d lines set as %d)"
