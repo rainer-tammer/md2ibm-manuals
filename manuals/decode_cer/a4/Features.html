@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>decode_cer — Feature Overview: decode_cer Version 1.4.6</title>
+<title>decode_cer — Feature Overview: decode_cer Version 1.4.7</title>
 <meta name="author" content="Rainer Tammer">
 <meta name="generator" content="md2ibm.py">
 <style>
@@ -511,8 +511,8 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
 
 </svg><div class="ibm-doc-type">Documentation</div></div>
   <h1 class="ibm-title">decode_cer — Feature Overview</h1>
-  <p class="ibm-subtitle">decode_cer Version 1.4.6</p>
-  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.6 of decode_cer. Generated from Features.md, commit 2df9006 (2026-12-25).</p><div class="ibm-pub-number">DCER-0146-06</div></div>
+  <p class="ibm-subtitle">decode_cer Version 1.4.7</p>
+  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.7 of decode_cer. Generated from Features.md, commit 899dd15 (2026-12-25).</p><div class="ibm-pub-number">DCER-0147-06</div></div>
 </header>
 <nav class="ibm-toc" aria-label="Contents">
 <h2 id="ibm-contents">Contents</h2>
@@ -540,8 +540,10 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
 toolbox written in Perl (CGI or mod_perl). It decodes and validates certificates,
 keys, CSRs, CRLs, PKCS#12/PFX and Java keystores, inspects live TLS servers,
 reads JSON Web Keys, and converts between formats — all server-side, with no
-external service calls and no client-side crypto. It runs natively on AIX and
-Linux, or as a Podman container.</p>
+client-side crypto. Core decoding and trust checks run fully offline; the only
+outbound traffic is the opt-in revocation (OCSP/CRL), AIA and live-server checks
+and trust-store priming, each off by default and SSRF-guarded. It runs natively on
+AIX and Linux, or as a Podman container.</p>
 <aside class="ibm-note ibm-note--note" role="note">
   <span class="ibm-note-label">Note:</span>
   <span class="ibm-note-text"><strong>Scope.</strong> decode_cer is an <em>inspection</em> toolbox — not a certificate authority
@@ -554,7 +556,7 @@ boundary.</span>
 <blockquote>
 <p>This page lists what the tool can do. For installation, configuration keys and
 security internals, see the <code>README</code> and <code>CONTAINER.install</code> docs that ship with
-the package. Reflects <strong>v1.4.6</strong>.</p>
+the package. Reflects <strong>v1.4.7</strong>.</p>
 </blockquote>
 </section>
 <section class="ibm-section">
@@ -662,6 +664,20 @@ each with a copy-to-clipboard button.</li>
 <code>openssl verify</code>) against <strong>every</strong> available trust store, reporting
 <em>trusted / untrusted / distrusted / expired / rejected</em>. Controlled by a
 <strong>Validate trust</strong> checkbox.</li>
+<li><strong>Combined verdict</strong> (display-only) — each leaf opens with a single <strong>Overall
+assessment</strong> row (<strong>VALID / VALID WITH CAUTIONS / NOT VALID</strong>) that aggregates
+the checks actually run for that certificate: chain trust, service-identity
+match, purpose suitability, revocation, CT policy and validity. It summarises
+the panels below and is not itself a browser's decision. The same verdict is
+rendered <strong>in the PDF report</strong> (its own Overall assessment section), and the
+report's cover badge mirrors it. The <strong>revocation</strong> input folds the CRL and
+live-OCSP results together (a good OCSP answer counts even when the leaf
+publishes no CRL), and a certificate that publishes <strong>no revocation endpoint</strong>
+is treated as informational — <em>no revocation endpoint published</em> — not a
+caution; only an endpoint that exists but gives no answer (<em>could not be
+determined</em>), or RFC 7633 must-staple with no reachable status, is a caution.
+In the live-server check a validated handshake-stapled OCSP response is folded
+in as well, so a good staple counts even when the OCSP box was not ticked.</li>
 <li><strong>Certificate hygiene warnings</strong> — display-only cautions in the <strong>Security
 warnings</strong> row (page and PDF). For a TLS-server leaf: a KeyUsage that cannot
 serve TLS, <code>dataEncipherment</code> without <code>keyEncipherment</code>, <code>nonRepudiation</code>, and
@@ -731,7 +747,8 @@ signature-valid SCTs that come from a <strong>currently-qualified</strong> log
 <strong>count-by-lifetime</strong> threshold (2 for ≤180-day leaves, else 3) and span <strong>≥2
 distinct log operators</strong> (from the log list's operator column). It <strong>never</strong>
 changes the trust verdict, and degrades to <strong>indeterminate</strong> — never a false
-fail — when the list isn't primed, lacks the operator column, or the leaf carries
+fail — when the list isn't primed, lacks the operator column, a qualifying log
+carries no operator metadata (so diversity cannot be proven), or the leaf carries
 no embedded SCTs (SCTs delivered via the TLS handshake or OCSP stapling, and
 inclusion-proof verification, remain out of scope). Re-run <code>prime_trust.pl</code> to
 populate the operator column. See Scope and the README.</li>
@@ -743,8 +760,11 @@ match <code>dNSName</code> SANs (single-label <code>*.</code> wildcard); <strong
 <code>0:0:…:1</code>); an IP is never matched against a DNS SAN or CN. Each result reports
 the <strong>basis</strong> of the match (DNS SAN / IP SAN / legacy CN). A <strong>Strict identity</strong>
 option disables the Common-Name fallback entirely (SAN-only, as RFC 9525
-requires); without it, a CN-only match is still shown but flagged as legacy. The
-check is pure string/byte comparison — it performs <strong>no DNS resolution</strong>.</li>
+requires); without it, a CN-only match is still shown but flagged as legacy. An
+<strong>internationalised (IDN) hostname</strong> entered in Unicode is converted to its
+A-label (<code>xn--…</code>) form (pure-Perl RFC 3492 punycode) before comparison, so it
+matches the A-label <code>dNSName</code> SANs that RFC 5280 mandates. The check is pure
+string/byte comparison — it performs <strong>no DNS resolution</strong>.</li>
 <li><strong>Purpose-aware validation</strong> — optionally pick an application purpose
 (<code>serverAuth</code>, <code>clientAuth</code>, <code>codeSigning</code>, <code>emailProtection</code>, <code>timeStamping</code>,
 <code>OCSPSigning</code>) and get an explicit <strong>"Suitable for <em>purpose</em>"</strong> verdict for the
@@ -848,7 +868,10 @@ checks.</li>
 <li><strong>Server panel</strong> — negotiated TLS version, cipher (with IANA code), key-exchange
 group, handshake signature, ALPN, compression, secure-renegotiation,
 extended-master-secret and OCSP-stapling status, plus the <strong>handshake + fetch</strong>
-time.</li>
+time. When the server <strong>staples</strong> an OCSP response, it is <strong>validated</strong> rather
+than reported on trust: the stapled certID serial is checked against the served
+leaf (<strong>binding</strong>) and its <code>thisUpdate</code>/<code>nextUpdate</code> window against the clock
+(<strong>freshness</strong>), so a stale staple or one for the wrong certificate is flagged.</li>
 <li>Optional <strong>offered groups &amp; signature algorithms</strong> (when the local openssl has
 <code>enable-ssl-trace</code>).</li>
 <li>Optional <strong>protocol &amp; cipher inventory</strong> (opt-in checkbox) — offers every TLS
