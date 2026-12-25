@@ -512,7 +512,7 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
 </svg><div class="ibm-doc-type">Documentation</div></div>
   <h1 class="ibm-title">decode_cer in a container</h1>
   <p class="ibm-subtitle">decode_cer Version 1.4.6</p>
-  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.6 of decode_cer. Generated from CONTAINER.install.md, commit e08ee70 (2026-12-24).</p><div class="ibm-pub-number">DCER-0146-02</div></div>
+  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.6 of decode_cer. Generated from CONTAINER.install.md, commit 2df9006 (2026-12-25).</p><div class="ibm-pub-number">DCER-0146-02</div></div>
 </header>
 <nav class="ibm-toc" aria-label="Contents">
 <h2 id="ibm-contents">Contents</h2>
@@ -722,7 +722,7 @@ be set here.</p>
 <tbody>
 <tr><td><code class="ibm-nb">PFX_EXPORT_LEGACY</code></td><td>optional</td><td><code class="ibm-nb">1</code> allows legacy-encrypted PFX export</td></tr>
 <tr><td><code class="ibm-nb">ENABLE_ONLINE_CHECK</code></td><td>optional</td><td><code class="ibm-nb">1</code> shows the <strong>"Check a live server"</strong> tab (live TLS inspector). Off by default - it makes the container open outbound TLS connections; egress uses the proxy above</td></tr>
-<tr><td><code class="ibm-nb">ENABLE_SSH_KEY</code></td><td>optional</td><td>The <strong>"SSH Key-tools"</strong> tab (generate/convert SSH keys, OpenSSH + PuTTY <code class="ibm-nb">.ppk</code>). <strong>On by default</strong>; set <code class="ibm-nb">0</code> to hide. Entirely local (no outbound), HTTPS-only. PPK v3 encryption uses <code class="ibm-nb">Crypt::Argon2</code> (installed in the image)</td></tr>
+<tr><td><code class="ibm-nb">ENABLE_SSH_KEY</code></td><td>optional</td><td>The <strong>"SSH Key-tools"</strong> tab (generate/convert SSH keys, OpenSSH + PuTTY <code class="ibm-nb">.ppk</code>) and the <strong>"SSH Cert-tools"</strong> tab (decode an OpenSSH <code>*-<wbr>cert-<wbr>v01@openssh.<wbr>com</code> certificate). <strong>On by default</strong>; set <code class="ibm-nb">0</code> to hide both. Entirely local (no outbound), HTTPS-only. PPK v3 encryption uses <code class="ibm-nb">Crypt::Argon2</code> (installed in the image)</td></tr>
 <tr><td><code class="ibm-nb">ENABLE_AIA_FETCH</code></td><td>optional</td><td><code class="ibm-nb">1</code> offers AIA caIssuers fetch of a missing issuer. Off by default (outbound)</td></tr>
 <tr><td><code class="ibm-nb">AIA_MAX_URLS</code>, <code class="ibm-nb">AIA_MAX_FETCHES</code>, <code class="ibm-nb">REQ_BUDGET</code></td><td>optional</td><td>bounds on AIA chasing and on one request's total outbound wall-clock time (defaults 3 / 10 / 90 s)</td></tr>
 <tr><td><code class="ibm-nb">ENABLE_PROXY</code>, <code class="ibm-nb">PROXY</code></td><td><strong>edit</strong></td><td>your egress proxy, or <code class="ibm-nb">ENABLE_PROXY = 0</code> for a direct route</td></tr>
