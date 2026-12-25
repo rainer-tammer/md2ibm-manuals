@@ -1,6 +1,6 @@
 project	document	title	pages_a4	pages_letter
 -------	--------	-----	-----	-----
-decode_cer	README.md	decode_cer	106	110
+decode_cer	README.md	decode_cer	105	109
 decode_cer	CHANGELOG.md	Changelog	41	44
 decode_cer	CONTAINER.install.md	decode_cer in a container	22	23
 decode_cer	CONTAINER.publish.md	Publishing `decode_cer` as a pre-built container image	11	12
@@ -23,7 +23,7 @@ fetchconfig	LICENSE.md	fetchconfig -- GNU General Public License, Version 2	7	7
 fetchconfig	QUICK-INSTALL.md	fetchconfig -- Quick Install	4	4
 fetchconfig	README.fc-snmp-inventory.md	fetchconfig -- SNMP Inventory Probe (`fc-snmp-inventory.pl`)	10	10
 fetchconfig	README.generic-model.md	fetchconfig -- Generic Model & Template Engine	20	21
-fetchconfig	templates/3com-msr.md	3com-msr template -- state machine	6	6
+fetchconfig	templates/3com-msr.md	3com-msr template -- state machine	5	5
 fetchconfig	templates/acme.md	acme template -- state machine	4	5
 fetchconfig	templates/aruba-cx-ssh.md	aruba-cx-ssh template -- state machine	4	4
 fetchconfig	templates/cisco-asa.md	cisco-asa template -- state machine	5	5
@@ -53,7 +53,7 @@ fetchconfig	templates/zyxel.md	zyxel template -- state machine	5	5
 fetchconfig-web	README.md	fetchconfig-web -- README / Documentation	67	69
 fetchconfig-web	CHANGES.md	fetchconfig-web -- Change Log	32	34
 fetchconfig-web	COPYING.md	fetchconfig-web -- Third-Party Licenses	4	5
-fetchconfig-web	DEVELOPER.md	fetchconfig-web -- Technical / Developer Documentation	41	44
+fetchconfig-web	DEVELOPER.md	fetchconfig-web -- Technical / Developer Documentation	41	43
 fetchconfig-web	INSTALL.md	fetchconfig-web -- Installation	45	49
 fetchconfig-web	LICENSE-ADDITIONS.md	fetchconfig-web -- Additional Terms	3	3
 fetchconfig-web	LICENSE.md	GNU General Public License, Version 3	11	11
@@ -62,4 +62,4 @@ fetchconfig-web	QUICK-INSTALL.md	fetchconfig-web -- Quick install	4	4
 fetchconfig-web	README.imageconvert.md	imageconvert.pl -- encode an image as a base64 blob for embedding in Perl	4	4
 fetchconfig-web	render-doc.md	render-doc.py	4	5
 fetchconfig-web	SECURITY.md	Security Policy	2	2
-md2ibm	md2ibm.md	md2ibm -- Markdown to technical-manual HTML and PDF	20	22
+md2ibm	md2ibm.md	md2ibm -- Markdown to technical-manual HTML and PDF	21	23

@@ -886,6 +886,17 @@ by shape only.</p>
 its lead-in and stays on the page of the figure. The figure is sized to leave
 room for it. A figure that needs the whole page releases the lead-in: the
 paragraph ends on the page before, and the figure starts the next page.</p>
+<p class="ibm-lead">With <code>--pdf</code> the finished layout is checked for pages that a figure leaves
+open. A figure that starts a page while at least one third of the page before
+it is empty is scaled down until it fits there. Three conditions apply:</p>
+<ul>
+<li>The text stays at about 6pt or above (scale 0.62 for Mermaid diagrams, 0.57
+for railroad diagrams from the syntax cache).</li>
+<li>Only a heading and a lead-in stand above the figure on its page.</li>
+<li>The figure is neither turned nor continued over several pages.</li>
+</ul>
+<p>Each change is laid out again and kept only if the figure moved to the page
+before. A figure that would have to shrink further stays on its own page.</p>
 <h3 id="wide-figures">Wide figures</h3>
 <p><code>--wide-figures rotate</code> (default): a diagram that is much wider than tall stays
 on a portrait page. The diagram and its caption are turned 90 degrees
@@ -1139,7 +1150,10 @@ per document and do not fail the build.</p>
 but browsers do not implement running chapter headers (<code>string-set</code>), so the
 header stays empty there.</li>
 <li>Figures do not float. A figure that does not fit the rest of a page moves to
-the next page and leaves the space above it empty.</li>
+the next page and leaves the space above it empty, unless it can be scaled
+down to fit (see <a href="#diagrams-mermaid-to-image">Diagrams</a>).</li>
+<li>Notices, code blocks and tables of up to 12 rows are not split across pages.
+One that does not fit the rest of a page moves to the next page as a whole.</li>
 <li>Sequence and ER diagrams are not continued over several pages. They are
 scaled to one page.</li>
 <li>A railroad diagram from the syntax cache is scaled to the text column plus
