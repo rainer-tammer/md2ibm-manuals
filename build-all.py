@@ -12,6 +12,9 @@
 # any later version. It is distributed WITHOUT ANY WARRANTY; see the GNU
 # General Public License for details: <https://www.gnu.org/licenses/>.
 #
+# This project is not affiliated with IBM. IBM is a trademark of International
+# Business Machines Corporation. See "Notices" in md2ibm.md.
+#
 # Output:  <out>/<project>/<size>/<path of the .md, suffix replaced>.html|.pdf
 #          <out>/MANIFEST.txt (document, title, pages per size)
 #
