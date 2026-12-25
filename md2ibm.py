@@ -18,13 +18,13 @@
 # FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
 # more details: <https://www.gnu.org/licenses/>.
 #
-# Documentation: md2ibm.md (installation on Linux and Windows, options,
+# Documentation: README.md (installation on Linux and Windows, options,
 # input reference, limits).
 #
 # The page design is loosely modelled on IBM technical manuals of the early
 # 2000s. This project is not affiliated with, endorsed by or sponsored by
 # International Business Machines Corporation. IBM is a trademark of
-# International Business Machines Corporation. See "Notices" in md2ibm.md.
+# International Business Machines Corporation. See "Notices" in README.md.
 #
 # Usage:   md2ibm.py README.md -o manual.html [--pdf manual.pdf] [options]
 #          md2ibm.py -h | --help
@@ -82,7 +82,7 @@ import xml.etree.ElementTree as ET
 from markdown_it import MarkdownIt
 from markdown_it.tree import SyntaxTreeNode
 
-# Kept in step with md2ibm.md and build-all.py by hand.
+# Kept in step with README.md and build-all.py by hand.
 VERSION = "1.0"
 
 esc = html.escape
@@ -2189,9 +2189,9 @@ def fix_anchors(doc):
 def main():
     ap = argparse.ArgumentParser(
         description="Markdown to early-2000s technical-manual HTML/PDF",
-        epilog="Documentation: md2ibm.md. Copyright (C) 2026 Rainer Tammer, GNU GPL version 3 or later. "
+        epilog="Documentation: README.md. Copyright (C) 2026 Rainer Tammer, GNU GPL version 3 or later. "
                "Not affiliated with IBM; IBM is a trademark of International Business Machines "
-               "Corporation (see Notices in md2ibm.md).")
+               "Corporation (see Notices in README.md).")
     ap.add_argument("-V", "--version", action="version", version="md2ibm.py " + VERSION)
     ap.add_argument("--print-mermaid-config", action="store_true",
                     help="print the mermaid configuration (JSON) used for diagrams and exit")
