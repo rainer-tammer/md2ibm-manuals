@@ -21,6 +21,11 @@
 # Documentation: md2ibm.md (installation on Linux and Windows, options,
 # input reference, limits).
 #
+# The page design is loosely modelled on IBM technical manuals of the early
+# 2000s. This project is not affiliated with, endorsed by or sponsored by
+# International Business Machines Corporation. IBM is a trademark of
+# International Business Machines Corporation. See "Notices" in md2ibm.md.
+#
 # Usage:   md2ibm.py README.md -o manual.html [--pdf manual.pdf] [options]
 #          md2ibm.py -h | --help
 #          md2ibm.py -V | --version
@@ -2184,7 +2189,9 @@ def fix_anchors(doc):
 def main():
     ap = argparse.ArgumentParser(
         description="Markdown to early-2000s technical-manual HTML/PDF",
-        epilog="Documentation: md2ibm.md. Copyright (C) 2026 Rainer Tammer, GNU GPL version 3 or later.")
+        epilog="Documentation: md2ibm.md. Copyright (C) 2026 Rainer Tammer, GNU GPL version 3 or later. "
+               "Not affiliated with IBM; IBM is a trademark of International Business Machines "
+               "Corporation (see Notices in md2ibm.md).")
     ap.add_argument("-V", "--version", action="version", version="md2ibm.py " + VERSION)
     ap.add_argument("--print-mermaid-config", action="store_true",
                     help="print the mermaid configuration (JSON) used for diagrams and exit")
