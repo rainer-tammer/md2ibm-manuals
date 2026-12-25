@@ -512,7 +512,7 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
 </svg><div class="ibm-doc-type">Documentation</div></div>
   <h1 class="ibm-title">decode_cer — Feature Overview</h1>
   <p class="ibm-subtitle">decode_cer Version 1.4.7</p>
-  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.7 of decode_cer. Generated from Features.md, commit 899dd15 (2026-12-25).</p><div class="ibm-pub-number">DCER-0147-06</div></div>
+  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.7 of decode_cer. Generated from Features.md, commit 9ac038c (2026-12-25).</p><div class="ibm-pub-number">DCER-0147-06</div></div>
 </header>
 <nav class="ibm-toc" aria-label="Contents">
 <h2 id="ibm-contents">Contents</h2>
@@ -576,7 +576,7 @@ shown. Each tile is bookmarkable (<code>?tool=&lt;id&gt;</code>) and opens its o
 <tr><td><strong>CMS / PKCS#7</strong></td><td>Inspect a CMS / PKCS#7 message — type, algorithms, signers, recipients and embedded certificates (structural view only)</td></tr>
 <tr><td><strong>Cisco config</strong></td><td>Extract the certificates embedded as hex DER in a Cisco IOS / IOS-XE / ASA configuration (paste or upload) and decode them like any PEM, with per-certificate PEM/DER download</td></tr>
 <tr><td><strong>SSH Key-tools</strong></td><td>Decode, generate or convert SSH keys (RSA / DSA / ECDSA / Ed25519 / Ed448) in OpenSSH and PuTTY <code class="ibm-nb">.ppk</code> (v2/v3) format with an optional passphrase — CryptX-only, no <code class="ibm-nb">ssh-keygen</code>/<code class="ibm-nb">puttygen</code>. <strong>Decode</strong> inspects a public or private key — OpenSSH, RFC 4716 / SSH2 public, <code class="ibm-nb">openssh-key-v1</code>, PEM or PuTTY <code class="ibm-nb">.ppk</code> — (type, size, comment, cipher/KDF, PuTTY Private-MAC, SHA256+MD5 fingerprints, <code class="ibm-nb">authorized_keys</code> line), with a <em>Convert this key</em> hand-off. <strong>Decode also handles FIDO / security-key <code class="ibm-nb">sk-*</code> keys</strong> (<code class="ibm-nb">sk-ssh-ed25519</code> / <code>sk-<wbr>ecdsa-<wbr>sha2-<wbr>nistp256</code>) — an <code class="ibm-nb">sk-*</code> public line or an <code class="ibm-nb">id_*_sk</code> file: labelled <code class="ibm-nb">*-SK (FIDO)</code>, rated by the underlying curve with a hardware-backed note, the <strong>FIDO application</strong> string shown, and for a private file the touch / user-verification <strong>flags</strong> (holds a key handle, not a private scalar). Default generated type <strong>RSA 4096</strong> with a dated key-type advisory (Dec 2026 EC guidance; no type tagged "recommended"). Key-type-dependent options and deprecation warnings (DSA removed from OpenSSH 10; Ed448 is PuTTY/RFC 8709, not OpenSSH). Progress spinner during decode/keygen/convert. On by default (<code class="ibm-nb">ENABLE_SSH_KEY</code>; set <code class="ibm-nb">0</code> to hide), HTTPS-only; PPK v3 encryption uses <code class="ibm-nb">Crypt::Argon2</code></td></tr>
-<tr><td><strong>SSH cipher test</strong></td><td>Connect to an SSH server and rate the algorithms it offers — host-key, key-exchange, cipher and MAC for <strong>SSHv2</strong>, cipher set for <strong>SSHv1</strong> — as good / legacy / weak, reading only the cleartext handshake (banner, <code class="ibm-nb">KEXINIT</code>, or the SSHv1 public-key packet; no key exchange, encryption or login). Dual-stack <code class="ibm-nb">SSH-1.99</code> hosts are split by version. SSRF-safe targeting for an internal host (RFC1918/ULA allowed, special ranges blocked, resolve-then-pin), a port allow-list and timeouts. Ratings derived from <strong>ssh-audit</strong> (MIT); the table ships and is refreshed by <code class="ibm-nb">gen_ssh_audit_db.pl</code>. <strong>Off by default</strong> (<code class="ibm-nb">SSH_AUDIT_ENABLE</code>), HTTPS-only</td></tr>
+<tr><td><strong>SSH cipher test</strong></td><td>Connect to an SSH server and rate the algorithms it offers — host-key, key-exchange, cipher and MAC for <strong>SSHv2</strong>, cipher set for <strong>SSHv1</strong> — as good / legacy / weak (an algorithm the table does not know is shown as <em>unrated</em>, never as good), reading only the cleartext handshake (banner, <code class="ibm-nb">KEXINIT</code>, or the SSHv1 public-key packet; no key exchange, encryption or login). Dual-stack <code class="ibm-nb">SSH-1.99</code> hosts are split by version. SSRF-safe targeting for an internal host (RFC1918/ULA allowed, special ranges blocked, resolve-then-pin), a port allow-list and timeouts. Ratings derived from <strong>ssh-audit</strong> (MIT); the table ships and is refreshed by <code class="ibm-nb">gen_ssh_audit_db.pl</code>. <strong>Off by default</strong> (<code class="ibm-nb">SSH_AUDIT_ENABLE</code>), HTTPS-only</td></tr>
 <tr><td><strong>SSH Cert-tools</strong></td><td>Decode an OpenSSH certificate (<code>*-<wbr>cert-<wbr>v01@openssh.<wbr>com</code>) of any key family (RSA / DSA / ECDSA / Ed25519 / Ed448, incl. <code class="ibm-nb">sk-*</code>), user or host. Shows the certified subject key and the signing CA key (type, size, parameters, SHA256+MD5 fingerprints, <code class="ibm-nb">authorized_keys</code> form), serial, role, principals, validity window (with a current-time valid / not-yet / expired status), critical options and extensions (an unknown option/extension is shown as hex and flagged). Rates the subject key, the CA key and the <strong>signature algorithm</strong> (flagging the SHA-1 <code class="ibm-nb">ssh-rsa</code> CA signature) and <strong>verifies the signature</strong> against the embedded CA key. An <strong>optional</strong> trusted CA public-key box (paste/upload; <code class="ibm-nb">authorized_keys</code> / <code class="ibm-nb">TrustedUserCAKeys</code> / <code class="ibm-nb">@cert-authority</code> / RFC 4716) turns the integrity check into a <strong>trust</strong> check (<em>in your trusted set</em> / <em>unknown CA</em>) and shows the CA key in full (a <em>CA key decoded</em> section like the SSH Key-tools decoder, with a signs/does-not-sign note); a CA key can also be loaded on its own just to inspect it. Public keys only, a private key is refused. Pure wire-format parse (CryptX); nothing uploaded or stored. Shares <code class="ibm-nb">ENABLE_SSH_KEY</code>, HTTPS-only</td></tr>
 <tr><td><strong>Trust Store Viewer</strong></td><td>Browse the public root stores (incl. distrusted) and your enterprise CAs; view any cert, download PEM</td></tr>
 <tr><td><strong>Cached CA Viewer</strong></td><td>Browse the harvested intermediates/roots used to complete chains; view any cert, download PEM</td></tr>
@@ -675,9 +675,11 @@ live-OCSP results together (a good OCSP answer counts even when the leaf
 publishes no CRL), and a certificate that publishes <strong>no revocation endpoint</strong>
 is treated as informational — <em>no revocation endpoint published</em> — not a
 caution; only an endpoint that exists but gives no answer (<em>could not be
-determined</em>), or RFC 7633 must-staple with no reachable status, is a caution.
-In the live-server check a validated handshake-stapled OCSP response is folded
-in as well, so a good staple counts even when the OCSP box was not ticked.</li>
+determined</em> — including an LDAP distribution point, which is not fetched), or
+RFC 7633 must-staple with no reachable status, is a caution. A handshake-stapled
+OCSP response is not a verified source (see <em>Live-server check</em>): it can lower
+the verdict, never raise it. A root distrusted by every store that knows it
+reads NOT VALID.</li>
 <li><strong>Certificate hygiene warnings</strong> — display-only cautions in the <strong>Security
 warnings</strong> row (page and PDF). For a TLS-server leaf: a KeyUsage that cannot
 serve TLS, <code>dataEncipherment</code> without <code>keyEncipherment</code>, <code>nonRepudiation</code>, and
@@ -763,8 +765,10 @@ option disables the Common-Name fallback entirely (SAN-only, as RFC 9525
 requires); without it, a CN-only match is still shown but flagged as legacy. An
 <strong>internationalised (IDN) hostname</strong> entered in Unicode is converted to its
 A-label (<code>xn--…</code>) form (pure-Perl RFC 3492 punycode) before comparison, so it
-matches the A-label <code>dNSName</code> SANs that RFC 5280 mandates. The check is pure
-string/byte comparison — it performs <strong>no DNS resolution</strong>.</li>
+matches the A-label <code>dNSName</code> SANs that RFC 5280 mandates. Names are held to
+the DNS limits (253 characters, 63 per label); one outside them is reported as
+<em>not a valid host name</em>. The check is pure string/byte comparison — it performs
+<strong>no DNS resolution</strong>.</li>
 <li><strong>Purpose-aware validation</strong> — optionally pick an application purpose
 (<code>serverAuth</code>, <code>clientAuth</code>, <code>codeSigning</code>, <code>emailProtection</code>, <code>timeStamping</code>,
 <code>OCSPSigning</code>) and get an explicit <strong>"Suitable for <em>purpose</em>"</strong> verdict for the
@@ -868,10 +872,16 @@ checks.</li>
 <li><strong>Server panel</strong> — negotiated TLS version, cipher (with IANA code), key-exchange
 group, handshake signature, ALPN, compression, secure-renegotiation,
 extended-master-secret and OCSP-stapling status, plus the <strong>handshake + fetch</strong>
-time. When the server <strong>staples</strong> an OCSP response, it is <strong>validated</strong> rather
-than reported on trust: the stapled certID serial is checked against the served
-leaf (<strong>binding</strong>) and its <code>thisUpdate</code>/<code>nextUpdate</code> window against the clock
-(<strong>freshness</strong>), so a stale staple or one for the wrong certificate is flagged.</li>
+time. When the server <strong>staples</strong> an OCSP response, two consistency checks are
+shown: the stapled certID serial against the served leaf (<strong>binding</strong>) and its
+<code>thisUpdate</code>/<code>nextUpdate</code>/<code>producedAt</code> against the clock (<strong>freshness</strong>), so a
+stale staple or one for the wrong certificate is flagged. The responder
+signature is <strong>not</strong> verified (<code>s_client</code> only prints the response), so a
+stapled <em>good</em> is labelled as such and never counts as "not revoked".</li>
+<li>The chain is read from a dedicated first connection and only from the
+<code>Certificate chain</code> section of the handshake summary; stapling and the trace
+come from a second connection. Server-controlled text cannot add certificates
+or alter the reported session facts.</li>
 <li>Optional <strong>offered groups &amp; signature algorithms</strong> (when the local openssl has
 <code>enable-ssl-trace</code>).</li>
 <li>Optional <strong>protocol &amp; cipher inventory</strong> (opt-in checkbox) — offers every TLS
@@ -1037,6 +1047,13 @@ and PEM and PFX inputs are never mixed.</li>
 anchors — the completion cache is never a trust anchor.</li>
 <li>Pure-Perl trust validation (no shelling out to <code>openssl verify</code>).</li>
 <li>SSRF guard and IP-pinning on all outbound fetches.</li>
+<li><strong>Standard length limits enforced</strong> on every name accepted or read: DNS names
+253/63 (RFC 1035), e-mail 64/254 (RFC 5321), common name 64 (X.520), SSH
+identification 255 / packet 35000 (RFC 4253), SSH algorithm names 64
+(RFC 4251); certificates are linted for a serial over 20 octets.</li>
+<li>In the live-server check, nothing a remote server controls can add
+certificates to the decoded chain, and an unverified stapled OCSP <em>good</em> never
+counts as "not revoked".</li>
 <li>Enterprise trust-anchor directory is admin-owned and read-only to the web user.</li>
 <li>No authentication by design and nothing stored server-side beyond cached public
 intermediates/roots — intended to run behind your network ACL / reverse proxy.</li>

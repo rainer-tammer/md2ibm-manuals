@@ -512,7 +512,7 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
 </svg><div class="ibm-doc-type">Documentation</div></div>
   <h1 class="ibm-title">decode_cer internals (DEVELOPER.md)</h1>
   <p class="ibm-subtitle">decode_cer Version 1.4.7</p>
-  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.7 of decode_cer. Generated from DEVELOPER.md, commit 899dd15 (2026-12-25).</p><div class="ibm-pub-number">DCER-0147-05</div></div>
+  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.7 of decode_cer. Generated from DEVELOPER.md, commit 9ac038c (2026-12-25).</p><div class="ibm-pub-number">DCER-0147-05</div></div>
 </header>
 <nav class="ibm-toc" aria-label="Contents">
 <h2 id="ibm-contents">Contents</h2>
@@ -1164,7 +1164,7 @@ this index is the map. Grouped by area, numeric order within a group.</p>
 <tr><td><code class="ibm-nb">85-chain-backfill</code></td><td>cache backfill fills gaps only, never an alternate trust anchor</td></tr>
 <tr><td><code class="ibm-nb">87-eku-advisory</code></td><td><code>_<wbr>multipurpose_<wbr>eku_<wbr>note()</code> single-purpose-root advisory</td></tr>
 <tr><td><code class="ibm-nb">88-leaf-hygiene</code></td><td>leaf hygiene (must-staple, CN-only, SCT count, position-aware SHA-1)</td></tr>
-<tr><td><code class="ibm-nb">90-identity-purpose</code></td><td>identity matching + <code class="ibm-nb">_purpose_verdict</code> EKU suitability</td></tr>
+<tr><td><code class="ibm-nb">90-identity-purpose</code></td><td>identity matching (IDNA, DNS/X.520 length limits) + <code class="ibm-nb">_purpose_verdict</code> EKU suitability + Overall-assessment model</td></tr>
 </tbody>
 </table></div>
 <p><strong>Certificate Transparency (CT / SCT)</strong></p>
@@ -1200,7 +1200,7 @@ this index is the map. Grouped by area, numeric order within a group.</p>
 <tbody>
 <tr><td><code class="ibm-nb">20-online</code></td><td>online-check plumbing (host/port, IP-block, local-network, routing)</td></tr>
 <tr><td><code class="ibm-nb">24-intercept</code></td><td><code class="ibm-nb">INTERCEPT_CA</code> detection (config parse + CN match)</td></tr>
-<tr><td><code class="ibm-nb">35-sclient-session</code></td><td><code>_<wbr>parse_<wbr>sclient_<wbr>session()</code> negotiated version/cipher + stapling</td></tr>
+<tr><td><code class="ibm-nb">35-sclient-session</code></td><td><code class="ibm-nb">_sclient_summary()</code> / <code>_<wbr>parse_<wbr>sclient_<wbr>session()</code> (line-anchored, hostile-output cases), <code>_<wbr>parse_<wbr>sclient_<wbr>staple()</code>, fail-closed <code class="ibm-nb">_staple_verify()</code></td></tr>
 <tr><td><code class="ibm-nb">36-ssrf-pin</code></td><td><code class="ibm-nb">_pin_request()</code> DNS-rebinding SSRF pin; token RNG fails closed</td></tr>
 <tr><td><code class="ibm-nb">40-sclient-trace</code></td><td><code>_<wbr>parse_<wbr>sclient_<wbr>trace()</code> ClientHello groups + sig algs (first hello)</td></tr>
 <tr><td><code class="ibm-nb">61-tls-enum</code></td><td>opt-in TLS protocol/cipher enumeration (spec, OPENSSL_CONF, HTML)</td></tr>
@@ -1278,6 +1278,7 @@ this index is the map. Grouped by area, numeric order within a group.</p>
 <tr><td><code class="ibm-nb">89-e2e-cgi</code></td><td>end-to-end: run the real CGI with a pasted cert, assert the HTML</td></tr>
 <tr><td><code class="ibm-nb">96-pdf-report</code></td><td>end-to-end PDF report export (<code class="ibm-nb">cert_fields</code> -&gt; <code class="ibm-nb">report_pdf</code> -&gt; <code class="ibm-nb">?pdf=</code>)</td></tr>
 <tr><td><code class="ibm-nb">97-sshkey</code></td><td>SSH Key-tools engine: generate/convert/<strong>decode</strong> RSA/DSA/ECDSA/Ed25519/Ed448 in OpenSSH + PuTTY <code class="ibm-nb">.ppk</code> (v2/v3), MAC self-check, round-trips, and <code class="ibm-nb">_ssh_decode_meta</code> (public-or-private introspection: type/size/comment/cipher/KDF/MAC/SHA256+MD5 fp) (<code class="ibm-nb">_ssh_*</code>)</td></tr>
+<tr><td><code class="ibm-nb">99-sshaudit</code></td><td>SSH cipher test: port allow-list, SSRF address blocking, <code class="ibm-nb">KEXINIT</code> parsing, rating tiers (good/legacy/weak, <em>unrated</em>, markers), RFC 4251 algorithm-name limits, and a loopback server that hangs up mid-probe (no <code class="ibm-nb">SIGPIPE</code>)</td></tr>
 <tr><td><code class="ibm-nb">100-sshcert</code></td><td>SSH Cert-tools engine: decode an OpenSSH certificate (<code>*-<wbr>cert-<wbr>v01@openssh.<wbr>com</code>) of every key family (RSA/DSA/ECDSA/Ed25519/Ed448, <code class="ibm-nb">sk-*</code>); field parse, subject/CA key parameters, validity window, unknown critical-option/extension flagging, signature-algorithm rating, signature verification valid/tampered/cross-key, the optional trusted-CA parse + exact-blob match, and the standalone CA-key section render (<code class="ibm-nb">_ssh_cert_*</code>, <code class="ibm-nb">_sshcert_*</code>)</td></tr>
 </tbody>
 </table></div>

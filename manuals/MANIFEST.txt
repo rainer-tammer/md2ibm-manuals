@@ -1,12 +1,12 @@
 project	document	title	pages_a4	pages_letter
 -------	--------	-----	-----	-----
-decode_cer	README.md	decode_cer	105	110
-decode_cer	CHANGELOG.md	Changelog	43	45
+decode_cer	README.md	decode_cer	106	110
+decode_cer	CHANGELOG.md	Changelog	44	47
 decode_cer	CONTAINER.install.md	decode_cer in a container	22	23
 decode_cer	CONTAINER.publish.md	Publishing `decode_cer` as a pre-built container image	11	12
 decode_cer	COPYING.md	Third-party licenses	4	4
-decode_cer	DEVELOPER.md	decode_cer internals (DEVELOPER.md)	24	24
-decode_cer	Features.md	decode_cer — Feature Overview	14	15
+decode_cer	DEVELOPER.md	decode_cer internals (DEVELOPER.md)	24	25
+decode_cer	Features.md	decode_cer — Feature Overview	15	15
 decode_cer	help-pdf.md	Printable A3 diagrams (`./help/*.pdf`)	4	4
 decode_cer	INSTALL-additional-Perl-modules-SLES15-SP7.md	Installing the Perl prerequisites on SLES 15 SP7 from a repository	9	10
 decode_cer	INSTALL.md	decode_cer — installation	2	2
