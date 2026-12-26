@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>decode_cer internals (DEVELOPER.md): decode_cer Version 1.4.7</title>
+<title>decode_cer internals (DEVELOPER.md): decode_cer Version 1.4.8</title>
 <meta name="author" content="Rainer Tammer">
 <meta name="generator" content="md2ibm.py">
 <style>
@@ -511,8 +511,8 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
 
 </svg><div class="ibm-doc-type">Documentation</div></div>
   <h1 class="ibm-title">decode_cer internals (DEVELOPER.md)</h1>
-  <p class="ibm-subtitle">decode_cer Version 1.4.7</p>
-  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.7 of decode_cer. Generated from DEVELOPER.md, commit 9ac038c (2026-12-25).</p><div class="ibm-pub-number">DCER-0147-05</div></div>
+  <p class="ibm-subtitle">decode_cer Version 1.4.8</p>
+  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.8 of decode_cer. Generated from DEVELOPER.md, commit 8432a92 (2026-12-26).</p><div class="ibm-pub-number">DCER-0148-05</div></div>
 </header>
 <nav class="ibm-toc" aria-label="Contents">
 <h2 id="ibm-contents">Contents</h2>
@@ -868,13 +868,18 @@ fetch, AIA, OCSP) from blowing the request time limit.</li>
 <tr><td>CT / SCT</td><td><code class="ibm-nb">_sct_entries</code>, <code class="ibm-nb">_sct_verify</code>, <code class="ibm-nb">_sct_badge</code>, <code class="ibm-nb">_ct_logs</code>, <code class="ibm-nb">ct_policy_verdict</code>, <code class="ibm-nb">_ct_policy_badge</code></td><td>display only; section 9</td></tr>
 <tr><td>CMS / PKCS#7</td><td><code class="ibm-nb">cms_summary</code>, <code class="ibm-nb">_cms_*</code>, <code class="ibm-nb">cms_decode_page</code></td><td>BER -&gt; DER fallback via <code class="ibm-nb">openssl cms -cmsout</code></td></tr>
 <tr><td>Cisco config extractor</td><td><code class="ibm-nb">_cisco_extract_certs</code>, <code class="ibm-nb">_cisco_to_pem</code>, <code class="ibm-nb">_form_cisco</code></td><td>unpacks hex-DER certs from an IOS / IOS-XE / ASA config; the resulting PEM is appended to <code class="ibm-nb">$cert_in</code> and flows through the normal <code class="ibm-nb">decode_one</code> pipeline (no dedicated result page)</td></tr>
-<tr><td>CSR generate</td><td><code class="ibm-nb">csr_form_page</code>, <code class="ibm-nb">csr_generate_page</code>, <code class="ibm-nb">csr_build</code>, <code class="ibm-nb">_csr_newkey</code></td><td><code class="ibm-nb">openssl</code> for key + request</td></tr>
-<tr><td>CSR mail</td><td><code class="ibm-nb">csr_mail_page</code>, <code class="ibm-nb">_mail_build</code>, <code class="ibm-nb">smtp_send</code>, token helpers</td><td>opt-in <code class="ibm-nb">$ALLOW_CSR_MAIL</code></td></tr>
+<tr><td>CSR generate</td><td><code class="ibm-nb">csr_form_page</code>, <code class="ibm-nb">csr_generate_page</code>, <code class="ibm-nb">csr_build</code>, <code class="ibm-nb">_csr_newkey</code>, <code class="ibm-nb">_csr_result_render</code>, <code class="ibm-nb">csr_result_page</code></td><td><code class="ibm-nb">openssl</code> for key + request; <code class="ibm-nb">_csr_result_render</code> draws the result page and <code class="ibm-nb">csr_result_page</code> re-renders it from the posted PEM without generating again (the <em>Back to the generated CSR</em> button)</td></tr>
+<tr><td>CSR mail</td><td><code class="ibm-nb">csr_mail_page</code>, <code class="ibm-nb">_mail_build</code>, <code class="ibm-nb">smtp_send</code>, <code class="ibm-nb">_csr_mail_followups</code>, <code class="ibm-nb">_csr_mail_key_panel</code>, <code class="ibm-nb">_csr_key_tok_state</code>, token helpers</td><td>opt-in <code class="ibm-nb">$ALLOW_CSR_MAIL</code>; the key-bundle token (<code class="ibm-nb">p_mail_keytok</code>) is threaded through compose, preview and send so the key panel stays available</td></tr>
 <tr><td>PKCS#12</td><td><code class="ibm-nb">decode_pfx</code>, <code class="ibm-nb">pfx_components</code>, <code class="ibm-nb">make_pfx</code></td><td>HTTPS only; <code>Crypt::<wbr>OpenSSL::<wbr>PKCS12</code> + <code class="ibm-nb">openssl</code></td></tr>
-<tr><td>Java KeyStore</td><td><code class="ibm-nb">decode_jks</code>, <code class="ibm-nb">jks_list</code>, <code class="ibm-nb">jks_extract_key</code></td><td>HTTPS only; shells <code class="ibm-nb">keytool</code></td></tr>
+<tr><td>Java KeyStore</td><td><code class="ibm-nb">decode_jks</code>, <code class="ibm-nb">jks_list</code>, <code class="ibm-nb">jks_extract_key</code>, <code class="ibm-nb">_jks_engine</code>, <code class="ibm-nb">_jks_parse</code>, <code class="ibm-nb">_jks_build</code>, <code class="ibm-nb">make_jks_perl</code></td><td>HTTPS only; two engines selectable per request: the built-in pure-Perl one (CryptX, no Java) and the <code class="ibm-nb">keytool</code> bridge</td></tr>
 <tr><td>Key conversion</td><td><code class="ibm-nb">conversion_panel</code>, <code class="ibm-nb">key_convert_file</code>, <code class="ibm-nb">key_to_pkcs8</code>, <code class="ibm-nb">chain_to_p7b_der</code></td><td>downloads gated; conv temp dir</td></tr>
 <tr><td>Online check</td><td><code class="ibm-nb">online_fetch_chain</code>, <code class="ibm-nb">openssl_sclient</code>, <code class="ibm-nb">_parse_sclient_*</code></td><td>opt-in <code class="ibm-nb">$ENABLE_ONLINE_CHECK</code></td></tr>
-<tr><td>Cipher rating</td><td><code class="ibm-nb">tls_enumerate</code>, <code class="ibm-nb">tls_enum_section</code>, <code class="ibm-nb">_rate_suite</code>, <code>_<wbr>cipher_<wbr>rating_<wbr>summary</code></td><td>Mozilla policy JSON (parsed once, memoised); the <code class="ibm-nb">_cipher_attrs</code> suite classifier is memoised by name</td></tr>
+<tr><td>Cipher rating</td><td><code class="ibm-nb">tls_enumerate</code>, <code class="ibm-nb">tls_enum_section</code>, <code class="ibm-nb">_rate_suite</code>, <code>_<wbr>cipher_<wbr>rating_<wbr>summary</code>, <code>_<wbr>tls_<wbr>enum_<wbr>partial_<wbr>text</code></td><td>Mozilla policy JSON (parsed once, memoised); the <code class="ibm-nb">_cipher_attrs</code> suite classifier is memoised by name; each protocol row carries <code class="ibm-nb">partial</code> (<code class="ibm-nb">cap</code> / <code class="ibm-nb">budget</code>) when its suite list may be incomplete, and a protocol the time budget no longer covered has status <code class="ibm-nb">skipped</code></td></tr>
+<tr><td>Grouped security notes</td><td><code class="ibm-nb">_issue_notes_section</code>, <code class="ibm-nb">_tls_issue_defs</code>, <code class="ibm-nb">_tls_issues</code>, <code class="ibm-nb">_tls_leaf_sig_info</code>, <code class="ibm-nb">_tls_issue_section</code>, <code>_<wbr>ssh_<wbr>audit_<wbr>issue_<wbr>defs</code>, <code class="ibm-nb">_ssh_audit_issues</code>, <code>_<wbr>ssh_<wbr>audit_<wbr>issue_<wbr>section</code></td><td>one renderer for both tools; the <code class="ibm-nb">*_issue_defs</code> tables hold the reviewed descriptions, the detection is driven by <code class="ibm-nb">_cipher_attrs</code> (TLS) and the rating table (SSH); advisory only</td></tr>
+<tr><td>SSH Key-tools</td><td><code class="ibm-nb">sshkey_result_page</code>, <code class="ibm-nb">sshkey_decode_page</code>, <code class="ibm-nb">_ssh_load_any</code>, <code class="ibm-nb">_ssh_emit</code>, <code class="ibm-nb">_ssh_decode_meta</code>, <code class="ibm-nb">_ssh_key_rating</code></td><td>CryptX only, no <code class="ibm-nb">ssh-keygen</code>; OpenSSH + PuTTY <code class="ibm-nb">.ppk</code> v2/v3; HTTPS only for private keys</td></tr>
+<tr><td>Reference data</td><td><code class="ibm-nb">_form_refdata</code>, <code class="ibm-nb">_primed_data_status</code>, <code class="ibm-nb">_primed_data_alerts</code>, <code class="ibm-nb">_ssh_audit_generated</code></td><td>one row per dataset (<code class="ibm-nb">off</code> / <code class="ibm-nb">missing</code> / <code class="ibm-nb">stale</code> / <code class="ibm-nb">ok</code>); a row with a <code class="ibm-nb">stamp</code> code ref takes its age from the data's own timestamp (SSH ratings: the <code class="ibm-nb"># generated:</code> header) instead of the mtime; only <code class="ibm-nb">alert</code> rows feed the tiles warning box</td></tr>
+<tr><td>SSH cipher test</td><td><code class="ibm-nb">ssh_audit_page</code>, <code>ssh_<wbr>audit_<wbr>ratings_<wbr>page</code>, <code class="ibm-nb">_ssh_audit_probe</code>, <code>_<wbr>ssh_<wbr>audit_<wbr>parse_<wbr>kexinit</code>, <code class="ibm-nb">_ssh_audit_rate</code>, <code class="ibm-nb">_ssh_audit_db</code> (cache keyed on path, mtime and size), <code class="ibm-nb">ssh_report_pdf</code></td><td>opt-in; reads the cleartext handshake only; own SSRF guard (<code>_<wbr>ssh_<wbr>audit_<wbr>ip_<wbr>blocked</code>, <code class="ibm-nb">_ssh_audit_port_ok</code>); ratings from <code class="ibm-nb">$SSH_AUDIT_DB</code></td></tr>
+<tr><td>SSH Cert-tools</td><td><code class="ibm-nb">sshcert_decode_page</code>, <code class="ibm-nb">_ssh_cert_decode</code>, <code class="ibm-nb">_ssh_cert_verify</code>, <code class="ibm-nb">_ssh_cert_validity</code></td><td>OpenSSH certificates of every key family; optional signature check against pasted CA keys</td></tr>
 <tr><td>Identity / purpose</td><td><code class="ibm-nb">identity_match</code>, <code class="ibm-nb">_ip_eq</code>, <code class="ibm-nb">_ip_ntop</code>, <code class="ibm-nb">_purpose_verdict</code></td><td>section 8</td></tr>
 <tr><td>JWK / JWKS</td><td><code class="ibm-nb">jwk_decode_page</code>, <code class="ibm-nb">_render_jwk_key</code>, <code class="ibm-nb">_jwk_spki</code>, <code class="ibm-nb">_jwk_matches_cert</code></td><td>x5c re-enters <code class="ibm-nb">decode_one</code></td></tr>
 <tr><td>Download</td><td><code class="ibm-nb">handle_download</code>, <code class="ibm-nb">stream_download</code>, <code class="ibm-nb">conv_bundle_*</code></td><td>token-bundled file downloads</td></tr>
@@ -890,11 +895,14 @@ fetch, AIA, OCSP) from blowing the request time limit.</li>
 answer a different question than "does this chain reach a root".</p>
 <ul>
 <li><strong><code>identity_match($host, $dns_aref, $ip_aref, $cn, $strict)</code></strong> returns
-<code>($matched, $how)</code> with <code>$how</code> one of <code>san-ip</code>, <code>san-dns</code>, <code>cn</code>, <code>none</code>. It
+<code>($matched, $how)</code> with <code>$how</code> one of <code>san-ip</code>, <code>san-dns</code>, <code>cn-ref</code>, <code>none</code>,
+<code>invalid</code>. It
 compares a requested host or IP against the leaf's SANs with RFC 6125 / RFC
 9525 rules: an IP matches only an <code>iPAddress</code> SAN, compared by packed bytes
 (<code>_ip_eq</code> via <code>inet_pton</code>, so <code>::1</code> equals the long form); a DNS name matches
-<code>dNSName</code> SANs then the CN unless <code>$strict</code> forbids the CN fallback. There is
+<code>dNSName</code> SANs only (RFC 9525 / browser behaviour); the CN is never a positive
+match, but a would-be CN match is reported as a reference (<code>cn-ref</code>) unless
+<code>$strict</code> suppresses it. There is
 no DNS resolution. The match is a pure string/byte comparison of what the user
 typed against what the certificate asserts.</li>
 <li><strong><code>_purpose_verdict($leaf_eku, $survive_eku, $ku_bits, $purpose)</code></strong> returns
@@ -952,8 +960,21 @@ contains an HTML entity will be double-escaped, so detail strings use plain
 characters (a literal <code>-</code>, not <code>&amp;ndash;</code>) and <code>esc</code> adds the escaping once.
 When you build a detail string that <code>esc</code> will later process, keep it plain
 text.</li>
-<li><strong><code>_render_tiles</code>, <code>_tool_topnav</code>, <code>_result_topnav</code></strong>: the tile picker and the
-per-tool navigation.</li>
+<li><strong><code>_render_tiles</code>, <code>_tool_topnav</code>, <code>_result_topnav</code>, <code>_result_header</code></strong>: the
+tile picker and the per-tool navigation. The page-header rule is fixed: an
+entry form or viewer prints <code>_tool_topnav</code> (the <em>← Tools</em> link) and its green
+section, with no <code>&lt;h1&gt;</code>; every result or error page prints
+<code>_result_header($query, $title)</code>, which is the <code>&lt;h1&gt;</code> followed by
+<code>_result_topnav</code> (<em>New query</em> + <em>← Tools</em>). The launcher is the only other
+page with an <code>&lt;h1&gt;</code>.</li>
+<li><strong><code>_form_action</code></strong>: every <code>start_form</code> / <code>start_multipart_form</code> passes
+<code>-action =&gt; _form_action()</code>. Without it CGI.pm falls back to <code>self_url</code> when
+<code>REQUEST_URI</code> is unset and writes all posted fields into the form's action URL.</li>
+<li><strong>No inline <code>style</code> attributes.</strong> Presentation lives in <code>decode_cer.css</code>; the
+markup carries classes only (<code>_tier_class</code> maps a rating tier to its class).
+The one exception is the CSR e-mail body (<code>_csr_mail_card</code> / <code>_csr_mail_html</code>),
+because mail clients ignore stylesheets. <code>t/105</code> enforces both this and that
+every <code>var(--x)</code> used in the stylesheet is defined.</li>
 <li><strong>Viewer helpers</strong> (<code>_viewer_*</code>, <code>_vidx*</code>, <code>_trust_row_html</code>): the trust-store
 and cached-CA browsers.</li>
 </ul>
@@ -1108,7 +1129,7 @@ this index is the map. Grouped by area, numeric order within a group.</p>
 <tr><td><code class="ibm-nb">29-openssl-caps</code></td><td>OpenSSL capability model and the forked-child provider env</td></tr>
 <tr><td><code class="ibm-nb">37-asset-ver</code></td><td><code class="ibm-nb">asset_ver()</code> per-asset cache-busting token (mtime, else fallback)</td></tr>
 <tr><td><code class="ibm-nb">41-openssl-cap-cache</code></td><td><code>_<wbr>openssl_<wbr>probe_<wbr>cached()</code> on-disk probe cache keyed by binary path+mtime+size</td></tr>
-<tr><td><code class="ibm-nb">50-container-config</code></td><td>lint the shipped container config (Apache syntax, kube ConfigMap)</td></tr>
+<tr><td><code class="ibm-nb">50-container-config</code></td><td>lint the shipped container config (Apache syntax, kube ConfigMap) and the container targets of the generated Makefile; Linux only (skipped on AIX, where Makefile.PL emits no container targets), not gated on podman so it also runs inside the image</td></tr>
 <tr><td><code class="ibm-nb">54-fonts</code></td><td><code class="ibm-nb">font_face_html()</code> @font-face from <code class="ibm-nb">FONTS_BASE</code>; nothing when empty</td></tr>
 <tr><td><code class="ibm-nb">55-asset-base</code></td><td>default vhost-root asset URL layout; Help-link gating</td></tr>
 <tr><td><code class="ibm-nb">56-file-modes</code></td><td>every shipped script must be mode 0755</td></tr>
@@ -1148,7 +1169,7 @@ this index is the map. Grouped by area, numeric order within a group.</p>
 <tr><th>File</th><th>Covers</th></tr>
 </thead>
 <tbody>
-<tr><td><code class="ibm-nb">08-distrust</code></td><td><code class="ibm-nb">_distrust_msg()</code> legacy-root browser-distrust warnings by date</td></tr>
+<tr><td><code class="ibm-nb">08-distrust</code></td><td><code class="ibm-nb">_distrust_info()</code> legacy-root browser-distrust warnings by date (the test reads its <code class="ibm-nb">msg</code> field through a local <code class="ibm-nb">_distrust_msg</code> wrapper)</td></tr>
 <tr><td><code class="ibm-nb">10-truststore</code></td><td><code class="ibm-nb">trust_stores()</code> available-store registry</td></tr>
 <tr><td><code class="ibm-nb">13-chrome-distrust</code></td><td>primed <code class="ibm-nb">chrome_distrust.tsv</code> overrides the curated distrust date</td></tr>
 <tr><td><code class="ibm-nb">14-trust-table</code></td><td><code class="ibm-nb">trust_section()</code> per-leaf TRUSTED/UNTRUSTED table across stores</td></tr>
@@ -1220,6 +1241,7 @@ this index is the map. Grouped by area, numeric order within a group.</p>
 <tbody>
 <tr><td><code class="ibm-nb">05-jks</code></td><td>JKS generation helpers (alias sanitise, availability/password guards)</td></tr>
 <tr><td><code class="ibm-nb">18-jks-import</code></td><td>JKS/JCEKS import bridge (detect, list, extract a key by alias)</td></tr>
+<tr><td><code class="ibm-nb">98-jks</code></td><td>Pure-Perl JKS/JCEKS codec (CryptX only): build and parse both formats, key-protection round-trips, <code class="ibm-nb">_jks_list_perl</code> / <code>_<wbr>jks_<wbr>extract_<wbr>key_<wbr>perl</code>, wrong key password, wrong store password (store MAC), non-keystore input; a <code class="ibm-nb">keytool</code> interop block runs only where <code class="ibm-nb">keytool</code> is on PATH</td></tr>
 <tr><td><code class="ibm-nb">27-pfx-components</code></td><td><code class="ibm-nb">pfx_components()</code> passes DER only to <code class="ibm-nb">new_from_string</code></td></tr>
 <tr><td><code class="ibm-nb">33-csr</code></td><td>CSR generator pure helpers (defaults, subject/SAN injection defence)</td></tr>
 <tr><td><code class="ibm-nb">34-csr-wiring</code></td><td>CSR generator wiring + security gates (source guards)</td></tr>
@@ -1242,7 +1264,7 @@ this index is the map. Grouped by area, numeric order within a group.</p>
 <tr><td><code class="ibm-nb">32-menu</code></td><td>configurable top-right menu parsing (<code class="ibm-nb">@self</code>, max 5)</td></tr>
 <tr><td><code class="ibm-nb">39-dup-banner</code></td><td><code class="ibm-nb">page_banner</code> levels + duplicate-certificate detection</td></tr>
 <tr><td><code class="ibm-nb">42-about</code></td><td>About dialog + server run-mode detection</td></tr>
-<tr><td><code class="ibm-nb">43-tiles</code></td><td>landing tiles: id normalisation, <code class="ibm-nb">?tool=</code> URL, availability, grid</td></tr>
+<tr><td><code class="ibm-nb">43-tiles</code></td><td>landing tiles: id normalisation, <code class="ibm-nb">?tool=</code> URL, availability, grid; the reference-data status incl. the SSH ratings row (age from the <code class="ibm-nb"># generated:</code> header, 31-day window, mtime fallback, no tiles alert)</td></tr>
 <tr><td><code class="ibm-nb">44-ui</code></td><td>1.0.1 UI refinements (reveal-eye, info-icon, autofill) (source)</td></tr>
 <tr><td><code class="ibm-nb">63-upload-limit</code></td><td>upload-size label/hint + client-guard plumbing</td></tr>
 <tr><td><code class="ibm-nb">77-glossary</code></td><td>Glossary tile: known, last in the catalogue, grouped render</td></tr>
@@ -1278,8 +1300,12 @@ this index is the map. Grouped by area, numeric order within a group.</p>
 <tr><td><code class="ibm-nb">89-e2e-cgi</code></td><td>end-to-end: run the real CGI with a pasted cert, assert the HTML</td></tr>
 <tr><td><code class="ibm-nb">96-pdf-report</code></td><td>end-to-end PDF report export (<code class="ibm-nb">cert_fields</code> -&gt; <code class="ibm-nb">report_pdf</code> -&gt; <code class="ibm-nb">?pdf=</code>)</td></tr>
 <tr><td><code class="ibm-nb">97-sshkey</code></td><td>SSH Key-tools engine: generate/convert/<strong>decode</strong> RSA/DSA/ECDSA/Ed25519/Ed448 in OpenSSH + PuTTY <code class="ibm-nb">.ppk</code> (v2/v3), MAC self-check, round-trips, and <code class="ibm-nb">_ssh_decode_meta</code> (public-or-private introspection: type/size/comment/cipher/KDF/MAC/SHA256+MD5 fp) (<code class="ibm-nb">_ssh_*</code>)</td></tr>
-<tr><td><code class="ibm-nb">99-sshaudit</code></td><td>SSH cipher test: port allow-list, SSRF address blocking, <code class="ibm-nb">KEXINIT</code> parsing, rating tiers (good/legacy/weak, <em>unrated</em>, markers), RFC 4251 algorithm-name limits, and a loopback server that hangs up mid-probe (no <code class="ibm-nb">SIGPIPE</code>)</td></tr>
+<tr><td><code class="ibm-nb">99-sshaudit</code></td><td>SSH cipher test: port allow-list, SSRF address blocking, <code class="ibm-nb">KEXINIT</code> parsing, rating tiers (good/legacy/weak, <em>unrated</em>, markers), RFC 4251 algorithm-name limits, and a loopback server that hangs up mid-probe (no <code class="ibm-nb">SIGPIPE</code>), and the ratings table being re-read when the file changes</td></tr>
 <tr><td><code class="ibm-nb">100-sshcert</code></td><td>SSH Cert-tools engine: decode an OpenSSH certificate (<code>*-<wbr>cert-<wbr>v01@openssh.<wbr>com</code>) of every key family (RSA/DSA/ECDSA/Ed25519/Ed448, <code class="ibm-nb">sk-*</code>); field parse, subject/CA key parameters, validity window, unknown critical-option/extension flagging, signature-algorithm rating, signature verification valid/tampered/cross-key, the optional trusted-CA parse + exact-blob match, and the standalone CA-key section render (<code class="ibm-nb">_ssh_cert_*</code>, <code class="ibm-nb">_sshcert_*</code>)</td></tr>
+<tr><td><code class="ibm-nb">101-review-1_4_8</code></td><td>1.4.8 security/conformity review: inner/outer sigAlg, duplicate-extension reject, DER validity (UTCTime pivot / GeneralizedTime), SAN-only identity, wildcard-suffix advisory, aggregate caution folding, signature-failure vs unknown-root, SSH-test gate, CSR-mail From allow-list</td></tr>
+<tr><td><code>102-<wbr>csr-<wbr>key-<wbr>after-<wbr>mail</code></td><td>The generated key stays downloadable after the CSR is e-mailed: <code class="ibm-nb">_csr_key_tok_state</code> (live/expired/malformed/absent) against a real key bundle, the <code class="ibm-nb">p_mail_keytok</code> threading through compose→preview→send, the shared <code class="ibm-nb">_csr_result_render</code>, and the <code class="ibm-nb">p_csr_result</code> "back to the generated CSR" re-render (no regeneration/send)</td></tr>
+<tr><td><code class="ibm-nb">104-tls-notes</code></td><td>Grouped TLS/SSL security notes: <code class="ibm-nb">_tls_issues</code> detection per cipher attribute, protocol and leaf signature/key (<code class="ibm-nb">_tls_leaf_sig_info</code>), ordering and severity, the shared <code class="ibm-nb">_issue_notes_section</code> renderer (new-tab reference links, escaping), the PDF hand-over (<code class="ibm-nb">@PDF_TLS_ISSUES</code>), and a consistency check that every weakness <code class="ibm-nb">_cipher_attrs</code> can report has exactly one description in <code class="ibm-nb">_tls_issue_defs</code></td></tr>
+<tr><td><code class="ibm-nb">105-prerelease-1_4_8</code></td><td>1.4.8 pre-release review fixes: SAN value in the CSR mail summary, the <code class="ibm-nb">_cipher_attrs</code> cases for anonymous / NULL / RC4 suites (forward secrecy, no CBC tag), the incomplete-enumeration marker (<code class="ibm-nb">partial</code>, status <code class="ibm-nb">skipped</code>, <code>_<wbr>tls_<wbr>enum_<wbr>partial_<wbr>text</code>), the strict-identity label, <code>-<wbr>action =&gt; _<wbr>form_<wbr>action()</code> on every form, no inline <code class="ibm-nb">style</code> outside the mail HTML, every stylesheet <code class="ibm-nb">var(--x)</code> defined, the single <code class="ibm-nb">btn</code> button class, and the PDF security notes placed before the cipher list</td></tr>
 </tbody>
 </table></div>
 </section>

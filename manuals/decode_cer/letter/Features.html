@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>decode_cer — Feature Overview: decode_cer Version 1.4.7</title>
+<title>decode_cer — Feature Overview: decode_cer Version 1.4.8</title>
 <meta name="author" content="Rainer Tammer">
 <meta name="generator" content="md2ibm.py">
 <style>
@@ -511,8 +511,8 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
 
 </svg><div class="ibm-doc-type">Documentation</div></div>
   <h1 class="ibm-title">decode_cer — Feature Overview</h1>
-  <p class="ibm-subtitle">decode_cer Version 1.4.7</p>
-  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.7 of decode_cer. Generated from Features.md, commit 9ac038c (2026-12-25).</p><div class="ibm-pub-number">DCER-0147-06</div></div>
+  <p class="ibm-subtitle">decode_cer Version 1.4.8</p>
+  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.8 of decode_cer. Generated from Features.md, commit 8432a92 (2026-12-26).</p><div class="ibm-pub-number">DCER-0148-06</div></div>
 </header>
 <nav class="ibm-toc" aria-label="Contents">
 <h2 id="ibm-contents">Contents</h2>
@@ -556,7 +556,7 @@ boundary.</span>
 <blockquote>
 <p>This page lists what the tool can do. For installation, configuration keys and
 security internals, see the <code>README</code> and <code>CONTAINER.install</code> docs that ship with
-the package. Reflects <strong>v1.4.7</strong>.</p>
+the package. Reflects <strong>v1.4.8</strong>.</p>
 </blockquote>
 </section>
 <section class="ibm-section">
@@ -568,7 +568,7 @@ shown. Each tile is bookmarkable (<code>?tool=&lt;id&gt;</code>) and opens its o
 <tr><th>Tile</th><th>What it does</th></tr>
 </thead>
 <tbody>
-<tr><td><strong>Decode PEM/DER</strong></td><td>Decode one or many certificates, keys, CSRs, CRLs and PKCS#7 bundles</td></tr>
+<tr><td><strong>Decode PEM / DER</strong></td><td>Decode one or many certificates, keys, CSRs, CRLs and PKCS#7 bundles</td></tr>
 <tr><td><strong>Generate CSR</strong></td><td>Build a PKCS#10 CSR from a certificate's subject/SAN, with a new or existing key; optionally <strong>email the request</strong> (opt-in)</td></tr>
 <tr><td><strong>PKCS#12 / PFX</strong></td><td>Open a password-protected <code class="ibm-nb">.pfx</code>/<code class="ibm-nb">.p12</code>, decode its contents, export formats</td></tr>
 <tr><td><strong>Java KeyStore</strong></td><td>Read/build <code class="ibm-nb">.jks</code> / <code class="ibm-nb">.jceks</code> keystores – a built-in <strong>pure-Perl engine</strong> (CryptX, no Java) or a <code class="ibm-nb">keytool</code> bridge, selectable per request</td></tr>
@@ -576,11 +576,12 @@ shown. Each tile is bookmarkable (<code>?tool=&lt;id&gt;</code>) and opens its o
 <tr><td><strong>CMS / PKCS#7</strong></td><td>Inspect a CMS / PKCS#7 message — type, algorithms, signers, recipients and embedded certificates (structural view only)</td></tr>
 <tr><td><strong>Cisco config</strong></td><td>Extract the certificates embedded as hex DER in a Cisco IOS / IOS-XE / ASA configuration (paste or upload) and decode them like any PEM, with per-certificate PEM/DER download</td></tr>
 <tr><td><strong>SSH Key-tools</strong></td><td>Decode, generate or convert SSH keys (RSA / DSA / ECDSA / Ed25519 / Ed448) in OpenSSH and PuTTY <code class="ibm-nb">.ppk</code> (v2/v3) format with an optional passphrase — CryptX-only, no <code class="ibm-nb">ssh-keygen</code>/<code class="ibm-nb">puttygen</code>. <strong>Decode</strong> inspects a public or private key — OpenSSH, RFC 4716 / SSH2 public, <code class="ibm-nb">openssh-key-v1</code>, PEM or PuTTY <code class="ibm-nb">.ppk</code> — (type, size, comment, cipher/KDF, PuTTY Private-MAC, SHA256+MD5 fingerprints, <code class="ibm-nb">authorized_keys</code> line), with a <em>Convert this key</em> hand-off. <strong>Decode also handles FIDO / security-key <code class="ibm-nb">sk-*</code> keys</strong> (<code class="ibm-nb">sk-ssh-ed25519</code> / <code>sk-<wbr>ecdsa-<wbr>sha2-<wbr>nistp256</code>) — an <code class="ibm-nb">sk-*</code> public line or an <code class="ibm-nb">id_*_sk</code> file: labelled <code class="ibm-nb">*-SK (FIDO)</code>, rated by the underlying curve with a hardware-backed note, the <strong>FIDO application</strong> string shown, and for a private file the touch / user-verification <strong>flags</strong> (holds a key handle, not a private scalar). Default generated type <strong>RSA 4096</strong> with a dated key-type advisory (Dec 2026 EC guidance; no type tagged "recommended"). Key-type-dependent options and deprecation warnings (DSA removed from OpenSSH 10; Ed448 is PuTTY/RFC 8709, not OpenSSH). Progress spinner during decode/keygen/convert. On by default (<code class="ibm-nb">ENABLE_SSH_KEY</code>; set <code class="ibm-nb">0</code> to hide), HTTPS-only; PPK v3 encryption uses <code class="ibm-nb">Crypt::Argon2</code></td></tr>
-<tr><td><strong>SSH cipher test</strong></td><td>Connect to an SSH server and rate the algorithms it offers — host-key, key-exchange, cipher and MAC for <strong>SSHv2</strong>, cipher set for <strong>SSHv1</strong> — as good / legacy / weak (an algorithm the table does not know is shown as <em>unrated</em>, never as good), reading only the cleartext handshake (banner, <code class="ibm-nb">KEXINIT</code>, or the SSHv1 public-key packet; no key exchange, encryption or login). Dual-stack <code class="ibm-nb">SSH-1.99</code> hosts are split by version. SSRF-safe targeting for an internal host (RFC1918/ULA allowed, special ranges blocked, resolve-then-pin), a port allow-list and timeouts. Ratings derived from <strong>ssh-audit</strong> (MIT); the table ships and is refreshed by <code class="ibm-nb">gen_ssh_audit_db.pl</code>. <strong>Off by default</strong> (<code class="ibm-nb">SSH_AUDIT_ENABLE</code>), HTTPS-only</td></tr>
+<tr><td><strong>SSH cipher test</strong></td><td>Connect to an SSH server and rate the algorithms it offers — host-key, key-exchange, cipher and MAC for <strong>SSHv2</strong>, cipher set for <strong>SSHv1</strong> — as good / legacy / weak (an algorithm the table does not know is shown as <em>unrated</em>, never as good), reading only the cleartext handshake (banner, <code class="ibm-nb">KEXINIT</code>, or the SSHv1 public-key packet; no key exchange, encryption or login). Dual-stack <code class="ibm-nb">SSH-1.99</code> hosts are split by version. SSRF-safe targeting for an internal host (RFC1918/ULA allowed, special ranges blocked, resolve-then-pin), a port allow-list and timeouts. Ratings derived from <strong>ssh-audit</strong> (MIT); the table ships and is refreshed by <code class="ibm-nb">gen_ssh_audit_db.pl</code>. <strong>Off by default</strong> (<code class="ibm-nb">SSH_AUDIT_ENABLE</code>), HTTPS-only Plus <strong>grouped security notes</strong> (ssh-audit style) that cluster the offered algorithms by shared weakness (NIST P-curves, SHA-1, 3DES, CBC, RC4, MD5, encrypt-and-MAC, weak DH group) with remediation and references. Optional <strong>PDF report</strong> of the scan.</td></tr>
 <tr><td><strong>SSH Cert-tools</strong></td><td>Decode an OpenSSH certificate (<code>*-<wbr>cert-<wbr>v01@openssh.<wbr>com</code>) of any key family (RSA / DSA / ECDSA / Ed25519 / Ed448, incl. <code class="ibm-nb">sk-*</code>), user or host. Shows the certified subject key and the signing CA key (type, size, parameters, SHA256+MD5 fingerprints, <code class="ibm-nb">authorized_keys</code> form), serial, role, principals, validity window (with a current-time valid / not-yet / expired status), critical options and extensions (an unknown option/extension is shown as hex and flagged). Rates the subject key, the CA key and the <strong>signature algorithm</strong> (flagging the SHA-1 <code class="ibm-nb">ssh-rsa</code> CA signature) and <strong>verifies the signature</strong> against the embedded CA key. An <strong>optional</strong> trusted CA public-key box (paste/upload; <code class="ibm-nb">authorized_keys</code> / <code class="ibm-nb">TrustedUserCAKeys</code> / <code class="ibm-nb">@cert-authority</code> / RFC 4716) turns the integrity check into a <strong>trust</strong> check (<em>in your trusted set</em> / <em>unknown CA</em>) and shows the CA key in full (a <em>CA key decoded</em> section like the SSH Key-tools decoder, with a signs/does-not-sign note); a CA key can also be loaded on its own just to inspect it. Public keys only, a private key is refused. Pure wire-format parse (CryptX); nothing uploaded or stored. Shares <code class="ibm-nb">ENABLE_SSH_KEY</code>, HTTPS-only</td></tr>
 <tr><td><strong>Trust Store Viewer</strong></td><td>Browse the public root stores (incl. distrusted) and your enterprise CAs; view any cert, download PEM</td></tr>
 <tr><td><strong>Cached CA Viewer</strong></td><td>Browse the harvested intermediates/roots used to complete chains; view any cert, download PEM</td></tr>
 <tr><td><strong>JWK / JWKS</strong></td><td>Inspect a JSON Web Key or key set — type, curve/RSA size, exponent, <code class="ibm-nb">use</code>/<code class="ibm-nb">alg</code>/<code class="ibm-nb">kid</code>/<code class="ibm-nb">key_ops</code>, <strong>RFC 7638 thumbprint</strong>, private/secret detection, and any embedded <strong><code class="ibm-nb">x5c</code></strong> chain decoded + trust-checked with an <strong>exact-SPKI certificate binding</strong> and <code class="ibm-nb">x5t</code>/<code class="ibm-nb">x5t#S256</code> verification (needs <code class="ibm-nb">JSON::PP</code>)</td></tr>
+<tr><td><strong>Reference data</strong></td><td>Health of the reference data the refresh scripts download (CT log list, Mozilla TLS policy, trust and distrust stores, SSH algorithm ratings): what is present, its version, its age and the feature each one feeds</td></tr>
 <tr><td><strong>Glossary</strong></td><td>In-app, letter-grouped definitions of the abbreviations the tool uses and the wider PKI/TLS terms</td></tr>
 </tbody>
 </table></div>
@@ -759,10 +760,12 @@ populate the operator column. See Scope and the README.</li>
 comma-separated <strong>DNS names <em>or</em> IP addresses</strong> against the leaf's SAN. DNS names
 match <code>dNSName</code> SANs (single-label <code>*.</code> wildcard); <strong>IP addresses match
 <code>iPAddress</code> SANs</strong> (IPv4 and IPv6, compared by packed form so <code>::1</code> ==
-<code>0:0:…:1</code>); an IP is never matched against a DNS SAN or CN. Each result reports
-the <strong>basis</strong> of the match (DNS SAN / IP SAN / legacy CN). A <strong>Strict identity</strong>
-option disables the Common-Name fallback entirely (SAN-only, as RFC 9525
-requires); without it, a CN-only match is still shown but flagged as legacy. An
+<code>0:0:…:1</code>); an IP is never matched against a DNS SAN or CN. Following current
+browser behaviour, the subject <strong>Common Name is never a positive match</strong>; when
+nothing in the SAN matches, the tool notes whether the CN <em>would</em> have matched,
+as a reference only, and the result reads <em>does NOT match</em>. Each successful
+result reports the <strong>basis</strong> (DNS SAN / IP SAN). A <strong>Strict identity</strong> option
+additionally suppresses the CN reference line. An
 <strong>internationalised (IDN) hostname</strong> entered in Unicode is converted to its
 A-label (<code>xn--…</code>) form (pure-Perl RFC 3492 punycode) before comparison, so it
 matches the A-label <code>dNSName</code> SANs that RFC 5280 mandates. Names are held to
@@ -895,7 +898,10 @@ version marked <em>not compiled into this build</em> was <strong>not checked</st
 build-capability note is shown), separate from one the server <em>declines</em>. It is an
 <strong>inventory only</strong> — nothing is graded or flagged — and reuses the same SSRF
 vetting and proxy routing for each probe, and reports its own <strong>scan time</strong> (and
-how many protocols/suites it found). SSLv3 needs a binary built with <code>enable-ssl3 enable-ssl3-method</code> (the container image is).</li>
+how many protocols/suites it found). The probe lists every accepted suite
+within the request time budget; a list that may be incomplete is marked as such,
+and a protocol the budget no longer covered is shown as <em>not checked</em>. SSLv3 needs
+a binary built with <code>enable-ssl3 enable-ssl3-method</code> (the container image is).</li>
 <li>Optional <strong>cipher-suite rating</strong> (opt-in checkbox, <code>RATE_CIPHERS</code>) — rates the
 enumerated suites against the <strong>Mozilla Server-Side TLS</strong> profiles
 (modern / intermediate / old): a per-suite verdict (recommended / acceptable /
@@ -903,6 +909,14 @@ deprecated / forbidden) with the reason, plus the matched profile, verdict
 counts, a legacy-protocol warning, and the oldest compatible clients. Display
 only — never changes the trust verdict. The policy JSON is primed by
 <code>prime_trust.pl</code>; the checkbox is disabled with a warning until it is present.</li>
+<li><strong>Grouped TLS/SSL security notes</strong> (ssh-audit style, shown with the
+enumeration) — cluster the weaknesses found by shared cause and explain each:
+cipher groups (no forward secrecy, CBC, SHA-1/MD5 MAC, 3DES, single-DES, RC4,
+export, NULL, anonymous), deprecated protocols (TLS 1.0/1.1 per RFC 8996,
+SSLv3/POODLE) and the leaf certificate's own signature/key (SHA-1 or MD5
+signature, sub-2048-bit RSA), each with the affected protocols/suites, a fix
+and a reference. Advisory only — never changes the trust verdict — and included
+in the online-check PDF report. Shares one renderer with the SSH cipher test.</li>
 <li><strong>StartTLS</strong> for <code>smtp</code> / <code>imap</code> / <code>pop3</code> / <code>ftp</code> (implicit TLS otherwise).</li>
 <li><strong>Proxy-aware</strong> — non-local targets tunnelled via a built-in Perl <code>CONNECT</code>
 forwarder (works even on OpenSSL 1.0.2u); a 3-way <strong>Proxy</strong> control
@@ -1013,6 +1027,11 @@ requester's address (mandatory, format-checked); the requester is always <strong
 from a <code>0600</code> file. Every send is logged.</li>
 <li>Header fields are stripped of CR/LF (header-injection defence) and the connection
 is per-request (never cached across mod_perl requests).</li>
+<li>The generated <strong>private key is downloadable on every step</strong> of the e-mail flow
+(compose, preview, send), and a <strong>← Back to the generated CSR</strong> button returns
+to the full result page (CSR, decoded summary, composer and key download). The
+key is never part of the message: only the <code>.csr</code> is attached. The key's
+download panel carries a live countdown of the key bundle's remaining lifetime.</li>
 </ul>
 </section>
 <section class="ibm-section">

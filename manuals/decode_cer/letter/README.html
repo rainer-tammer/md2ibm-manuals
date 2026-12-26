@@ -512,7 +512,7 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
 </svg><div class="ibm-doc-type">Documentation</div></div>
   <h1 class="ibm-title">decode_cer</h1>
   <p class="ibm-subtitle">Certificate Toolbox: Installation, Configuration, and Reference</p>
-  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.7 of decode_cer. Generated from README.md, commit 9ac038c (2026-12-25).</p><div class="ibm-pub-number">DCER-0147-00</div></div>
+  <div class="ibm-cover-foot"><p class="ibm-edition">December 2026. This edition applies to Version 1.4.8 of decode_cer. Generated from README.md, commit 8432a92 (2026-12-26).</p><div class="ibm-pub-number">DCER-0148-00</div></div>
 </header>
 <nav class="ibm-toc" aria-label="Contents">
 <h2 id="ibm-contents">Contents</h2>
@@ -556,6 +556,7 @@ figure.ibm-syntax figcaption code { font-size: 8.5pt; }
 <li class="ibm-toc-l2"><a href="#from-126-to-127">From 1.2.6 to 1.2.7</a></li>
 <li class="ibm-toc-l2"><a href="#from-127-to-128">From 1.2.7 to 1.2.8</a></li>
 <li class="ibm-toc-l2"><a href="#from-128-to-130">From 1.2.8 to 1.3.0</a></li>
+<li class="ibm-toc-l2"><a href="#from-147-to-148">From 1.4.7 to 1.4.8</a></li>
 <li class="ibm-toc-l1"><a href="#openssl-10x-and-3x-providers-legacy-pkcs12">OpenSSL 1.0.x and 3.x (providers, legacy PKCS#12)</a></li>
 <li class="ibm-toc-l2"><a href="#building-a-private-openssl-3x-on-aix-72--73">Building a private OpenSSL 3.x on AIX 7.2 / 7.3</a></li>
 <li class="ibm-toc-l1"><a href="#forward-proxy-and-the-local-network">Forward proxy and the local network</a></li>
@@ -710,7 +711,7 @@ per-verdict rules and the "membership is not a browser verdict" note.</p>
 <h2 id="features">Features</h2>
 <ul>
 <li><p><strong>Tile-based landing screen.</strong> The home page opens on a responsive grid of
-tool tiles, Decode PEM/DER, Generate CSR, PKCS#12/PFX, Java KeyStore,
+tool tiles, Decode PEM / DER, Generate CSR, PKCS#12/PFX, Java KeyStore,
 Check a live server, CMS/PKCS#7, Cisco config, SSH Key-tools, SSH Cert-tools,
 Trust Store Viewer, Cached CA Viewer, JWK/JWKS and Glossary (only
 the ones the deployment supports are shown), each
@@ -761,19 +762,24 @@ A <strong>Download CSV (N entries)</strong> link exports the full revoked list
 <li><p><strong>Expiry countdown</strong> ("valid (expires in N days)", amber within 30 days, red
 with "N days ago" once expired).</p></li>
 <li><p><strong>Service-identity match (RFC 9525 / RFC 6125)</strong>: an optional check of one or
-more comma-separated <strong>DNS names or IP addresses</strong> against the leaf SAN. DNS
-names match <code>dNSName</code> SANs (single-label <code>*.</code> wildcard); <strong>IP addresses match
-<code>iPAddress</code> SANs</strong> (IPv4/IPv6, compared by packed form); an IP never matches a
-DNS SAN or the CN. Each result shows the <strong>basis</strong> of the match (DNS SAN / IP
-SAN / legacy CN). A <strong>Strict identity</strong> checkbox drops the Common-Name fallback
-(SAN-only per RFC 9525); otherwise a CN-only match is shown but flagged as
-legacy. The check is pure string/byte comparison and does <strong>no DNS resolution</strong>.
-An internationalised name is converted to its A-label (<code>xn--…</code>) form first.
+more comma-separated <strong>DNS names or IP addresses</strong> against the leaf SAN,
+following current browser behaviour — a host matches <strong>only</strong> a <code>dNSName</code>
+(single-label <code>*.</code> wildcard) or <code>iPAddress</code> SAN (IPv4/IPv6, compared by packed
+form). The subject <strong>Common Name is never a positive match</strong> (browsers have
+ignored it for host verification since ~2017); when there is no SAN match the
+tool still reports whether the CN <em>would</em> have matched, as a reference line
+only, and the result reads <em>does NOT match</em>. Each successful result shows the
+<strong>basis</strong> (DNS SAN / IP SAN). A <strong>Strict identity</strong> checkbox additionally
+suppresses the CN reference line. The check is pure string/byte comparison and
+does <strong>no DNS resolution</strong>. A leftmost-label wildcard that sits directly on a
+registry suffix (<code>*.com</code>, <code>*.co.uk</code>) gets an advisory note (it would match
+every host under that suffix if it is an official TLD/ccTLD). An
+internationalised name is converted to its A-label (<code>xn--…</code>) form first.
 Names are held to the DNS limits — <strong>253 characters, 63 per label</strong> (RFC 1035)
 — and a name outside them is reported as <em>not a valid host name</em> rather than
-matched; the field takes at most 32 names. The CN fallback is used only for a
-CN within the X.520 bound of 64 characters.
-Shown only for end-entity (leaf) certificates.</p></li>
+matched; the field takes at most 32 names. The CN reference line is computed
+only for a CN within the X.520 bound of 64 characters, and never counts as a
+match. Shown only for end-entity (leaf) certificates.</p></li>
 <li><p><strong>Purpose-aware validation</strong>: optionally select an application purpose
 (<code>serverAuth</code>, <code>clientAuth</code>, <code>codeSigning</code>, <code>emailProtection</code>, <code>timeStamping</code>,
 <code>OCSPSigning</code>) for an explicit <strong>"Suitable for <em>purpose</em>"</strong> verdict — the leaf
@@ -1037,7 +1043,7 @@ above the immediate issuer still verifies — see <em>Revocation (OCSP)</em> und
 <a href="#validation--check-flows">Validation &amp; check flows</a>), the HTTP POST goes via
 <code>LWP</code>. Result per certificate: <em>good / revoked / unknown</em>, or a <em>warning</em> when
 the responder is unreachable or returns a soft <code>tryLater</code> after one retry.</p></li>
-<li><p><strong>Online certificate check</strong> — opt-in, <strong>off by default</strong> (set
+<li><p><strong>Check a live server</strong> (the online check) — opt-in, <strong>off by default</strong> (set
 <code>$ENABLE_ONLINE_CHECK = 1</code>). A <strong>Check a live server</strong> form opens a TLS
 connection to a <code>host:port</code> and decodes the certificate <strong>chain the server
 actually serves</strong>, running it through the same chain analysis, trust table and
@@ -1128,10 +1134,14 @@ an endorsement to connect. The policy JSON is primed by <code>prime_trust.pl</co
 (<code>CIPHER_POLICY_URL</code> → <code>CIPHER_POLICY_FILE</code>, default <code>mozilla-tls.json</code>) and
 parsed with core <code>JSON::PP</code>; until it is present the checkbox is disabled with a
 warning.</li>
-<li><strong>Reference data tile</strong> (next to the glossary) — shows what the prime script has
-downloaded (CT log list, Mozilla TLS policy, trust/distrust stores) with
-presence, age and the feature each feeds; when a needed list is missing or stale
-a light-red box appears below the tiles and links there.</li>
+<li><strong>Reference data tile</strong> (next to the glossary) — shows what the refresh scripts
+have downloaded (CT log list, Mozilla TLS policy, trust/distrust stores from
+<code>prime_trust.pl</code>; the SSH algorithm ratings from <code>gen_ssh_audit_db.pl</code>) with
+presence, age and the feature each feeds; when a needed <code>prime_trust.pl</code> list is
+missing or stale a light-red box appears below the tiles and links there. The
+age of the SSH ratings is the time of the last fetch (the table's
+<code># generated:</code> header, not the file date); the table counts as current for one
+month (31 days) and is shown on this page only.</li>
 </ul></li>
 <li><p><strong>CMS / PKCS#7</strong> — decode a CMS message (a <code>.p7b</code>/<code>.p7c</code> certificate bundle, a
 signed <code>.p7s</code>/<code>.p7m</code>, or an enveloped message), supplied as <strong>DER or PEM</strong>
@@ -1876,6 +1886,33 @@ compatible clients for the matched (or closest) profile.</p>
 at decode time with core <code>JSON::PP</code>; the fetch refuses a download whose version is
 older than the pinned copy. <code>RATE_CIPHERS = 0</code> hides the feature entirely. The
 rating is inert until the policy is present.</p>
+<p class="ibm-lead"><strong>Grouped security notes.</strong> Whenever the protocol and cipher inventory runs, the
+result also groups what it found by cause and explains each group, in the same
+style as the SSH cipher test:</p>
+<dl class="ibm-parml">
+<dt class="ibm-pt ibm-pt--term">cipher suites</dt>
+<dd class="ibm-pd">no forward secrecy (static RSA or plain PSK key exchange),
+CBC mode, SHA-1 MAC, MD5 MAC, Triple-DES, single DES, RC4, export-grade, NULL
+and anonymous suites;</dd>
+<dt class="ibm-pt ibm-pt--term">protocols</dt>
+<dd class="ibm-pd">TLS 1.0 / 1.1 (deprecated by RFC 8996) and SSLv3 (POODLE);</dd>
+<dt class="ibm-pt ibm-pt--term">the leaf certificate</dt>
+<dd class="ibm-pd">a SHA-1 or MD5 signature, or an RSA key below 2048
+bits.</dd>
+</dl>
+<p>Each note states why the item is weak or legacy, lists the affected protocols or
+suites, names a fix and links a reference. The notes are <strong>advisory only</strong> and
+never change the trust verdict. They need no Mozilla policy (the suite classifier
+works on the suite name), so they also appear when only <em>Enumerate supported
+protocols &amp; ciphers</em> is ticked, and they are part of the PDF report. An anonymous
+suite (<code>ADH-*</code>, <code>AECDH-*</code>) is listed as anonymous, not as lacking forward
+secrecy, because its key exchange is ephemeral.</p>
+<p><strong>Incomplete lists are marked.</strong> Every suite costs one handshake, so a server
+with many suites enabled takes longer to scan. The probe stops when the request
+time budget is used up (a guard of 128 suites per protocol exists too, above
+what an OpenSSL build can offer). A protocol whose list may therefore be
+incomplete carries a note saying so, and a protocol that could not be probed any
+more is shown as <em>not checked</em> rather than left out.</p>
 </section>
 <section class="ibm-section">
 <h2 id="certificate-transparency-sct-signature-verification">Certificate Transparency (SCT signature verification)</h2>
@@ -2007,6 +2044,13 @@ with the attachment named. Nothing has been sent yet.</li>
 <li><strong>Confirm send</strong> — only this actually sends. A result banner reports success
 (with the recipients) or the SMTP error (nothing delivered).</li>
 </ol>
+<p>Every page of the flow keeps the generated request within reach. When the CSR was
+created with a <strong>new private key</strong>, the key's download panel (traditional PEM,
+PKCS#8, encrypted PKCS#8) is shown on the compose, preview and result pages, with
+a countdown of the time the key bundle remains on the server. A <strong>← Back to the
+generated CSR</strong> button returns to the full result page (request, decoded summary,
+composer and key download). The key is never part of the message; only the <code>.csr</code>
+is attached.</p>
 <p class="ibm-lead">The e-mail uses the <strong>same branded styling as the trust-store priming summary</strong>
 (the Certificate Toolbox logo card with a decoded-details table), with a
 plain-text alternative for non-HTML clients. The decoded CSR fields are rendered
@@ -2229,6 +2273,18 @@ out of the web-user-owned <code>$CA_CACHE</code>). Tier mapping: any ssh-audit <
 in the tarball at <code>data/ssh_audit_db.txt</code>; build or refresh it with
 <code>gen_ssh_audit_db.pl</code> (next section). Ratings derived from <strong>ssh-audit</strong> (MIT, ©
 Joe Testa; see <code>COPYING</code>).</p>
+<p><strong>Grouped security notes.</strong> Below the per-algorithm tables the result groups the
+offered algorithms by the weakness they share: NIST P-curves, SHA-1, Triple-DES,
+CBC-mode ciphers, RC4/arcfour, MD5 MACs, encrypt-and-MAC MACs and the 1024-bit
+<code>diffie-hellman-group1-sha1</code> group. Each note explains the weakness, lists the
+affected algorithms, names a fix and links a reference (opened in a new tab).
+The notes are advisory: the overall result is still driven by the per-algorithm
+tiers.</p>
+<p><strong>PDF report.</strong> With <code>PDF::API2</code> installed the form offers <em>Generate PDF report</em>.
+The result page then carries an <em>Export PDF</em> button for a formatted report of the
+scan: target, banner, SSH versions, host key, the rated algorithm tables and the
+grouped security notes. It uses the same token download as the certificate
+report, so the file is available for <code>CONV_BUNDLE_TTL</code> seconds.</p>
 </section>
 <section class="ibm-section">
 <h2 id="ssh-cert-tools">SSH Cert-tools</h2>
@@ -2313,7 +2369,7 @@ part of the DER); a block is accepted only when its hex is an even length and
 begins with a DER <code>SEQUENCE</code> long-form length (<code>30 81/82/83/84</code>). Each extracted
 certificate then offers a <strong>PEM</strong> and a <strong>DER</strong> download. <em>(Printable A3:</em>
 <a href="https://github.com/rainer-tammer/decode_cer/blob/main/help/11-cisco-extraction.a3.pdf">Cisco configuration certificate extraction</a>.<em>)</em></p>
-<figure class="ibm-figure" id="figure-10" style="--sw:530px;--smin:382px;--pw:4.011in;--ph:6.811in;">
+<figure class="ibm-figure" id="figure-10" style="--sw:530px;--smin:382px;--pw:4.947in;--ph:8.400in;">
 <div class="ibm-figure-art"><svg id="ibm-fig-10" width="529.869384765625" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="flowchart" height="899.62890625" viewBox="0 0 529.869384765625 899.62890625" role="graphics-document document" aria-roledescription="flowchart-v2" style="background-color: white;"><style>#ibm-fig-10{font-family:Helvetica,Arial,sans-serif;font-size:13px;fill:#000000;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#ibm-fig-10 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#ibm-fig-10 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#ibm-fig-10 .error-icon{fill:#ffffff;}#ibm-fig-10 .error-text{fill:#000000;stroke:#000000;}#ibm-fig-10 .edge-thickness-normal{stroke-width:1px;}#ibm-fig-10 .edge-thickness-thick{stroke-width:3.5px;}#ibm-fig-10 .edge-pattern-solid{stroke-dasharray:0;}#ibm-fig-10 .edge-thickness-invisible{stroke-width:0;fill:none;}#ibm-fig-10 .edge-pattern-dashed{stroke-dasharray:3;}#ibm-fig-10 .edge-pattern-dotted{stroke-dasharray:2;}#ibm-fig-10 .marker{fill:#000000;stroke:#000000;}#ibm-fig-10 .marker.cross{stroke:#000000;}#ibm-fig-10 svg{font-family:Helvetica,Arial,sans-serif;font-size:13px;}#ibm-fig-10 p{margin:0;}#ibm-fig-10 .label{font-family:Helvetica,Arial,sans-serif;color:#000000;}#ibm-fig-10 .cluster-label text{fill:#000000;}#ibm-fig-10 .cluster-label span{color:#000000;}#ibm-fig-10 .cluster-label span p{background-color:transparent;}#ibm-fig-10 .label text,#ibm-fig-10 span{fill:#000000;color:#000000;}#ibm-fig-10 .node rect,#ibm-fig-10 .node circle,#ibm-fig-10 .node ellipse,#ibm-fig-10 .node polygon,#ibm-fig-10 .node path{fill:#ffffff;stroke:#000000;stroke-width:1px;}#ibm-fig-10 .rough-node .label text,#ibm-fig-10 .node .label text,#ibm-fig-10 .image-shape .label,#ibm-fig-10 .icon-shape .label{text-anchor:middle;}#ibm-fig-10 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#ibm-fig-10 .rough-node .label,#ibm-fig-10 .node .label,#ibm-fig-10 .image-shape .label,#ibm-fig-10 .icon-shape .label{text-align:center;}#ibm-fig-10 .node.clickable{cursor:pointer;}#ibm-fig-10 .root .anchor path{fill:#000000!important;stroke-width:0;stroke:#000000;}#ibm-fig-10 .arrowheadPath{fill:#000000;}#ibm-fig-10 .edgePaths .path{stroke:#000000;stroke-width:1px;}#ibm-fig-10 .flowchart-link{stroke:#000000;fill:none;}#ibm-fig-10 .edgeLabel{background-color:#ffffff;text-align:center;}#ibm-fig-10 .edgeLabel p{background-color:#ffffff;}#ibm-fig-10 .edgeLabel rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#ibm-fig-10 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#ibm-fig-10 .cluster rect{fill:#ffffff;stroke:#000000;stroke-width:1px;}#ibm-fig-10 .cluster text{fill:#000000;}#ibm-fig-10 .cluster span{color:#000000;}#ibm-fig-10 .node .collapsed-indicator{fill:#000000;stroke:none;opacity:0.6;}#ibm-fig-10 .node .collapsed-separator{stroke:#000000;stroke-width:0.75px;}#ibm-fig-10 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Helvetica,Arial,sans-serif;font-size:12px;background:#ffffff;border:1px solid #000000;border-radius:2px;pointer-events:none;z-index:100;}#ibm-fig-10 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#000000;}#ibm-fig-10 rect.text{fill:none;stroke-width:0;}#ibm-fig-10 .icon-shape,#ibm-fig-10 .image-shape{background-color:#ffffff;text-align:center;}#ibm-fig-10 .icon-shape p,#ibm-fig-10 .image-shape p{background-color:#ffffff;padding:2px;}#ibm-fig-10 .icon-shape .label rect,#ibm-fig-10 .image-shape .label rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#ibm-fig-10 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#ibm-fig-10 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#ibm-fig-10 .node .neo-node{stroke:#000000;}#ibm-fig-10 [data-look="neo"].node rect,#ibm-fig-10 [data-look="neo"].cluster rect,#ibm-fig-10 [data-look="neo"].node polygon{stroke:#000000;filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#ibm-fig-10 [data-look="neo"].swimlane.cluster rect{filter:none;}#ibm-fig-10 [data-look="neo"].node path{stroke:#000000;stroke-width:1px;}#ibm-fig-10 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#ibm-fig-10 [data-look="neo"].node .neo-line path{stroke:#000000;filter:none;}#ibm-fig-10 [data-look="neo"].node circle{stroke:#000000;filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#ibm-fig-10 [data-look="neo"].node circle .state-start{fill:#000000;}#ibm-fig-10 [data-look="neo"].icon-shape .icon{fill:#000000;filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#ibm-fig-10 [data-look="neo"].icon-shape .icon-neo path{stroke:#000000;filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#ibm-fig-10 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}#ibm-fig-10 .edgeLabel rect{opacity:1;fill:#ffffff;}#ibm-fig-10 .node rect,#ibm-fig-10 .node polygon,#ibm-fig-10 .node path,#ibm-fig-10 .node circle,#ibm-fig-10 .cluster rect{stroke-width:1px;}#ibm-fig-10 .flowchart-link{stroke-width:1px;}</style><g><marker id="ibm-fig-10_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"/></marker><marker class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"/></marker><g class="root"><g class="clusters"/><g class="edgePaths"><path d="M197.277,53.3L197.277,56.133C197.277,58.967,197.277,64.633,197.277,69.633C197.277,74.633,197.277,78.967,197.277,81.133L197.277,83.3" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" marker-end="url(#ibm-fig-10_flowchart-v2-pointEnd)"/><path d="M166.822,170.986L154.597,181.67C142.371,192.354,117.92,213.722,105.694,230.54C93.469,247.357,93.469,259.624,93.469,265.757L93.469,271.891" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" marker-end="url(#ibm-fig-10_flowchart-v2-pointEnd)"/><path d="M227.732,170.986L239.958,181.67C252.184,192.354,276.635,213.722,288.86,229.348C301.086,244.974,301.086,254.857,301.086,259.799L301.086,264.741" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" marker-end="url(#ibm-fig-10_flowchart-v2-pointEnd)"/><path d="M301.086,314.041L301.086,316.874C301.086,319.707,301.086,325.374,301.086,330.374C301.086,335.374,301.086,339.707,301.086,341.874L301.086,344.041" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" marker-end="url(#ibm-fig-10_flowchart-v2-pointEnd)"/><path d="M301.086,393.341L301.086,396.174C301.086,399.007,301.086,404.674,301.086,409.674C301.086,414.674,301.086,419.007,301.086,421.174L301.086,423.341" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" marker-end="url(#ibm-fig-10_flowchart-v2-pointEnd)"/><path d="M256.679,576.022L246.613,587.84C236.548,599.658,216.416,623.293,206.351,640.053C196.285,656.812,196.285,666.696,196.285,671.637L196.285,676.579" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" marker-end="url(#ibm-fig-10_flowchart-v2-pointEnd)"/><path d="M345.493,576.022L355.559,587.84C365.624,599.658,385.755,623.293,395.821,638.861C405.887,654.429,405.887,661.929,405.887,665.679L405.887,669.429" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" marker-end="url(#ibm-fig-10_flowchart-v2-pointEnd)"/><path d="M405.887,718.729L405.887,721.562C405.887,724.396,405.887,730.062,405.887,735.062C405.887,740.062,405.887,744.396,405.887,746.562L405.887,748.729" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" marker-end="url(#ibm-fig-10_flowchart-v2-pointEnd)"/><path d="M405.887,812.329L405.887,815.162C405.887,817.996,405.887,823.662,405.887,828.662C405.887,833.662,405.887,837.996,405.887,840.162L405.887,842.329" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" marker-end="url(#ibm-fig-10_flowchart-v2-pointEnd)"/></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel" transform="translate(93.46875, 235.09062385559082)"><g class="label" transform="translate(0, -15.649999618530273)"><g><rect class="background" style="" x="-85.46875" y="-1" width="170.9375" height="33.29999923706055"/><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">crypto</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> pki/ca</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> certificate</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> chain</tspan></tspan><tspan class="text-outer-tspan row" x="0" y="1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">&lt;name&gt;</tspan></tspan></text></g></g></g><g class="edgeLabel" transform="translate(301.0859375, 235.09062385559082)"><g class="label" transform="translate(0, -15.649999618530273)"><g><rect class="background" style="" x="-89.578125" y="-1" width="179.15625" height="33.29999923706055"/><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">certificate</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> [ca</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> |</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> self-signed</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> |</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> ...]</tspan></tspan><tspan class="text-outer-tspan row" x="0" y="1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">&lt;serial&gt;</tspan></tspan></text></g></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel" transform="translate(196.28515625, 646.9289093017578)"><g class="label" transform="translate(0, -8.5)"><g><rect class="background" style="" x="-9.234375" y="-1" width="18.46875" height="19"/><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">no</tspan></tspan></text></g></g></g><g class="edgeLabel" transform="translate(405.88671875, 646.9289093017578)"><g class="label" transform="translate(-0.247802734375, -8.5)"><g><rect class="background" style="" x="-12.1171875" y="-1" width="24.72998046875" height="19"/><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">yes</tspan></tspan></text></g></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g></g><g class="nodes"><g class="node default" transform="translate(197.27734375, 30.649999618530273)"><rect class="basic label-container" style="" x="-109.6015625" y="-22.649999618530273" width="219.203125" height="45.29999923706055"/><g class="label" style="" transform="translate(0, -14.649999618530273)"><rect/><g><rect class="background" style="stroke: none"/><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Cisco</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> IOS</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> /</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> IOS-XE</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> /</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> ASA</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> config</tspan></tspan><tspan class="text-outer-tspan row" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">(paste</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> or</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> upload)</tspan></tspan></text></g></g></g><g class="node default" transform="translate(197.27734375, 144.37031173706055)"><polygon points="57.0703125,0 114.140625,-57.0703125 57.0703125,-114.140625 0,-57.0703125" class="label-container" transform="translate(-56.5703125, 57.0703125)"/><g class="label" style="" transform="translate(0, -7.5)"><rect/><g><rect class="background" style="stroke: none"/><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">scan</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> each</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> line</tspan></tspan></text></g></g></g><g class="node default" transform="translate(93.46875, 291.39062309265137)"><rect class="basic label-container" style="" x="-81.046875" y="-15.5" width="162.09375" height="31"/><g class="label" style="" transform="translate(0, -7.5)"><rect/><g><rect class="background" style="stroke: none"/><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">remember</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> chain</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> name</tspan></tspan></text></g></g></g><g class="node default" transform="translate(301.0859375, 291.39062309265137)"><rect class="basic label-container" style="" x="-98.5703125" y="-22.649999618530273" width="197.140625" height="45.29999923706055"/><g class="label" style="" transform="translate(0, -14.649999618530273)"><rect/><g><rect class="background" style="stroke: none"/><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">begin</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> a</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> block</tspan></tspan><tspan class="text-outer-tspan row" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">(serial</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> =</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> metadata,</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> not</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> DER)</tspan></tspan></text></g></g></g><g class="node default" transform="translate(301.0859375, 370.6906223297119)"><rect class="basic label-container" style="" x="-100.517578125" y="-22.649999618530273" width="201.03515625" height="45.29999923706055"/><g class="label" style="" transform="translate(0, -14.649999618530273)"><rect/><g><rect class="background" style="stroke: none"/><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">collect</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> hex</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> lines</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> until</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> 'quit'</tspan></tspan><tspan class="text-outer-tspan row" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">strip</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> every</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> non-hex</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> character</tspan></tspan></text></g></g></g><g class="node default" transform="translate(301.0859375, 523.884765625)"><polygon points="96.54413986206055,0 193.0882797241211,-96.54413986206055 96.54413986206055,-193.0882797241211 0,-96.54413986206055" class="label-container" transform="translate(-96.04413986206055, 96.54413986206055)"/><g class="label" style="" transform="translate(0, -21.799999237060547)"><rect/><g><rect class="background" style="stroke: none"/><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">even</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> length</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> AND</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> starts</tspan></tspan><tspan class="text-outer-tspan row" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">30</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> 81/82/83/84</tspan></tspan><tspan class="text-outer-tspan row" x="0" y="2.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">(DER</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> SEQUENCE)?</tspan></tspan></text></g></g></g><g class="node default" transform="translate(196.28515625, 696.0789089202881)"><rect class="basic label-container" style="" x="-86.828125" y="-15.5" width="173.65625" height="31"/><g class="label" style="" transform="translate(0, -7.5)"><rect/><g><rect class="background" style="stroke: none"/><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">discard</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> -</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> not</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> a</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> certificate</tspan></tspan></text></g></g></g><g class="node default" transform="translate(405.88671875, 696.0789089202881)"><rect class="basic label-container" style="" x="-94.7734375" y="-22.649999618530273" width="189.546875" height="45.29999923706055"/><g class="label" style="" transform="translate(0, -14.649999618530273)"><rect/><g><rect class="background" style="stroke: none"/><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">pack</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> to</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> DER,</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> wrap</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> as</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> PEM</tspan></tspan><tspan class="text-outer-tspan row" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">(_cisco_to_pem)</tspan></tspan></text></g></g></g><g class="node default" transform="translate(405.88671875, 782.5289077758789)"><rect class="basic label-container" style="" x="-115.982666015625" y="-29.799999237060547" width="231.96533203125" height="59.599998474121094"/><g class="label" style="" transform="translate(0, -21.799999237060547)"><rect/><g><rect class="background" style="stroke: none"/><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">normal</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> decode</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> pipeline</tspan></tspan><tspan class="text-outer-tspan row" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">decode_one():</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> chain</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> building,</tspan></tspan><tspan class="text-outer-tspan row" x="0" y="2.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">trust</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> verification,</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> hygiene</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> warnings</tspan></tspan></text></g></g></g><g class="node default" transform="translate(405.88671875, 868.9789066314697)"><rect class="basic label-container" style="" x="-108.5" y="-22.649999618530273" width="217" height="45.29999923706055"/><g class="label" style="" transform="translate(0, -14.649999618530273)"><rect/><g><rect class="background" style="stroke: none"/><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">per-certificate</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> PEM</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> /</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> DER</tspan></tspan><tspan class="text-outer-tspan row" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">download</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> (client-side</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> data:</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> URI)</tspan></tspan></text></g></g></g></g></g></g><defs><filter height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><defs><filter height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs></svg></div>
 <figcaption><span class="ibm-figure-label">Figure 10</span>. Cisco configuration extraction</figcaption>
 </figure>
@@ -3072,9 +3128,9 @@ complete chains (shown when the CA cache is enabled).</dd>
 <dd class="ibm-pd">inspect a JSON Web Key or key set: type, curve/size, use, kid,
 RFC 7638 thumbprint and any embedded <code>x5c</code> certificate chain.</dd>
 <dt class="ibm-pt ibm-pt--term">Reference data</dt>
-<dd class="ibm-pd">the health of the reference data the prime script
-downloads (CT log list, Mozilla TLS policy, trust and distrust stores): what is
-present, its version and how fresh it is.</dd>
+<dd class="ibm-pd">the health of the reference data the refresh scripts
+download (CT log list, Mozilla TLS policy, trust and distrust stores, SSH
+algorithm ratings): what is present, its version and how fresh it is.</dd>
 <dt class="ibm-pt ibm-pt--term">Glossary</dt>
 <dd class="ibm-pd">plain-language definitions of the abbreviations and wider
 PKI/TLS terms this tool uses.</dd>
@@ -3280,6 +3336,23 @@ a CA above it) now reports <strong>REJECTED</strong> where it previously read TR
 <strong>caution</strong>, not a reject — it stays TRUSTED.
 Unknown critical extensions are a <strong>caution</strong> by default (<code>STRICT_CRITICAL_EXT = 0</code>). Both switches are documented in <code>decode_cer.cfg.sample</code>. Replace the scripts
 (or pull the new container image); nothing else changes.</p>
+<h3 id="from-147-to-148">From 1.4.7 to 1.4.8</h3>
+<p class="ibm-lead">No config key was added or changed. Replace the scripts and <code>decode_cer.css</code> (or
+pull the new container image). Two points touch an existing setup:</p>
+<ul>
+<li><strong>CSR e-mail</strong> (<code>ALLOW_CSR_MAIL = 1</code> only). With <code>CSR_MAIL_RECIPIENTS</code> set and
+<code>CSR_MAIL_SENDER_DOMAINS</code> empty, the From address must now itself be an allowed
+recipient, because it always receives a copy. If your requesters use their own
+addresses, set <code>CSR_MAIL_SENDER_DOMAINS</code> to your mail domain(s).</li>
+<li><strong>Apache vhost.</strong> The sample vhosts (<code>certtool.conf-sample-apache-2.2.x</code> /
+<code>-2.4.x</code>) and the container vhost now offer forward-secret AEAD suites only
+and set the security headers with <code>Header always set</code>; the 2.4 sample and the
+container vhost also disable session tickets.
+An installed vhost is not touched by an upgrade; compare it with the new sample
+and take over what fits your clients.</li>
+</ul>
+<p>The service-identity result changed without a switch: a certificate that carries
+the host name only in the Common Name (no SAN) now reads <em>does NOT match</em>.</p>
 </section>
 <section class="ibm-section">
 <h2 id="openssl-10x-and-3x-providers-legacy-pkcs12">OpenSSL 1.0.x and 3.x (providers, legacy PKCS#12)</h2>
@@ -4244,6 +4317,10 @@ time (<code>data/ssh_audit_db.txt</code>). It downloads ssh-audit's algorithm da
 <code>category|algname|tier|since|reason</code> table, and adds the fixed SSHv1 rows. The
 ratings and reason texts are derived from <strong>ssh-audit</strong> (MIT, © Joe Testa; see
 <code>COPYING</code>).</p>
+<p>Every successful run stamps the table with a <code># generated:</code> header. The
+<strong>Reference data</strong> page shows the age of that fetch and marks the table <em>stale</em>
+once it is older than 31 days. The web tool re-reads a refreshed table on the
+next request; no Apache restart is needed.</p>
 <p><strong>Pass <code>--run</code></strong> to do the work (or <code>--dry-run</code> for a no-write preview); like
 <code>prime_trust.pl</code>, a bare invocation just prints the help, so an accidental run
 never touches the network or the table. The source URL, target directory, proxy
@@ -4336,6 +4413,13 @@ extension URLs/OIDs, CRL serials, error text, …) is HTML-escaped before it is
 written to the page, and Mermaid node labels are additionally stripped to a
 safe character set, so a hostile certificate cannot inject script into the
 decoded output.</p></li>
+<li><p><strong>Response headers.</strong> Beyond the app's own per-response CSP/HSTS, the sample
+Apache vhosts and the container vhost set <code>X-Content-Type-Options</code>,
+<code>Referrer-Policy</code>, <code>Permissions-Policy</code>, <code>Cross-Origin-Opener-Policy</code> and
+<code>X-Frame-Options</code> via <code>Header always set</code>, so the static assets and error
+responses are covered too, and offer forward-secret AEAD cipher suites only.
+The CSP includes <code>form-action 'self'</code>. The rendered help pages self-host the
+IBM Plex fonts (no third-party font request).</p></li>
 <li><p><strong>Length limits.</strong> Names are held to the limits of their standards before any
 work is done on them: host names 253 characters / 63 per label (RFC 1035,
 RFC 1123), e-mail addresses 64-character local part / 254 overall (RFC 5321),
@@ -4475,13 +4559,17 @@ changing the source.</p>
 </section>
 <section class="ibm-section">
 <h2 id="glossary">Glossary</h2>
-<p>Abbreviations used across this tool and its output, plus the wider PKI, TLS and
-web-security terms that help place them in context. Grouped alphabetically.</p>
+<p>Abbreviations used across this tool and its output, plus the wider PKI, TLS, SSH
+and web-security terms that help place them in context. Grouped alphabetically.</p>
 <h3 id="a">A</h3>
 <dl class="ibm-parml">
 <dt class="ibm-pt ibm-pt--term">ACME</dt>
 <dd class="ibm-pd">Automatic Certificate Management Environment. The protocol (RFC 8555)
 that automates certificate issuance and renewal, popularised by Let's Encrypt.</dd>
+<dt class="ibm-pt ibm-pt--term">AES</dt>
+<dd class="ibm-pd">Advanced Encryption Standard. The symmetric block cipher behind most
+TLS and SSH record encryption; seen in suite names as <code>AES-GCM</code> (AEAD) or the
+older <code>AES-CBC</code> / <code>AES-CTR</code> modes.</dd>
 <dt class="ibm-pt ibm-pt--term">AIA</dt>
 <dd class="ibm-pd">Authority Information Access. A certificate extension (RFC 5280) that
 tells a verifier where to find online information about the issuing CA — chiefly
@@ -4500,6 +4588,9 @@ X.509 is written in; DER is one way to encode it.</dd>
 <dd class="ibm-pd">The extension that marks whether a certificate may
 act as a CA (<code>cA:TRUE</code>) and, via <code>pathLenConstraint</code>, how many CAs may sit below
 it in a path.</dd>
+<dt class="ibm-pt ibm-pt--term">BER</dt>
+<dd class="ibm-pd">Basic Encoding Rules. The looser superset of DER; the CMS decoder
+normalises BER input to DER before it parses the message.</dd>
 </dl>
 <h3 id="c">C</h3>
 <dl class="ibm-parml">
@@ -4540,27 +4631,50 @@ structure; PEM is its base64 wrapping.</dd>
 <dt class="ibm-pt ibm-pt--term">DN</dt>
 <dd class="ibm-pd">Distinguished Name. The ordered set of RDNs naming a subject or issuer
 (e.g. <code>CN=…, O=…, C=…</code>).</dd>
+<dt class="ibm-pt ibm-pt--term">DSA</dt>
+<dd class="ibm-pd">Digital Signature Algorithm. The legacy DSS signature algorithm;
+retired for TLS but still met in old SSH host keys.</dd>
 <dt class="ibm-pt ibm-pt--term">DV / OV / EV</dt>
 <dd class="ibm-pd">Domain-, Organization- and Extended-Validation: the three
 assurance levels, by how thoroughly the CA verifies the subject.</dd>
 </dl>
 <h3 id="e">E</h3>
 <dl class="ibm-parml">
+<dt class="ibm-pt ibm-pt--term">ECDH</dt>
+<dd class="ibm-pd">Elliptic Curve Diffie–Hellman. The key-agreement step TLS and SSH
+use to derive a shared session secret (ephemeral form: ECDHE).</dd>
 <dt class="ibm-pt ibm-pt--term">ECDSA / EdDSA</dt>
 <dd class="ibm-pd">Elliptic Curve, and Edwards-curve, Digital Signature
 Algorithms — the two elliptic-curve signature families (alongside RSA).</dd>
+<dt class="ibm-pt ibm-pt--term">Ed25519 / Ed448</dt>
+<dd class="ibm-pd">The two Edwards curves used by EdDSA (see <em>ECDSA / EdDSA</em>);
+common modern SSH and TLS key types.</dd>
 <dt class="ibm-pt ibm-pt--term">EKU</dt>
 <dd class="ibm-pd">Extended Key Usage. Restricts the purposes a certificate may serve
 (e.g. TLS server or client authentication).</dd>
 </dl>
 <h3 id="f">F</h3>
 <dl class="ibm-parml">
+<dt class="ibm-pt ibm-pt--term">FIDO</dt>
+<dd class="ibm-pd">The authentication standards (FIDO U2F / WebAuthn / CTAP) behind
+hardware security keys. In SSH they appear as the OpenSSH <code>sk-*</code> key types
+(<code>sk-ssh-ed25519@openssh.com</code>, <code>sk-ecdsa-sha2-nistp256@openssh.com</code>) whose
+private half never leaves the authenticator.</dd>
 <dt class="ibm-pt ibm-pt--term">FQDN</dt>
 <dd class="ibm-pd">Fully Qualified Domain Name. A complete hostname including every
 domain label (e.g. <code>host.example.com</code>).</dd>
 </dl>
+<h3 id="g">G</h3>
+<dl class="ibm-parml">
+<dt class="ibm-pt ibm-pt--term">GCM</dt>
+<dd class="ibm-pd">Galois/Counter Mode. An AEAD cipher mode (e.g. <code>AES-GCM</code>) that provides
+confidentiality and integrity together; preferred in modern TLS suites.</dd>
+</dl>
 <h3 id="h">H</h3>
 <dl class="ibm-parml">
+<dt class="ibm-pt ibm-pt--term">HMAC</dt>
+<dd class="ibm-pd">Hash-based Message Authentication Code. A keyed integrity tag built
+from a hash (e.g. <code>hmac-sha2-256</code>); the usual MAC construction in TLS and SSH.</dd>
 <dt class="ibm-pt ibm-pt--term">HSM</dt>
 <dd class="ibm-pd">Hardware Security Module. Tamper-resistant hardware that stores CA
 private keys and performs the signing.</dd>
@@ -4572,6 +4686,10 @@ tells browsers to reach a site over HTTPS only.</dd>
 </dl>
 <h3 id="i">I</h3>
 <dl class="ibm-parml">
+<dt class="ibm-pt ibm-pt--term">IDNA</dt>
+<dd class="ibm-pd">Internationalized Domain Names in Applications. Converting a Unicode
+hostname (a <em>U-label</em>) to its ASCII <code>xn--</code> <em>A-label</em> form (punycode, RFC 3492/5890);
+the identity check does this before matching <code>dNSName</code> SANs.</dd>
 <dt class="ibm-pt ibm-pt--term">IETF</dt>
 <dd class="ibm-pd">Internet Engineering Task Force. The body that publishes the RFC
 standards, including RFC 5280.</dd>
@@ -4593,12 +4711,23 @@ related to X.509 only in that both carry signed claims.</dd>
 </dl>
 <h3 id="k">K</h3>
 <dl class="ibm-parml">
+<dt class="ibm-pt ibm-pt--term">KDF</dt>
+<dd class="ibm-pd">Key Derivation Function. Stretches a passphrase into an encryption key
+to protect a private key on disk (OpenSSH <code>bcrypt</code>-pbkdf, PuTTY-v3 <code>Argon2</code>).</dd>
+<dt class="ibm-pt ibm-pt--term">KEX</dt>
+<dd class="ibm-pd">Key Exchange. The SSH negotiation that agrees a shared secret (e.g.
+<code>curve25519-sha256</code>, ECDH, Diffie–Hellman); the SSH cipher test rates the
+algorithms a server offers.</dd>
 <dt class="ibm-pt ibm-pt--term">KU</dt>
 <dd class="ibm-pd">Key Usage. The low-level operations a key is permitted (e.g.
 <code>keyCertSign</code>, <code>digitalSignature</code>, <code>keyEncipherment</code>).</dd>
 </dl>
 <h3 id="m">M</h3>
 <dl class="ibm-parml">
+<dt class="ibm-pt ibm-pt--term">MAC</dt>
+<dd class="ibm-pd">Message Authentication Code. A keyed integrity tag on each record
+(usually HMAC-based, or an AEAD cipher's built-in tag); the SSH cipher test rates
+the MAC algorithms a server offers.</dd>
 <dt class="ibm-pt ibm-pt--term">MITM</dt>
 <dd class="ibm-pd">Man-in-the-Middle. An attacker who intercepts a connection; trust
 validation exists to detect exactly this.</dd>
@@ -4610,9 +4739,19 @@ validation exists to detect exactly this.</dd>
 <dt class="ibm-pt ibm-pt--term">OCSP</dt>
 <dd class="ibm-pd">Online Certificate Status Protocol. A request/response protocol for
 checking a single certificate's revocation status in real time.</dd>
+<dt class="ibm-pt ibm-pt--term">OCSP stapling</dt>
+<dd class="ibm-pd">The server delivering a signed OCSP response inside the TLS
+handshake (RFC 6066), so the client need not contact the responder. <em>Must-staple</em>
+(RFC 7633) is a certificate flag that requires it. The live-server check shows and
+consistency-checks a stapled response, but does not treat it as a verified
+"not revoked".</dd>
 <dt class="ibm-pt ibm-pt--term">OID</dt>
 <dd class="ibm-pd">Object Identifier. The dotted-number namespace (e.g. <code>2.5.29.19</code>) that
 names X.509 extensions and algorithms.</dd>
+<dt class="ibm-pt ibm-pt--term">OpenSSH</dt>
+<dd class="ibm-pd">The dominant SSH implementation; it defines the key and certificate
+formats this tool decodes — <code>ssh-ed25519</code> and friends, the <code>*-cert-v01@openssh.com</code>
+certificate, and the <code>sk-*</code> security-key types.</dd>
 </dl>
 <h3 id="p">P</h3>
 <dl class="ibm-parml">
@@ -4636,6 +4775,9 @@ revocation and trust that lets parties verify each other's keys.</dd>
 <dt class="ibm-pt ibm-pt--term">PKIX</dt>
 <dd class="ibm-pd">The IETF profile of X.509 for the Internet (the working group behind
 RFC 5280).</dd>
+<dt class="ibm-pt ibm-pt--term">PPK / PuTTY</dt>
+<dd class="ibm-pd">PuTTY Private Key. PuTTY's own private-key file format (versions
+2 and 3); the SSH Key-tools tile reads and writes it alongside OpenSSH keys.</dd>
 </dl>
 <h3 id="r">R</h3>
 <dl class="ibm-parml">
@@ -4676,6 +4818,10 @@ links a cross-signed CA to its root.</dd>
 algorithm identifier: the SubjectPublicKeyInfo encoded with ASN.1 DER in
 Tag-Length-Value (TLV) form. The JWK tile builds this from a key to compare it
 byte-for-byte with a certificate's.</dd>
+<dt class="ibm-pt ibm-pt--term">SSH</dt>
+<dd class="ibm-pd">Secure Shell. The remote-login protocol whose keys, certificates and
+server-offered algorithms the SSH Key-tools, Cert-tools and cipher-test tiles
+inspect.</dd>
 <dt class="ibm-pt ibm-pt--term">SSL</dt>
 <dd class="ibm-pd">Secure Sockets Layer. The deprecated predecessor of TLS; the name
 persists colloquially.</dd>
